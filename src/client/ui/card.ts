@@ -96,13 +96,38 @@ export class Card {
     this.nav = h('div', { class: 'card-nav' });
     this.hero = h('div', { class: 'info-hero' }, this.preview.canvas, this.heroTag, this.nav);
     this.body = h('div', { class: 'card-body' });
-    // phones: the sheet's handle closes it (a tap or a swipe down), standing in for the hero's buttons
-    this.grip = h('button', { type: 'button', class: 'sheet-grip', onclick: () => this.hooks.close() });
-    this.grip.addEventListener('pointerdown', e => this.grip.setPointerCapture(e.pointerId));
+    // phones: the sheet's handle sets its height — peek (title and summary), half, full. A tap toggles half and full;
+    // a swipe up or down moves one step, and a swipe down from peek closes the card
+    this.grip = h('button', { type: 'button', class: 'sheet-grip', 'aria-label': t('sheetSize') });
+    let y0: number | null = null;
+    this.grip.addEventListener('pointerdown', e => { y0 = e.clientY; this.grip.setPointerCapture(e.pointerId); });
+    this.grip.addEventListener('pointerup', e => {
+      if (y0 === null) return;
+      const dy = e.clientY - y0;
+      y0 = null;
+      this.sheetStep(Math.abs(dy) < 24 ? 0 : dy > 0 ? -1 : 1);
+    });
+    this.grip.addEventListener('pointercancel', () => { y0 = null; });
+    this.grip.addEventListener('keydown', e => {
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); e.stopPropagation(); this.sheetStep(e.key === 'ArrowUp' ? 1 : -1); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.sheetStep(0); }
+    });
     // screen readers hear the new subject's title, not the whole card again on every step
     this.live = h('p', { class: 'sr-only', 'aria-live': 'polite' });
     this.el = h('aside', { class: 'card', hidden: true }, this.grip, this.live, h('div', { class: 'card-main' }, this.hero, this.body));
     PHONE.addEventListener('change', () => this.placeHero());
+  }
+
+  /** The phone sheet's height: one step up (1) or down (-1), or a tap (0: half ⇄ full, peek → half). Down from peek closes. */
+  private sheetStep(dir: -1 | 0 | 1): void {
+    const panel = this.el.parentElement;
+    if (!panel) return;
+    const order = ['peek', 'half', 'full'] as const;
+    const cur = order.indexOf((panel.dataset.sheet as typeof order[number]) ?? 'half');
+    const i = cur < 0 ? 1 : cur;
+    const next = dir === 0 ? (i === 2 ? 1 : i === 1 ? 2 : 1) : i + dir;
+    if (next < 0) { panel.dataset.sheet = 'half'; this.hooks.close(); return; }
+    panel.dataset.sheet = order[Math.min(2, next)];
   }
 
   /** On phones the model floats at the right of the text; elsewhere it heads the card. */

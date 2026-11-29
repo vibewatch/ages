@@ -364,8 +364,8 @@ b.w { font-family: 'Linux Libertine', 'Times New Roman', serif; font-weight: 700
   background: linear-gradient(180deg, var(--scrim) 0%, transparent 100%);
 }
 .hud::after { left: 0; right: 0; bottom: 0; height: 108px; background: linear-gradient(0deg, var(--scrim) 0%, transparent 100%); }
-.hud-tl, .hud-tr, .hud-bot { position: absolute; z-index: 1; }
-.hud-tl > *, .hud-tr > *, .hud-bl > *, .hud-bc > * { pointer-events: auto; }
+.hud-tl, .hud-bot { position: absolute; z-index: 1; }
+.hud-tl > *, .hud-bl > *, .hud-bc > * { pointer-events: auto; }
 
 /* headline (top left): brand kicker, then era · year · reign */
 .hud-tl { top: 12px; left: 18px; max-width: 46%; display: flex; flex-direction: column; align-items: flex-start; }
@@ -390,7 +390,6 @@ b.w { font-family: 'Linux Libertine', 'Times New Roman', serif; font-weight: 700
 /* the toolbar (top right): one frosted plate, grouped — find (search · 时期详情) | study hall · settings — fixed in the
    corner over the map; its popovers drop below it */
 .bar { position: absolute; top: 16px; right: 20px; z-index: 9; }
-.hud-tr { top: var(--bar-h); right: 20px; width: 340px; display: flex; flex-direction: column; align-items: flex-end; }
 .tools { --cut: 9px; position: relative; isolation: isolate; display: flex; align-items: center; gap: 2px; padding: 3px; }
 /* the plate is drawn on ::before so the search results below are not clipped */
 .tools::before {
@@ -1203,7 +1202,6 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 
 @media (max-width: 1180px) {
   :root { --lw: 330px; }
-  #app:has(.card.top.reading) .hud-tr { display: none; }
 }
 @media (max-width: 960px) {
   .hud-bot { grid-template-columns: minmax(0, 1fr); }
@@ -1226,7 +1224,7 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
   .tools { gap: 4px; }
   .search, .search:focus-within { width: 96px; }
   .hits, .menu { position: fixed; top: 56px; left: 8px; right: 8px; width: auto; max-height: calc(100% - var(--tl-b, 120px) - 64px); }
-  .hud-tr { display: none; }
+  .hud-tl .hud-stats { display: none; }
   .hud-bot { left: 8px; right: 8px; bottom: 8px; gap: 6px; }
   /* the phase line and the transport buttons share one row above the track */
   .hud-bc { gap: 2px; }
@@ -1241,6 +1239,13 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
     transform: translateY(calc(100% + var(--tl-b, 120px)));
   }
   .panel-l.on:has(> .card.top.reading) { width: auto; height: 62vh; max-height: none; }
+  /* the card sheet has three heights, set by its handle: peek (title and summary), half, full (up to the toolbar) */
+  .panel-l:has(> .card.top:not(.reading)) { height: 46vh; max-height: none; transition: height .25s var(--ease-out), transform .35s var(--ease-out); }
+  .panel-l[data-sheet=peek]:has(> .card.top:not(.reading)) { height: 168px; }
+  .panel-l[data-sheet=full]:has(> .card.top:not(.reading)) { height: calc(100% - 64px - var(--tl-b, 120px)); }
+  /* while a card is open the timeline shrinks to its dynasty strip: the chapter row, event dots and phase line give way */
+  #app.card-on:not(.story-on) .amb, #app.card-on:not(.story-on) .tl-ctl, #app.card-on:not(.story-on) .tl-chapters,
+  #app.card-on:not(.story-on) .tl-dots, #app.card-on:not(.story-on) .tl-axis { display: none; }
   .card-main { flex: 1 1 auto; width: auto; }
   .card.reading .card-main, .card.reading .sheet-grip { display: none; }
   /* the sheet's handle stays put over the scrolling card */
@@ -1281,7 +1286,7 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 /* short screens (landscape phones, small windows): the headline folds away under an open panel, which then runs from the
    top; reading runs from under the tools down over the timeline; popovers use the full height */
 @media (min-width: 721px) and (max-height: 560px) {
-  .brand-k, .hud-tr { display: none; }
+  .brand-k, .hud-tl .hud-stats { display: none; }
   .tl-head { margin-top: 4px; }
   .tl-year { font-size: 20px; }
   .hud-tl { transition: opacity .3s; }
@@ -1399,8 +1404,19 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 .tl-era { font-size: var(--t-l); }
 .tl-year { font-size: 28px; font-weight: 600; }
 .tl-ruler { font-size: var(--t-s); }
-.hud-stats { padding: 10px 14px; border-radius: var(--r); background: var(--panel); box-shadow: var(--shadow-1); }
+/* the masthead: one card for the brand, the headline and the realm's area (was three separate plates) */
+.hud-tl { gap: 0; box-sizing: border-box; width: var(--lw); max-width: calc(100% - 36px); padding: 8px 16px 10px 12px; border-radius: var(--r); background: var(--panel); box-shadow: var(--shadow-1); pointer-events: auto; }
+.hud-tl .brand-k { min-width: 0; }
+.hud-tl .brand { padding: 0 0 6px; margin-bottom: 6px; border-radius: 0; background: none; box-shadow: none; border-bottom: 1px solid var(--card-line); align-self: stretch; }
+.hud-tl .tl-head { padding: 0 0 0 2px; border-radius: 0; background: none; box-shadow: none; }
+.hud-stats { align-self: stretch; align-items: flex-start; text-align: left; margin-top: 8px; padding: 6px 0 0 2px; border-top: 1px solid var(--card-line); }
 .hud-stats:empty { display: none; }
+.hud-stats .st-k { font-size: var(--t-xs); }
+.hud-stats .st-n { margin-top: 2px; }
+.hud-stats .st-n b { font-size: 20px; font-weight: 500; }
+.hud-stats .st-n span { font-size: var(--t-xs); }
+.hud-stats .st-pols { align-items: flex-start; margin-top: 6px; }
+.hud-stats .st-pol small { text-align: left; min-width: 0; }
 .map-key { padding: 6px 12px; border-radius: var(--r); background: var(--panel); box-shadow: var(--shadow-1); }
 .map-key:not(.open) { align-self: flex-start; width: max-content; padding: 4px 10px; }
 .amb { padding: 4px 14px; border-radius: var(--r-pill); background: var(--panel); box-shadow: var(--shadow-1); }
@@ -1569,7 +1585,7 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
   .bar { left: 8px; right: 8px; top: 8px; }
   .tools { justify-content: flex-end; }
   .tools > .tools-sep { margin-left: auto; }
-  .hud-tl { top: 62px; left: 8px; max-width: 70%; }
+  .hud-tl { top: 62px; left: 8px; width: auto; max-width: 70%; padding: 5px 10px; }
   /* the phase line shares its row with the transport buttons: plain text, no pill */
   .amb { background: none; box-shadow: none; border-radius: 0; }
   .tl-ctl > .tl-detail { display: none; }
@@ -1747,7 +1763,7 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 .card-show.on { color: var(--zhu-ink); }
 
 /* presenting: the map for a projector — no side panel or toolbar, one big caption */
-#app.present-on .panel, #app.present-on .bar, #app.present-on .hud-tr { display: none; }
+#app.present-on .panel, #app.present-on .bar, #app.present-on .hud-stats { display: none; }
 #app.present-on .hud-bl { visibility: hidden; }
 .present { position: absolute; z-index: 12; left: 24px; bottom: calc(var(--tl-b, 120px) + 16px); width: min(620px, 46vw); padding: 20px 24px 18px; background: var(--panel); -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18); display: flex; flex-direction: column; gap: 8px; }
 .present[hidden] { display: none; }

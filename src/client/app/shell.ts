@@ -43,7 +43,7 @@ export interface ShellActions {
  * It also keeps the side panel fitted between the headline and the line key and tells the camera what the panel and the
  * timeline cover.
  *
- * Level 1 — the map overlay: headline top left, toolbar top right, line key bottom left, timeline bottom centre.
+ * Level 1 — the map overlay: the masthead (brand, headline, area) top left, toolbar top right, line key bottom left, timeline bottom centre.
  * Level 2 — the side panel (a stack: path ▸ lesson ▸ quiz ▸ card), between the headline and the line key.
  * Level 3 — popovers under the tools, one at a time, and dialogs.
  */
@@ -86,11 +86,11 @@ export class Shell {
     this.pops = [period.view, hub.el, settings.el];
     const bar = h('div', { class: 'bar' }, this.tools, ...this.pops);
     this.brand = h('div', { class: 'brand' }, h('span', { class: 'logo', 'aria-hidden': 'true' }), h('b', { text: 'Ages' }), h('span', { class: 'brand-k' }));
-    this.hudTl = h('div', { class: 'hud-tl' }, this.brand, timeline.head);
+    // one masthead card, top left: the brand, the dynasty, year and reign, and the realm's area
+    this.hudTl = h('div', { class: 'hud-tl' }, this.brand, timeline.head, period.stats);
     this.hudBl = h('div', { class: 'hud-bl' }, period.key);
     const hud = h('div', { class: 'hud' },
       this.hudTl,
-      h('div', { class: 'hud-tr' }, period.stats),
       h('div', { class: 'hud-bot' },
         this.hudBl,
         this.hudBc = h('div', { class: 'hud-bc' }, trail.el, period.line, caption.el, timeline.el)));

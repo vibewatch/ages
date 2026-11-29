@@ -77,8 +77,48 @@ export class Timeline {
     this.onDetail(on);
   }
 
+  /**
+   * The lens over all of history: the chapter the year is in gets at least LENS of the track so its dynasties have room
+   * for their names, and the centuries either side are compressed in proportion. Off while zoomed to a chapter (the
+   * window is the focus then) and frozen while the thumb is dragged, so the scale never moves under the pointer.
+   */
+  private lens: [number, number] | null = null;
+  private lensFor(y: Year): [number, number] | null {
+    if (this.zoomed) return null;
+    const c = chapterAt(y);
+    const a = yearToT(c.span[0]), b = yearToT(Math.min(c.span[1], tToYear(1)));
+    return b - a >= LENS ? null : [a, b];
+  }
+  /** Axis units (0–1 of the window) → track position (0–1), through the lens. */
+  private warp(t: number): number {
+    const u = (t - this.win[0]) / (this.win[1] - this.win[0]);
+    const l = this.lens;
+    if (!l) return u;
+    const [a, b] = l, L = (a / (a + 1 - b)) * (1 - LENS);
+    return u < a ? (u / a) * L : u <= b ? L + ((u - a) / (b - a)) * LENS : L + LENS + ((u - b) / (1 - b)) * (1 - L - LENS);
+  }
+  /** Track position (0–1) → axis units: the inverse of `warp`. */
+  private unwarp(x: number): number {
+    const l = this.lens;
+    let u = x;
+    if (l) {
+      const [a, b] = l, L = (a / (a + 1 - b)) * (1 - LENS);
+      u = x < L ? (x / L) * a : x <= L + LENS ? a + ((x - L) / LENS) * (b - a) : b + ((x - L - LENS) / (1 - L - LENS)) * (1 - b);
+    }
+    return this.win[0] + u * (this.win[1] - this.win[0]);
+  }
+  /** Re-centres the lens on the year's chapter (rebuilding the track) unless dragging. */
+  private refocus(): void {
+    if (this.dragging) return;
+    const l = this.lensFor(this.year);
+    if (l?.[0] === this.lens?.[0] && l?.[1] === this.lens?.[1]) return;
+    this.lens = l;
+    this.build();
+  }
+  private dragging = false;
+
   /** Where `y` sits on the visible track (0–1; outside when zoomed in). */
-  private pos(y: Year): number { return (yearToT(y) - this.win[0]) / (this.win[1] - this.win[0]); }
+  private pos(y: Year): number { return this.warp(yearToT(y)); }
   private pct(y: Year): string { return `${(this.pos(y) * 100).toFixed(3)}%`; }
   private width(a: Year, b: Year, min = 0): string { return `${Math.max(min, (this.pos(b) - this.pos(a)) * 100).toFixed(3)}%`; }
 
@@ -100,6 +140,7 @@ export class Timeline {
       const pad = (b - a) * 0.04;
       this.win = [Math.max(0, a - pad), Math.min(1, b + pad)];
     } else this.win = [0, 1];
+    this.lens = this.lensFor(this.year);
     this.el.classList.toggle('zoomed', !!c);
     this.zoomBtn.hidden = !this.chapter;
     this.zoomBtn.setAttribute('aria-pressed', String(!!c));
@@ -185,12 +226,12 @@ export class Timeline {
     const pts: string[] = [];
     snaps.forEach((x, i) => {
       const a = 1000 * (1 - realmArea(x.id) / max);
-      const x0 = yearToT(x.year) * 1000, x1 = yearToT(snaps[i + 1]?.year ?? tToYear(1)) * 1000;
+      const x0 = this.pos(x.year) * 1000, x1 = this.pos(snaps[i + 1]?.year ?? tToYear(1)) * 1000;
       pts.push(`${x0.toFixed(1)},${a.toFixed(0)}`, `${x1.toFixed(1)},${a.toFixed(0)}`);
     });
-    const first = (yearToT(snaps[0].year) * 1000).toFixed(1), last = (yearToT(tToYear(1)) * 1000).toFixed(1);
+    const first = (this.pos(snaps[0].year) * 1000).toFixed(1), last = (this.pos(tToYear(1)) * 1000).toFixed(1);
     const svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('viewBox', `${(this.win[0] * 1000).toFixed(1)} 0 ${((this.win[1] - this.win[0]) * 1000).toFixed(1)} 1000`);
+    svg.setAttribute('viewBox', '0 0 1000 1000');
     svg.setAttribute('preserveAspectRatio', 'none');
     const fill = document.createElementNS(NS, 'polygon');
     fill.setAttribute('points', `${first},1000 ${pts.join(' ')} ${last},1000`);
@@ -203,7 +244,11 @@ export class Timeline {
 
   private layoutAxis(): void {
     const w = this.track.clientWidth || 600;
-    const ys = this.zoomed && this.chapter ? zoomTicks(tToYear(this.win[0]), tToYear(this.win[1]), w) : ticks(w);
+    const l = this.lens;
+    // inside the lens, round years at the lens's own scale; outside it the usual milestones (collisions are dropped below)
+    const ys = this.zoomed && this.chapter ? zoomTicks(tToYear(this.win[0]), tToYear(this.win[1]), w)
+      : l ? [...new Set([...ticks(w).filter(y => yearToT(y) < l[0] || yearToT(y) > l[1]), ...zoomTicks(tToYear(l[0]), tToYear(l[1]), w * LENS)])].sort((a, b) => a - b)
+      : ticks(w);
     this.axis.replaceChildren(...ys.map(y => h('span', { style: `left:${this.pct(y)}`, text: formatYear(y, lang, { short: true }).replace('约', '').replace('c. ', '').replace(' million years ago', 'M ya') })));
     // drop axis labels that would collide with the previous visible one
     let right = -Infinity;
@@ -239,18 +284,19 @@ export class Timeline {
     const at = (cx: number) => {
       const r = this.track.getBoundingClientRect();
       const u = Math.min(1, Math.max(0, (cx - r.left) / r.width));
-      return tToYear(this.win[0] + u * (this.win[1] - this.win[0]));
+      return tToYear(this.unwarp(u));
     };
     this.track.addEventListener('pointerdown', e => {
       if ((e.target as HTMLElement).closest('.tl-dot,.tl-band,.tl-ch')) return;
       drag = true;
+      this.dragging = true;
       this.el.classList.add('dragging');
       this.track.setPointerCapture(e.pointerId);
       this.setPlaying(false);
       this.set(at(e.clientX), false);
     });
     this.track.addEventListener('pointermove', e => { if (drag) this.set(at(e.clientX), false); });
-    const end = (e: PointerEvent) => { if (drag) { drag = false; this.el.classList.remove('dragging'); this.set(at(e.clientX), true); } };
+    const end = (e: PointerEvent) => { if (drag) { drag = false; this.dragging = false; this.el.classList.remove('dragging'); this.set(at(e.clientX), true); } };
     this.track.addEventListener('pointerup', end);
     this.track.addEventListener('pointercancel', end);
     this.track.addEventListener('keydown', e => {
@@ -318,6 +364,7 @@ export class Timeline {
 
   private render(): void {
     const y = this.year;
+    this.refocus();
     this.thumb.style.left = this.pct(y);
     this.thumb.hidden = this.pos(y) < -0.001 || this.pos(y) > 1.001;
     const here = chapterAt(y).id;
@@ -352,6 +399,9 @@ export class Timeline {
     this.applyZoom();
   }
 }
+
+/** The share of the track the current chapter gets at least, over all of history. */
+const LENS = 0.42;
 
 /** Round years across a zoomed window, about one label per 90 px. */
 function zoomTicks(a: Year, b: Year, w: number): Year[] {

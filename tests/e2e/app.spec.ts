@@ -1262,10 +1262,21 @@ test.describe('Ages atlas', () => {
     expect((await page.locator('.card-main').boundingBox())!.width).toBeGreaterThanOrEqual(vp.width - 1); // sheet spans the full width
     expect(cb.y + cb.height).toBeLessThanOrEqual(tb.y + 1);
     expect(tb.y + tb.height).toBeLessThanOrEqual(vp.height);
-    // the transport buttons share the phase line's row, above the bar
-    const ctl = (await page.locator('.tl-ctl').boundingBox())!, amb = (await page.locator('.amb').boundingBox())!;
-    expect(Math.abs(ctl.y + ctl.height / 2 - (amb.y + amb.height / 2))).toBeLessThan(4);
-    expect(ctl.y + ctl.height).toBeLessThanOrEqual(tb.y + 1);
+    // with a card open the timeline shrinks to its dynasty strip: no transport row, chapter row or event dots
+    await expect(page.locator('.tl-ctl')).toBeHidden();
+    await expect(page.locator('.tl-chapters')).toBeHidden();
+    // the sheet's handle sets its height: a swipe down to peek, a tap back to half
+    const grip = page.locator('.sheet-grip');
+    const gb = (await grip.boundingBox())!;
+    await page.mouse.move(gb.x + gb.width / 2, gb.y + gb.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(gb.x + gb.width / 2, gb.y + gb.height / 2 + 80, { steps: 4 });
+    await page.mouse.up();
+    await expect(page.locator('.panel-l')).toHaveAttribute('data-sheet', 'peek');
+    await expect.poll(async () => (await card.boundingBox())!.height).toBeLessThan(200);
+    await grip.click();
+    await expect(page.locator('.panel-l')).toHaveAttribute('data-sheet', 'half');
+    await expect(card).toBeVisible();
     // the selected place is framed above the bottom sheet
     const pt = await page.evaluate(() => (window as any).__atlas.screenOf(113.9, 29.83));
     await expect.poll(async () => (await page.evaluate(() => (window as any).__atlas.screenOf(113.9, 29.83))).y, { timeout: 30_000 }).toBeLessThan(cb.y);

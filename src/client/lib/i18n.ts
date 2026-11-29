@@ -344,6 +344,7 @@ const S = {
   settings: { zh: '地图设置', en: 'Map settings' },
   mapStyle: { zh: '地图风格', en: 'Map style' },
   sAtlas: { zh: '图集', en: 'Atlas' },
+  sheetSize: { zh: '调整卡片高度（向下滑关闭）', en: 'Resize the card (swipe down to close)' },
   sInk: { zh: '水墨', en: 'Ink' },
   sPaper: { zh: '地形', en: 'Relief' },
   sPlain: { zh: '素图', en: 'Plain' },
