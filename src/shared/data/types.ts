@@ -111,6 +111,8 @@ export interface Place {
   until?: Year;
   /** only exists (and is labelled) during its `names` periods */
   periodOnly?: boolean;
+  /** abandoned (a ruined capital, fort or pass): its last recorded name is not carried on for centuries */
+  gone?: boolean;
   /** modern name / location, e.g. 运城·夏县 */
   modern?: I18n;
   /** other names (古称, 别称) for search */

@@ -104,6 +104,8 @@ body { background: #1b1f24; }
 button { font: inherit; color: inherit; cursor: pointer; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--zhu); outline-offset: 2px; }
+/* a view's heading takes focus when the view opens (panel.ts) so Tab continues inside it; it is not a control */
+.view :is(h1, h2, h3)[tabindex="-1"]:focus-visible { outline: none; }
 h2, h3 { font-weight: 700; }
 
 #app { position: fixed; inset: 0; }

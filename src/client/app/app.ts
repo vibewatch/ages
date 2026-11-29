@@ -40,7 +40,7 @@ import { SearchBox } from '../ui/searchbox.ts';
 import { Timeline } from '../ui/timeline.ts';
 import { TrailBar } from '../ui/trail.ts';
 import { learnFocus, sameFocus, type LearnFocus } from './focus.ts';
-import { hashSubject, hitSubject, linkSubjects, linkYear, type Arrival, type Subject } from './router.ts';
+import { cardSubject, hashSubject, hitSubject, linkSubjects, linkYear, type Arrival, type Subject } from './router.ts';
 import { Shell } from './shell.ts';
 
 /**
@@ -334,6 +334,9 @@ export class App {
         const trl = TRAIL.get(l.trail);
         if (trl && (this.trail.active?.trail.id !== trl.id || this.trail.active?.index !== (l.trailStop ?? 0))) {
           this.trail.start(trl, l.trailStop ?? 0);
+          // a card the link also names opens over the stop's own (as on arrival, linkSubjects)
+          const card = cardSubject(l);
+          if (card && !this.isCurrent(card)) this.navigate(card, 'hash');
           return;
         }
       }

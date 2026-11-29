@@ -265,7 +265,7 @@ export class Quiz {
       const hint = h('p', { class: 'qz-hint', 'data-testid': 'draw-hint', text: t('drawHint') });
       const count = h('span', { class: 'qz-dn', 'data-testid': 'draw-n' });
       const undo = h('button', { type: 'button', class: 'btn ghost', 'data-act': 'draw-undo', text: t('drawUndo'), onclick: () => { pts.pop(); update(); } }) as HTMLButtonElement;
-      const done = h('button', { type: 'button', class: 'btn primary', 'data-act': 'draw-done', text: t('drawDone'), onclick: () => grade() }) as HTMLButtonElement;
+      const done = h('button', { type: 'button', class: 'btn primary', 'data-act': 'draw-done', text: t('drawDone'), onclick: () => void grade() }) as HTMLButtonElement;
       const bar = h('div', { class: 'qz-draw' }, count, undo, done);
       const update = () => {
         this.atlas.sketch(pts);
@@ -273,11 +273,16 @@ export class Quiz {
         undo.disabled = !pts.length;
         done.disabled = pts.length < 3;
       };
-      const grade = () => {
-        if (this.answered || pts.length < 3) return;
-        this.atlas.setPickMode(null);
+      const grade = async () => {
+        if (this.answered || pts.length < 3 || done.disabled) return;
         const id = q.key.split(':')[2];
         const snap = this.atlas.snapshot?.id === id ? this.atlas.snapshot : snapshotAt(q.years[0]);
+        // the answer's borders may still be on their way (a chapter loading in the background)
+        done.disabled = true;
+        await this.atlas.shapesFor(snap);
+        done.disabled = false;
+        if (this.answered || q !== this.qs[this.i]) return;
+        this.atlas.setPickMode(null);
         const o = overlap(pts, snap?.regions ?? [], q.polity!);
         const g = gradeDraw(o.iou);
         this.progress.answer(q.key, g === 'correct');

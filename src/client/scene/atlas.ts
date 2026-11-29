@@ -78,6 +78,14 @@ export interface Layers {
  * the current capital and the story FX layer. UI code talks to this class only.
  */
 /** What a territory texture was painted from (the close-up detail repaints the same). */
+/** A place name's rank: the capital of the year first, then major cities; lesser places join as the camera comes closer. */
+function placeRank(p: Place, cap: boolean): { prio: number; maxD: number } {
+  return {
+    prio: cap ? 80 : p.tier === 1 ? 74 : p.tier === 2 ? 66 : 56,
+    maxD: cap || p.tier === 1 ? Infinity : p.capital?.length ? 70 : p.tier === 2 ? 40 : p.minor ? 12 : 18,
+  };
+}
+
 interface TexSource { key: string; snap: Snapshot | null; opts: PaintOpts }
 
 export class Atlas {
@@ -172,7 +180,8 @@ export class Atlas {
     ]);
     this.shapes = shapes;
     // a chapter's maps arrived in the background: repaint if the year shown (or its dashed comparison) was waiting
-    if (shapes) shapes.onPart = () => { if (this.shapesPending) { this.shapesPending = false; this.setYear(this.year, true); this.onShapes(); } };
+    // (a scrub queued for the next frame wins over the year on screen)
+    if (shapes) shapes.onPart = () => { if (this.shapesPending) { this.shapesPending = false; this.setYear(this.pendingYear ?? this.year, true); this.onShapes(); } };
     this.geo.setHeightmap(hm.rgba, hm.w, hm.h);
     const canvas = document.createElement('canvas');
     canvas.className = 'gl';
@@ -775,14 +784,18 @@ export class Atlas {
     this.layoutDirty = true;
     const snap = snapshotAt(y);
     // not loaded yet (a chapter still on its way): keep the borders on screen until it lands
-    this.shapesPending = this.shapes ? !this.shapes.hydrate(snap) : false;
+    const snapOk = this.shapes ? this.shapes.hydrate(snap) : true;
     const lakes = this.shapes?.lakes(y) ?? [];
     const cmpSnap = this.compareYear != null ? snapshotAt(this.compareYear) : null;
     // the compared phase's borders (or the previous phase's borders) as a dashed outline, so the change is visible
-    const ghost = this.layers.territory ? (cmpSnap ?? (this.layers.ghost ? previousSnap(snap) : null)) : null;
-    if (ghost && this.shapes && !this.shapes.hydrate(ghost)) this.shapesPending = true;
-    const key = [snap?.id, ghost?.id, lakes.length, lakes.map(l => l.from).join(), this.layers.admin, this.layers.modern, this.painter.light].join('|');
-    if ((key !== this.paintKey || !this.texA) && !(this.shapesPending && this.texA)) {
+    let ghost = this.layers.territory ? (cmpSnap ?? (this.layers.ghost ? previousSnap(snap) : null)) : null;
+    const ghostOk = !ghost || !this.shapes || this.shapes.hydrate(ghost);
+    // the dashed outline joins once its own chapter lands
+    if (!ghostOk) ghost = null;
+    this.shapesPending = !snapOk || !ghostOk;
+    // a paint made before its shapes arrived (the very first one) is keyed apart, so it is redone — and never reused
+    const key = [snap?.id + (snapOk ? '' : '~'), ghost?.id, lakes.length, lakes.map(l => l.from).join(), this.layers.admin, this.layers.modern, this.painter.light].join('|');
+    if ((key !== this.paintKey || !this.texA) && !(!snapOk && this.texA)) {
       const snapChanged = snap?.id !== this.snapshot?.id;
       this.paintKey = key;
       this.snapshot = snap;
@@ -817,6 +830,11 @@ export class Atlas {
       this.buildPins();
     }
     this.updateCapital();
+  }
+
+  /** Waits for a snapshot's shapes (its chapter may still be on its way); false when they could not be fetched. */
+  shapesFor(snap: Snapshot | null): Promise<boolean> {
+    return this.shapes ? this.shapes.ensure(snap) : Promise.resolve(true);
   }
 
   /** Sets or clears a second snapshot year whose borders are drawn as the dashed comparison outline. */
@@ -908,8 +926,7 @@ export class Atlas {
       el.innerHTML = `<span class="b" aria-hidden="true">${glyph('place')}</span><span class="t"></span>`;
       const l = this.labels.add({
         el, pos: this.geo.pos(p.lon, p.lat, 0.05), group: 'places',
-        prio: p.tier === 1 ? 74 : p.tier === 2 ? 66 : 56,
-        maxD: p.tier === 1 || p.capital?.length ? Infinity : p.tier === 2 ? 40 : p.minor ? 12 : 18,
+        ...placeRank(p, false),
         owner: `place:${p.id}`,
       });
       const target: MapTarget = {
@@ -988,12 +1005,11 @@ export class Atlas {
           l.el.querySelector('.b')!.innerHTML = glyph(target.icon);
         }
         l.el.querySelector('.t')!.textContent = text;
-        l.el.setAttribute('aria-label', full);
         this.labels.remeasure(l);
       }
-      // a hierarchy: the capital of the year first, then major cities; lesser places join as the camera comes closer
-      l.prio = cap ? 80 : p.tier === 1 ? 74 : p.tier === 2 ? 66 : 56;
-      l.maxD = cap || p.tier === 1 ? Infinity : p.capital?.length ? 70 : p.tier === 2 ? 40 : p.minor ? 12 : 18;
+      // the accessible name can change on its own (Changsha Commandery → Changsha Prefecture print the same)
+      if (l.el.getAttribute('aria-label') !== full) l.el.setAttribute('aria-label', full);
+      Object.assign(l, placeRank(p, cap));
     }
   }
 

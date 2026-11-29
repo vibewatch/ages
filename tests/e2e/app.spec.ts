@@ -178,12 +178,15 @@ test.describe('Ages atlas', () => {
     expect(s.snapshot).toMatch(/ming/);
     expect(s.fx.event).toBeGreaterThan(0);
     expect(page.url()).toContain('e=zhenghe');
+    // keyboard focus lands on the card's heading, so the next Tab stays in the card
+    await expect(card.locator('h2')).toBeFocused();
 
     // next / previous event, then close with Escape
     await page.keyboard.press('ArrowRight');
     await expect.poll(async () => (await state(page)).event).not.toBe('zhenghe');
     await page.keyboard.press('ArrowLeft');
     await expect.poll(async () => (await state(page)).event).toBe('zhenghe');
+    await expect(card.locator('h2')).toBeFocused();
     await shot(page, 'desktop-event-card');
     await page.keyboard.press('Escape');
     await expect(card).toBeHidden();

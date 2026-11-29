@@ -1,4 +1,5 @@
 import type { AdminUnit, I18n, LonLat, Region, Snapshot, Year } from '../../shared/data/types.ts';
+import { ownFile } from '../../shared/data/own-files.ts';
 import { decodeRing } from '../../shared/lib/rings.ts';
 
 /** Admin entry: [name index, category index, anchor, ring indices]. */
@@ -12,13 +13,13 @@ interface RawShapes {
   lakes: [string, number, Year | null, Year | null, number[]][];
 }
 
-/** Appends `b`'s rings, names and snapshots to `a` (indices shifted). */
-function merge(a: RawShapes, b: RawShapes): RawShapes {
+/** Appends `b`'s rings, names and snapshots to `a`, in place (indices shifted). */
+function merge(a: RawShapes, b: RawShapes): void {
   const ro = a.rings.length, no = a.names.length / 2;
   const adm = (l: RawAdmin[] | string): RawAdmin[] | string => (typeof l === 'string' ? l : l.map(([n, c, at, rs]) => [n + no, c + no, at, rs.map(i => i + ro)]));
-  const snaps = { ...a.snaps };
-  for (const [k, s] of Object.entries(b.snaps)) snaps[k] = { p: s.p.map(([p, c, r, l, rs]) => [p, c, r, l, rs.map(i => i + ro)]), g: adm(s.g), f: adm(s.f) };
-  return { ...a, rings: [...a.rings, ...b.rings], names: [...a.names, ...b.names], snaps };
+  for (const [k, s] of Object.entries(b.snaps)) a.snaps[k] = { p: s.p.map(([p, c, r, l, rs]) => [p, c, r, l, rs.map(i => i + ro)]), g: adm(s.g), f: adm(s.f) };
+  for (const r of b.rings) a.rings.push(r);
+  for (const n of b.names) a.names.push(n);
 }
 
 export interface Lake { name: string; rank: number; from: Year; to: Year; rings: LonLat[][] }
@@ -54,20 +55,24 @@ export class ShapeStore {
    * has no split, the single own.json.
    */
   static async load(base: string, first?: string): Promise<ShapeStore | null> {
-    const [imported, index] = await Promise.all([
+    // the opening chapter's file is named by its chapter, so it is fetched alongside the index, not after it
+    const g0 = first ? ownFile(first) : undefined;
+    const [imported, index, early] = await Promise.all([
       ShapeStore.json<RawShapes>(base + 'shapes.json'),
       ShapeStore.json<{ files: Record<string, string>; snaps: Record<string, string> }>(base + 'own/index.json', true),
+      g0 ? ShapeStore.json<RawShapes>(base + `own/${g0}.json`, true) : null,
     ]);
     const empty: RawShapes = { rings: [], names: [], snaps: {}, provinces: [], lakes: [] };
     const store = new ShapeStore(imported ?? empty);
     if (!index) {
       const own = await ShapeStore.json<RawShapes>(base + 'own.json');
-      if (own) store.raw = merge(store.raw, own);
+      if (own) merge(store.raw, own);
       return imported || own ? store : null;
     }
     store.index = { base: base + 'own/', ...index };
     const g = first ? index.snaps[first] : undefined;
-    if (g) await store.part(g);
+    if (g && g === g0 && early) { merge(store.raw, early); store.parts.set(g, Promise.resolve()); }
+    else if (g) await store.part(g);
     setTimeout(() => void store.rest(), 1500);
     return store;
   }
@@ -78,7 +83,7 @@ export class ShapeStore {
     if (!p && this.index) {
       p = ShapeStore.json<RawShapes>(this.index.base + this.index.files[g]).then(raw => {
         if (!raw) { this.parts.delete(g); return; }
-        this.raw = merge(this.raw, raw);
+        merge(this.raw, raw);
         this.onPart();
       });
       this.parts.set(g, p);
@@ -126,6 +131,14 @@ export class ShapeStore {
     }));
     s.admin = [...this.admin(raw.g, 1), ...this.admin(raw.f, 2)];
     return true;
+  }
+
+  /** Resolves once a snapshot's shapes are filled in (true), or when its chapter could not be fetched (false). */
+  async ensure(s: Snapshot | null): Promise<boolean> {
+    if (this.hydrate(s)) return true;
+    const g = this.index?.snaps[s!.shapes!];
+    if (g !== undefined) await this.part(g);
+    return this.hydrate(s);
   }
 
   /** Modern provincial boundaries (reference overlay). */

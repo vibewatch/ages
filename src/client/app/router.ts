@@ -29,7 +29,7 @@ export type Subject =
 export type Arrival = 'arrive' | 'hash' | 'pick';
 
 /** The card subject a link names (the first of event, era, place, person, life), if any. */
-function cardSubject(l: LinkState): Subject | null {
+export function cardSubject(l: LinkState): Subject | null {
   const e = l.event ? EVENT.get(l.event) : undefined;
   if (e) return { kind: 'event', e };
   const era = l.era ? ERAS.find(x => x.id === l.era) : undefined;

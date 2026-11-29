@@ -14,6 +14,9 @@ export class Panel {
   readonly el: HTMLElement;
   private order: HTMLElement[] = [];
   private views: PanelView[];
+  private shownTop: HTMLElement | null = null;
+  /** what had focus outside the panel when the stack opened, to hand it back once the stack is empty */
+  private opener: HTMLElement | null = null;
   onChange: () => void = () => {};
 
   constructor(views: PanelView[]) {
@@ -54,6 +57,30 @@ export class Panel {
     this.order.forEach((v, i) => { v.style.zIndex = String(i + 1); v.classList.toggle('top', i === this.order.length - 1); });
     for (const v of this.el.children) if (!this.order.includes(v as HTMLElement)) v.classList.remove('top');
     this.el.classList.toggle('on', this.order.length > 0);
+    this.follow();
     this.onChange();
+  }
+
+  /**
+   * Keyboard focus follows the stack: a view coming on top takes it (its heading), so the next Tab stays in what was
+   * just opened; closing the top view hands it to the view beneath, or back to the button that opened the stack once it
+   * is empty. Focus in a field or on the timeline's track (where arrows step the years) stays put.
+   */
+  private follow(): void {
+    const top = this.top;
+    if (top === this.shownTop) return;
+    const was = this.shownTop;
+    this.shownTop = top;
+    const at = document.activeElement as HTMLElement | null;
+    if (at && (at.matches('input, select, textarea') || at.closest('.tl-track'))) return;
+    if (!was && top && at && at !== document.body && !this.el.contains(at)) this.opener = at;
+    if (top) {
+      const head = top.querySelector<HTMLElement>('h1, h2, h3');
+      if (head) { head.tabIndex = -1; head.focus({ preventScroll: true }); }
+      else top.querySelector<HTMLElement>('button, [href], input, select, [tabindex]:not([tabindex="-1"])')?.focus({ preventScroll: true });
+    } else {
+      if (this.opener?.isConnected) this.opener.focus({ preventScroll: true });
+      this.opener = null;
+    }
   }
 }

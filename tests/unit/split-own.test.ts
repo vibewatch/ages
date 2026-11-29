@@ -1,13 +1,11 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { splitOwn, type RawStore } from '../../scripts/split-own.ts';
-import { chapterAt } from '../../src/shared/data/chapters.ts';
-import { SNAPSHOTS } from '../../src/shared/data/territories.ts';
+import { ownFile } from '../../src/shared/data/own-files.ts';
 
 describe('own maps split per chapter (build)', () => {
   const raw = JSON.parse(readFileSync('public/data/atlas/own.json', 'utf8')) as RawStore;
-  const yearOf = new Map(SNAPSHOTS.filter(s => s.shapes).map(s => [s.shapes!, s.year]));
-  const { index, files } = splitOwn(raw, k => (yearOf.has(k) ? chapterAt(yearOf.get(k)!).id : 'other'));
+  const { index, files } = splitOwn(raw, ownFile);
 
   it('every phase lands in exactly one file, listed in the index', () => {
     expect(Object.keys(index.snaps).sort()).toEqual(Object.keys(raw.snaps).sort());

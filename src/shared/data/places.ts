@@ -361,9 +361,9 @@ function bridgedName(p: Place, year: Year): I18n | undefined {
   }
   if (!prev || prev.to < -1100) return undefined;
   if (hasLater || (p.since != null && year < p.since)) return prev.name;
-  // a city that lives on today keeps its last recorded name for a while (its next name may be unrecorded), then the
-  // modern name from 1912; a capital or fort long abandoned (Karakorum, the Liao Upper Capital) does not linger
-  if (p.periodOnly && p.modern?.zh && prev.to >= 900) return year >= 1912 ? p.modern : year - prev.to <= BRIDGE_YEARS ? prev.name : undefined;
+  // a city that lives on today keeps its last recorded name (its next name may be unrecorded), then the modern name
+  // from 1912; a capital or fort long abandoned (Karakorum, the Liao Upper Capital) does not linger
+  if (p.periodOnly && p.modern?.zh && prev.to >= 900) return year >= 1912 ? p.modern : p.gone && year - prev.to > BRIDGE_YEARS ? undefined : prev.name;
   return undefined;
 }
 

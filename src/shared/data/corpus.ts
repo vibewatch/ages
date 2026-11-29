@@ -212,6 +212,15 @@ export function importedEvents(curated: HistEvent[]): HistEvent[] {
 // ------------------------------------------------------------------ places
 
 /**
+ * Sites abandoned after their last recorded name (by modern site, or a pass's name): ruined capitals and forts. A living
+ * city keeps its last recorded name until 1912 when its later name is not in the records; these do not.
+ */
+const GONE = new Set([
+  '蒙古国哈拉和林', '内蒙古正蓝旗', '内蒙古巴林左旗', '黑龙江哈尔滨阿城', '内蒙古宁城', '黑龙江宁安渤海镇', '陕西靖边',
+  '重庆合川钓鱼城', '内蒙古额济纳', '阳关', '萧关',
+]);
+
+/**
  * Settlements grouped by location, each with its names by period (from the dynasty records), capital years and notes;
  * strategic passes; city lore. A settlement near a curated place enriches it instead of adding a duplicate label.
  */
@@ -256,7 +265,7 @@ export function importedPlaces(curated: Place[]): Place[] {
       // Keep existing j-IDs stable when separating a settlement previously merged into a nearby landmark.
       id: c ? `settlement-${g.lon}-${g.lat}` : `j${n++}`, scope: 'china', lon: g.lon, lat: g.lat, kind: 'city', name: first.modern.zh ? first.modern : first.name, names,
       capital: capital.length ? capital : undefined, tier: capital.length ? 2 : 3, minor: g.items.every(s => s.minor) || undefined,
-      periodOnly: true, notes: notes.length ? notes : undefined, modern: first.modern,
+      periodOnly: true, gone: GONE.has(first.modern.zh) || undefined, notes: notes.length ? notes : undefined, modern: first.modern,
     };
     out.push(p);
     all.push(p);
@@ -265,7 +274,7 @@ export function importedPlaces(curated: Place[]): Place[] {
   for (const ps of J.passes) {
     const p: Place = {
       id: `pass-${ps.id}`, scope: 'china', lon: ps.lon, lat: ps.lat, kind: 'pass', name: ps.name, tier: 3, modern: ps.modern,
-      names: ps.from !== undefined ? [{ from: ps.from, to: ps.to ?? 2100, name: ps.name }] : undefined, periodOnly: ps.from !== undefined || undefined,
+      names: ps.from !== undefined ? [{ from: ps.from, to: ps.to ?? 2100, name: ps.name }] : undefined, periodOnly: ps.from !== undefined || undefined, gone: GONE.has(ps.name.zh) || undefined,
       lore: { tag: ps.range, desc: ps.desc },
     };
     const c = nearest(ps.lon, ps.lat, 0.15, curated.filter(x => x.kind === 'pass'));

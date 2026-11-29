@@ -107,14 +107,16 @@ export class Timeline {
     }
     return this.win[0] + u * (this.win[1] - this.win[0]);
   }
-  /** Re-centres the lens on the year's chapter (rebuilding the track) unless dragging. */
+  /** Re-centres the lens on the year's chapter (moving the track's marks, not rebuilding them) unless dragging. */
   private refocus(): void {
     if (this.dragging) return;
     const l = this.lensFor(this.year);
     if (l?.[0] === this.lens?.[0] && l?.[1] === this.lens?.[1]) return;
     this.lens = l;
-    this.build();
+    this.place();
   }
+  /** The track's marks and the years they span, so a new lens only moves them. */
+  private marks: { el: HTMLElement; a: Year; b?: Year; min?: number }[] = [];
   private dragging = false;
 
   /** Where `y` sits on the visible track (0–1; outside when zoomed in). */
@@ -187,33 +189,44 @@ export class Timeline {
   }
 
   private build(): void {
-    this.chapterRow.replaceChildren(...CHAPTERS.map(c => h('button', {
+    const marks: typeof this.marks = [];
+    const mark = <T extends HTMLElement>(el: T, a: Year, b?: Year, min?: number): T => { marks.push({ el, a, b, min }); return el; };
+    this.chapterRow.replaceChildren(...CHAPTERS.map(c => mark(h('button', {
       type: 'button', tabindex: -1, class: 'tl-ch' + (c === this.chapter ? ' cur' : ''), 'data-tl-chapter': c.id,
-      style: `left:${this.pct(c.span[0])};width:${this.width(c.span[0], Math.min(c.span[1], tToYear(1)))}`,
       title: `${t('pathChapterN', { n: c.n })} · ${tr(c.title, lang)}`,
       onclick: (ev: Event) => { ev.stopPropagation(); this.onChapter(c); },
-    }, h('b', { text: String(c.n) }), h('span', { text: tr(c.short, lang) }))));
+    }, h('b', { text: String(c.n) }), h('span', { text: tr(c.short, lang) })), c.span[0], Math.min(c.span[1], tToYear(1)))));
     this.bands.replaceChildren(...ERAS.filter(e => e.scope === 'china').map(e => {
       const b = h('button', {
-        type: 'button', tabindex: -1, class: `tl-band lane${e.lane ?? 0}`, style: `left:${this.pct(e.start)};width:${this.width(e.start, e.end, 0.15)};--c:${e.color}`,
+        type: 'button', tabindex: -1, class: `tl-band lane${e.lane ?? 0}`, style: `--c:${e.color}`,
         title: `${tr(e.name, lang)} ${formatYear(e.start, lang)}–${formatYear(e.end, lang)}`, 'data-era': e.id,
         onclick: (ev: Event) => { ev.stopPropagation(); this.onEra(e.id); },
       });
       // a short form for narrow bands: "W. Han" → "Han"
       b.append(h('span', { text: tr(e.short, lang), 'data-compact': lang === 'en' ? tr(e.short, 'en').replace(/^(W|E|N|S|Later|Former)\.?\s+/, '') : tr(e.short, 'zh').slice(0, 1) }));
-      return b;
+      return mark(b, e.start, e.end, 0.15);
     }));
-    this.curve.replaceChildren(this.areaCurve());
-    this.phases.replaceChildren(...SNAPSHOTS.filter(x => x.year >= -2070).map(x => h('i', { style: `left:${this.pct(x.year)}` })));
+    this.phases.replaceChildren(...SNAPSHOTS.filter(x => x.year >= -2070).map(x => mark(h('i'), x.year)));
     // textbook events on top of the (fainter) imported chronicle entries
     this.dots.replaceChildren(...EVENTS.filter(e => e.scope === 'china').sort((a, b) => b.weight - a.weight).map(e => {
       // ~900 dots: pointer targets only, so Tab doesn't walk through them (the slider, search and period list cover the keyboard)
-      const d = h('button', { type: 'button', tabindex: -1, class: `tl-dot w${e.weight} k-${e.kind}`, style: `left:${this.pct(e.year)}`, 'data-id': e.id, 'aria-label': tr(e.title, lang) });
+      const d = mark(h('button', { type: 'button', tabindex: -1, class: `tl-dot w${e.weight} k-${e.kind}`, 'data-id': e.id, 'aria-label': tr(e.title, lang) }), e.year);
       d.addEventListener('pointerenter', () => this.showTip(e, d));
       d.addEventListener('pointerleave', () => this.tip.classList.remove('on'));
       d.addEventListener('click', ev => { ev.stopPropagation(); this.onEvent(e); });
       return d;
     }));
+    this.marks = marks;
+    this.place();
+  }
+
+  /** Puts the marks, the area line and the axis where the window and the lens say. */
+  private place(): void {
+    for (const m of this.marks) {
+      m.el.style.left = this.pct(m.a);
+      if (m.b !== undefined) m.el.style.width = this.width(m.a, m.b, m.min);
+    }
+    this.curve.replaceChildren(this.areaCurve());
     this.layoutAxis();
     this.render();
   }
