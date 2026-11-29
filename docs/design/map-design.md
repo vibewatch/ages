@@ -14,6 +14,12 @@ The rules, in short:
 
 ## 1. Layers
 
+**Styles.** Four map styles share one shader (`terrain.ts`): **atlas** (the default), relief, ink and plain. Atlas is
+built for reading a period: a quiet paper relief (pale sage plains, light tan hills, soft grey ranges, about half the
+relief contrast of the vivid style), a pale flat sea, and polity fills raised to near solid for the main and rival
+powers (`fillAlpha`), while neighbours stay light. Its fills are painted lighter (`TerritoryPainter.light`): dark
+polity colours such as the Qin black are lifted towards a pale stone, and borders keep their dark line.
+
 **Light.** One warm, low sun from the north-west lights the relief; slopes facing it warm up, slopes away cool down.
 Territory colour is multiplied by that same light rather than laid over it, so mountains read through every polity.
 A vignette darkens the screen edges (stronger in the ink style, none in plain). The ink style is the dark theme: its
@@ -49,9 +55,7 @@ From the ground up (`scene/ink.ts` `INK` orders, then depth-tested models, then 
 expanded form is a model. Both use the same `MapTarget` interaction path. There is no intermediate dot state.
 Only geographical names remain on the map; people, events, customs and foods introduce themselves in the tooltip.
 Plain river, polity and administrative text is not styled as a button.
-All compact icons, including geographical locations and capitals without models, share a 22 px diameter. Their size
-stays fixed when hovered or focused; only the ring changes. Text is never underlined. Every place name has the same
-size and weight (13 px, 600) in a solid category colour without a halo; tier changes only when a name appears.
+Compact icons share a 22 px diameter; tier-3 places use a 17 px one. Their size stays fixed when hovered or focused; only the ring changes. Text is never underlined. Place names follow a hierarchy (see [typography](typography.md)): the capital of the year 15 px / 700, tier-1 cities 13 px / 600, tier-2 12 px / 600, tier-3 11 px / 500, in a solid category colour with a soft paper halo on the light styles.
 
 **Importance sets priority, not name plates.** `sceneryOf` retains three priority levels, but they no longer dictate
 three different appearances or sizes. Up to six representative items are given leading priority; this is not a quota

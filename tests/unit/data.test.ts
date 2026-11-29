@@ -67,6 +67,19 @@ describe('content is bilingual and well-formed', () => {
     }
   });
 
+  it('a place is not printed centuries after its last recorded name (Karakorum, the Liao Upper Capital)', () => {
+    for (const p of PLACES) {
+      const spans = [...(p.names ?? []), ...(p.periods ?? [])];
+      if (!p.periodOnly || !spans.length) continue;
+      const last = Math.max(...spans.map(s => s.to));
+      for (let y = last + 130; y < 1912; y += 50) expect(mapName(p, y), `${p.id} in ${y}`).toBeNull();
+    }
+    for (const p of PLACES.filter(p => p.kind === 'site' && p.capital?.length)) {
+      const end = Math.max(...p.capital!.map(c => c[1]));
+      if (end + 130 < 1912) expect(mapName(p, end + 130), p.id).toBeNull();
+    }
+  });
+
   it('polities', () => {
     unique(POLITIES.map(p => p.id));
     for (const p of POLITIES) { bilingual(p.name, p.id); expect(p.color).toMatch(/^#[0-9a-f]{6}$/i); }

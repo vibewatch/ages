@@ -87,6 +87,8 @@ export class Atlas {
   fx!: Fx;
   terrain!: Terrain;
   private painter!: TerritoryPainter;
+  /** the map style paints light fills (atlas); set by setSurface, which may run before init */
+  private lightFills = false;
   private tdetail: TerritoryDetail | null = null;
   shapes: ShapeStore | null = null;
   private paintKey = '';
@@ -182,6 +184,7 @@ export class Atlas {
     this.view.scene.add(this.terrain.mesh);
     if (!this.lowfx) new TerrainDetail(this.view, this.geo, this.terrain.uniforms);
     this.painter = new TerritoryPainter(this.geo, this.lowfx ? 1536 : 3072);
+    this.painter.light = this.lightFills;
     if (!this.lowfx) this.tdetail = new TerritoryDetail(this.view, this.painter, this.terrain.uniforms);
     this.fx = new Fx(this.view, this.geo, this.labels);
     this.view.jump(this.geo.stage.home);
@@ -771,7 +774,7 @@ export class Atlas {
     // the compared phase's borders (or the previous phase's borders) as a dashed outline, so the change is visible
     const ghost = this.layers.territory ? (cmpSnap ?? (this.layers.ghost ? previousSnap(snap) : null)) : null;
     if (ghost) this.shapes?.hydrate(ghost);
-    const key = [snap?.id, ghost?.id, lakes.length, lakes.map(l => l.from).join(), this.layers.admin, this.layers.modern].join('|');
+    const key = [snap?.id, ghost?.id, lakes.length, lakes.map(l => l.from).join(), this.layers.admin, this.layers.modern, this.painter.light].join('|');
     if (key !== this.paintKey || !this.texA) {
       const snapChanged = snap?.id !== this.snapshot?.id;
       this.paintKey = key;
@@ -899,7 +902,7 @@ export class Atlas {
       const l = this.labels.add({
         el, pos: this.geo.pos(p.lon, p.lat, 0.05), group: 'places',
         prio: p.tier === 1 ? 74 : p.tier === 2 ? 66 : 56,
-        maxD: p.tier === 1 || p.capital?.length ? Infinity : p.tier === 2 ? 48 : p.minor ? 12 : 20,
+        maxD: p.tier === 1 || p.capital?.length ? Infinity : p.tier === 2 ? 40 : p.minor ? 12 : 18,
         owner: `place:${p.id}`,
       });
       const target: MapTarget = {
@@ -967,7 +970,9 @@ export class Atlas {
       if (!name) continue;
       const cap = isCapital(p, this.year);
       target.icon = cap ? 'capital' : 'place';
-      const text = tr(name, this.lang);
+      const full = tr(name, this.lang);
+      // the map prints the short form (长沙, "Changsha"); the tooltip and card keep "Changsha Prefecture"
+      const text = this.lang === 'en' ? full.replace(/ (Prefecture|Commandery)$/, '') || full : full;
       if (l.el.dataset.text !== text || l.el.classList.contains('cap') !== cap) {
         l.el.dataset.text = text;
         l.el.classList.toggle('cap', cap);
@@ -976,11 +981,12 @@ export class Atlas {
           l.el.querySelector('.b')!.innerHTML = glyph(target.icon);
         }
         l.el.querySelector('.t')!.textContent = text;
-        l.el.setAttribute('aria-label', text);
+        l.el.setAttribute('aria-label', full);
         this.labels.remeasure(l);
       }
-      l.prio = p.tier === 1 ? 74 : p.tier === 2 ? 66 : 56;
-      l.maxD = p.tier === 1 || p.capital?.length ? Infinity : p.tier === 2 ? 48 : p.minor ? 12 : 20;
+      // a hierarchy: the capital of the year first, then major cities; lesser places join as the camera comes closer
+      l.prio = cap ? 80 : p.tier === 1 ? 74 : p.tier === 2 ? 66 : 56;
+      l.maxD = cap || p.tier === 1 ? Infinity : p.capital?.length ? 70 : p.tier === 2 ? 40 : p.minor ? 12 : 18;
     }
   }
 
@@ -1378,6 +1384,12 @@ export class Atlas {
     (u.uHaze.value as THREE.Color).copy(k.haze);
     this.view.setSky(k.haze, k.top);
     document.documentElement.dataset.map = s;
+    // the atlas style paints lighter fills: repaint the borders if the style family changed
+    this.lightFills = s === 'atlas';
+    if (this.painter && this.painter.light !== this.lightFills) {
+      this.painter.light = this.lightFills;
+      if (this.texA) this.setYear(this.year, true);
+    }
   }
 
   /** A map-reading question (读图题): the map shows only borders and relief — no polity, place or event names, no models. */

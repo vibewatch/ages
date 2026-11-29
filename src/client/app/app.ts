@@ -170,9 +170,9 @@ export class App {
       close: () => this.showPath(false),
       changed: () => this.refocus(),
     });
-    const surf = load<Surface>('surface', 'paper');
+    const surf = load<Surface>('surface', 'atlas');
     const params = new URLSearchParams(location.search);
-    const surface: Surface = SURFACES.includes(params.get('map') as Surface) ? params.get('map') as Surface : SURFACES.includes(surf) ? surf : 'paper';
+    const surface: Surface = SURFACES.includes(params.get('map') as Surface) ? params.get('map') as Surface : SURFACES.includes(surf) ? surf : 'atlas';
     this.atlas.setSurface(surface);
     // the layer switches as the learner left them (applied to the map once it is ready: start())
     const keep = load<Record<string, unknown>>('layers', {}, v => !!v && typeof v === 'object' && !Array.isArray(v));

@@ -50,7 +50,7 @@ uniform float uTime;
 uniform vec4 uBounds; // west, east, south, north
 uniform vec3 uCam;
 uniform vec3 uHaze;
-uniform float uStyle; // 0 ink (dark relief), 1 scroll (parchment), 2 plain
+uniform float uStyle; // 0 ink (dark relief), 1 relief (vivid), 2 plain, 3 atlas (muted relief, the period's polities in front)
 // close-up relief streamed for the area in view (see detail.ts): box west, east, south, north
 uniform sampler2D uDet;
 uniform vec4 uDetBox;
@@ -66,6 +66,8 @@ varying vec3 vWorld;
 
 float el(vec2 uv) { return texture2D(uElev, uv).r; }
 vec3 hex(float r, float g, float b) { return vec3(r, g, b) / 255.0; }
+// atlas: the polities in front: main and rival powers near solid, neighbours (alpha ~0.3) stay light
+float fillAlpha(float a, bool atlas) { return atlas ? clamp(a * (0.5 + 1.45 * a), 0.0, 0.85) : a; }
 
 // vivid physical-relief palette ("paper" / 地形): emerald-jade plains, warm golden hills, terracotta uplands, slate alpine ridges, crisp snow
 vec3 hypso(float h) {
@@ -90,6 +92,18 @@ vec3 hypsoInk(float h) {
   c = mix(c, hex(100.0, 88.0, 76.0), smoothstep(2.6, 3.8, h));
   c = mix(c, hex(118.0, 112.0, 104.0), smoothstep(3.8, 4.8, h));
   c = mix(c, hex(214.0, 208.0, 196.0), smoothstep(5.0, 5.9, h));
+  return c;
+}
+
+// atlas: a quiet paper relief (pale sage plains, light tan hills, soft grey ranges) so the polities carry the colour
+vec3 hypsoAtlas(float h) {
+  vec3 c = hex(220.0, 224.0, 204.0);
+  c = mix(c, hex(228.0, 225.0, 200.0), smoothstep(0.0, 0.3, h));
+  c = mix(c, hex(224.0, 211.0, 182.0), smoothstep(0.3, 0.9, h));
+  c = mix(c, hex(209.0, 192.0, 164.0), smoothstep(0.9, 2.0, h));
+  c = mix(c, hex(192.0, 182.0, 168.0), smoothstep(2.0, 3.6, h));
+  c = mix(c, hex(186.0, 186.0, 186.0), smoothstep(3.6, 4.8, h));
+  c = mix(c, hex(232.0, 232.0, 230.0), smoothstep(5.0, 5.9, h));
   return c;
 }
 
@@ -124,26 +138,27 @@ void main() {
   // a low north-west sun: strong relief, warm lit slopes and cool shade (flat ground keeps its brightness)
   vec3 L = normalize(vec3(-0.9, 0.85, -0.8));
   float rel = dot(n, L) - L.y;
-  bool ink = uStyle < 0.5, plain = uStyle > 1.5;
-  float shade = ink ? 0.97 + 1.05 * rel : plain ? 1.0 + 0.36 * rel : 0.99 + 0.64 * rel;
-  vec3 tint = mix(ink ? vec3(0.82, 0.88, 1.08) : plain ? vec3(0.94, 0.97, 1.03) : vec3(0.92, 0.96, 1.05), ink ? vec3(1.12, 1.0, 0.84) : plain ? vec3(1.02, 1.01, 0.99) : vec3(1.05, 1.01, 0.94), smoothstep(-0.35, 0.3, rel));
+  bool ink = uStyle < 0.5, atlas = uStyle > 2.5, plain = uStyle > 1.5 && !atlas;
+  float shade = ink ? 0.97 + 1.05 * rel : plain ? 1.0 + 0.36 * rel : atlas ? 1.0 + 0.3 * rel : 0.99 + 0.64 * rel;
+  vec3 tint = mix(ink ? vec3(0.82, 0.88, 1.08) : plain || atlas ? vec3(0.94, 0.97, 1.03) : vec3(0.92, 0.96, 1.05), ink ? vec3(1.12, 1.0, 0.84) : plain || atlas ? vec3(1.02, 1.01, 0.99) : vec3(1.05, 1.01, 0.94), smoothstep(-0.35, 0.3, rel));
 
   float hp = max(h, 0.0);
-  vec3 col = (ink ? hypsoInk(hp) : plain ? hypsoPlain(hp) : hypso(hp)) * shade * tint;
+  vec3 col = (ink ? hypsoInk(hp) : plain ? hypsoPlain(hp) : atlas ? hypsoAtlas(hp) : hypso(hp)) * shade * tint;
   // ocean: depth tint, gentle moving sheen (skipped on solid land pixels)
   if (land < 0.999) {
     float depth = smoothstep(0.0, 1.0, sqrt(clamp(-h / 4.5, 0.0, 1.0)));
     vec3 sea = ink ? mix(hex(34.0, 52.0, 60.0), hex(14.0, 24.0, 32.0), depth)
       : plain ? mix(hex(194.0, 218.0, 236.0), hex(148.0, 184.0, 214.0), depth)
+      : atlas ? mix(hex(200.0, 220.0, 228.0), hex(152.0, 186.0, 204.0), depth)
       : mix(hex(124.0, 186.0, 212.0), hex(48.0, 110.0, 154.0), depth);
     float wave = sin(vWorld.x * 3.1 + uTime * 0.6) * sin(vWorld.z * 2.7 - uTime * 0.45);
-    sea += (ink ? 0.012 : 0.018) * wave;
+    sea += (ink ? 0.012 : atlas ? 0.007 : 0.018) * wave;
     col = mix(sea, col, land);
   }
 
   // rivers
   if (land > 0.001 && m.r > 0.004) {
-    col = mix(col, ink ? hex(96.0, 150.0, 170.0) : plain ? hex(82.0, 140.0, 188.0) : hex(52.0, 126.0, 176.0), clamp(m.r * 1.4, 0.0, 0.9) * land);
+    col = mix(col, ink ? hex(96.0, 150.0, 170.0) : plain || atlas ? hex(82.0, 140.0, 188.0) : hex(52.0, 126.0, 176.0), clamp(m.r * 1.4, 0.0, 0.9) * land);
   }
 
   // territories (cross-faded snapshots), land-masked
@@ -177,8 +192,8 @@ void main() {
     float wd = distance(vWorld.xz, uWipe.xy) - uWipe.z;
     float mixK = 1.0 - smoothstep(-0.6, 0.0, wd);
     t = mix(ta, tb, mixK);
-    vec3 lit = t.rgb * (ink ? 0.9 + 1.0 * rel : plain ? 1.0 + 0.35 * rel : 0.99 + 0.5 * rel) * tint;
-    col = mix(col, lit, t.a * land * uTerrOn * (ink ? 0.92 : 1.0));
+    vec3 lit = (atlas ? mix(t.rgb, vec3(1.0), 0.08) : t.rgb) * (ink ? 0.9 + 1.0 * rel : plain ? 1.0 + 0.35 * rel : atlas ? 1.0 + 0.24 * rel : 0.99 + 0.5 * rel) * tint;
+    col = mix(col, lit, fillAlpha(t.a, atlas) * land * uTerrOn * (ink ? 0.92 : 1.0));
     // the conquest front: a glowing ink edge sweeping outwards
     col = mix(col, uWipeColor, (1.0 - smoothstep(0.0, 0.5, abs(wd + 0.25))) * 0.75 * land * smoothstep(0.0, 1.0, uWipe.z));
   } else {
@@ -194,8 +209,8 @@ void main() {
     }
     if (t.a > 0.001 && land > 0.001 && uTerrOn > 0.001) {
       // the polity colour is lit like the ground beneath it, so mountains read through the fill
-      vec3 lit = t.rgb * (ink ? 0.9 + 1.0 * rel : plain ? 1.0 + 0.35 * rel : 0.99 + 0.5 * rel) * tint;
-      col = mix(col, lit, t.a * land * uTerrOn * (ink ? 0.92 : 1.0));
+      vec3 lit = (atlas ? mix(t.rgb, vec3(1.0), 0.08) : t.rgb) * (ink ? 0.9 + 1.0 * rel : plain ? 1.0 + 0.35 * rel : atlas ? 1.0 + 0.24 * rel : 0.99 + 0.5 * rel) * tint;
+      col = mix(col, lit, fillAlpha(t.a, atlas) * land * uTerrOn * (ink ? 0.92 : 1.0));
     }
   }
 
@@ -207,14 +222,14 @@ void main() {
 
   // ink coastline
   float coast = 1.0 - smoothstep(0.0, 0.2, abs(m.g - 0.5));
-  col = mix(col, ink ? hex(176.0, 146.0, 92.0) : plain ? hex(78.0, 108.0, 138.0) : hex(44.0, 84.0, 112.0), coast * (ink ? 0.55 : plain ? 0.5 : 0.48));
+  col = mix(col, ink ? hex(176.0, 146.0, 92.0) : plain ? hex(78.0, 108.0, 138.0) : atlas ? hex(88.0, 118.0, 136.0) : hex(44.0, 84.0, 112.0), coast * (ink ? 0.55 : plain || atlas ? 0.5 : 0.48));
 
   // faint 10° graticule
   float lon = mix(uBounds.x, uBounds.y, vUv.x), lat = mix(uBounds.w, uBounds.z, vUv.y);
   vec2 g = abs(fract(vec2(lon, lat) / 10.0 + 0.5) - 0.5) * 10.0;
   vec2 fw = fwidth(vec2(lon, lat));
   float grid = 1.0 - smoothstep(0.0, 1.0, min(g.x / fw.x, g.y / fw.y));
-  col = mix(col, ink ? hex(201.0, 164.0, 92.0) : plain ? hex(100.0, 122.0, 146.0) : hex(92.0, 108.0, 96.0), grid * (ink ? 0.16 : 0.13));
+  col = mix(col, ink ? hex(201.0, 164.0, 92.0) : plain || atlas ? hex(100.0, 122.0, 146.0) : hex(92.0, 108.0, 96.0), grid * (ink ? 0.16 : 0.13));
 
   // aerial perspective; the far edges of the stage dissolve into the haze of the sky dome
   float d = distance(uCam, vWorld);
@@ -232,14 +247,15 @@ export interface Terrain {
 /** Haze colour shared by the terrain's aerial perspective and the horizon of the sky dome. */
 export const HAZE = new THREE.Color().setHex(0xdce6df, THREE.LinearSRGBColorSpace); // raw sRGB (shaders write sRGB)
 
-export type Surface = 'ink' | 'paper' | 'plain';
-export const SURFACES: Surface[] = ['paper', 'ink', 'plain'];
+export type Surface = 'atlas' | 'ink' | 'paper' | 'plain';
+export const SURFACES: Surface[] = ['atlas', 'paper', 'ink', 'plain'];
 const raw = (hex: number) => new THREE.Color().setHex(hex, THREE.LinearSRGBColorSpace);
 /** Per map style: shader index, horizon haze and sky zenith (raw sRGB). */
 export const SURFACE: Record<Surface, { style: number; haze: THREE.Color; top: THREE.Color }> = {
   ink: { style: 0, haze: raw(0x2a251e), top: raw(0x0d0c0a) },
   paper: { style: 1, haze: HAZE, top: raw(0x7caeca) },
   plain: { style: 2, haze: raw(0xe6eef4), top: raw(0xc2d5e6) },
+  atlas: { style: 3, haze: raw(0xe4e6de), top: raw(0xbcd0dc) },
 };
 
 /** Builds the relief mesh and its shader. It fills the screen: the camera never shows its edges (see View.constrain). */

@@ -29,7 +29,7 @@ export class SettingsMenu {
     const sw = h('div', { class: 'swatches', role: 'radiogroup', 'aria-label': t('mapStyle') }, ...SURFACES.map(s => h('button', {
       type: 'button', role: 'radio', class: `sw sw-${s}` + (s === this.surface ? ' on' : ''), 'aria-checked': String(s === this.surface), 'data-surface': s,
       onclick: () => { this.surface = s; this.onSurface(s); this.render(); },
-    }, h('i'), h('span', { text: t(({ ink: 'sInk', paper: 'sPaper', plain: 'sPlain' } as const)[s]) }))));
+    }, h('i'), h('span', { text: t(({ atlas: 'sAtlas', ink: 'sInk', paper: 'sPaper', plain: 'sPlain' } as const)[s]) }))));
     const layers = h('div', { class: 'switches' }, ...(Object.keys(this.layers) as (keyof Layers)[]).map(k => {
       const c = h('input', { type: 'checkbox', 'data-layer': k });
       c.checked = this.layers[k];

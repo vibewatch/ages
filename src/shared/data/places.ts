@@ -349,6 +349,7 @@ const named = (p: Place, year: Year): I18n | undefined =>
  * Bridges unannotated intermediate dynasties in imported settlement spans so cities do not blink off between
  * recorded periods before their next period or modern `since` year.
  */
+const BRIDGE_YEARS = 120;
 function bridgedName(p: Place, year: Year): I18n | undefined {
   const spans = [...(p.names ?? []), ...(p.periods ?? [])];
   if (!spans.length) return undefined;
@@ -360,7 +361,9 @@ function bridgedName(p: Place, year: Year): I18n | undefined {
   }
   if (!prev || prev.to < -1100) return undefined;
   if (hasLater || (p.since != null && year < p.since)) return prev.name;
-  if (p.periodOnly && p.modern?.zh && prev.to >= 900) return year >= 1912 ? p.modern : prev.name;
+  // a city that lives on today keeps its last recorded name for a while (its next name may be unrecorded), then the
+  // modern name from 1912; a capital or fort long abandoned (Karakorum, the Liao Upper Capital) does not linger
+  if (p.periodOnly && p.modern?.zh && prev.to >= 900) return year >= 1912 ? p.modern : year - prev.to <= BRIDGE_YEARS ? prev.name : undefined;
   return undefined;
 }
 
@@ -380,6 +383,8 @@ export function placeName(p: Place, year: Year): I18n {
  */
 export function mapName(p: Place, year: Year): I18n | null {
   if (!placeExists(p, year) || (p.until != null && year > p.until)) return null;
+  // the ruins of a former capital (辽上京, 金上京) are not printed centuries after its fall, only again as today's site
+  if (p.kind === 'site' && p.capital?.length && year < 1912 && year > Math.max(...p.capital.map(c => c[1])) + BRIDGE_YEARS) return null;
   const n = named(p, year);
   if (n) return n;
   if (p.since != null && year >= p.since) return p.name;

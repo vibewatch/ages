@@ -31,6 +31,8 @@ export class TerritoryPainter {
   private k: number;
   private hatch = new Map<string, CanvasPattern>();
   private frame: PaintFrame | null = null;
+  /** light fills (the atlas style): dark polity colours are lifted further, borders keep their dark line */
+  light = false;
   private bbox = new WeakMap<LonLat[], [number, number, number, number]>();
   private paths = new WeakMap<LonLat[][], Path2D>();
 
@@ -166,7 +168,7 @@ export class TerritoryPainter {
       ctx.globalCompositeOperation = 'source-over';
       if (r.hatch || st.role === 'occupied') ctx.fillStyle = this.pattern(ctx, st.color, k);
       else if (st.role === 'protectorate') ctx.fillStyle = this.pattern(ctx, st.color, k, true);
-      else ctx.fillStyle = withAlpha(fillTone(st.color), FILL_ALPHA[st.role]);
+      else ctx.fillStyle = withAlpha(this.light ? lightTone(fillTone(st.color)) : fillTone(st.color), FILL_ALPHA[st.role]);
       if (p2d) ctx.fill(p2d, rule); else ctx.fill(rule);
       // watercolour edge: a soft darker band just inside the border
       ctx.save();
@@ -300,6 +302,13 @@ function fillTone(hex: string): string {
   if (lum >= 0.5) return hex;
   const k = (0.5 - lum) / 0.5 * 0.75;
   return '#' + [r, g, b].map((v, i) => Math.round(v + ([196, 176, 150][i] - v) * k).toString(16).padStart(2, '0')).join('');
+}
+/** Atlas fills: dark tones (Qin black, deep greys) move towards a pale stone so names inside them stay legible. */
+function lightTone(hex: string): string {
+  const [r, g, b] = rgb(hex);
+  const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  const k = Math.min(1, Math.max(0, (0.62 - lum) / 0.3)) * 0.45;
+  return '#' + [r, g, b].map((v, i) => Math.round(v + ([236, 232, 222][i] - v) * k).toString(16).padStart(2, '0')).join('');
 }
 /** Mixes a colour towards white by `f`. */
 function tint(hex: string, f: number): string {

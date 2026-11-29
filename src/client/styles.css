@@ -100,6 +100,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: non
 body { background: #1b1f24; }
 :root[data-map=paper] body { background: #dce6df; }
 :root[data-map=plain] body { background: #e6eef4; }
+:root[data-map=atlas] body { background: #e4e6de; }
 button { font: inherit; color: inherit; cursor: pointer; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid var(--zhu); outline-offset: 2px; }
@@ -136,7 +137,7 @@ h2, h3 { font-weight: 700; }
 .labels {
   position: absolute; inset: 0; pointer-events: none; overflow: hidden; contain: strict; --lz: 1;
   /* sizes */
-  --fs-place: 13px; --fs-1: 13px; --fs-2: 12px; --fs-3: 11px;
+  --fs-place: 13px; --fs-cap: 15px; --fs-1: 13px; --fs-2: 12px; --fs-3: 11px;
   /* colours: dark relief (ink) */
   --c-city: #fbf7ee; --c-cap: #ffd38a; --c-water: #9fcbe0; --c-relief: #cfc6b4;
   --c-admin: #ddd0b4; --c-admin-1: #f2e2bf;
@@ -159,6 +160,11 @@ h2, h3 { font-weight: 700; }
 .place.k-mountain, .place.k-pass { --k: var(--c-relief); color: var(--c-relief); }
 .place.k-water { --k: var(--c-water); color: var(--c-water); }
 .place.cap { --k: var(--c-cap); color: var(--c-cap); }
+/* hierarchy: the capital of the year largest, major cities at the base size, lesser places smaller and lighter */
+.place.cap { font-size: calc(var(--fs-cap) * var(--lz)); font-weight: 700; }
+.place.t2:not(.cap) { font-size: calc(var(--fs-2) * var(--lz)); }
+.place.t3:not(.cap) { font-size: calc(var(--fs-3) * var(--lz)); font-weight: 500; --marker-size: 17px; }
+.place.t3:not(.cap) .b svg { width: 10px; height: 10px; }
 .place:focus-visible, .pin:focus-visible { outline: none; }
 
 /* water: rivers and lakes, spaced along their course */
@@ -198,6 +204,11 @@ h2, h3 { font-weight: 700; }
 :lang(en) .polity { letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; }
 :lang(en) .polity.s-xl { letter-spacing: 0.2em; }
 :root:not([data-map=ink]) .polity { color: color-mix(in srgb, var(--c) 70%, #2a2219); }
+/* names over relief or a neighbour's light fill: a soft paper halo keeps them legible without a plate */
+:root:not([data-map=ink]) .polity, :root:not([data-map=ink]) .place, :root:not([data-map=ink]) .river {
+  text-shadow: 0 0 2px rgba(250, 247, 238, 0.95), 0 0 6px rgba(250, 247, 238, 0.7);
+}
+:root:not([data-map=ink]) .polity.r-neighbor { opacity: 0.8; }
 
 
 /* One compact marker for all content: a quiet circular glyph, without stems or a second location dot. */
@@ -484,10 +495,11 @@ b.w { font-family: 'Linux Libertine', 'Times New Roman', serif; font-weight: 700
 .menu-foot button:hover { color: var(--zhu-ink); }
 .hub-tabs { margin: 0 0 10px; }
 .hub-tabs button { flex: 1; }
-.swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .sw { display: flex; flex-direction: column; gap: 6px; padding: 5px 5px 7px; border: 0; border-radius: 0; background: var(--well); font-size: var(--t-s); color: var(--ink-2); }
 .sw i { display: block; height: 46px; border-radius: 0; }
 .sw-ink i { background: radial-gradient(circle at 30% 40%, #6e5a40 0 18%, transparent 19%), linear-gradient(135deg, #3e4630 0%, #5c5238 45%, #1c2a33 46%, #0e1820 100%); }
+.sw-atlas i { background: radial-gradient(circle at 30% 40%, #c9a24a 0 18%, transparent 19%), linear-gradient(135deg, #dce0cc 0%, #e0d3b6 45%, #c8dce4 46%, #98bacc 100%); }
 .sw-paper i { background: radial-gradient(circle at 30% 40%, #b07e58 0 18%, transparent 19%), linear-gradient(135deg, #72a66c 0%, #d0c284 45%, #7cbad4 46%, #306e9a 100%); }
 .sw-plain i { background: radial-gradient(circle at 30% 40%, #c6d2de 0 18%, transparent 19%), linear-gradient(135deg, #f1f5f8 0%, #dce6ee 45%, #c2daec 46%, #94b8d6 100%); }
 .sw:hover { color: var(--ink); background: var(--well-2); }

@@ -8,23 +8,24 @@ Every map label uses one scale, defined as CSS tokens on `.labels` in `src/clien
 
 | Property | Meaning |
 |---|---|
-| **Size** | label type: every place name has one size; only rivers, admin areas and polities scale by their own rank |
-| **Weight** | place names are all 600; other labels use weight for rank inside their category |
+| **Size** | rank: the capital of the year, major cities, lesser places; rivers, admin areas and polities scale by their own rank |
+| **Weight** | capital 700, cities 600, lesser places 500; other labels use weight for rank inside their category |
 | **Colour** | category: settlement, capital, water, relief, admin, work, polity |
 | **Letter-spacing** | areal features (rivers, regions, polities) are spread along their extent |
 | **Italic** | man-made lines (walls, canals, roads, sea routes), and English river names |
-| **No halo** | labels are solid, high-contrast colours with no glow or text shadow |
+| **Halo** | on the light styles (atlas, relief, plain) place, river and polity names carry a soft paper halo so they read over relief and fills; none on ink |
 
 ### Size tokens
 
 | Token | px | Used for |
 |---|---|---|
-| `--fs-place` | 13 | every place name: capitals, cities, sites, mountains, passes, waters |
+| `--fs-cap` | 15 | the capital of the year (weight 700) |
+| `--fs-place` | 13 | tier-1 places (weight 600) |
 | `--fs-1` | 13 | trunk rivers |
-| `--fs-2` | 12 | first-level admin areas |
-| `--fs-3` | 11 | rivers and lakes, admin areas, works |
+| `--fs-2` | 12 | tier-2 places, first-level admin areas |
+| `--fs-3` | 11 | tier-3 places (weight 500, 17 px icon), rivers and lakes, admin areas, works |
 
-Place tiers decide only priority and the distance at which a name appears, never its size, weight or opacity.
+Place tiers decide the size and weight above, the layout priority and the distance at which a name appears (tier 2 within distance 40, tier 3 within 18; the capital and tier 1 always). English map labels drop a trailing “Prefecture” / “Commandery”; the tooltip and card keep the full name.
 
 Polity names are sized by territory area (`s-xl` 26, `s-l` 19, `s-m` 14, `s-s` 12 px) and keep that size at every zoom.
 

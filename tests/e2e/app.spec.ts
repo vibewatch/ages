@@ -802,7 +802,7 @@ test.describe('Ages atlas', () => {
     });
     expect(offset).toBeLessThan(1);
     const placeId = await page.evaluate(() =>
-      [...document.querySelectorAll<HTMLElement>('.place.on:not(.cap)')].find(el => {
+      [...document.querySelectorAll<HTMLElement>('.place.on:not(.cap):not(.t3)')].find(el => {
         const r = el.querySelector('.b')!.getBoundingClientRect();
         return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest('.place') === el;
       })?.dataset.place);
@@ -823,8 +823,9 @@ test.describe('Ages atlas', () => {
       await expect(icon).toHaveCSS('transform', 'none');
       await expect(icon).toHaveCSS('background-image', normal.background);
       await expect.poll(() => icon.evaluate(el => getComputedStyle(el).boxShadow)).not.toBe(normal.shadow);
+      // hover and focus change the ring only, never the icon's size
       for (const size of await icon.evaluate(el => [el.getBoundingClientRect().width, el.getBoundingClientRect().height])) {
-        expect(size).toBeCloseTo(22, 2);
+        expect(size).toBeCloseTo(normal.width, 2);
       }
       await expect(page.getByRole('tooltip')).toBeVisible();
     }
@@ -841,11 +842,22 @@ test.describe('Ages atlas', () => {
       await setMapPose(page, { lon: 110, lat: 34, dist, tilt: 0.8 });
       const sizes = await page.locator('.place.on:not(.modeled) .b, .pin.on:not(.model-hit) .b').evaluateAll(els =>
         [...new Set(els.map(el => { const r = el.getBoundingClientRect(); return `${r.width.toFixed(2)}x${r.height.toFixed(2)}`; }))]);
-      expect(sizes).toEqual(['22.00x22.00']);
-      const text = await page.locator('.place.on').evaluateAll(els =>
-        [...new Set(els.map(el => { const s = getComputedStyle(el); return `${s.fontSize}/${s.fontWeight}/${s.textShadow}/${s.opacity}`; }))]);
-      expect(text).toHaveLength(1);
-      expect(text[0]).toMatch(/\/600\/none\/1$/);
+      // two icon sizes: lesser places (tier 3) get the small one
+      expect(sizes.every(s => s === '22.00x22.00' || s === '17.00x17.00')).toBe(true);
+      // a hierarchy by rank, always opaque, with a paper halo on the light map styles
+      const text = await page.locator('.place.on').evaluateAll(els => els.map(el => {
+        const s = getComputedStyle(el);
+        return { rank: el.classList.contains('cap') ? 0 : el.classList.contains('t3') ? 3 : el.classList.contains('t2') ? 2 : 1, size: parseFloat(s.fontSize), weight: s.fontWeight, shadow: s.textShadow, opacity: s.opacity };
+      }));
+      expect(text.length).toBeGreaterThan(0);
+      for (const t of text) {
+        expect(t.opacity).toBe('1');
+        expect(t.weight).toBe(t.rank === 0 ? '700' : t.rank === 3 ? '500' : '600');
+        expect(t.shadow).not.toBe('none');
+      }
+      const size = (r: number) => text.find(t => t.rank === r)?.size;
+      if (size(0) && size(1)) expect(size(0)!).toBeGreaterThan(size(1)!);
+      if (size(1) && size(3)) expect(size(1)!).toBeGreaterThan(size(3)!);
     }
     await capital.focus();
     await expect(page.getByRole('tooltip')).toBeVisible();

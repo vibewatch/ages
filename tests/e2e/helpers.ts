@@ -36,6 +36,8 @@ export function setMapPose(page: Page, pose: { lon: number; lat: number; dist: n
 }
 
 export async function shot(page: Page, name: string): Promise<void> {
+  // software rendering is slow: let a border change that is still fading or morphing finish first
+  await page.waitForFunction(() => !(window as unknown as { __atlas?: { atlas?: { fade?: unknown } } }).__atlas?.atlas?.fade, null, { timeout: 60_000 }).catch(() => {});
   await page.screenshot({ path: `${SHOTS}/${name}.jpg`, type: 'jpeg', quality: 80, timeout: 150_000 });
 }
 

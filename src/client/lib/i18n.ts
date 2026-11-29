@@ -343,6 +343,7 @@ const S = {
   hub: { zh: '探索：课程、测验、人物行迹与专题', en: 'Explore: course, quiz, journeys and trails' },
   settings: { zh: '地图设置', en: 'Map settings' },
   mapStyle: { zh: '地图风格', en: 'Map style' },
+  sAtlas: { zh: '图集', en: 'Atlas' },
   sInk: { zh: '水墨', en: 'Ink' },
   sPaper: { zh: '地形', en: 'Relief' },
   sPlain: { zh: '素图', en: 'Plain' },
