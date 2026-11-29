@@ -27,7 +27,10 @@ issue #11): a historian's review of the `est` dates.
    outlines are traced, simplified and smoothed. The output is `public/data/atlas/own.json` (same format as the
    imported `shapes.json`), `src/shared/data/gen/own.json` (phases with their change counts, sources, polities; bundled)
    and `public/data/atlas/own-changes.json` (each phase's changed holdings and the seats' names, fetched when a reader
-   unfolds the list).
+   unfolds the list). The build splits `own.json` into one file per chapter (`data/atlas/own/<chapter>.json` with an
+   `index.json`, `scripts/split-own.ts`): the app loads the chapter of the year it opens on before the map shows, the
+   others one by one in the background, and a chapter at once if the visitor jumps there first (the map keeps the
+   previous borders until it lands). The dev server serves the single `own.json`.
 
 ```
 npm run data:territories            # regenerate maps and areas

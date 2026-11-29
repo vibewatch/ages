@@ -24,27 +24,71 @@ function merge(a: RawShapes, b: RawShapes): RawShapes {
 export interface Lake { name: string; rank: number; from: Year; to: Year; rings: LonLat[][] }
 
 /**
- * The shape store (public/data/atlas/shapes.json: modern outlines and lakes, scripts/build-basemap.ts; own.json: our maps), decoded lazily:
+ * The shape store (public/data/atlas/shapes.json: modern outlines and lakes, scripts/build-basemap.ts; own.json — in the
+ * built app split per chapter into own/*.json — our maps), loaded by chapter and decoded lazily:
  * fills a snapshot's polity regions and administrative units the first time it is shown.
  */
 export class ShapeStore {
   private cache = new Map<number, LonLat[]>();
+  /** built app: our own maps come one file per chapter (scripts/split-own.ts); shape key → file, and loads in flight */
+  private index: { base: string; files: Record<string, string>; snaps: Record<string, string> } | null = null;
+  private parts = new Map<string, Promise<void>>();
+  /** a chapter's maps arrived: the atlas repaints if it was waiting for them */
+  onPart: () => void = () => {};
   private constructor(private raw: RawShapes) {}
 
-  /** Loads the imported shapes and then our own (public/data/atlas/own.json), merged into one store. */
-  static async load(...urls: string[]): Promise<ShapeStore | null> {
-    const all = await Promise.all(urls.map(async url => {
-      try {
-        const r = await fetch(url);
-        if (!r.ok) throw new Error(`${url}: ${r.status}`);
-        return await r.json() as RawShapes;
-      } catch (e) {
-        console.warn('territory shapes unavailable', e);
-        return null;
-      }
-    }));
-    const ok = all.filter((x): x is RawShapes => !!x);
-    return ok.length ? new ShapeStore(ok.reduce(merge)) : null;
+  private static async json<T>(url: string, quiet = false): Promise<T | null> {
+    try {
+      const r = await fetch(url);
+      if (!r.ok) throw new Error(`${url}: ${r.status}`);
+      return await r.json() as T;
+    } catch (e) {
+      if (!quiet) console.warn('territory shapes unavailable', e);
+      return null;
+    }
+  }
+
+  /**
+   * Loads the imported shapes (shapes.json) and our own maps: in the built app the chapter holding `first` (the shape
+   * key shown at start) before resolving, then the other chapters one by one in the background; on the dev server, which
+   * has no split, the single own.json.
+   */
+  static async load(base: string, first?: string): Promise<ShapeStore | null> {
+    const [imported, index] = await Promise.all([
+      ShapeStore.json<RawShapes>(base + 'shapes.json'),
+      ShapeStore.json<{ files: Record<string, string>; snaps: Record<string, string> }>(base + 'own/index.json', true),
+    ]);
+    const empty: RawShapes = { rings: [], names: [], snaps: {}, provinces: [], lakes: [] };
+    const store = new ShapeStore(imported ?? empty);
+    if (!index) {
+      const own = await ShapeStore.json<RawShapes>(base + 'own.json');
+      if (own) store.raw = merge(store.raw, own);
+      return imported || own ? store : null;
+    }
+    store.index = { base: base + 'own/', ...index };
+    const g = first ? index.snaps[first] : undefined;
+    if (g) await store.part(g);
+    setTimeout(() => void store.rest(), 1500);
+    return store;
+  }
+
+  /** Loads one chapter's file (once; a failure is retried on the next request). */
+  private part(g: string): Promise<void> {
+    let p = this.parts.get(g);
+    if (!p && this.index) {
+      p = ShapeStore.json<RawShapes>(this.index.base + this.index.files[g]).then(raw => {
+        if (!raw) { this.parts.delete(g); return; }
+        this.raw = merge(this.raw, raw);
+        this.onPart();
+      });
+      this.parts.set(g, p);
+    }
+    return p ?? Promise.resolve();
+  }
+
+  /** The remaining chapters, one at a time, so they never compete with what the visitor is looking at. */
+  private async rest(): Promise<void> {
+    for (const g of Object.keys(this.index?.files ?? {})) await this.part(g);
   }
 
   private ring(i: number): LonLat[] {
@@ -66,15 +110,22 @@ export class ShapeStore {
    * Fills `regions` and `admin` of a snapshot that names stored geometry: imported phases, and our modern maps whose
    * schematic regions are replaced by precise ones (no-op otherwise or when already done).
    */
-  hydrate(s: Snapshot | null): void {
-    if (!s?.shapes || this.done.has(s)) return;
+  hydrate(s: Snapshot | null): boolean {
+    if (!s?.shapes || this.done.has(s)) return true;
     const raw = this.raw.snaps[s.shapes];
-    if (!raw) return;
+    if (!raw) {
+      // its chapter's file is not here yet: fetch it now (onPart fires when it lands)
+      const g = this.index?.snaps[s.shapes];
+      if (g === undefined) return true;
+      void this.part(g);
+      return false;
+    }
     this.done.add(s);
     s.regions = raw.p.map(([polity, color, role, label, rs]): Region => ({
       polity, color: color ?? undefined, role: (role ?? undefined) as Region["role"], label: label ?? undefined, rings: rs.map(i => this.ring(i)), evenodd: true,
     }));
     s.admin = [...this.admin(raw.g, 1), ...this.admin(raw.f, 2)];
+    return true;
   }
 
   /** Modern provincial boundaries (reference overlay). */

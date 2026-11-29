@@ -91,6 +91,8 @@ export class Atlas {
   private lightFills = false;
   private tdetail: TerritoryDetail | null = null;
   shapes: ShapeStore | null = null;
+  /** the year's maps are still loading (see ShapeStore.onPart) */
+  private shapesPending = false;
   private paintKey = '';
   private worksKey = '';
   year: Year = -221;
@@ -164,9 +166,11 @@ export class Atlas {
     this.lang = lang;
     const [hm, shapes] = await Promise.all([
       loadHeightmap(import.meta.env.BASE_URL + this.geo.stage.terrain),
-      ShapeStore.load(import.meta.env.BASE_URL + 'data/atlas/shapes.json', import.meta.env.BASE_URL + 'data/atlas/own.json'),
+      ShapeStore.load(import.meta.env.BASE_URL + 'data/atlas/', snapshotAt(year)?.shapes),
     ]);
     this.shapes = shapes;
+    // a chapter's maps arrived in the background: repaint if the year shown (or its dashed comparison) was waiting
+    if (shapes) shapes.onPart = () => { if (this.shapesPending) { this.shapesPending = false; this.setYear(this.year, true); } };
     this.geo.setHeightmap(hm.rgba, hm.w, hm.h);
     const canvas = document.createElement('canvas');
     canvas.className = 'gl';
@@ -768,14 +772,15 @@ export class Atlas {
     this.fx.year = y;
     this.layoutDirty = true;
     const snap = snapshotAt(y);
-    this.shapes?.hydrate(snap);
+    // not loaded yet (a chapter still on its way): keep the borders on screen until it lands
+    this.shapesPending = this.shapes ? !this.shapes.hydrate(snap) : false;
     const lakes = this.shapes?.lakes(y) ?? [];
     const cmpSnap = this.compareYear != null ? snapshotAt(this.compareYear) : null;
     // the compared phase's borders (or the previous phase's borders) as a dashed outline, so the change is visible
     const ghost = this.layers.territory ? (cmpSnap ?? (this.layers.ghost ? previousSnap(snap) : null)) : null;
-    if (ghost) this.shapes?.hydrate(ghost);
+    if (ghost && this.shapes && !this.shapes.hydrate(ghost)) this.shapesPending = true;
     const key = [snap?.id, ghost?.id, lakes.length, lakes.map(l => l.from).join(), this.layers.admin, this.layers.modern, this.painter.light].join('|');
-    if (key !== this.paintKey || !this.texA) {
+    if ((key !== this.paintKey || !this.texA) && !(this.shapesPending && this.texA)) {
       const snapChanged = snap?.id !== this.snapshot?.id;
       this.paintKey = key;
       this.snapshot = snap;

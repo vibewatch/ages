@@ -1,8 +1,10 @@
 import { createHash } from 'node:crypto';
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import { pruneShapes } from './scripts/prune-shapes.ts';
+import { splitOwn, type RawStore } from './scripts/split-own.ts';
+import { chapterAt } from './src/shared/data/chapters.ts';
 import { SNAPSHOTS } from './src/shared/data/territories.ts';
 
 /** Writes the offline service worker (src/client/sw.js) to <outDir>/sw.js once the build is on disk, with the list of
@@ -44,6 +46,18 @@ function pruneData(): Plugin {
       const keep = new Set(SNAPSHOTS.filter(s => s.shapes && !s.own).map(s => s.shapes!));
       const store = pruneShapes(JSON.parse(readFileSync(file, 'utf8')), keep);
       writeFileSync(file, JSON.stringify(store));
+      // our own maps, one file per chapter (the app loads the one it opens on first, the rest in the background)
+      const own = join(outDir, 'data/atlas/own.json');
+      const yearOf = new Map(SNAPSHOTS.filter(s => s.shapes).map(s => [s.shapes!, s.year]));
+      const { index, files } = splitOwn(JSON.parse(readFileSync(own, 'utf8')) as RawStore, k => {
+        const y = yearOf.get(k);
+        return y === undefined ? 'other' : chapterAt(y).id;
+      });
+      const dir = join(outDir, 'data/atlas/own');
+      mkdirSync(dir, { recursive: true });
+      for (const [g, f] of Object.entries(files)) writeFileSync(join(dir, `${g}.json`), JSON.stringify(f));
+      writeFileSync(join(dir, 'index.json'), JSON.stringify(index));
+      rmSync(own);
     },
   };
 }
