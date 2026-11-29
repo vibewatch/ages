@@ -188,6 +188,8 @@ export class Card {
 
   hide(): void {
     this.el.hidden = true;
+    // the next card opens at half height again (a full sheet would hide the map it was opened from)
+    if (this.el.parentElement) this.el.parentElement.dataset.sheet = 'half';
     this.preview.active = false;
     this.event = this.era = this.place = this.person = this.life = null;
   }

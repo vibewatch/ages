@@ -105,6 +105,8 @@ export class Atlas {
   pickHandler: ((lon: number, lat: number) => void) | null = null;
   onPin: (e: HistEvent) => void = () => {};
   onPlace: (p: Place) => void = () => {};
+  /** a chapter's territory maps arrived and the map was repainted with them (the period panel re-reads its regions) */
+  onShapes: () => void = () => {};
   onPerson: (p: Person) => void = () => {};
   onLife: (l: LifeItem) => void = () => {};
   /** Reports dynasty-by-dynasty model streaming progress (`done / total` for `era`). */
@@ -170,7 +172,7 @@ export class Atlas {
     ]);
     this.shapes = shapes;
     // a chapter's maps arrived in the background: repaint if the year shown (or its dashed comparison) was waiting
-    if (shapes) shapes.onPart = () => { if (this.shapesPending) { this.shapesPending = false; this.setYear(this.year, true); } };
+    if (shapes) shapes.onPart = () => { if (this.shapesPending) { this.shapesPending = false; this.setYear(this.year, true); this.onShapes(); } };
     this.geo.setHeightmap(hm.rgba, hm.w, hm.h);
     const canvas = document.createElement('canvas');
     canvas.className = 'gl';

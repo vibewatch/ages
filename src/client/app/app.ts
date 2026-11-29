@@ -125,6 +125,7 @@ export class App {
     const intro = new BootIntro(year, lang, this.lowfx);
     this.atlas.onEraProgress = (era, done, total) => intro.setProgress(era, done, total);
     await this.atlas.init(year, lang);
+    this.atlas.onShapes = () => this.period.setYear(this.timeline.year);
     this.watchContext(this.atlas.view.canvas);
     this.player = new StoryPlayer(this.atlas, {
       onCaption: (text, i, n) => this.caption.say(text, i, n),

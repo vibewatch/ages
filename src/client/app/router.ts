@@ -44,17 +44,19 @@ function cardSubject(l: LinkState): Subject | null {
 }
 
 /**
- * Everything a link opens on arrival, in order: its card subject, then a lesson, a trail and a journey (a link can
+ * Everything a link opens on arrival, in order: a trail, its card subject, then a lesson and a journey (a link can
  * carry a lesson and a trail together). A bare year is not a subject: it only sets the starting year.
  */
 export function linkSubjects(l: LinkState): Subject[] {
   const out: Subject[] = [];
+  // a trail opens first: its stop would otherwise replace the card the link names (a learner on a trail who opened
+  // another event shares that event, with the trail bar still at its stop)
+  const trail = l.trail ? TRAIL.get(l.trail) : undefined;
+  if (trail) out.push({ kind: 'trail', trail, stop: l.trailStop ?? 0 });
   const card = cardSubject(l);
   if (card) out.push(card);
   const lesson = l.lesson ? LESSON.get(l.lesson) : undefined;
   if (lesson) out.push({ kind: 'lesson', l: lesson, resume: true });
-  const trail = l.trail ? TRAIL.get(l.trail) : undefined;
-  if (trail) out.push({ kind: 'trail', trail, stop: l.trailStop ?? 0 });
   const j = l.journey ? JOURNEYS.find(x => x.id === l.journey) : undefined;
   if (j) out.push({ kind: 'journey', j });
   return out;

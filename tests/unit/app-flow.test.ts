@@ -51,7 +51,7 @@ describe('learning focus', () => {
 
 describe('router', () => {
   it('turns a link into the subjects it opens, in order, and its starting year', () => {
-    expect(linkSubjects({ event: 'grand_canal', trail: 'capitals', trailStop: 2 }).map(s => s.kind)).toEqual(['event', 'trail']);
+    expect(linkSubjects({ event: 'grand_canal', trail: 'capitals', trailStop: 2 }).map(s => s.kind)).toEqual(['trail', 'event']);
     expect(linkSubjects({ year: 600 })).toEqual([]);
     expect(linkSubjects({ event: 'no-such-event' })).toEqual([]);
     expect(linkYear({ event: 'grand_canal' })).toBe(EVENT.get('grand_canal')!.year);
