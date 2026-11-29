@@ -34,6 +34,8 @@ export class Quiz {
   /** where the quiz is, so a language switch re-renders it in place */
   private phase: 'setup' | 'ask' | 'done' = 'setup';
   private answered = false;
+  /** a drawn answer is waiting for its borders to arrive (the outline is frozen) */
+  private waiting = false;
   onClose: () => void = () => {};
   onOpenEvent: (e: HistEvent) => void = () => {};
   /** moves the whole app (timeline + map) to a question's year */
@@ -277,11 +279,14 @@ export class Quiz {
         if (this.answered || pts.length < 3 || done.disabled) return;
         const id = q.key.split(':')[2];
         const snap = this.atlas.snapshot?.id === id ? this.atlas.snapshot : snapshotAt(q.years[0]);
-        // the answer's borders may still be on their way (a chapter loading in the background)
-        done.disabled = true;
-        await this.atlas.shapesFor(snap);
-        done.disabled = false;
+        // the answer's borders may still be on their way (a chapter loading in the background): the outline is held
+        // while they come, and a drawing is never graded against borders that could not be fetched
+        this.waiting = true;
+        done.disabled = undo.disabled = true;
+        const ok = await this.atlas.shapesFor(snap);
+        this.waiting = false;
         if (this.answered || q !== this.qs[this.i]) return;
+        if (!ok) { hint.textContent = t('loadFail'); update(); return; }
         this.atlas.setPickMode(null);
         const o = overlap(pts, snap?.regions ?? [], q.polity!);
         const g = gradeDraw(o.iou);
@@ -297,7 +302,7 @@ export class Quiz {
         const msg = `${t(g === 'correct' ? 'correct' : g === 'close' ? 'close_' : 'wrong')} ${t('drawScore', { n: Math.round(o.iou * 100) })}`;
         finish(g === 'correct', msg, g === 'correct' ? 1 : 0, undefined, q.why);
       };
-      this.atlas.setPickMode((lon, lat) => { if (!this.answered) { pts.push([lon, lat]); update(); } }, true);
+      this.atlas.setPickMode((lon, lat) => { if (!this.answered && !this.waiting) { pts.push([lon, lat]); update(); } }, true);
       update();
       nodes.push(hint, bar);
     } else if (q.type === 'map') {

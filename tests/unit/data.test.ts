@@ -4,7 +4,7 @@ import { ERAS, RULERS } from '../../src/shared/data/eras.ts';
 import { MODEL_KINDS } from '../../src/shared/data/event-kit.ts';
 import { EVENTS, hasStory, storyOf } from '../../src/shared/data/events.ts';
 import { PLACE, PLACES, isCapital, mapName, placeExists, placeName, riverName } from '../../src/shared/data/places.ts';
-import { JOURNEYS, PEOPLE, PERSON, RIVER_LABELS, WORKS, DYNASTIES, eraIdOfDyn, personNamed, reignAt } from '../../src/shared/data/corpus.ts';
+import { JOURNEYS, PEOPLE, PERSON, RIVER_LABELS, WORKS, DYNASTIES, GONE, eraIdOfDyn, personNamed, reignAt } from '../../src/shared/data/corpus.ts';
 import { FIGURES } from '../../src/shared/data/figures.ts';
 import { EXTRA_PEOPLE } from '../../src/shared/data/journeys.ts';
 import { POLITY, POLITIES, polityMatches } from '../../src/shared/data/polities.ts';
@@ -75,7 +75,8 @@ describe('content is bilingual and well-formed', () => {
       for (let y = last + 130; y < 1912; y += 50) expect(mapName(p, y), `${p.id} in ${y}`).toBeNull();
     }
     // the ruins are named, and a living city whose Qing name is unrecorded keeps its last one (许州 in 1800)
-    expect(PLACES.filter(p => p.gone).length).toBeGreaterThanOrEqual(9);
+    // every name on the list of abandoned sites still matches a place (a renamed site would otherwise linger silently)
+    for (const n of GONE) expect(PLACES.some(p => p.gone && (p.modern?.zh === n || p.name.zh === n)), n).toBe(true);
     expect(mapName(PLACES.find(p => p.names?.some(n => n.name.zh === '许州') && p.periodOnly)!, 1800)?.zh).toBe('许州');
     for (const p of PLACES.filter(p => p.kind === 'site' && p.capital?.length)) {
       const end = Math.max(...p.capital!.map(c => c[1]));

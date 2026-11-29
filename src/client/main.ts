@@ -45,6 +45,8 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   addEventListener('load', () => {
     navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`, { updateViaCache: 'none' })
       .then(reg => {
+        // (an automated browser that blocks service workers resolves with nothing)
+        if (!reg) return;
         if (reg.waiting) adopt(reg.waiting);
         reg.addEventListener('updatefound', () => {
           const w = reg.installing;

@@ -5,7 +5,7 @@ import { ownFile } from '../../src/shared/data/own-files.ts';
 
 describe('own maps split per chapter (build)', () => {
   const raw = JSON.parse(readFileSync('public/data/atlas/own.json', 'utf8')) as RawStore;
-  const { index, files } = splitOwn(raw, ownFile);
+  const { index, files } = splitOwn(raw, k => ownFile(k) ?? 'other');
 
   it('every phase lands in exactly one file, listed in the index', () => {
     expect(Object.keys(index.snaps).sort()).toEqual(Object.keys(raw.snaps).sort());

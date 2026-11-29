@@ -169,10 +169,10 @@ export class Card {
     this.el.hidden = false;
     // a re-render replaces what had keyboard focus (prev / next, a related row): keep it in the card
     const at = document.activeElement as HTMLElement | null;
-    const had = at && at !== this.el && this.el.contains(at) ? at.getAttribute('aria-label') ?? '' : null;
+    const had = at && at !== this.el && this.el.contains(at) ? at.dataset.ib ?? '' : null;
     this.render();
     if (had !== null && !this.el.contains(document.activeElement)) {
-      const same = had ? [...this.nav.querySelectorAll<HTMLElement>('[aria-label]')].find(b => b.getAttribute('aria-label') === had) : undefined;
+      const same = had ? this.nav.querySelector<HTMLElement>(`[data-ib="${had}"]`) : null;
       const head = this.body.querySelector<HTMLElement>('h2');
       if (head) head.tabIndex = -1;
       (same ?? head)?.focus({ preventScroll: true });

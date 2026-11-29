@@ -73,20 +73,18 @@ export interface Layers {
   ghost: boolean;
 }
 
+/** A place name's rank: the capital of the year first, then major cities; lesser places join as the camera comes closer. */
+const placePrio = (p: Place, cap: boolean): number => (cap ? 80 : p.tier === 1 ? 74 : p.tier === 2 ? 66 : 56);
+const placeMaxD = (p: Place, cap: boolean): number =>
+  cap || p.tier === 1 ? Infinity : p.capital?.length ? 70 : p.tier === 2 ? 40 : p.minor ? 12 : 18;
+
+/** What a territory texture was painted from (the close-up detail repaints the same). */
+interface TexSource { key: string; snap: Snapshot | null; opts: PaintOpts }
+
 /**
  * The 3D atlas: relief terrain, territorial snapshots that cross-fade through time, period place names, event pins,
  * the current capital and the story FX layer. UI code talks to this class only.
  */
-/** What a territory texture was painted from (the close-up detail repaints the same). */
-/** A place name's rank: the capital of the year first, then major cities; lesser places join as the camera comes closer. */
-function placeRank(p: Place, cap: boolean): { prio: number; maxD: number } {
-  return {
-    prio: cap ? 80 : p.tier === 1 ? 74 : p.tier === 2 ? 66 : 56,
-    maxD: cap || p.tier === 1 ? Infinity : p.capital?.length ? 70 : p.tier === 2 ? 40 : p.minor ? 12 : 18,
-  };
-}
-
-interface TexSource { key: string; snap: Snapshot | null; opts: PaintOpts }
 
 export class Atlas {
   geo: Geo;
@@ -102,6 +100,8 @@ export class Atlas {
   /** the year's maps are still loading (see ShapeStore.onPart) */
   private shapesPending = false;
   private paintKey = '';
+  /** each place label's accessible (full) name, so it is only written when it changes */
+  private placeFull = new Map<string, string>();
   private worksKey = '';
   year: Year = -221;
   compareYear: Year | null = null;
@@ -797,6 +797,8 @@ export class Atlas {
     const key = [snap?.id + (snapOk ? '' : '~'), ghost?.id, lakes.length, lakes.map(l => l.from).join(), this.layers.admin, this.layers.modern, this.painter.light].join('|');
     if ((key !== this.paintKey || !this.texA) && !(!snapOk && this.texA)) {
       const snapChanged = snap?.id !== this.snapshot?.id;
+      // the first paint, made before its shapes arrived, labelled the schematic regions: relabel with the real ones
+      const wasStale = this.paintKey.startsWith(`${snap?.id}~|`);
       this.paintKey = key;
       this.snapshot = snap;
       const opts: PaintOpts = { admin: this.layers.admin, provinces: this.layers.modern ? this.shapes?.provinces() : null, lakes, ghost };
@@ -817,7 +819,7 @@ export class Atlas {
         this.terrain.uniforms.uMorphOn.value = morph ? 1 : 0;
         this.fade = { t: 0, tex, src, morph: morph ?? undefined };
       }
-      if (snapChanged || !this.polityLabels.length) { this.buildPolityLabels(); this.buildAdminLabels(); }
+      if (snapChanged || wasStale || !this.polityLabels.length) { this.buildPolityLabels(); this.buildAdminLabels(); }
     }
     this.updatePlaces();
     this.updateRivers();
@@ -926,7 +928,7 @@ export class Atlas {
       el.innerHTML = `<span class="b" aria-hidden="true">${glyph('place')}</span><span class="t"></span>`;
       const l = this.labels.add({
         el, pos: this.geo.pos(p.lon, p.lat, 0.05), group: 'places',
-        ...placeRank(p, false),
+        prio: placePrio(p, false), maxD: placeMaxD(p, false),
         owner: `place:${p.id}`,
       });
       const target: MapTarget = {
@@ -1008,8 +1010,9 @@ export class Atlas {
         this.labels.remeasure(l);
       }
       // the accessible name can change on its own (Changsha Commandery → Changsha Prefecture print the same)
-      if (l.el.getAttribute('aria-label') !== full) l.el.setAttribute('aria-label', full);
-      Object.assign(l, placeRank(p, cap));
+      if (this.placeFull.get(id) !== full) { this.placeFull.set(id, full); l.el.setAttribute('aria-label', full); }
+      l.prio = placePrio(p, cap);
+      l.maxD = placeMaxD(p, cap);
     }
   }
 

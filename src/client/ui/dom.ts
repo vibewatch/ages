@@ -65,7 +65,8 @@ export function icon(name: IconName): SVGSVGElement {
 
 /** An icon button with an accessible label and tooltip. */
 export function iconBtn(name: IconName, label: string, onclick: (e: Event) => void, cls = ''): HTMLButtonElement {
-  const b = h('button', { type: 'button', class: `ib ${cls}`, 'aria-label': label, title: label, onclick });
+  // data-ib: a stable key (labels change with state and language), e.g. to keep focus on it across a re-render
+  const b = h('button', { type: 'button', class: `ib ${cls}`, 'aria-label': label, title: label, 'data-ib': name, onclick });
   b.append(icon(name));
   return b;
 }

@@ -64,7 +64,7 @@ export class Panel {
   /**
    * Keyboard focus follows the stack: a view coming on top takes it (its heading), so the next Tab stays in what was
    * just opened; closing the top view hands it to the view beneath, or back to the button that opened the stack once it
-   * is empty. Focus in a field or on the timeline's track (where arrows step the years) stays put.
+   * is empty. Focus in a field outside the panel or on the timeline's track (where arrows step the years) stays put.
    */
   private follow(): void {
     const top = this.top;
@@ -72,15 +72,18 @@ export class Panel {
     const was = this.shownTop;
     this.shownTop = top;
     const at = document.activeElement as HTMLElement | null;
-    if (at && (at.matches('input, select, textarea') || at.closest('.tl-track'))) return;
-    if (!was && top && at && at !== document.body && !this.el.contains(at)) this.opener = at;
-    if (top) {
-      const head = top.querySelector<HTMLElement>('h1, h2, h3');
-      if (head) { head.tabIndex = -1; head.focus({ preventScroll: true }); }
-      else top.querySelector<HTMLElement>('button, [href], input, select, [tabindex]:not([tabindex="-1"])')?.focus({ preventScroll: true });
-    } else {
-      if (this.opener?.isConnected) this.opener.focus({ preventScroll: true });
+    const keep = !!at && !this.el.contains(at) && (at.matches('input, select, textarea') || !!at.closest('.tl-track'));
+    if (!was && top && !keep && at && at !== document.body && !this.el.contains(at)) this.opener = at;
+    if (!top) {
+      // the stack is empty: the opener is forgotten either way, and gets focus back unless focus moved on to a field
+      const o = this.opener;
       this.opener = null;
+      if (!keep && o?.isConnected) o.focus({ preventScroll: true });
+      return;
     }
+    if (keep) return;
+    const head = top.querySelector<HTMLElement>('h1, h2, h3');
+    if (head) { head.tabIndex = -1; head.focus({ preventScroll: true }); }
+    else top.querySelector<HTMLElement>('button, [href], input, select, [tabindex]:not([tabindex="-1"])')?.focus({ preventScroll: true });
   }
 }

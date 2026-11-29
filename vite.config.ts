@@ -48,7 +48,7 @@ function pruneData(): Plugin {
       writeFileSync(file, JSON.stringify(store));
       // our own maps, one file per chapter (the app loads the one it opens on first, the rest in the background)
       const own = join(outDir, 'data/atlas/own.json');
-      const { index, files } = splitOwn(JSON.parse(readFileSync(own, 'utf8')) as RawStore, ownFile);
+      const { index, files } = splitOwn(JSON.parse(readFileSync(own, 'utf8')) as RawStore, k => ownFile(k) ?? 'other');
       const dir = join(outDir, 'data/atlas/own');
       mkdirSync(dir, { recursive: true });
       for (const [g, f] of Object.entries(files)) writeFileSync(join(dir, `${g}.json`), JSON.stringify(f));
