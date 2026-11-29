@@ -68,6 +68,8 @@ export default defineConfig({
     target: 'es2022',
     chunkSizeWarningLimit: 1350,
     rollupOptions: {
+      // annals.html: the annals layout prototype (src/client/annals/)
+      input: { main: 'index.html', annals: 'annals.html' },
       output: {
         manualChunks: id => {
           if (id.includes('/node_modules/three/')) return 'three';

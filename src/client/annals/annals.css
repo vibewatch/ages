@@ -1,0 +1,121 @@
+/* Annals prototype (src/client/annals/main.ts): the map and one column — the chronicle, with its dynasty ruler.
+   Same tokens as the app (styles.css): paper planes, vermilion for what is live, dynasty colours from the data. */
+
+.an-root { position: fixed; inset: 0; }
+.an-loading { position: absolute; inset: 0; display: grid; place-items: center; font: 600 22px/1 var(--serif); letter-spacing: 0.3em; color: var(--ink-2); background: #e4e6de; z-index: 5; }
+:root { --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", serif; --cw: 400px; --line-n: 30; }
+
+.an-col {
+  position: fixed; top: 12px; right: 12px; bottom: 12px; width: var(--cw); z-index: 4;
+  display: flex; flex-direction: column;
+  background: var(--panel); backdrop-filter: var(--glass); -webkit-backdrop-filter: var(--glass);
+  clip-path: var(--pp-clip);
+}
+.an-grip { display: none; }
+
+.an-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px 8px 16px; }
+.an-brand { display: flex; align-items: center; gap: 8px; font: 700 15px/1 var(--serif); letter-spacing: 0.12em; white-space: nowrap; }
+.an-seal { display: grid; place-items: center; width: 22px; height: 22px; background: var(--zhu); color: #fbf3e4; font: 700 13px/1 var(--serif); font-style: normal; }
+.an-q { flex: 1; min-width: 0; height: 30px; padding: 0 10px; border: 0; background: var(--well); color: var(--ink); font: inherit; font-size: var(--t-s); outline-offset: -2px; }
+.an-q::placeholder { color: var(--ink-3); }
+.an-ib { height: 30px; min-width: 34px; border: 0; background: var(--well); font-size: var(--t-xs); font-weight: 600; }
+.an-ib:hover, .an-lens:hover { background: var(--well-2); }
+
+/* the moment on the map: era, year, reign, realm — the "now" of the line */
+.an-now { padding: 6px 16px 10px; }
+.an-now-main { display: flex; align-items: baseline; gap: 10px; }
+.an-now-era { font: 700 22px/1.1 var(--serif); color: var(--c, var(--ink)); letter-spacing: 0.06em; }
+.an-now-year { font: 600 26px/1 "Geist", var(--cjk); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.an-play { margin-left: auto; align-self: center; width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--zhu); color: #fff; font-size: 11px; }
+.an-play:hover { background: var(--zhu-hi); }
+.an-now-sub { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 5px; font-size: var(--t-xs); color: var(--ink-3); min-height: 15px; }
+
+.an-lenses { display: flex; gap: 4px; padding: 0 14px 8px 16px; }
+.an-lens { height: 26px; padding: 0 10px; border: 0; background: var(--well); color: var(--ink-2); font-size: var(--t-xs); }
+.an-lens.on { background: var(--ink); color: #fbf7ef; }
+
+/* the stream and its ruler */
+.an-body { position: relative; flex: 1; min-height: 0; }
+.an-ruler { position: absolute; left: 0; top: 0; bottom: 0; width: 26px; cursor: ns-resize; touch-action: none; background: var(--well); }
+.an-seg { position: absolute; left: 0; right: 0; border: 0; padding: 0; background: var(--c); opacity: 0.78; pointer-events: none; }
+:root:lang(zh-CN) .an-seg span { font-size: 13px; }
+.an-seg span { display: block; writing-mode: vertical-rl; margin: 6px auto 0; font: 700 11px/1.05 var(--serif); color: #fff; letter-spacing: 0.1em; text-shadow: 0 0 3px rgba(0, 0, 0, 0.25); }
+.an-thumb { position: absolute; left: 0; right: 0; background: rgba(255, 255, 255, 0.32); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.85); pointer-events: none; }
+.an-ruler-now { position: absolute; left: -2px; right: -2px; height: 2px; margin-top: -1px; background: var(--zhu); pointer-events: none; }
+
+.an-stream { position: absolute; inset: 0 0 0 26px; overflow-y: auto; container-type: size; outline: none; scroll-behavior: auto; overscroll-behavior: contain; }
+.an-pad { height: calc(var(--line-n) * 1cqh); }
+.an-tail { height: 72cqh; }
+/* the "now" line: what crosses it is on the map */
+.an-line { position: absolute; left: 26px; right: 0; top: calc(var(--line-n) * 1%); height: 0; pointer-events: none; }
+.an-line::before { content: ""; position: absolute; left: 0; width: 10px; height: 2px; margin-top: -1px; background: var(--zhu); }
+.an-line::after { content: ""; position: absolute; left: 10px; right: 12px; height: 1px; background: linear-gradient(90deg, rgba(200, 55, 45, 0.35), rgba(200, 55, 45, 0)); }
+
+.an-era { padding: 0 14px 18px 14px; }
+.an-era-h { display: flex; align-items: baseline; gap: 10px; padding: 18px 0 6px; }
+.an-era-h h2 { margin: 0; font: 700 26px/1.1 var(--serif); color: var(--c); letter-spacing: 0.08em; }
+.an-era-h span { font-size: var(--t-xs); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.an-era-h.now h2 { text-decoration: underline 2px var(--zhu); text-underline-offset: 6px; }
+.an-era-sum { margin: 0 0 10px; font-size: var(--t-s); line-height: 1.6; color: var(--ink-2); }
+
+.an-e { position: relative; display: grid; grid-template-columns: 48px 1fr; gap: 8px; padding: 5px 8px 5px 6px; cursor: pointer; }
+.an-e:hover { background: var(--well); }
+.an-e time { padding-top: 2px; font: 500 11.5px/1.4 "Geist Mono", var(--cjk); color: var(--ink-3); font-variant-numeric: tabular-nums; text-align: right; }
+.an-e h3 { margin: 0; font-size: 13.5px; font-weight: 400; line-height: 1.45; color: var(--ink-2); }
+.an-e.cur { padding-top: 9px; padding-bottom: 9px; }
+.an-e.cur h3 { font-size: 16px; font-weight: 700; color: var(--ink); font-family: var(--serif); letter-spacing: 0.02em; }
+.an-e.cur time { padding-top: 4px; color: var(--ink-2); font-weight: 600; }
+.an-e-sum { margin: 4px 0 0; font-size: var(--t-s); line-height: 1.6; color: var(--ink-2); }
+.an-e::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 2px; background: transparent; }
+.an-e.cur::before { background: color-mix(in srgb, var(--k) 45%, transparent); }
+.an-e.now { background: var(--zhu-fill); }
+.an-e.now::before { background: var(--zhu); }
+.an-e.now time { color: var(--zhu-ink); }
+.an-e.now h3 { color: var(--ink); }
+.an-e.open { background: rgba(255, 255, 255, 0.6); cursor: default; }
+
+.an-e-more { margin-top: 6px; }
+.an-sec { margin-top: 10px; }
+.an-sec h4 { margin: 0 0 4px; font-size: var(--t-2xs); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.an-sec ul { margin: 0; padding-left: 16px; font-size: var(--t-s); line-height: 1.6; }
+.an-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.an-chip { display: inline-block; padding: 3px 8px; background: var(--well); font-size: var(--t-xs); border: 0; color: var(--ink); }
+.an-chip.link, .an-link { cursor: pointer; }
+.an-chip.link:hover { background: var(--well-2); }
+.an-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; font-size: var(--t-xs); }
+.an-kind { color: color-mix(in srgb, var(--k) 80%, #000); font-weight: 600; }
+.an-meta a { color: var(--link); text-decoration: none; }
+
+/* a drill-in page (a place) replaces the stream; back returns to the same moment */
+.an-col.paged .an-now, .an-col.paged .an-lenses, .an-col.paged .an-body { display: none; }
+.an-page { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 18px 18px; }
+.an-page h2 { margin: 8px 0 2px; font: 700 26px/1.2 var(--serif); }
+.an-page-sub { margin: 0 0 8px; color: var(--ink-3); font-size: var(--t-s); }
+.an-back { border: 0; background: none; padding: 4px 0; color: var(--zhu-ink); font-size: var(--t-s); }
+.an-names, .an-here { list-style: none; margin: 0; padding: 0; font-size: var(--t-s); }
+.an-names li, .an-here li { display: grid; grid-template-columns: 92px 1fr; gap: 8px; padding: 3px 0; }
+.an-here li { display: block; }
+.an-names time, .an-link time { font: 500 11.5px/1.6 "Geist Mono", var(--cjk); color: var(--ink-3); }
+.an-link { display: grid; grid-template-columns: 52px 1fr; gap: 8px; width: 100%; text-align: left; border: 0; background: none; padding: 3px 0; color: var(--ink); }
+.an-link:hover span { color: var(--zhu-ink); }
+
+.an-proto { margin: 0; padding: 6px 16px 8px; font-size: var(--t-2xs); color: var(--ink-3); }
+
+/* phone: the column is a bottom sheet over the map's lower part */
+@media (max-width: 760px) {
+  :root { --line-n: 26; }
+  .an-col { top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 50vh; clip-path: none; transition: height 0.25s var(--ease-out); box-shadow: 0 -6px 24px rgba(40, 30, 18, 0.12); }
+  .an-col[data-sheet=peek] { height: 112px; }
+  .an-col[data-sheet=full] { height: calc(100% - 44px); }
+  .an-grip { display: block; flex: none; width: 100%; height: 20px; border: 0; background: none; touch-action: none; }
+  .an-grip::before { content: ""; display: block; width: 40px; height: 4px; margin: 0 auto; border-radius: 2px; background: var(--rule-2); }
+  .an-head { order: 3; padding-top: 4px; }
+  .an-now { order: 1; padding-top: 0; }
+  .an-lenses { order: 4; }
+  .an-body { order: 5; }
+  .an-page { order: 5; }
+  .an-proto { display: none; }
+  .an-col[data-sheet=peek] .an-head, .an-col[data-sheet=peek] .an-lenses { display: none; }
+  .an-now-year { font-size: 22px; }
+  .an-now-era { font-size: 19px; }
+}
