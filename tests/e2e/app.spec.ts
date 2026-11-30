@@ -72,7 +72,7 @@ test.describe('Ages atlas', () => {
     })).toEqual({ year: 1405, mapYear: 1405, playing: false });
   });
 
-  test('keeps the toolbar clear of the headline on narrow phones @mobile', async ({ page }) => {
+  test('keeps the column\'s tools inside narrow phones, under the headline @mobile', async ({ page }) => {
     await openApp(page, 'y=700&lang=en');
     for (const width of [320, 360, 393]) {
       await page.setViewportSize({ width, height: 800 });
@@ -81,12 +81,14 @@ test.describe('Ages atlas', () => {
           const r = document.querySelector(s)!.getBoundingClientRect();
           return { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
         };
-        return { tools: box('.tools'), brand: box('.brand'), head: box('.tl-head') };
+        return { tools: box('.tools'), head: box('.tl-head'), tabs: box('.col-tabs') };
       });
+      // the sheet: the "now" (era, year, transport) first, then the tabs, then search and settings
       expect.soft(bounds.tools.left, `toolbar inside ${width}px screen`).toBeGreaterThanOrEqual(0);
       expect.soft(bounds.tools.right).toBeLessThanOrEqual(width);
-      expect.soft(bounds.brand.right, `brand clear at ${width}px`).toBeLessThanOrEqual(bounds.tools.left);
-      expect.soft(bounds.head.top, `headline below controls at ${width}px`).toBeGreaterThanOrEqual(bounds.tools.bottom);
+      expect.soft(bounds.head.right).toBeLessThanOrEqual(width);
+      expect.soft(bounds.head.bottom, `headline above the tabs at ${width}px`).toBeLessThanOrEqual(bounds.tabs.top + 1);
+      expect.soft(bounds.tabs.bottom, `tabs above the tools at ${width}px`).toBeLessThanOrEqual(bounds.tools.top + 1);
     }
     await page.locator('.b-lang').tap();
     await expect(page.locator('.b-lang')).toHaveText('EN');
@@ -118,7 +120,7 @@ test.describe('Ages atlas', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', /^zh/);
     await expect(page.locator('.tl-year')).toHaveText('前221年');
     await expect(page.locator('.search .q')).toHaveAttribute('placeholder', /搜索/);
-    await expect(page.locator('.tl-band', { hasText: '唐' })).toBeVisible();
+    await expect(page.locator('.an-era-n', { hasText: '唐' })).toHaveCount(1);
     await expect(page.locator('.labels .polity[data-polity=qin]')).toHaveText('秦朝');
     expect(page.url()).toContain('lang=zh');
     s = await state(page);
@@ -134,14 +136,15 @@ test.describe('Ages atlas', () => {
     await page.mouse.move(400, 400);
     await expect(page.locator('.uitip')).toBeHidden();
 
-    // the timeline's transport buttons share one row with the track
+    // the transport sits on the "now" row, right of the year, inside the column
     const ctl = (await page.locator('.tl-ctl').boundingBox())!;
-    const track = (await page.locator('.tl-track').boundingBox())!;
-    expect(ctl.x + ctl.width).toBeLessThanOrEqual(track.x);
-    expect(ctl.y).toBeGreaterThanOrEqual(track.y);
-    expect(ctl.y + ctl.height).toBeLessThanOrEqual(track.y + track.height);
+    const yr = (await page.locator('.tl-year').boundingBox())!;
+    const col = (await page.locator('.app-col').boundingBox())!;
+    expect(ctl.x).toBeGreaterThanOrEqual(yr.x + yr.width);
+    expect(ctl.x + ctl.width).toBeLessThanOrEqual(col.x + col.width);
+    expect(ctl.y).toBeLessThan(yr.y + yr.height);
 
-    // 时期详情, the study hall and settings are popovers, one at a time
+    // 本时期, 专题 and settings are pages over the annals, one at a time
     await details.click();
     await expect(page.locator('.pv')).toBeVisible();
     await page.locator('.b-hub').click();
@@ -279,7 +282,13 @@ test.describe('Ages atlas', () => {
     // the dynasty's landmarks and people stand on the map; a story only orbiting the camera offers no Play button
     expect((await state(page)).fx.scenery).toBeGreaterThan(3);
     // Crowded scenery returns when zooming in, rather than overlapping the selected event or territory name.
-    await setMapPose(page, { lon: 111.25, lat: 32.2, dist: 8, tilt: 0.8 });
+    // (the dynasty's figures come back once the story's own actors are cleared)
+    await expect.poll(() => page.evaluate(() => (window as any).__atlas.atlas.marks.some((x: any) => x.key === 'person:qinshihuang')), { timeout: 30_000 }).toBe(true);
+    const at = await page.evaluate(() => {
+      const a = (window as any).__atlas.atlas, m = a.marks.find((x: any) => x.key === 'person:qinshihuang');
+      return { lon: a.geo.lon(m.g.position.x), lat: a.geo.lat(m.g.position.z) };
+    });
+    await setMapPose(page, { lon: at.lon, lat: at.lat - 0.3, dist: 8, tilt: 0.8 });
     await expect.poll(async () => (await markPoints(page)).some(m => m.title === '秦始皇')).toBe(true);
     await page.goto('/?lowfx=1#e=houmuwu&lang=zh');
     await expect(page.locator('.card h2')).toHaveText(/后母戊鼎/);
@@ -386,14 +395,17 @@ test.describe('Ages atlas', () => {
     expect((await state(page)).snapshot).toMatch(/ming/);
     await expect(page.locator('.tl-era')).toHaveText('Ming dynasty');
 
-    const track = page.locator('.tl-track');
-    await track.focus();
-    await page.keyboard.press('ArrowRight');
-    await expect.poll(async () => (await state(page)).year).toBe(1415);
+    // the dynasty ruler steps an era at a time from the keyboard
+    const ruler = page.locator('.an-ruler');
+    await ruler.focus();
+    await page.keyboard.press('ArrowDown');
+    await expect.poll(async () => (await state(page)).year).toBe(1644);
+    await expect(page.locator('.tl-era')).toHaveText('Qing dynasty');
 
-    const box = (await page.locator('.tl-axis').boundingBox())!;
+    // a press near its foot jumps to today
+    const box = (await ruler.boundingBox())!;
     const before = (await state(page)).year;
-    await page.mouse.click(box.x + box.width * 0.97, box.y + box.height / 2);
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height * 0.995);
     await expect.poll(async () => (await state(page)).year).toBeGreaterThan(before);
     await expect.poll(async () => (await state(page)).snapshot).toMatch(/^prc/);
     expect((await state(page)).year).toBeGreaterThan(1949);
@@ -412,14 +424,14 @@ test.describe('Ages atlas', () => {
     await wBtn.click();
     const reader = page.locator('.reader');
     await expect(reader).toBeVisible();
-    // it unfolds to the right of the card, inside the same side panel; there is no right-hand drawer
+    // it takes the card's place in the column; there is no separate drawer
     await expect(wBtn).toHaveAttribute('aria-expanded', 'true');
-    // (polled: it slides in from the left)
-    await expect.poll(async () => {
-      const main = (await page.locator('.card-main').boundingBox())!;
-      const rd = (await reader.boundingBox())!;
-      return rd.x - (main.x + main.width);
-    }).toBeGreaterThanOrEqual(-1);
+    await expect(page.locator('.card-main')).toBeHidden();
+    const col = (await page.locator('.app-col').boundingBox())!;
+    // (polled: it slides in)
+    await expect.poll(async () => (await reader.boundingBox())!.x).toBeGreaterThanOrEqual(col.x - 1);
+    const rd = (await reader.boundingBox())!;
+    expect(rd.x + rd.width).toBeLessThanOrEqual(col.x + col.width + 1);
     expect(await page.locator('.panel-r').count()).toBe(0);
     await expect(reader).toContainText('is a mock article used in tests.');
     await expect(reader).toContainText('Background');
@@ -441,7 +453,7 @@ test.describe('Ages atlas', () => {
     await expect(wBtn).toHaveAttribute('aria-expanded', 'false');
     await wBtn.click();
     await expect(reader).toBeVisible();
-    await wBtn.click();
+    await reader.locator('header [aria-label="Fold away"]').click();
     await expect(reader).toBeHidden();
 
     await page.unrouteAll({ behavior: 'ignoreErrors' });
@@ -1007,7 +1019,7 @@ test.describe('Ages atlas', () => {
     await expect(path.locator('.pl')).toHaveCount(10);
     await expect(path.locator('[data-act=path-start]')).toContainText('Start with chapter 1');
     await expect(page.locator('.b-path')).toHaveClass(/\bon\b/);
-    await expect(page.locator('.b-path .lbl-t')).toHaveText('Learn');
+    await expect(page.locator('.b-path .lbl-t')).toHaveText('Textbook');
     // opening a chapter moves the map to its time and lists its events and lessons
     await path.locator('[data-chapter=sui-tang]').click();
     await expect.poll(() => state(page).then(s => s.year)).toBe(589);
@@ -1022,10 +1034,10 @@ test.describe('Ages atlas', () => {
     await expect(page.locator('.quiz .qz-n')).toHaveText('1/5');
     await page.keyboard.press('Escape');
     await expect(path).toBeVisible();
-    // the timeline starts simple and remembers the detailed mode
-    await expect(page.locator('.tl')).not.toHaveClass(/\bdetail\b/);
+    // the annals start with every entry and can keep to the key events
+    await expect(page.locator('.annals')).toHaveClass(/\bdetail\b/);
     await page.locator('.tl-detail').click();
-    await expect(page.locator('.tl')).toHaveClass(/\bdetail\b/);
+    await expect(page.locator('.annals')).not.toHaveClass(/\bdetail\b/);
     await page.locator('.tl-detail').click();
     // an event opens its card over the path; closing it returns to the path
     await ch.locator('.pl-key[data-ev=grand_canal]').click();
@@ -1061,16 +1073,9 @@ test.describe('Ages atlas', () => {
     await expect(page.locator('.pin.fk')).toHaveCount(6);
     await expect(page.locator('#stage')).toHaveClass(/\bfocusing\b/);
     await expect(path.locator('.pl.open .pl-kn').first()).toHaveText('1');
-    // the timeline zooms to the chapter and can widen back to all of history
-    const tl = page.locator('.tl');
-    await expect(tl).toHaveClass(/\bzoomed\b/);
+    // the chapter is marked beside the dynasty ruler; the "now" names the dynasty
     await expect(page.locator('.tl-ch[data-tl-chapter=sui-tang]')).toHaveClass(/\bcur\b/);
-    await page.locator('.tl-zoom').click();
-    await expect(tl).not.toHaveClass(/\bzoomed\b/);
-    await page.locator('.tl-zoom').click();
-    await expect(tl).toHaveClass(/\bzoomed\b/);
-    // the line under the map names the chapter and the dynasty
-    await expect(page.locator('.amb')).toHaveText('Chapter 5 · Sui dynasty');
+    await expect(page.locator('.tl-era')).toHaveText('Sui dynasty');
     // an event card opened from the chapter steps through the chapter's events
     await path.locator('.pl.open .pl-key[data-ev=grand_canal]').click();
     await expect(page.locator('[data-testid=card-track]')).toHaveText('Chapter 5 · 2/6');
@@ -1096,8 +1101,9 @@ test.describe('Ages atlas', () => {
     await expect(page.locator('[data-testid=period-learn]')).toContainText('Learning path · chapter 5');
     await page.locator('[data-act=period-learn]').click();
     await expect(path.locator('.pl.open [data-chapter=sui-tang]')).toBeVisible();
-    // the timeline's chapter row opens a chapter on the path
-    await page.locator('.tl-zoom').click();
+    // the chapter numbers beside the ruler open a chapter on the path
+    await page.locator('.b-annals').click();
+    await expect(path).toBeHidden();
     await page.locator('.tl-ch[data-tl-chapter=song-yuan]').click();
     await expect(path.locator('.pl.open [data-chapter=song-yuan]')).toBeVisible();
     await expect.poll(() => state(page).then(s => s.year)).toBe(960);
@@ -1134,12 +1140,15 @@ test.describe('Ages atlas', () => {
     await expect(page.locator('.course')).toBeHidden();
     const ls = page.locator('[data-testid=lesson]');
     await expect(ls).toBeVisible();
-    // the lesson scene: the lesson runs in the left column, between the headline and the line key
+    // the lesson scene: the lesson runs in the column, under its tabs
     await ls.evaluate(el => Promise.all(el.getAnimations({ subtree: true }).map(a => a.finished)));
     const lb = (await ls.boundingBox())!;
-    expect(lb.x).toBeLessThan(60);
-    expect(lb.y).toBeGreaterThanOrEqual((await page.locator('.hud-tl').boundingBox())!.y + (await page.locator('.hud-tl').boundingBox())!.height);
-    expect(lb.y + lb.height).toBeLessThanOrEqual((await page.locator('.map-key').boundingBox())!.y);
+    const col = (await page.locator('.app-col').boundingBox())!;
+    const tabs = (await page.locator('.col-tabs').boundingBox())!;
+    expect(lb.x).toBeGreaterThanOrEqual(col.x - 1);
+    expect(lb.x + lb.width).toBeLessThanOrEqual(col.x + col.width + 1);
+    expect(lb.y).toBeGreaterThanOrEqual(tabs.y + tabs.height - 1);
+    expect(lb.y + lb.height).toBeLessThanOrEqual(col.y + col.height + 1);
     await expect(page).toHaveURL(/#lesson=g7a-3/);
     await expect(ls.locator('.ls-n')).toHaveText('1 / 10');
     await page.keyboard.press('ArrowRight');
@@ -1260,25 +1269,24 @@ test.describe('Ages atlas', () => {
     const vp = page.viewportSize()!;
     await card.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished))); // slide-in animation
     const cb = (await card.boundingBox())!;
-    const tb = (await page.locator('.tl').boundingBox())!;
+    const sheet = page.locator('.app-col');
+    const sb = (await sheet.boundingBox())!;
     expect(cb.y).toBeGreaterThan(vp.height * 0.4);
     expect((await page.locator('.card-main').boundingBox())!.width).toBeGreaterThanOrEqual(vp.width - 1); // sheet spans the full width
-    expect(cb.y + cb.height).toBeLessThanOrEqual(tb.y + 1);
-    expect(tb.y + tb.height).toBeLessThanOrEqual(vp.height);
-    // with a card open the timeline shrinks to its dynasty strip: no transport row, chapter row or event dots
-    await expect(page.locator('.tl-ctl')).toBeHidden();
-    await expect(page.locator('.tl-chapters')).toBeHidden();
-    // the sheet's handle sets its height: a swipe down to peek, a tap back to half
-    const grip = page.locator('.sheet-grip');
+    expect(cb.y + cb.height).toBeLessThanOrEqual(sb.y + sb.height + 1);
+    expect(sb.y + sb.height).toBeLessThanOrEqual(vp.height + 1);
+    // the sheet's handle sets its height: a swipe down to peek (the "now" only), a tap back to half
+    const grip = page.locator('.col-grip');
     const gb = (await grip.boundingBox())!;
     await page.mouse.move(gb.x + gb.width / 2, gb.y + gb.height / 2);
     await page.mouse.down();
     await page.mouse.move(gb.x + gb.width / 2, gb.y + gb.height / 2 + 80, { steps: 4 });
     await page.mouse.up();
-    await expect(page.locator('.panel-l')).toHaveAttribute('data-sheet', 'peek');
-    await expect.poll(async () => (await card.boundingBox())!.height).toBeLessThan(200);
+    await expect(sheet).toHaveAttribute('data-sheet', 'peek');
+    await expect.poll(async () => (await sheet.boundingBox())!.height).toBeLessThan(200);
+    await expect(page.locator('.tl-year')).toBeVisible();
     await grip.click();
-    await expect(page.locator('.panel-l')).toHaveAttribute('data-sheet', 'half');
+    await expect(sheet).toHaveAttribute('data-sheet', 'half');
     await expect(card).toBeVisible();
     // the selected place is framed above the bottom sheet
     const pt = await page.evaluate(() => (window as any).__atlas.screenOf(113.9, 29.83));
@@ -1297,15 +1305,15 @@ test.describe('Ages atlas', () => {
     await name.tap();
     await expect(card.locator('h2')).toHaveText('泰山');
 
-    // Starting a thematic trail on mobile keeps the trail stepper bar clear below the bottom-sheet card
+    // Starting a thematic trail on mobile keeps the trail stepper bar clear above the bottom sheet
     await openApp(page, 'trail=capitals&lang=zh');
     const trailBar = page.locator('[data-testid=trail-bar]');
     await expect(trailBar).toBeVisible();
     await expect(card).toBeVisible();
     await card.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)));
-    const cardBox = (await card.boundingBox())!;
+    const sheetBox = (await sheet.boundingBox())!;
     const trailBox = (await trailBar.boundingBox())!;
-    expect(cardBox.y + cardBox.height).toBeLessThanOrEqual(trailBox.y + 2);
+    expect(trailBox.y + trailBox.height).toBeLessThanOrEqual(sheetBox.y + 2);
     expect(errs).toEqual([]);
   });
 
@@ -1508,8 +1516,9 @@ test.describe('Ages atlas', () => {
     await expect(trailBar).toBeVisible();
     await trailBar.locator('[data-act=trail-close]').click();
 
-    // Open Tang Era card from timeline band and verify #era=tang deep link, territorial phases + toggle compare
-    await page.locator('.tl-band[data-era=tang]').click();
+    // Open the Tang Era card from its chapter in the annals and verify #era=tang deep link, territorial phases + toggle compare
+    await page.locator('.b-annals').click();
+    await page.locator('.an-era[data-era=tang] .an-era-n').click();
     await expect(page).toHaveURL(/#era=tang/);
     const eraPhases = page.locator('[data-testid=era-phases]');
     await expect(eraPhases).toBeVisible();
@@ -1658,6 +1667,9 @@ test.describe('Ages atlas', () => {
     expect(seaModels).toEqual([]);
 
     // 2. Cross-dynasty transitions & interregnum years (-206..-203 BCE, 24 CE, and Sui 614 -> Tang 624) with Period Details open
+    // (playing the annals moves the camera along with the entries, once the last one settles: frame Xi'an again after it)
+    await page.waitForTimeout(800);
+    await setMapPose(page, { lon: 111, lat: 34.5, dist: 34, tilt: 0.78 });
     await page.locator('.b-details').click();
     const pv = page.locator('.menu.pv');
     await expect(pv).toBeVisible();

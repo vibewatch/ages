@@ -10,7 +10,7 @@ The rules, in short:
 1. **One object, one destination.** A model or a compact marker represents an object. Its geographical name, if needed, belongs to that same object, not a second entry.
 2. **One look per kind.** Every model stands in a ring of its type colour. Every moving thing is drawn with the same route stroke. Every label follows the [type scale](typography.md).
 3. **One behaviour.** Hovering shows the tooltip. Clicking opens the card and adds a selection ring.
-4. **The period shows through.** Names, buildings, dress, troop kit and capitals all belong to the year on the timeline.
+4. **The period shows through.** Names, buildings, dress, troop kit and capitals all belong to the year being read in the annals.
 
 ## 1. Layers
 
@@ -35,7 +35,7 @@ From the ground up (`scene/ink.ts` `INK` orders, then depth-tested models, then 
 | 4 | Map ink | route strokes, arrowheads, base rings, selection ring, battlefields | painted flat on the map: no depth test, so hills never cut them |
 | 5 | Models | capital, dynasty scenery, event models, story actors | depth-tested and stand on top of the ink |
 | 6 | Labels | polities, places, rivers, admin areas, works, pins | HTML, decluttered by priority |
-| 7 | UI | tooltip, then the overlay text, the side panel and popovers | see § 8 Layout |
+| 7 | UI | tooltip, the map's overlays (line key, caption, trail bar), then the column | see § 8 Layout |
 
 ## 2. What stands on the map
 
@@ -201,40 +201,35 @@ Every new or rebuilt model:
 
 ## 8. Layout
 
-The interface has three levels; the map is always in view and is never covered by more than one surface.
+The map and one column ([annals.md](annals.md)). The map is always in view and carries only the map, the line key
+(bottom left) and, while they run, the story caption and the trail bar (bottom centre, in the part the column leaves free).
 
-| Level | Where | Contents |
-|---|---|---|
-| 1 · Map overlay | two plates on the map: the masthead and the toolbar | top left: the masthead, one card as wide as the side panel — the brand kicker, era (click → era card), the year in large type (a readout, not an input), reign, then under a rule the realm's area (in 时期详情 mode also the four largest other polities and the number of coexisting polities); top right: one grouped toolbar plate — Learn · This period · Explore \| search · settings · 中/EN — that never moves; bottom left: the line key (the border disclaimer lives in the help dialog, keeping the corner free for the side panel); bottom centre to the right edge: the phase title (click → 时期详情), then one row — the transport buttons (‹ ▶ › and speed) in line with the timeline bar |
-| 2 · Side panel | one floating slab on the left (360 px, 330 px under 1180 px) from under the headline, hugging its content, never lower than the line key; there is no right-hand drawer. Reading, it widens (up to 360 + 580 px) and runs down to just above the phase line. On phones a bottom sheet above the timeline, where the article takes the card's place | what is studied: the lesson, the quiz, the card with its 3D view. Its views stack; only the latest is drawn and closing it reveals the one beneath. The card's W button unfolds the Wikipedia article to the card's right, as in pocket-planet; the button (now 收起阅读) or the ‹ in the reader's header folds it back, Esc folds it first, and the article follows the card to its next subject |
-| 3 · Popovers & dialogs | under the toolbar, one at a time — opening one closes the others, a click elsewhere or Esc closes it; dialogs centred | 时期详情 (see below), study hall (tabs: 学习 — 历史课堂 with ✓ n/31, 历史小测验; 人物行迹 — the journeys), settings in numbered sections (01 地图风格, 02 图层, 03 声音与显示, 04 语言; 使用说明 at the foot); the course picker and help dialogs |
+The column, top to bottom:
 
-Trade-offs: the first screen carries only what answers "when, who, how big" — the year, dynasty, reign, realm area and
-the largest neighbours. Everything else (all polities, the chronicle, notes) waits one click away in the 时期详情 popover. A
-lesson is its own scene: the course picker closes, the lesson runs in the left column, and the period's figures step
-aside until it ends. During a story the panel and the figures step aside and the caption takes the phase line's place.
-The camera's view inset follows the panel (and its reading width), so the subject is never under it.
+| Part | Contents |
+|---|---|
+| Head | brand · search · settings · 中/EN |
+| Now | era (click → era card) and year in large type, reign, the realm's area; ⏮ ▶ ⏭, speed, 全部纪事 / 只看大事 |
+| Tabs | 编年 (the annals) · 课本 (the learning path) · 专题 (trails and journeys) · 本时期 (period details) |
+| Body | the annals: the dynasty ruler (with the learning path's chapter numbers beside it) and the stream. Over it, the pages (本时期, 专题, settings: one at a time, Esc closes) and the stack of views (path ▸ lesson ▸ quiz ▸ card; only the top one is drawn, closing it reveals the one beneath). Reading, the Wikipedia article takes the card's place |
 
-**Screens.** The same three levels on every screen, adapted rather than replaced:
+Reading the annals moves through time: the row at the "now" line is the moment on the map, and the camera glides to an
+entry once the reader pauses on it. The camera's view inset follows the column (`Shell.updateInset`), so the subject is
+never under it.
+
+**Screens.**
 
 | Screen | Adaptation |
 |---|---|
-| Wide (> 1180 px) | as above; reading leaves 420 px of map on the right |
-| Laptop (≤ 1180 px) | panel 330 px; reading spans the width and the figures step aside while it is open |
-| Tablet (≤ 960 px) | the line key folds away; the foot is the phase line over the timeline row |
-| Short (landscape phone, height ≤ 560 px) | no kicker or figures; an open panel takes the full height from the top and the headline steps aside; reading runs from under the toolbar to the bottom edge; popovers use the full height |
-| Phone (≤ 720 px) | the panel is a bottom sheet above the timeline that hugs its content (up to 46 % of the height; reading 62 %). A card's sheet has three heights set by its handle — peek (168 px: title, summary, buttons), half (46 %), full (up to the toolbar): a tap toggles half and full, a swipe moves one step, a swipe down from peek closes it; the map keeps the subject above the sheet. While a card is open the timeline shrinks to its dynasty strip (the chapter row, event dots, phase line and transport buttons give way); the masthead shows only era, year and reign; the article takes the card's place; the phase line and the transport buttons (‹ ▶ ›) share one row above the bar; popovers span the width under the toolbar |
-
-**Timeline lens.** Over all of history the chapter the year is in takes at least 42 % of the track (`LENS` in
-`ui/timeline.ts`), so its dynasties have room for their names; the centuries either side are compressed in proportion,
-and the axis adds round years at the lens's scale. The lens follows the year to the next chapter, but freezes while the
-thumb is dragged so the scale never moves under the pointer. Zoomed to a chapter being learned, the window is the focus
-and the lens is off.
+| Wide (> 1180 px) | column 400 px on the right |
+| Laptop (≤ 1180 px) | column 360 px |
+| Tablet (≤ 960 px) | the line key folds away |
+| Phone (≤ 720 px) | the column is a bottom sheet with three heights on its grip: peek (the "now" only), half (52 %), full. A tap steps up, a swipe moves one step. The tabs come before search; speed and the entry filter give way |
 
 On phones and short screens the card scrolls as a whole: its 3D view collapses into a strip on scroll, keeping the card's
 step and close buttons at hand. Tooltips appear on hover or Tab focus only — never when the app moves focus itself.
 
-**时期详情** — a popover under the 时期详情 button (or the phase line), same width as the study hall and settings, running down to just above the phase line — **by priority.** (1) Overview: the phase span in vermilion with the phase stepper, the phase title, a
+**时期详情** — the 本时期 page over the annals — **by priority.** (1) Overview: the phase span in vermilion with the phase stepper, the phase title, a
 three-cell strip — dynasty (click → era card) · capital · area — and the note. (2) 本时期大事 fills the remaining height
 and scrolls within, keeping the current entry in view. (3) A folded section, closed by default and staying as left
 while the year changes: 并存政权 (every polity with its area). Checks live in the course (历史课堂, see

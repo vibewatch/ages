@@ -366,22 +366,9 @@ b.w { font-family: 'Linux Libertine', 'Times New Roman', serif; font-weight: 700
   background: linear-gradient(180deg, var(--scrim) 0%, transparent 100%);
 }
 .hud::after { left: 0; right: 0; bottom: 0; height: 108px; background: linear-gradient(0deg, var(--scrim) 0%, transparent 100%); }
-.hud-tl, .hud-bot { position: absolute; z-index: 1; }
-.hud-tl > *, .hud-bl > *, .hud-bc > * { pointer-events: auto; }
+.hud-bot { position: absolute; z-index: 1; }
+.hud-bl > *, .hud-bc > * { pointer-events: auto; }
 
-/* headline (top left): brand kicker, then era · year · reign */
-.hud-tl { top: 12px; left: 18px; max-width: 46%; display: flex; flex-direction: column; align-items: flex-start; }
-.brand { display: flex; align-items: center; gap: 7px; font-size: var(--t-xs); color: var(--ink-2); white-space: nowrap; }
-.brand b { font-size: var(--t-s); font-weight: 800; letter-spacing: .02em; color: var(--ink); }
-.brand .logo {
-  flex: none; width: 20px; height: 20px; background: var(--zhu);
-  position: relative; overflow: hidden;
-}
-/* a river winding between two peaks */
-.brand .logo::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M3 22l7-10 4 5 4-6 9 11z' fill='%23fff' fill-opacity='.92'/%3E%3Cpath d='M2 26c6-3 9 1 14-1s8-3 12-1' stroke='%23ffd9a0' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center / cover; }
-.brand-k { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; }
-.tl-head { margin-top: 8px; display: flex; flex-direction: column; align-items: flex-start; pointer-events: none; }
-.tl-head > * { pointer-events: auto; }
 .tl-era { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 0; font-size: var(--t-m); font-weight: 700; line-height: 1.2; color: var(--ink); }
 .tl-era::before { content: ''; width: 9px; height: 9px; flex: none; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 28%, transparent); }
 .tl-era:hover { color: var(--zhu-ink); }
@@ -389,15 +376,8 @@ b.w { font-family: 'Linux Libertine', 'Times New Roman', serif; font-weight: 700
 .tl-ruler { margin-top: 2px; font-size: var(--t-xs); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .tl-ruler:empty { display: none; }
 
-/* the toolbar (top right): one frosted plate, grouped — find (search · 时期详情) | study hall · settings — fixed in the
-   corner over the map; its popovers drop below it */
-.bar { position: absolute; top: 16px; right: 20px; z-index: 9; }
-.tools { --cut: 9px; position: relative; isolation: isolate; display: flex; align-items: center; gap: 2px; padding: 3px; }
-/* the plate is drawn on ::before so the search results below are not clipped */
-.tools::before {
-  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: var(--panel); clip-path: var(--pp-clip); -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass);
-}
+/* the column's tools (head, right): search · settings · 中/EN */
+.tools { position: relative; display: flex; align-items: center; gap: 2px; }
 .tools > .ib { width: 34px; height: 34px; background: none; }
 .tools > .ib:hover { background: var(--well); color: var(--ink); }
 .tools > .ib.on { color: var(--zhu-ink); background: var(--zhu-fill); }
@@ -469,7 +449,7 @@ b.w { font-family: 'Linux Libertine', 'Times New Roman', serif; font-weight: 700
 }
 .amb:hover { color: var(--zhu-ink); }
 .story-on .amb { display: none; }
-.story-on .hud-bot, .hud-bot:has(.caption:not([hidden])) { left: 24px; right: 24px; grid-template-columns: minmax(0, 1fr); }
+.story-on .hud-bot, .hud-bot:has(.caption:not([hidden])) { left: 24px; right: calc(var(--col-r, 0px) + 24px); grid-template-columns: minmax(0, 1fr); }
 .story-on .hud-bl, .hud-bot:has(.caption:not([hidden])) .hud-bl { display: none; }
 /* the masthead drops its area line in stories, lessons and quizzes (folding away, not leaving a blank strip) */
 .story-on .hud-stats, .quiz-on .hud-stats, .lesson-on .hud-stats { display: none; }
@@ -554,28 +534,6 @@ b.w { font-family: 'Linux Libertine', 'Times New Roman', serif; font-weight: 700
   visibility: hidden; transition: transform .35s var(--ease-out), opacity .35s, visibility 0s .35s;
 }
 .panel.on { transform: none; opacity: 1; visibility: visible; transition: transform .35s var(--ease-out), opacity .35s; }
-.panel-l {
-  --cut: 10px; left: 18px; top: var(--lt, 112px); bottom: var(--lb, 44px); width: var(--lw); clip-path: var(--pp-clip);
-  opacity: 0; transform: translateX(-24px);
-}
-.panel-l:has(> .card.top.reading) { width: min(calc(var(--lw) + 580px), calc(100% - 48px)); }
-/* the slab hugs its top view: on wide screens the card stretches from under the headline down to the line key, on phones up from
-   the timeline to at most the sheet's height */
-.panel-l { display: flex; flex-direction: column; }
-.panel-l .view { position: relative; inset: auto; flex: 0 1 auto; min-height: 0; }
-.panel-l .view:not(.top) { display: none; }
-.panel-l .view.quiz { overflow: auto; }
-.panel-l .card.top, .panel-l .card.reading { flex: 1 1 auto; }
-@media (min-width: 721px) {
-  .panel-l { bottom: auto; max-height: calc(100% - var(--lt, 112px) - var(--lb, 44px)); }
-  .panel-l:has(> .card.top) { height: calc(100% - var(--lt, 112px) - var(--lb, 44px)); max-height: none; }
-  .panel-l:has(> .card.top.reading) { height: calc(100% - var(--lt, 112px) - var(--lb-read, var(--lb, 44px))); max-height: none; }
-}
-/* wide screens keep the period's figures (top right) clear of the reading slab */
-@media (min-width: 1181px) {
-  .panel-l:has(> .card.top.reading) { width: min(calc(var(--lw) + 580px), calc(100% - 420px)); }
-}
-.story-on .panel-l { transform: translateX(-24px); opacity: 0; pointer-events: none; }
 .view { position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden; animation: view-in .28s var(--ease-out); }
 .panel .view:not(.top) { visibility: hidden; }
 @keyframes view-in { from { opacity: 0; transform: translateX(16px); } }
@@ -1216,40 +1174,6 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
    reading, the article takes the card's place */
 @media (max-width: 720px) {
   .boot-chronicle { gap: 6px; padding: 5px 12px; font-size: 12px; }
-  .hud::before { height: 76px; background: linear-gradient(180deg, var(--scrim) 0%, transparent 100%); }
-  .hud::after { height: 92px; }
-  .hud-tl { top: 12px; left: 14px; max-width: 50%; }
-  .brand-k { display: none; }
-  .tl-head { margin-top: 22px; }
-  .tl-era { font-size: var(--t-s); }
-  .tl-year { font-size: 20px; }
-  .tl-ruler { font-size: var(--t-2xs); }
-  .bar { top: 12px; right: 10px; }
-  .tools { gap: 4px; }
-  .search, .search:focus-within { width: 96px; }
-  .hits, .menu { position: fixed; top: 56px; left: 8px; right: 8px; width: auto; max-height: calc(100% - var(--tl-b, 120px) - 64px); }
-  .hud-tl .hud-stats { display: none; }
-  .hud-bot { left: 8px; right: 8px; bottom: 8px; gap: 6px; }
-  /* the phase line and the transport buttons share one row above the track */
-  .hud-bc { gap: 2px; }
-  .amb { align-self: stretch; min-height: 34px; padding: 0 118px 0 2px; text-align: left; font-size: var(--t-s); }
-  .tl { padding: 2px 10px 0; flex-direction: column; align-items: stretch; gap: 0; }
-  .tl-ctl { position: absolute; right: 8px; bottom: calc(100% + 2px); margin-top: 0; }
-  .story-on .tl-ctl { display: none; }
-  .tl-ctl .tools-sep, .tl-ctl > .tl-speed { display: none; }
-  .tl-flag { display: none; }
-  .panel-l {
-    top: auto; left: 0; right: 0; width: auto; bottom: var(--tl-b, 120px); max-height: 46vh; clip-path: none; opacity: 1;
-    transform: translateY(calc(100% + var(--tl-b, 120px)));
-  }
-  .panel-l.on:has(> .card.top.reading) { width: auto; height: 62vh; max-height: none; }
-  /* the card sheet has three heights, set by its handle: peek (title and summary), half, full (up to the toolbar) */
-  .panel-l:has(> .card.top:not(.reading)) { height: 46vh; max-height: none; transition: height .25s var(--ease-out), transform .35s var(--ease-out); }
-  .panel-l[data-sheet=peek]:has(> .card.top:not(.reading)) { height: 168px; }
-  .panel-l[data-sheet=full]:has(> .card.top:not(.reading)) { height: calc(100% - 64px - var(--tl-b, 120px)); }
-  /* while a card is open the timeline shrinks to its dynasty strip: the chapter row, event dots and phase line give way */
-  #app.card-on:not(.story-on) .amb, #app.card-on:not(.story-on) .tl-ctl, #app.card-on:not(.story-on) .tl-chapters,
-  #app.card-on:not(.story-on) .tl-dots, #app.card-on:not(.story-on) .tl-axis { display: none; }
   .card-main { flex: 1 1 auto; width: auto; }
   .card.reading .card-main, .card.reading .sheet-grip { display: none; }
   /* the sheet's handle stays put over the scrolling card */
@@ -1267,7 +1191,6 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
   }
   .card-body .hero-tag, .card-body .card-nav { display: none; }
   .card-body .acts, .card-body details.sec { clear: both; }
-  .story-on .panel { transform: translateY(calc(100% + var(--tl-b, 120px))); visibility: hidden; }
   .card h2 { font-size: var(--t-xl); }
   .caption { padding: 8px 6px 10px 12px; }
   .cap-t { font-size: var(--t-m); }
@@ -1286,20 +1209,6 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
     background: linear-gradient(var(--well), var(--well)), var(--panel-solid);
   }
   .card-nav { top: auto; bottom: 6px; }
-}
-/* short screens (landscape phones, small windows): the headline folds away under an open panel, which then runs from the
-   top; reading runs from under the tools down over the timeline; popovers use the full height */
-@media (min-width: 721px) and (max-height: 560px) {
-  .brand-k, .hud-tl .hud-stats { display: none; }
-  .tl-head { margin-top: 4px; }
-  .tl-year { font-size: 20px; }
-  .hud-tl { transition: opacity .3s; }
-  .dock-on:not(.story-on) .hud-tl, .dock-on .amb { opacity: 0; pointer-events: none; }
-  .panel-l { top: 10px; max-height: calc(100% - 10px - var(--lb, 44px)); }
-  .panel-l:has(> .card.top) { top: 10px; height: calc(100% - 10px - var(--lb, 44px)); max-height: none; }
-  .panel-l:has(> .card.top.reading) { top: 56px; height: auto; bottom: 8px; max-height: none; }
-  .menu { max-height: calc(100dvh - 70px); }
-  .menu.pv { height: calc(100dvh - 70px); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition: none !important; } }
 
@@ -1372,13 +1281,11 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 :root[data-map=plain] { --panel: rgba(248, 250, 252, 0.97); }
 
 /* surfaces: one card style for panels, popovers, dialogs and search results */
-.menu, .modal-box, .hits, .panel-l, .tools::before {
+.menu, .modal-box, .hits {
   border-radius: var(--r); box-shadow: var(--shadow-2); clip-path: none; background: var(--panel);
   outline: 1px solid var(--card-line); outline-offset: -1px;
 }
 .hits { overflow: auto; }
-.panel-l { overflow: hidden; }
-.menu { top: 52px; }
 
 /* controls: rounded, with clear hover and pressed states */
 .ib, .btn, .seg, .seg button, .chip, .hub-card, .hub-card > .ic, .search::before, .hits li { border-radius: var(--r-s); }
@@ -1387,58 +1294,11 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 .chip { border-radius: var(--r-pill); }
 :focus-visible { outline: 2px solid var(--zhu); outline-offset: 2px; }
 
-/* the toolbar: Learn · This period · Explore | search · settings · language — words, not only icons */
-.tools { gap: 4px; padding: 4px; }
-.tools > .ib { height: 36px; width: 36px; }
-.tools > .ib.lbl { width: auto; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px 0 10px; font: inherit; font-size: var(--t-m); font-weight: 600; color: var(--ink); }
-.tools > .ib.lbl .ic { width: 18px; height: 18px; }
-.tools > .ib.primary-tool { color: var(--zhu-ink); background: var(--zhu-fill); }
-.tools > .ib.primary-tool:hover { background: color-mix(in srgb, var(--zhu) 16%, transparent); }
-.tools > .ib.primary-tool.on { color: #fff; background: var(--zhu); }
-.tools > .ib.lbl.on:not(.primary-tool) { color: var(--zhu-ink); background: var(--zhu-fill); }
-.tools-sep { transform: none; margin: 0 4px; }
-.search { width: 150px; }
-.search:focus-within { width: 220px; }
 
-/* level 1 readouts on small cards instead of bare text on the relief */
-.hud::before { opacity: 0; }
-.hud-tl { gap: 6px; }
-.hud-tl .brand { padding: 4px 10px 4px 6px; border-radius: var(--r-pill); background: var(--panel); box-shadow: var(--shadow-1); }
-.tl-head { margin-top: 0; padding: 10px 16px 10px 14px; border-radius: var(--r); background: var(--panel); box-shadow: var(--shadow-1); }
-.tl-era { font-size: var(--t-l); }
-.tl-year { font-size: 28px; font-weight: 600; }
-.tl-ruler { font-size: var(--t-s); }
-/* the masthead: one card for the brand, the headline and the realm's area (was three separate plates) */
-.hud-tl { gap: 0; box-sizing: border-box; width: var(--lw); max-width: calc(100% - 36px); padding: 8px 16px 10px 12px; border-radius: var(--r); background: var(--panel); box-shadow: var(--shadow-1); pointer-events: auto; }
-.hud-tl .brand-k { min-width: 0; }
-.hud-tl .brand { padding: 0 0 6px; margin-bottom: 6px; border-radius: 0; background: none; box-shadow: none; border-bottom: 1px solid var(--card-line); align-self: stretch; }
-.hud-tl .tl-head { padding: 0 0 0 2px; border-radius: 0; background: none; box-shadow: none; }
-.hud-stats { align-self: stretch; align-items: flex-start; text-align: left; margin-top: 8px; padding: 6px 0 0 2px; border-top: 1px solid var(--card-line); }
-.hud-stats:empty { display: none; }
-.hud-stats .st-k { font-size: var(--t-xs); }
-.hud-stats .st-n { margin-top: 2px; }
-.hud-stats .st-n b { font-size: 20px; font-weight: 500; }
-.hud-stats .st-n span { font-size: var(--t-xs); }
-.hud-stats .st-pols { align-items: flex-start; margin-top: 6px; }
-.hud-stats .st-pol small { text-align: left; min-width: 0; }
 .map-key { padding: 6px 12px; border-radius: var(--r); background: var(--panel); box-shadow: var(--shadow-1); }
 .map-key:not(.open) { align-self: flex-start; width: max-content; padding: 4px 10px; }
-.amb { padding: 4px 14px; border-radius: var(--r-pill); background: var(--panel); box-shadow: var(--shadow-1); }
-
-/* the timeline: a card, with dynasty names large enough to read and the event barcode kept quiet until pointed at */
-.hud::after { opacity: 0; }
-.tl { padding: 6px 16px 4px; border-radius: var(--r); background: var(--panel); box-shadow: var(--shadow-1); }
-.tl-band { height: 20px; border-radius: 3px; }
-.tl-band span { font-size: var(--t-xs); }
-.tl-phases i { opacity: 0.35; }
-.tl-dot.w3 { opacity: 0; transition: opacity .2s; }
-.tl-track:hover .tl-dot.w3, .tl-track:focus-visible .tl-dot.w3 { opacity: 0.35; }
-.tl-axis span { color: var(--ink-2); }
-.tl-ctl > .ib:not(.tl-play) { filter: none; }
-.tl-play { border-radius: var(--r-pill) !important; }
 
 /* ---------------------------------------------------------------- 学习路线 the learning path (ui/path.ts) */
-.panel-l:has(> .path.top) { width: 360px; height: calc(100% - var(--lt, 112px) - var(--lb, 44px)); max-height: none; }
 .path-head { padding: 14px 8px 8px 18px; align-items: flex-start; }
 .path-t { flex: 1; min-width: 0; }
 .path-t h2 { margin: 0; font-size: var(--t-xl); font-weight: 800; letter-spacing: .01em; }
@@ -1569,31 +1429,6 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 .tl:not(.detail) .tl-curve, .tl:not(.detail) .tl-phases, .tl:not(.detail) .tl-band.lane1, .tl:not(.detail) .tl-dot.w2, .tl:not(.detail) .tl-dot.w3 { display: none; }
 .tl.detail .tl-dot.w3 { opacity: 0.35; }
 
-/* phones: icon-only tools except Learn; the readouts stay compact */
-@media (max-width: 720px) {
-  .tools > .ib.lbl:not(.primary-tool) { width: 36px; padding: 0; }
-  .tools > .ib.lbl:not(.primary-tool) .lbl-t { display: none; }
-  .tools > .ib.lbl { padding: 0 10px 0 8px; }
-  .search, .search:focus-within { width: 36px; padding: 0 9px; }
-  .search:focus-within { width: 150px; }
-  .hud-tl .brand { display: none; }
-  /* era and year on one line, the reign under them: a smaller headline card */
-  .tl-head { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 8px; padding: 5px 10px; width: max-content; max-width: 100%; }
-  .tl-year { font-size: 18px; margin-top: 0; }
-  .tl-ruler { flex-basis: 100%; margin-top: 1px; }
-  .tl { padding: 4px 8px 2px; border-radius: var(--r) var(--r) 0 0; }
-  .panel-l { border-radius: var(--r) var(--r) 0 0; }
-  .panel-l:has(> .path.top) { width: auto; height: auto; max-height: 52vh; }
-  .pl-body { padding-left: 12px; }
-  /* the toolbar takes the top row on its own; the headline card sits under it */
-  .bar { left: 8px; right: 8px; top: 8px; }
-  .tools { justify-content: flex-end; }
-  .tools > .tools-sep { margin-left: auto; }
-  .hud-tl { top: 62px; left: 8px; width: auto; max-width: 70%; padding: 5px 10px; }
-  /* the phase line shares its row with the transport buttons: plain text, no pill */
-  .amb { background: none; box-shadow: none; border-radius: 0; }
-  .tl-ctl > .tl-detail { display: none; }
-}
 
 /* ======================================================================================== learning focus (v2.1)
  * What is being learned stands out: the chapter row on the timeline, numbered event pins on the map (others fade), and
@@ -1767,9 +1602,9 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 .card-show.on { color: var(--zhu-ink); }
 
 /* presenting: the map for a projector — no side panel or toolbar, one big caption */
-#app.present-on .panel, #app.present-on .bar, #app.present-on .hud-stats { display: none; }
+#app.present-on .app-col { display: none; }
 #app.present-on .hud-bl { visibility: hidden; }
-.present { position: absolute; z-index: 12; left: 24px; bottom: calc(var(--tl-b, 120px) + 16px); width: min(620px, 46vw); padding: 20px 24px 18px; background: var(--panel); -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18); display: flex; flex-direction: column; gap: 8px; }
+.present { position: absolute; z-index: 12; left: 24px; bottom: 24px; width: min(620px, 46vw); padding: 20px 24px 18px; background: var(--panel); -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18); display: flex; flex-direction: column; gap: 8px; }
 .present[hidden] { display: none; }
 .pr-top { display: flex; justify-content: space-between; gap: 12px; font-size: var(--t-s); color: var(--ink-3); }
 .pr-n { font-variant-numeric: tabular-nums; font-weight: 600; }
@@ -1795,3 +1630,161 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 .pro-list { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 4px; font-size: var(--t-s); color: var(--ink-2); }
 /* read by screen readers only */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ======================================================================================== v3 — the annals column
+ * docs/design/annals.md: the map and one column. Head (brand · search · settings · 中/EN), the "now" (era, year, reign,
+ * realm area, play), tabs (编年 · 课本 · 专题 · 本期) and the body: the annals stream with its dynasty ruler, under the pages
+ * (本期, 专题, settings) and the stack of views (path ▸ lesson ▸ quiz ▸ card). On phones a bottom sheet. */
+:root { --cw: 400px; --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "Songti TC", serif; }
+@media (max-width: 1180px) { :root { --cw: 360px; } }
+
+.brand { display: flex; align-items: center; gap: 7px; font-size: var(--t-xs); color: var(--ink-2); white-space: nowrap; }
+.brand b { font-size: var(--t-s); font-weight: 800; letter-spacing: .02em; color: var(--ink); }
+.brand .logo { flex: none; width: 20px; height: 20px; background: var(--zhu); position: relative; overflow: hidden; border-radius: 4px; }
+/* a river winding between two peaks */
+.brand .logo::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M3 22l7-10 4 5 4-6 9 11z' fill='%23fff' fill-opacity='.92'/%3E%3Cpath d='M2 26c6-3 9 1 14-1s8-3 12-1' stroke='%23ffd9a0' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center / cover; }
+.brand-k { color: var(--ink-2); font-family: var(--serif); font-weight: 700; letter-spacing: .1em; }
+
+.app-col {
+  position: absolute; z-index: 8; top: 12px; right: 12px; bottom: 12px; width: var(--cw); display: flex; flex-direction: column;
+  background: var(--panel); -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass);
+  border-radius: var(--r); box-shadow: var(--shadow-2); outline: 1px solid var(--card-line); outline-offset: -1px;
+}
+.col-grip { display: none; }
+/* (above the rest of the column: the search results drop over the "now" and the stream) */
+.col-head { position: relative; z-index: 6; flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 8px 4px 14px; }
+.col-head .tools { flex: 1; min-width: 0; justify-content: flex-end; }
+.col-head .tools > .ib { width: 32px; height: 32px; background: none; }
+.col-head .tools > .ib:hover { background: var(--well); }
+.col-head .tools > .ib.on { color: var(--zhu-ink); background: var(--zhu-fill); }
+.col-head .search, .col-head .search:focus-within { flex: 1; width: auto; min-width: 0; max-width: 230px; height: 32px; }
+.col-head .search::before { background: var(--well); }
+.col-head .hits { top: calc(100% + 6px); right: -40px; width: min(360px, calc(100vw - 16px)); }
+
+/* the "now": era and year large, the reign and realm under them; play and stepping at the right */
+.col-now { flex: none; padding: 4px 12px 8px 14px; }
+.tl-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 8px; margin: 0; padding: 0; background: none; box-shadow: none; pointer-events: auto; }
+.tl-now { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.tl-era { font: 700 21px/1.15 var(--serif); letter-spacing: .06em; color: var(--c, var(--ink)); white-space: nowrap; }
+.tl-era::before { display: none; }
+.tl-year { margin: 0; font-size: 26px; font-weight: 600; line-height: 1.1; }
+.tl-ruler { grid-column: 1 / -1; margin-top: 3px; font-size: var(--t-xs); color: var(--ink-3); }
+.tl-ctl { grid-row: 1; grid-column: 2; display: flex; align-items: center; gap: 1px; margin: 0; }
+.tl-ctl > .ib { width: 30px; height: 30px; background: none; filter: none; }
+.tl-ctl > .ib:not(.tl-play):hover { background: var(--well); }
+.tl-ctl > .tl-play { width: 32px !important; height: 32px !important; margin: 0 2px; border-radius: 50% !important; clip-path: none; }
+.tl-ctl > .tl-speed { min-width: 30px; padding: 0 4px; }
+.tl-ctl > .tl-detail { width: auto; padding: 0 7px; font-size: var(--t-2xs); font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+.tl-ctl > .tl-detail.on { color: var(--ink-2); background: none; }
+.col-now .hud-stats { display: flex; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 4px 0 0; padding: 0; border: 0; text-align: left; }
+.col-now .hud-stats .st-k { font-size: var(--t-xs); color: var(--ink-3); }
+.col-now .hud-stats .st-n { margin: 0; }
+.col-now .hud-stats .st-n b { font-size: var(--t-s); font-weight: 600; }
+.col-now .hud-stats .st-n span { font-size: var(--t-xs); }
+.col-now .hud-stats .st-pols, .col-now .hud-stats .st-c { display: none; }
+
+.col-tabs { flex: none; display: flex; gap: 2px; padding: 0 8px 6px; border-bottom: 1px solid var(--card-line); }
+.col-tabs .tab { flex: 1; white-space: nowrap; width: auto; height: 32px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 0 6px; background: none; color: var(--ink-2); font: inherit; font-size: var(--t-s); font-weight: 600; }
+.col-tabs .tab .ic { width: 16px; height: 16px; }
+.col-tabs .tab:hover { background: var(--well); color: var(--ink); }
+.col-tabs .tab.on { color: var(--zhu-ink); background: var(--zhu-fill); }
+
+.col-body { position: relative; flex: 1; min-height: 0; overflow: hidden; border-radius: 0 0 var(--r) var(--r); }
+
+/* the annals: dynasty ruler, chapter numbers, the stream and its "now" line */
+.annals { position: absolute; inset: 0; --line-n: 30; user-select: none; -webkit-user-select: none; }
+.an-ruler { position: absolute; left: 0; top: 0; bottom: 0; width: 22px; background: var(--well); cursor: ns-resize; touch-action: none; outline-offset: -2px; border-radius: 0 0 0 var(--r); overflow: hidden; }
+.an-seg { position: absolute; left: 0; right: 0; background: var(--c); opacity: .8; pointer-events: none; }
+.an-seg span { display: block; writing-mode: vertical-rl; margin: 6px auto 0; font: 700 11px/1 var(--serif); color: #fff; letter-spacing: .12em; text-shadow: 0 0 3px rgba(0, 0, 0, .3); }
+:root:lang(zh-CN) .an-seg span { font-size: 12px; }
+.an-thumb { position: absolute; left: 0; right: 0; background: rgba(255, 255, 255, .3); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .9); pointer-events: none; }
+.an-ruler-now { position: absolute; left: 0; right: 0; height: 2px; margin-top: -1px; background: var(--zhu); pointer-events: none; }
+.an-chaps { position: absolute; left: 22px; top: 0; bottom: 0; width: 18px; pointer-events: none; }
+.an-chaps .tl-ch { position: absolute; left: 3px; width: 14px; height: 14px; margin-top: -7px; border: 0; padding: 0; border-radius: 50%; font-size: 8.5px; font-weight: 700; line-height: 14px; text-align: center; background: var(--panel-solid); color: var(--ink-3); box-shadow: 0 0 0 1px var(--rule-2); pointer-events: auto; }
+.an-chaps .tl-ch:hover, .an-chaps .tl-ch.here { color: var(--zhu-ink); box-shadow: 0 0 0 1.5px var(--zhu); }
+.an-chaps .tl-ch.cur { color: #fff; background: var(--zhu); box-shadow: none; }
+.an-stream { position: absolute; inset: 0 0 0 40px; overflow-y: auto; overflow-anchor: none; overscroll-behavior: contain; container-type: size; outline: none; }
+.an-pad { height: calc(var(--line-n) * 1cqh); }
+.an-tail { height: 72cqh; }
+.an-line { position: absolute; left: 40px; right: 0; top: calc(var(--line-n) * 1%); height: 0; pointer-events: none; }
+.an-line::before { content: ''; position: absolute; left: 0; width: 10px; height: 2px; margin-top: -1px; background: var(--zhu); }
+.an-line::after { content: ''; position: absolute; left: 10px; right: 14px; height: 1px; background: linear-gradient(90deg, rgba(200, 55, 45, .35), rgba(200, 55, 45, 0)); }
+
+.an-era { padding: 0 12px 16px 6px; }
+.an-era-h { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; padding: 16px 0 4px; }
+.an-era-h h2 { margin: 0; }
+.an-era-n { border: 0; background: none; padding: 0; font: 700 25px/1.1 var(--serif); letter-spacing: .08em; color: var(--c); cursor: pointer; }
+.an-era-n:hover { text-decoration: underline 2px; text-underline-offset: 5px; }
+.an-era-h span { font-size: var(--t-xs); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.an-era-h.now .an-era-n { text-decoration: underline 2px var(--zhu); text-underline-offset: 5px; }
+.an-era-sum { margin: 0 0 8px; font-size: var(--t-s); line-height: 1.65; color: var(--ink-2); }
+
+.an-e { position: relative; padding: 4px 6px 4px 4px; }
+.an-e::before { content: ''; position: absolute; left: 0; top: 6px; bottom: 6px; width: 2px; background: transparent; }
+.an-e-h { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 8px; width: 100%; border: 0; padding: 0; background: none; text-align: left; color: inherit; font: inherit; cursor: pointer; }
+.an-e-h time { padding-top: 2px; font: 500 11.5px/1.4 "Geist Mono", var(--cjk); color: var(--ink-3); font-variant-numeric: tabular-nums; text-align: right; }
+.an-e-t { font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
+.an-e-h:hover .an-e-t { color: var(--zhu-ink); }
+.an-e > .an-e-sum, .an-e-more { margin-left: 54px; }
+.an-e-sum { margin-top: 3px; margin-bottom: 0; font-size: var(--t-s); line-height: 1.6; color: var(--ink-2); }
+.an-e.key { padding-top: 8px; padding-bottom: 8px; }
+.an-e.key::before { background: color-mix(in srgb, var(--k) 45%, transparent); }
+.an-e.key .an-e-t { font: 700 16px/1.35 var(--serif); letter-spacing: .02em; color: var(--ink); }
+.an-e.key .an-e-h time { padding-top: 3px; font-weight: 600; color: var(--ink-2); }
+.an-e.now, .an-e.sel { background: var(--zhu-fill); }
+.an-e.now::before, .an-e.sel::before { background: var(--zhu); }
+.an-e.now .an-e-h time { color: var(--zhu-ink); }
+.an-e.now .an-e-t { color: var(--ink); }
+.an-e.open { background: color-mix(in srgb, var(--panel-solid) 70%, transparent); }
+.an-e-pts { margin: 6px 0 0; padding-left: 16px; font-size: var(--t-s); line-height: 1.6; }
+.an-e-ppl { margin: 6px 0 0; font-size: var(--t-xs); color: var(--ink-2); }
+.an-e-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; font-size: var(--t-xs); }
+.an-kind { font-weight: 600; color: color-mix(in srgb, var(--k) 80%, #000); }
+.an-more { border: 0; background: var(--well); padding: 4px 10px; font: inherit; font-weight: 600; color: var(--zhu-ink); cursor: pointer; border-radius: var(--r-s); }
+.an-more:hover { background: var(--zhu-fill); }
+/* a quiz that reads the map: the annals would give the year away */
+#app.map-blind .annals, #app.map-blind .col-now { visibility: hidden; }
+
+/* pages over the stream: 本期, 专题, settings */
+.app-col .page { position: absolute; inset: 0; z-index: 4; width: auto; max-height: none; height: auto; margin: 0; padding: 12px 14px 16px; overflow: auto; border-radius: 0 0 var(--r) var(--r); box-shadow: none; outline: 0; background: var(--panel-solid); animation: view-in .22s var(--ease-out); }
+.app-col .page.pv { display: flex; flex-direction: column; height: auto; padding: 4px 0 0; overflow: hidden; }
+/* the stack of views (path ▸ lesson ▸ quiz ▸ card) over the stream */
+.app-col .panel { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; overflow: hidden; background: var(--panel-solid); border-radius: 0 0 var(--r) var(--r); opacity: 0; transform: none; }
+.app-col .panel.on { opacity: 1; }
+.app-col .panel .view { position: relative; inset: auto; flex: 1 1 auto; min-height: 0; }
+.app-col .panel .view:not(.top) { display: none; }
+.app-col .panel .view.quiz { overflow: auto; }
+.app-col .card-main { flex: 1 1 auto; width: auto; }
+.app-col .card.reading .card-main { display: none; }
+.app-col .card .reader { flex: 1 1 auto; }
+.app-col .sheet-grip { display: none !important; }
+
+/* the map's own overlays sit in the part the column leaves free */
+.hud-bot { left: 18px; right: calc(var(--col-r, 0px) + 18px); bottom: calc(var(--col-b, 0px) + 12px); grid-template-columns: auto minmax(0, 1fr); }
+.hud-bc { align-items: center; }
+
+/* phones: the column is a bottom sheet — peek (the now), half, full */
+@media (max-width: 720px) {
+  .app-col { top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 52%; border-radius: 14px 14px 0 0; transition: height .25s var(--ease-out); }
+  .app-col[data-sheet=peek] { height: 118px; }
+  .app-col[data-sheet=full] { height: calc(100% - 40px); }
+  .col-grip { display: block; flex: none; width: 100%; height: 18px; border: 0; padding: 0; background: none; touch-action: none; cursor: pointer; }
+  .col-grip::before { content: ''; display: block; width: 40px; height: 4px; margin: 6px auto 0; border-radius: 2px; background: var(--rule-2); }
+  .col-head { order: 4; padding: 6px 8px 4px 10px; }
+  .col-head .brand { display: none; }
+  .col-head .search, .col-head .search:focus-within { max-width: none; }
+  .col-head .hits { right: 0; left: 0; width: auto; }
+  .col-now { order: 1; padding-top: 0; }
+  .col-tabs { order: 2; }
+  .col-body { order: 5; }
+  .app-col[data-sheet=peek] .col-head, .app-col[data-sheet=peek] .col-tabs, .app-col[data-sheet=peek] .col-body { display: none; }
+  .annals { --line-n: 24; }
+  .tl-era { font-size: 18px; }
+  .tl-year { font-size: 21px; }
+  .tl-ctl > .tl-speed, .tl-ctl > .tl-detail { display: none; }
+  .col-tabs .tab .ic { display: none; }
+  .hud-bl { display: none; }
+  .hud-bot { left: 8px; right: 8px; bottom: calc(var(--col-b, 0px) + 8px); }
+}
+/* a story: the card steps aside and the annals show through, following the story's years */
+.story-on .app-col .panel { opacity: 0; pointer-events: none; }

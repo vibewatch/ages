@@ -1,0 +1,448 @@
+import { CHAPTERS, chapterAt, type Chapter } from '../../shared/data/chapters.ts';
+import { reignAt, regionalReignsAt } from '../../shared/data/corpus.ts';
+import { ERAS } from '../../shared/data/eras.ts';
+import { EVENTS } from '../../shared/data/events.ts';
+import { tr } from '../../shared/data/i18n.ts';
+import type { Era, HistEvent, Year } from '../../shared/data/types.ts';
+import { clampYear, eraAt, formatYear, rulerAt, YEAR_MAX } from '../../shared/lib/timeline.ts';
+import { kindName, lang, t } from '../lib/i18n.ts';
+import { load, save } from '../lib/storage.ts';
+import { h, iconBtn, setIcon } from './dom.ts';
+
+/** one row of the stream: an era's opening (a chapter of history) or an entry */
+interface Row { year: Year; el: HTMLElement; e?: HistEvent; era?: Era; top: number }
+
+/**
+ * The annals (docs/design/annals.md): time as a chronicle to read. `head` is the "now" readout at the top of the
+ * column — the era (click for its card), the year, the reign, play; `el` is the column's body — a slim dynasty ruler (the
+ * whole span at a glance, drawn to the stream's proportions; press or drag for long jumps, the learning path's chapters
+ * numbered beside it) and the stream: every era with its entries, curated events set large, chronicle entries one line.
+ *
+ * A fixed "now" line sits at `--line-n`% of the stream's height; the row crossing it is the moment on the map and the
+ * year runs on smoothly between rows, so reading down moves through time. Space follows the amount of history, not the
+ * calendar. It keeps the old timeline's interface (set / step / play / select / chapters), so the app drives it the same.
+ */
+export class Annals {
+  readonly el: HTMLElement;
+  readonly head: HTMLElement;
+  private stream: HTMLElement;
+  private ruler: HTMLElement;
+  private segs: HTMLElement;
+  private chaps: HTMLElement;
+  private thumb: HTMLElement;
+  private nowMark: HTMLElement;
+  private yearEl: HTMLElement;
+  private eraEl: HTMLButtonElement;
+  private rulerEl: HTMLElement;
+  private playBtn: HTMLButtonElement;
+  private speedBtn: HTMLButtonElement;
+  private detailBtn: HTMLButtonElement;
+  private rows: Row[] = [];
+  private sections: { era: Era; el: HTMLElement }[] = [];
+  private active = -1;
+  private selected: string | null = null;
+  private open = new Set<string>();
+  private chapter: Chapter | null = null;
+  /** a scroll position set by the app (not the reader): its scroll event must not move the year again */
+  private expect = NaN;
+  private settle = 0;
+  private speed = 1;
+  year: Year = 0;
+  playing = false;
+  /** a view or page lies over the stream (set by the shell): its scrolling then is layout, not reading */
+  covered = false;
+  /** the reader moved the stream (wheel, touch, keys, the ruler, an entry): the map follows what they read. A year set
+   * by the app (a card, a lesson, a story) ends it, so the camera is not pulled away from what the app shows. */
+  private reading = false;
+  /** an entry marked on the map by reading (cleared when the app sets the year itself) */
+  private reached = false;
+  /** every chronicle entry (detailed) or the key events and map changes only (simple) */
+  detail = load<boolean>('anDetail', true, v => typeof v === 'boolean');
+  onYear: (y: Year, final: boolean) => void = () => {};
+  /** an entry's "more" — its full card */
+  onEvent: (e: HistEvent) => void = () => {};
+  onEra: (eraId: string) => void = () => {};
+  onPlay: (on: boolean) => void = () => {};
+  onRender: (y: Year) => void = () => {};
+  onChapter: (c: Chapter) => void = () => {};
+  onDetail: (on: boolean) => void = () => {};
+  /** the entry at the "now" line changed (null at an era's opening); `settled` once the reader pauses on it */
+  onReach: (e: HistEvent | null, settled: boolean) => void = () => {};
+
+  constructor() {
+    this.yearEl = h('div', { class: 'tl-year', 'aria-live': 'polite' });
+    this.eraEl = h('button', { type: 'button', class: 'tl-era', onclick: () => { const e = eraAt(this.year); if (e) this.onEra(e.id); } });
+    this.rulerEl = h('div', { class: 'tl-ruler' });
+    this.playBtn = iconBtn('play', t('play'), () => this.setPlaying(!this.playing), 'tl-play');
+    this.speedBtn = h('button', {
+      type: 'button', class: 'ib tl-speed', title: t('speed'), 'aria-label': `${t('speed')} 1×`, text: '1×',
+      onclick: () => {
+        const sp = [0.5, 1, 2];
+        this.speed = sp[(sp.indexOf(this.speed) + 1) % sp.length];
+        this.speedBtn.textContent = `${this.speed}×`;
+        this.speedBtn.setAttribute('aria-label', `${t('speed')} ${this.speed}×`);
+      },
+    });
+    this.detailBtn = h('button', { type: 'button', class: 'ib tl-detail', 'aria-pressed': 'false', onclick: () => this.setDetail(!this.detail, true) });
+    this.head = h('div', { class: 'tl-head' },
+      h('div', { class: 'tl-now' }, this.eraEl, this.yearEl),
+      this.rulerEl,
+      h('div', { class: 'tl-ctl' },
+        iconBtn('prev', t('prevStop'), () => this.step(-1), 'tl-prev'), this.playBtn, iconBtn('next', t('nextStop'), () => this.step(1), 'tl-next'),
+        this.speedBtn, this.detailBtn));
+
+    this.segs = h('div', { class: 'an-segs' });
+    this.chaps = h('div', { class: 'an-chaps' });
+    this.thumb = h('i', { class: 'an-thumb' });
+    this.nowMark = h('i', { class: 'an-ruler-now' });
+    this.ruler = h('div', { class: 'an-ruler', role: 'slider', tabindex: 0, 'aria-label': t('era'), 'aria-valuemin': -2_000_000, 'aria-valuemax': YEAR_MAX },
+      this.segs, this.thumb, this.nowMark);
+    this.stream = h('div', { class: 'an-stream', tabindex: -1 });
+    this.el = h('div', { class: 'annals' }, this.ruler, this.chaps, this.stream, h('i', { class: 'an-line', 'aria-hidden': 'true' }));
+
+    this.stream.addEventListener('scroll', () => this.onScroll(), { passive: true });
+    for (const ev of ['wheel', 'touchstart'] as const) this.stream.addEventListener(ev, () => { this.reading = true; this.setPlaying(false); }, { passive: true });
+    for (const ev of ['pointerdown', 'keydown'] as const) this.stream.addEventListener(ev, () => { this.reading = true; }, { passive: true });
+    this.bindRuler();
+    new ResizeObserver(() => this.measure(true)).observe(this.stream);
+    this.setDetail(this.detail);
+  }
+
+  // ------------------------------------------------------------------------------------------------ the stream
+
+  private build(): void {
+    const events = EVENTS.filter(e => e.scope === 'china' && (this.detail || e.source !== 'chronicle' || e.mapChange))
+      .sort((a, b) => a.year - b.year || a.weight - b.weight);
+    const eras = ERAS.filter(e => e.scope === 'china' && (e.lane ?? 0) === 0).sort((a, b) => a.start - b.start);
+    this.rows = [];
+    this.sections = [];
+    let k = 0;
+    const out: HTMLElement[] = [h('div', { class: 'an-pad' })];
+    for (const [i, era] of eras.entries()) {
+      const until = eras[i + 1]?.start ?? Infinity;
+      const head = h('header', { class: 'an-era-h' },
+        h('h2', {}, h('button', { type: 'button', class: 'an-era-n', text: tr(era.name, lang), onclick: () => this.onEra(era.id) })),
+        h('span', { text: `${formatYear(era.start, lang)} – ${era.end >= YEAR_MAX ? '' : formatYear(era.end, lang)}` }));
+      const sec = h('section', { class: 'an-era', style: `--c:${era.color}`, 'data-era': era.id }, head,
+        era.summary ? h('p', { class: 'an-era-sum', text: tr(era.summary, lang) }) : null);
+      this.rows.push({ year: era.start, el: head, era, top: 0 });
+      // the entries of the era's years (earlier ones open the first era)
+      while (k < events.length && events[k].year < until) {
+        const e = events[k++];
+        const el = this.entry(e);
+        sec.append(el);
+        this.rows.push({ year: e.year, el, e, top: 0 });
+      }
+      this.sections.push({ era, el: sec });
+      out.push(sec);
+    }
+    out.push(h('div', { class: 'an-tail' }));
+    this.stream.replaceChildren(...out);
+    this.chaps.replaceChildren(...CHAPTERS.map(c => h('button', {
+      type: 'button', tabindex: -1, class: 'tl-ch' + (c === this.chapter ? ' cur' : ''), 'data-tl-chapter': c.id,
+      title: `${t('pathChapterN', { n: c.n })} · ${tr(c.title, lang)}`, text: String(c.n),
+      onclick: () => this.onChapter(c),
+    })));
+    this.active = -1;
+    this.measure(false);
+  }
+
+  private entry(e: HistEvent): HTMLElement {
+    const key = e.source !== 'chronicle';
+    const head = h('button', { type: 'button', class: 'an-e-h', 'aria-expanded': 'false' },
+      h('time', { text: formatYear(e.year, lang, { short: true }) }),
+      h('span', { class: 'an-e-t', text: tr(e.title, lang) }));
+    const el = h('article', { class: `an-e w${e.weight}` + (key ? ' key' : ''), 'data-id': e.id, style: `--k:var(--k-${e.kind})` }, head,
+      key ? h('p', { class: 'an-e-sum', text: tr(e.summary, lang) }) : null);
+    head.addEventListener('click', () => {
+      const on = !this.open.has(e.id);
+      if (on) this.open.add(e.id); else this.open.delete(e.id);
+      this.fill(el, e, on);
+      // reading it: the entry comes to the "now" line (the year and the map with it)
+      if (on) this.goTo(e, true);
+    });
+    if (this.open.has(e.id)) this.fill(el, e, true);
+    return el;
+  }
+
+  /** An entry opened in place: the summary (for a one-line entry), key points, people, and its full card. */
+  private fill(el: HTMLElement, e: HistEvent, on: boolean): void {
+    el.classList.toggle('open', on);
+    el.querySelector('.an-e-h')!.setAttribute('aria-expanded', String(on));
+    el.querySelector('.an-e-more')?.remove();
+    if (on) {
+      el.append(h('div', { class: 'an-e-more' },
+        e.source === 'chronicle' ? h('p', { class: 'an-e-sum', text: tr(e.summary, lang) }) : null,
+        e.points.length ? h('ul', { class: 'an-e-pts' }, ...e.points.map(p => h('li', { text: tr(p, lang) }))) : null,
+        e.people?.length ? h('p', { class: 'an-e-ppl', text: e.people.map(p => tr(p, lang)).join(' · ') }) : null,
+        h('div', { class: 'an-e-foot' },
+          h('span', { class: 'an-kind', text: kindName(e.kind) }),
+          h('button', { type: 'button', class: 'an-more', text: `${t('anMore')} ›`, onclick: () => this.onEvent(e) }))));
+    }
+    if (el.isConnected) this.measure(true);
+  }
+
+  /** Row positions and the ruler, after a build, a resize or an entry opening. `keep` holds the year at the line. */
+  private measure(keep: boolean): void {
+    if (!this.rows.length) return;
+    for (const r of this.rows) r.top = r.el.offsetTop;
+    const H = this.stream.scrollHeight || 1, rh = this.ruler.clientHeight;
+    this.segs.replaceChildren(...this.sections.map(s => {
+      const top = s.el.offsetTop / H, hgt = s.el.offsetHeight / H, name = tr(s.era.short, lang);
+      const seg = h('i', { class: 'an-seg', style: `top:${(top * 100).toFixed(3)}%;height:${(hgt * 100).toFixed(3)}%;--c:${s.era.color}`, title: tr(s.era.name, lang) },
+        h('span', { text: name }));
+      // a segment too short for its name shows the colour only
+      if (hgt * rh < name.length * (lang === 'zh' ? 13 : 7) + 8) seg.firstElementChild!.remove();
+      return seg;
+    }));
+    // the chapter numbers beside the ruler, at their first year
+    for (const b of this.chaps.children as HTMLCollectionOf<HTMLElement>) {
+      const c = CHAPTERS.find(x => x.id === b.dataset.tlChapter)!;
+      b.style.top = `${(this.topOf(c.span[0]) / H) * 100}%`;
+    }
+    if (keep) this.scrollTo(this.year);
+    this.paintRuler();
+  }
+
+  /** where on the stream the "now" line sits (px from its top) */
+  private lineAt(): number {
+    return (this.stream.clientHeight * (parseFloat(getComputedStyle(this.el).getPropertyValue('--line-n')) || 30)) / 100;
+  }
+
+  /** The stream position of a year: the selected entry's own row when it is of that year, else between two rows. */
+  private topOf(y: Year): number {
+    const sel = this.selected ? this.rows.find(r => r.e?.id === this.selected) : undefined;
+    if (sel && sel.year === y) return sel.top;
+    let lo = 0, hi = this.rows.length - 1;
+    if (!this.rows.length) return 0;
+    if (y <= this.rows[0].year) return this.rows[0].top;
+    while (lo < hi) { const m = (lo + hi + 1) >> 1; if (this.rows[m].year <= y) lo = m; else hi = m - 1; }
+    // the first row of the year itself
+    while (lo > 0 && this.rows[lo - 1].year === y) lo--;
+    const a = this.rows[lo], b = this.rows.slice(lo + 1).find(r => r.year > a.year);
+    if (!b || a.year === y) return a.top;
+    return a.top + ((y - a.year) / (b.year - a.year)) * (b.top - a.top);
+  }
+
+  private scrollTo(y: Year): void {
+    const top = Math.max(0, Math.round(this.topOf(y) - this.lineAt() + 4));
+    if (Math.abs(top - this.stream.scrollTop) < 1) return;
+    this.expect = top;
+    this.stream.scrollTop = top;
+    this.paintRuler();
+    this.markActive();
+  }
+
+  private paintRuler(): void {
+    const H = this.stream.scrollHeight || 1;
+    this.thumb.style.top = `${(this.stream.scrollTop / H) * 100}%`;
+    this.thumb.style.height = `${(this.stream.clientHeight / H) * 100}%`;
+    this.nowMark.style.top = `${((this.stream.scrollTop + this.lineAt()) / H) * 100}%`;
+  }
+
+  /** The row at the "now" line. */
+  private rowAtLine(): number {
+    const line = this.stream.scrollTop + this.lineAt();
+    let lo = 0, hi = this.rows.length - 1;
+    while (lo < hi) { const m = (lo + hi + 1) >> 1; if (this.rows[m].top <= line) lo = m; else hi = m - 1; }
+    return lo;
+  }
+
+  private markActive(): number {
+    const i = this.rowAtLine();
+    if (i !== this.active) {
+      this.rows[this.active]?.el.classList.remove('now');
+      this.active = i;
+      this.rows[i]?.el.classList.add('now');
+    }
+    return i;
+  }
+
+  // ------------------------------------------------------------------------------------------------ reading moves time
+
+  private raf = 0;
+  private onScroll(): void {
+    if (this.raf) return;
+    this.raf = requestAnimationFrame(() => {
+      this.raf = 0;
+      this.paintRuler();
+      // the app's own scroll (set, a resize) has already set the year; so has whatever covers the stream (a card, a page)
+      if (Math.abs(this.stream.scrollTop - this.expect) < 2 || this.covered) { this.expect = NaN; return; }
+      this.expect = NaN;
+      const before = this.active;
+      const i = this.markActive();
+      const line = this.stream.scrollTop + this.lineAt();
+      const a = this.rows[i], b = this.rows.slice(i + 1).find(r => r.top > a.top);
+      // between two rows the year runs on, so the borders change as you read and not only at the entries
+      const f = b ? Math.min(1, Math.max(0, (line - a.top) / Math.max(1, b.top - a.top))) : 0;
+      const y = clampYear(b ? a.year + (b.year - a.year) * f : a.year);
+      if (y !== this.year) { this.year = y; this.render(); this.onYear(y, false); }
+      const follow = this.reading || this.playing;
+      if (i !== before && follow) this.reach(a.e ?? null, false);
+      clearTimeout(this.settle);
+      this.settle = window.setTimeout(() => {
+        this.onYear(this.year, true);
+        if (follow) this.reach(this.rows[this.active]?.e ?? null, true);
+      }, this.playing ? 0 : 420);
+    });
+  }
+
+  private reach(e: HistEvent | null, settled: boolean): void {
+    this.reached = !!e;
+    this.onReach(e, settled);
+  }
+
+  /** Drops a pending "the reader paused here" (the user took the map: the camera is theirs now). */
+  cancelSettle(): void { clearTimeout(this.settle); }
+
+  /** Brings an entry to the "now" line: its year on the map. */
+  goTo(e: HistEvent, emit = false): void {
+    this.selected = e.id;
+    this.reading = true;
+    const r = this.rows.find(x => x.e?.id === e.id);
+    this.year = clampYear(e.year);
+    this.render();
+    if (r) {
+      this.expect = NaN;
+      this.stream.scrollTo({ top: Math.max(0, r.top - this.lineAt() + 4), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+    if (emit) this.onYear(this.year, true);
+  }
+
+  // ------------------------------------------------------------------------------------------------ the old timeline's interface
+
+  /** Sets the year (from the user when `emit`, otherwise from the app): the stream scrolls to it. */
+  set(y: Year, final: boolean, emit = true): void {
+    y = clampYear(y);
+    this.reading = false;
+    // the app shows something of its own now: the entry marked by reading steps back
+    if (this.reached && !this.playing) this.reach(null, false);
+    const changed = y !== this.year;
+    this.year = y;
+    this.scrollTo(y);
+    this.render();
+    if (emit && (changed || final)) this.onYear(y, final);
+  }
+
+  /** Marks an event (the card's): its row is the one brought to the line for its year. */
+  select(id: string | null): void {
+    this.selected = id;
+    for (const r of this.rows) if (r.e) r.el.classList.toggle('sel', r.e.id === id);
+    const r = id ? this.rows.find(x => x.e?.id === id) : undefined;
+    if (r && r.year === this.year) this.scrollTo(this.year);
+  }
+
+  /** The next / previous entry. */
+  step(dir: 1 | -1): void {
+    this.setPlaying(false);
+    const ents = this.rows.filter(r => r.e);
+    const next = dir > 0 ? ents.find(r => r.year > this.year) : [...ents].reverse().find(r => r.year < this.year);
+    if (next) this.set(next.year, true);
+  }
+
+  setPlaying(on: boolean): void {
+    if (on === this.playing) return;
+    this.playing = on;
+    setIcon(this.playBtn, on ? 'pause' : 'play');
+    this.playBtn.title = this.playBtn.ariaLabel = t(on ? 'pause' : 'play');
+    this.el.classList.toggle('playing', on);
+    this.onPlay(on);
+    if (!on) { clearTimeout(this.settle); this.onYear(this.year, true); return; }
+    let last = 0;
+    const tick = (now: number) => {
+      if (!this.playing) return;
+      const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
+      last = now;
+      const before = this.stream.scrollTop;
+      this.stream.scrollTop += dt * 42 * this.speed;
+      if (dt && this.stream.scrollTop === before) { this.setPlaying(false); return; }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  /** Simple: key events and map changes; detailed: every chronicle entry. */
+  setDetail(on: boolean, remember = false): void {
+    this.detail = on;
+    this.el?.classList.toggle('detail', on);
+    this.detailBtn.setAttribute('aria-pressed', String(on));
+    this.detailBtn.classList.toggle('on', on);
+    this.detailBtn.textContent = t(on ? 'anAll' : 'anKey');
+    this.detailBtn.title = t('anDetailTitle');
+    if (remember) save('anDetail', on);
+    this.build();
+    this.scrollTo(this.year);
+    this.onDetail(on);
+  }
+
+  /** The chapter being learned: marked beside the ruler. */
+  setChapter(c: Chapter | null): void {
+    this.chapter = c;
+    for (const b of this.chaps.children as HTMLCollectionOf<HTMLElement>) b.classList.toggle('cur', b.dataset.tlChapter === c?.id);
+  }
+
+  private lastEraId: string | undefined = '__init__';
+  private render(): void {
+    const y = this.year;
+    this.yearEl.textContent = formatYear(y, lang);
+    const era = eraAt(y);
+    if (era?.id !== this.lastEraId) {
+      this.lastEraId = era?.id;
+      this.eraEl.textContent = era ? tr(era.name, lang) : '';
+      this.eraEl.style.setProperty('--c', era?.color ?? '#888');
+      this.eraEl.hidden = !era;
+    }
+    const here = chapterAt(y).id;
+    for (const b of this.chaps.children as HTMLCollectionOf<HTMLElement>) b.classList.toggle('here', b.dataset.tlChapter === here);
+    // the orthodox reign era (年号) when known, else the curated ruler; rival regimes' eras in the tooltip
+    const r = rulerAt(y), reign = reignAt(y);
+    this.rulerEl.textContent = reign ? tr(reign.label, lang) : r ? tr(r.name, lang) : '';
+    this.rulerEl.title = [this.rulerEl.textContent, ...regionalReignsAt(y).map(x => `${tr(x.regime, lang)}${lang === 'zh' ? '：' : ': '}${tr(x.reign.label, lang)}`)].filter(Boolean).join('\n');
+    this.ruler.setAttribute('aria-valuenow', String(y));
+    this.ruler.setAttribute('aria-valuetext', `${formatYear(y, lang)} ${era ? tr(era.name, lang) : ''}`);
+    this.onRender(y);
+  }
+
+  relabel(): void {
+    this.lastEraId = '__init__';
+    this.ruler.setAttribute('aria-label', t('era'));
+    for (const [c, k] of [['.tl-prev', 'prevStop'], ['.tl-next', 'nextStop']] as const) { const b = this.head.querySelector<HTMLElement>(c)!; b.title = t(k); b.setAttribute('aria-label', t(k)); }
+    this.playBtn.title = this.playBtn.ariaLabel = t(this.playing ? 'pause' : 'play');
+    this.speedBtn.title = t('speed');
+    this.speedBtn.setAttribute('aria-label', `${t('speed')} ${this.speed}×`);
+    this.setDetail(this.detail);
+    this.render();
+  }
+
+  // ------------------------------------------------------------------------------------------------ the ruler
+
+  private bindRuler(): void {
+    let drag = false;
+    const to = (cy: number) => {
+      const r = this.ruler.getBoundingClientRect();
+      const f = Math.min(1, Math.max(0, (cy - r.top) / r.height));
+      this.stream.scrollTop = f * this.stream.scrollHeight - this.lineAt();
+    };
+    this.ruler.addEventListener('pointerdown', e => { drag = true; this.reading = true; this.setPlaying(false); this.ruler.setPointerCapture(e.pointerId); to(e.clientY); });
+    this.ruler.addEventListener('pointermove', e => { if (drag) to(e.clientY); });
+    const end = () => { drag = false; };
+    this.ruler.addEventListener('pointerup', end);
+    this.ruler.addEventListener('pointercancel', end);
+    // keyboard: an era at a time (Page / arrows), or the whole span (Home / End)
+    this.ruler.addEventListener('keydown', e => {
+      const eras = this.sections.map(s => s.era.start);
+      const cur = eras.filter(y => y <= this.year).length - 1;
+      let y: Year | undefined;
+      if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === 'ArrowRight') y = eras[Math.min(eras.length - 1, cur + 1)];
+      else if (e.key === 'ArrowUp' || e.key === 'PageUp' || e.key === 'ArrowLeft') y = eras[Math.max(0, this.year > eras[cur] ? cur : cur - 1)];
+      else if (e.key === 'Home') y = eras[0];
+      else if (e.key === 'End') y = this.rows[this.rows.length - 1].year;
+      if (y === undefined) return;
+      e.preventDefault();
+      e.stopPropagation();
+      this.set(y, true);
+      this.reading = true;
+      this.reach(this.rows[this.markActive()]?.e ?? null, true);
+    });
+  }
+}

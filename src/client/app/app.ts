@@ -37,7 +37,7 @@ import { Period } from '../ui/period.ts';
 import { Quiz } from '../ui/quiz.ts';
 import { Reader } from '../ui/reader.ts';
 import { SearchBox } from '../ui/searchbox.ts';
-import { Timeline } from '../ui/timeline.ts';
+import { Annals } from '../ui/annals.ts';
 import { TrailBar } from '../ui/trail.ts';
 import { learnFocus, sameFocus, type LearnFocus } from './focus.ts';
 import { hashSubject, hitSubject, linkSubjects, linkYear, type Arrival, type Subject } from './router.ts';
@@ -51,7 +51,7 @@ import { Shell } from './shell.ts';
 export class App {
   atlas: Atlas;
   progress = new Progress();
-  timeline = new Timeline();
+  timeline = new Annals();
   card: Card;
   reader = new Reader();
   caption = new Caption(canSpeak());
@@ -200,6 +200,7 @@ export class App {
       ],
     }, {
       learn: () => this.showPath(!(this.path.open && this.shell.panel.top === this.path.el)),
+      annals: () => { this.shell.pop(null); this.closeCard(); if (this.path.open) this.showPath(false); },
       panelChanged: () => { this.refocus(); setTimeout(() => this.armBack(), 0); },
     });
     this.wire();
@@ -385,9 +386,8 @@ export class App {
     const [lo0, lo1, la0, la1] = [Math.min(...lons), Math.max(...lons), Math.min(...lats), Math.max(...lats)];
     const span = Math.max(lo1 - lo0, (la1 - la0) * 1.4, 6);
     const dist = Math.min(60, Math.max(24, span * 2.2));
-    // the side panel covers the map's left side on desktop: aim a little west so the events sit right of it
-    const west = matchMedia('(max-width: 720px)').matches ? 0 : span * 0.2;
-    void this.atlas.flyTo({ lon: (lo0 + lo1) / 2 - west, lat: (la0 + la1) / 2 - dist * 0.05, dist, tilt: 0.75 }, 1.6);
+    // (the column's inset keeps the view centred in the free part of the map)
+    void this.atlas.flyTo({ lon: (lo0 + lo1) / 2, lat: (la0 + la1) / 2 - dist * 0.05, dist, tilt: 0.75 }, 1.6);
   }
 
   /** Opens a chapter on the path (from the timeline's chapter row or the period popover). */
@@ -410,6 +410,18 @@ export class App {
       }
     };
     tl.onEvent = e => this.openEvent(e);
+    // reading the annals: the entry at the "now" line is marked on the map, and the camera glides to it once the reader
+    // pauses (at a reading distance, keeping its surroundings in view); not while a story, lesson or quiz drives the map
+    // taking the map (drag, zoom) cancels a pending glide to the entry being read
+    for (const ev of ['pointerdown', 'wheel'] as const) this.atlas.view.canvas.addEventListener(ev, () => tl.cancelSettle(), { passive: true });
+    tl.onReach = (e, settled) => {
+      if (this.player.state !== 'idle' || this.quiz.open || this.lesson.open || this.card.open || this.presenter.on) return;
+      this.atlas.select(e, false);
+      if (e && settled) {
+        const p = this.atlas.view.pose();
+        void this.atlas.flyTo({ lon: e.lon, lat: e.lat - 0.8, dist: Math.min(60, Math.max(32, p.dist)), tilt: Math.min(p.tilt, 0.6), heading: p.heading }, tl.playing ? 1.2 : 1.4);
+      }
+    };
     tl.onEra = id => this.openEra(id);
     tl.onChapter = c => this.openChapter(c);
     tl.onDetail = on => { this.root.classList.toggle('tl-detail-on', on); this.period.setLearning(this.focus?.chapter ?? null, on); };
@@ -661,10 +673,10 @@ export class App {
   openEvent(e: HistEvent, fly = true): void {
     this.stopTimelineAndQuiz();
     if (this.player.event?.id !== e.id) this.stopStory();
+    this.timeline.select(e.id);
     this.timeline.set(e.year, true, false);
     this.atlas.setYear(e.year);
     this.atlas.select(e, fly);
-    this.timeline.select(e.id);
     this.chronicle.select(e.id);
     this.card.showEvent(e);
     this.progress.see(e.id);
