@@ -25,7 +25,7 @@ export const LATEQING: Episode[] = [
       {
         year: 1839,
         text: {
-          zh: '清朝长期闭关，只许广州一口对外通商。中国的茶叶、丝绸大量出口，英国的工业品却卖不进来。为扭转贸易逆差，英国商人向中国大量走私鸦片。鸦片使白银大量外流，银贵钱贱，吸食者身体被摧残，军队战斗力下降，清朝的财政和社会都受到严重危害。',
+          zh: '清朝长期闭关，只许广州一口对外通商。中国的茶叶、丝绸大量出口，英国的工业品却卖不进来。为扭转贸易逆差，英国商人向中国大量走私鸦片。鸦片使白银大量外流，白银越来越贵，百姓手中的铜钱越来越不值钱（“银贵钱贱”），吸食者身体被摧残，军队战斗力下降，清朝的财政和社会都受到严重危害。',
           en: 'The Qing had long kept the country closed, allowing foreign trade only at Guangzhou. Chinese tea and silk sold abroad in great quantities while British manufactures found few buyers. To reverse the imbalance, British merchants smuggled opium into China on a vast scale. Silver drained out, copper cash lost value, users were ruined in body, soldiers grew unfit to fight, and both the treasury and society suffered.',
         },
       },
@@ -54,8 +54,8 @@ export const LATEQING: Episode[] = [
       {
         year: 1842,
         text: {
-          zh: '1842年，英军沿长江西进，攻占镇江，军舰开到南京江面。清政府被迫求和，8月签订[[m-qing-1842|中英《南京条约》]]：割香港岛给英国，赔款2100万银元，开放广州、厦门、福州、宁波、上海五处为通商口岸，英商进出口货物的税率须由中英双方协商。',
-          en: 'In 1842 British forces pushed up the Yangtze, took Zhenjiang and brought their warships to Nanjing. The Qing sued for peace and in August signed [[m-qing-1842|the Treaty of Nanking]]: Hong Kong Island was ceded to Britain, an indemnity of 21 million silver dollars paid, five ports — Guangzhou, Xiamen, Fuzhou, Ningbo and Shanghai — opened, and tariffs on British goods were to be settled jointly with Britain.',
+          zh: '1842年，英军沿长江西进，攻占镇江，军舰开到南京江面。清政府被迫求和，8月签订[[m-qing-1842|中英《南京条约》]]：割香港岛给英国，赔款2100万银元，开放广州、厦门、福州、宁波、上海五处为通商口岸，英商进出口货物的税率须由中英双方协商，即“协定关税”。',
+          en: 'In 1842 British forces pushed up the Yangtze, took Zhenjiang and brought their warships to Nanjing. The Qing sued for peace and in August signed [[m-qing-1842|the Treaty of Nanking]]: Hong Kong Island was ceded to Britain, an indemnity of 21 million silver dollars paid, five ports — Guangzhou, Xiamen, Fuzhou, Ningbo and Shanghai — opened, and tariffs on British goods were to be settled jointly with Britain — “agreed tariffs”.',
         },
       },
     ],
@@ -317,8 +317,8 @@ export const LATEQING: Episode[] = [
       {
         year: 1860,
         text: {
-          zh: '1860年，英法联军借口换约再次北上，攻占天津，进逼北京，咸丰帝逃往热河。联军攻入北京，闯进皇家园林[[yuanmingyuan|圆明园]]，把无数珍宝抢劫一空，又放火焚烧，这座“万园之园”化为废墟。清政府被迫签订《北京条约》，割九龙司地方一区给英国，增开天津为商埠。',
-          en: 'In 1860, using the exchange of ratifications as a pretext, the allies came north again, took Tianjin and closed on Beijing, and the Xianfeng Emperor fled to Rehe. Entering Beijing, they broke into the imperial gardens of [[yuanmingyuan|the Yuanmingyuan]], looted countless treasures and set the place on fire; the “garden of gardens” became a ruin. The Qing signed the Convention of Peking, ceding part of Kowloon to Britain and opening Tianjin as a trading port.',
+          zh: '1860年，英法联军借口换约再次北上，攻占天津，进逼北京，咸丰帝逃往热河。联军攻入北京，闯进皇家园林[[yuanmingyuan|圆明园]]，把无数珍宝抢劫一空，又放火焚烧，这座“万园之园”化为废墟，法国作家雨果后来斥责这是强盗的行径。留京议和的恭亲王奕䜣被迫签订《北京条约》，割九龙司地方一区给英国，增开天津为商埠。',
+          en: 'In 1860, using the exchange of ratifications as a pretext, the allies came north again, took Tianjin and closed on Beijing, and the Xianfeng Emperor fled to Rehe. Entering Beijing, they broke into the imperial gardens of [[yuanmingyuan|the Yuanmingyuan]], looted countless treasures and set the place on fire; the “garden of gardens” became a ruin — the work of bandits, as the French writer Victor Hugo later called it. Prince Gong (Yixin), left behind to negotiate, signed the Convention of Peking, ceding part of Kowloon to Britain and opening Tianjin as a trading port.',
         },
       },
     ],
@@ -332,7 +332,7 @@ export const LATEQING: Episode[] = [
       },
       {
         text: {
-          zh: '两次战败让清朝统治集团中的一部分人看到了西方军事技术的威力。1861年清政府设立总理各国事务衙门，主管外交和洋务。学习西方技术、以求“自强”的尝试由此开始。',
+          zh: '两次战败让清朝统治集团中的一部分人看到了西方军事技术的威力。1861年清政府设立总理各国事务衙门（简称总理衙门），主管外交和洋务。学习西方技术、以求“自强”的尝试由此开始。',
           en: 'Two defeats made some of the Qing ruling group see the power of Western military technology. In 1861 the government set up the Zongli Yamen to handle foreign affairs and Western-style enterprises. The attempt to learn Western techniques and so “strengthen ourselves” began here.',
         },
       },
@@ -420,8 +420,8 @@ export const LATEQING: Episode[] = [
       },
       {
         text: {
-          zh: '洋务派在中央以恭亲王奕䜣为代表，在地方以曾国藩、李鸿章、左宗棠、张之洞为代表。他们的基本主张是“中学为体，西学为用”：保持清朝的制度和纲常名教不变，只学习西方的技术。',
-          en: 'At court the Westernisers were led by Prince Gong, Yixin; in the provinces by Zeng Guofan, Li Hongzhang, Zuo Zongtang and Zhang Zhidong. Their principle was “Chinese learning as the substance, Western learning for use”: keep the Qing system and its moral order unchanged, and take only Western technique.',
+          zh: '洋务派在中央以恭亲王奕䜣为代表，在地方以曾国藩、李鸿章、左宗棠、张之洞为代表。他们的基本主张是“中学为体，西学为用”：保持清朝的制度和纲常名教不变，只学习西方的技术，简称“中体西用”。',
+          en: 'At court the Westernisers were led by Prince Gong, Yixin; in the provinces by Zeng Guofan, Li Hongzhang, Zuo Zongtang and Zhang Zhidong. Their principle was “Chinese learning as the substance, Western learning for use”: keep the Qing system and its moral order unchanged, and take only Western technique — “Chinese substance, Western use” for short.',
         },
       },
     ],
@@ -706,8 +706,8 @@ export const LATEQING: Episode[] = [
       {
         year: 1895,
         text: {
-          zh: '俄、德、法出于自身利益进行干涉，日本被迫放弃辽东半岛，清政府另付三千万两白银“赎辽”。[[maguan|台湾被割让]]的消息传来，台湾军民奋起抵抗日军的占领，坚持了好几个月。',
-          en: 'Russia, Germany and France, for their own interests, made Japan give up Liaodong, and the Qing paid another 30 million taels to “redeem” it. When the news came that [[maguan|Taiwan had been ceded]], its soldiers and people rose to resist the Japanese occupation and held out for months.',
+          zh: '俄、德、法出于自身利益进行干涉，日本被迫放弃辽东半岛，清政府另付三千万两白银“赎辽”。[[maguan|台湾被割让]]的消息传来，台湾军民在刘永福等人率领下奋起抵抗日军的占领，坚持了好几个月。',
+          en: 'Russia, Germany and France, for their own interests, made Japan give up Liaodong, and the Qing paid another 30 million taels to “redeem” it. When the news came that [[maguan|Taiwan had been ceded]], its soldiers and people, led by Liu Yongfu and others, rose to resist the Japanese occupation and held out for months.',
         },
       },
     ],
@@ -943,8 +943,8 @@ export const LATEQING: Episode[] = [
       {
         year: 1900,
         text: {
-          zh: '1900年，英、美、俄、日、法、德、意、奥组成[[baguo|八国联军]]，以镇压义和团为借口，从天津向北京进犯。义和团和部分清军在廊坊、天津等地英勇抵抗，但敌不过近代化的军队。8月，联军攻入北京，慈禧太后带着光绪帝逃往西安。',
-          en: 'In 1900 Britain, the United States, Russia, Japan, France, Germany, Italy and Austria-Hungary formed [[baguo|the Eight-Nation Alliance]] and, claiming to suppress the Boxers, marched from Tianjin on Beijing. Boxers and some Qing troops fought bravely at Langfang, Tianjin and elsewhere, but could not match modern armies. In August the allies broke into Beijing, and Cixi fled to Xi’an with the Guangxu Emperor.',
+          zh: '1900年，英、美、俄、日、法、德、意、奥组成[[baguo|八国联军]]，以镇压义和团为借口，从天津向北京进犯。义和团和部分清军在廊坊、天津等地英勇抵抗，清军将领聂士成在天津战死，但他们敌不过近代化的军队。8月，联军攻入北京，慈禧太后带着光绪帝逃往西安。',
+          en: 'In 1900 Britain, the United States, Russia, Japan, France, Germany, Italy and Austria-Hungary formed [[baguo|the Eight-Nation Alliance]] and, claiming to suppress the Boxers, marched from Tianjin on Beijing. Boxers and some Qing troops fought bravely at Langfang, Tianjin and elsewhere — the Qing general Nie Shicheng fell at Tianjin — but could not match modern armies. In August the allies broke into Beijing, and Cixi fled to Xi’an with the Guangxu Emperor.',
         },
       },
       {
@@ -956,8 +956,8 @@ export const LATEQING: Episode[] = [
       {
         year: 1901,
         text: {
-          zh: '1901年，清政府与十一国签订[[ep-xinchou|《辛丑条约》]]：赔款白银4.5亿两，分39年还清；划定北京东交民巷为使馆界，由各国驻兵保护，不准中国人居住；拆毁大沽炮台，允许列强在北京到山海关铁路沿线要地驻兵；严禁中国人成立或参加反帝组织。',
-          en: 'In 1901 the Qing signed [[ep-xinchou|the Boxer Protocol]] with eleven powers: an indemnity of 450 million taels, paid over 39 years; Dongjiaomin Lane in Beijing became a Legation Quarter guarded by foreign troops, where no Chinese could live; the Dagu forts were razed and foreign troops stationed at key points on the Beijing–Shanhaiguan railway; and Chinese were forbidden to form or join anti-foreign groups.',
+          zh: '1901年，清政府派李鸿章等与十一国签订[[ep-xinchou|《辛丑条约》]]：赔款白银4.5亿两，分39年还清；划定北京东交民巷为使馆界，由各国驻兵保护，不准中国人居住；拆毁大沽炮台，允许列强在北京到山海关铁路沿线要地驻兵；严禁中国人成立或参加反帝组织。',
+          en: 'In 1901 the Qing, represented by Li Hongzhang and others, signed [[ep-xinchou|the Boxer Protocol]] with eleven powers: an indemnity of 450 million taels, paid over 39 years; Dongjiaomin Lane in Beijing became a Legation Quarter guarded by foreign troops, where no Chinese could live; the Dagu forts were razed and foreign troops stationed at key points on the Beijing–Shanhaiguan railway; and Chinese were forbidden to form or join anti-foreign groups.',
         },
       },
     ],
@@ -1075,8 +1075,8 @@ export const LATEQING: Episode[] = [
       {
         year: 1911,
         text: {
-          zh: '同盟会成立后，革命党人发动了多次武装起义。1911年4月，黄兴领导[[huanghuagang|广州起义]]，失败后烈士遗骸葬于黄花岗。5月，清政府宣布“铁路国有”，把民间集资修筑的铁路权出卖给列强，四川爆发[[l-qing-55|保路运动]]，清政府调湖北新军入川镇压。',
-          en: 'After 1905 the revolutionaries launched one armed rising after another. In April 1911 Huang Xing led [[huanghuagang|the Guangzhou rising]]; it failed, and its martyrs were buried at Huanghuagang. In May the Qing announced it would nationalise the railways — handing lines built with private money to foreign lenders — and [[l-qing-55|the Railway Protection Movement]] broke out in Sichuan; the government sent Hubei’s New Army into Sichuan to crush it.',
+          zh: '同盟会成立后，革命党人发动了多次武装起义；1907年，秋瑾在绍兴准备起义，事情败露后被害。1911年4月，黄兴领导[[huanghuagang|广州起义]]，失败后烈士遗骸葬于黄花岗。5月，清政府宣布“铁路国有”，把民间集资修筑的铁路权出卖给列强，四川爆发[[l-qing-55|保路运动]]，清政府调湖北新军入川镇压。',
+          en: 'After 1905 the revolutionaries launched one armed rising after another; in 1907 Qiu Jin, preparing a rising at Shaoxing, was discovered and executed. In April 1911 Huang Xing led [[huanghuagang|the Guangzhou rising]]; it failed, and its martyrs were buried at Huanghuagang. In May the Qing announced it would nationalise the railways — handing lines built with private money to foreign lenders — and [[l-qing-55|the Railway Protection Movement]] broke out in Sichuan; the government sent Hubei’s New Army into Sichuan to crush it.',
         },
       },
       {

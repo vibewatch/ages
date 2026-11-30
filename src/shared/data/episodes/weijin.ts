@@ -25,8 +25,8 @@ export const WEIJIN: Episode[] = [
       {
         year: 196,
         text: {
-          zh: '黄巾起义之后，各地州郡长官和豪强拥兵割据，互相攻战。公元196年，[[m-donghan-196|曹操把汉献帝迎到许县]]，从此可以用皇帝的名义号令各方；他又在许县一带招募流民屯田，解决了军粮问题，势力迅速壮大。',
-          en: 'After the Yellow Turbans, governors and magnates held armies of their own and fought one another. In 196 [[m-donghan-196|Cao Cao brought Emperor Xian to Xu]]; from then on he could give orders in the emperor’s name. He also settled refugees on state farms around Xu to grow grain for his army, and his power grew fast.',
+          zh: '黄巾起义之后，各地州郡长官和豪强拥兵割据，互相攻战。公元196年，[[m-donghan-196|曹操把汉献帝迎到许县]]，从此可以用皇帝的名义号令各方，这就是“挟天子以令诸侯”；他又在许县一带招募流民屯田，解决了军粮问题，势力迅速壮大。',
+          en: 'After the Yellow Turbans, governors and magnates held armies of their own and fought one another. In 196 [[m-donghan-196|Cao Cao brought Emperor Xian to Xu]]; from then on he could give orders in the emperor’s name, “holding the emperor to command the lords”. He also settled refugees on state farms around Xu to grow grain for his army, and his power grew fast.',
         },
       },
       {
@@ -40,8 +40,8 @@ export const WEIJIN: Episode[] = [
       {
         year: 200,
         text: {
-          zh: '当时北方最强的是占有河北的袁绍。公元200年[[guandu|官渡之战]]，曹操兵力处于劣势，却派兵偷袭乌巢，烧掉袁军的粮草，袁军随之崩溃。此后曹操扫平袁氏残余，[[l-donghan-24|北征乌桓]]，基本统一了北方。',
-          en: 'The strongest power in the north was Yuan Shao, master of the lands north of the Yellow River. At [[guandu|Guandu]] in 200 Cao Cao was outnumbered, but a raid on Wuchao burned Yuan’s grain stores and Yuan’s army fell apart. Cao Cao then mopped up the Yuan family, [[l-donghan-24|campaigned against the Wuhuan]], and had more or less united the north.',
+          zh: '当时北方最强的是占有河北的袁绍。公元200年[[guandu|官渡之战]]，曹操兵力处于劣势，却派兵偷袭乌巢，烧掉袁军的粮草，袁军随之崩溃，曹操以少胜多。此后曹操扫平袁氏残余，[[l-donghan-24|北征乌桓]]，基本统一了北方。',
+          en: 'The strongest power in the north was Yuan Shao, master of the lands north of the Yellow River. At [[guandu|Guandu]] in 200 Cao Cao was outnumbered, but a raid on Wuchao burned Yuan’s grain stores and Yuan’s army fell apart: the few had beaten the many. Cao Cao then mopped up the Yuan family, [[l-donghan-24|campaigned against the Wuhuan]], and had more or less united the north.',
         },
       },
       {
@@ -549,8 +549,8 @@ export const WEIJIN: Episode[] = [
       {
         year: 351,
         text: {
-          zh: '西晋灭亡后，北方各族政权你争我夺。羯族建立的后赵曾[[m-dongjin-329|统一北方大部]]，350年[[m-dongjin-350|政权被冉闵夺取]]，北方再陷混乱。351年，氐族[[m-dongjin-351|苻健在长安建立前秦]]。',
-          en: 'After the Western Jin fell, states of different peoples fought over the north. The Jie-founded Later Zhao [[m-dongjin-329|united most of it]], but in 350 [[m-dongjin-350|Ran Min seized its throne]] and the north fell into chaos again. In 351 [[m-dongjin-351|Fu Jiàn, a Di chieftain and uncle of the later ruler Fu Jiān, founded Former Qin at Chang’an]].',
+          zh: '西晋灭亡后，北方各族先后建立许多政权，你争我夺，史称“十六国”。羯族建立的后赵曾[[m-dongjin-329|统一北方大部]]，350年[[m-dongjin-350|政权被冉闵夺取]]，北方再陷混乱。351年，氐族[[m-dongjin-351|苻健在长安建立前秦]]。',
+          en: 'After the Western Jin fell, different peoples founded one state after another in the north and fought over it: the age of the “Sixteen Kingdoms”. The Jie-founded Later Zhao [[m-dongjin-329|united most of it]], but in 350 [[m-dongjin-350|Ran Min seized its throne]] and the north fell into chaos again. In 351 [[m-dongjin-351|Fu Jiàn, a Di chieftain and uncle of the later ruler Fu Jiān, founded Former Qin at Chang’an]].',
         },
       },
       {
@@ -572,8 +572,8 @@ export const WEIJIN: Episode[] = [
       {
         year: 383,
         text: {
-          zh: '383年，苻坚不听劝阻，率大军南下，想一举灭晋。东晋由谢安主持，谢玄率北府兵迎战。在[[feishui|淝水之战]]中，秦军后撤准备诱晋军渡河，阵势一乱便无法控制，晋军乘势猛攻，秦军大败而逃。',
-          en: 'In 383 Fu Jian ignored the warnings and led a great army south to finish the Jin at a stroke. Xie An directed the Jin defence and Xie Xuan led the Beifu army into battle. At [[feishui|the Fei River]] the Qin army drew back to lure the Jin across the river, but once its ranks fell into disorder there was no stopping the retreat; the Jin charged and the Qin army fled in rout.',
+          zh: '383年，苻坚不听劝阻，率大军南下，想一举灭晋。东晋由谢安主持，谢玄率北府兵迎战。在[[feishui|淝水之战]]中，秦军后撤准备诱晋军渡河，阵势一乱便无法控制，晋军乘势猛攻，秦军大败而逃。东晋以少胜多，取得了淝水之战的胜利。',
+          en: 'In 383 Fu Jian ignored the warnings and led a great army south to finish the Jin at a stroke. Xie An directed the Jin defence and Xie Xuan led the Beifu army into battle. At [[feishui|the Fei River]] the Qin army drew back to lure the Jin across the river, but once its ranks fell into disorder there was no stopping the retreat; the Jin charged and the Qin army fled in rout. The smaller Jin army had beaten the larger.',
         },
       },
     ],
@@ -686,8 +686,8 @@ export const WEIJIN: Episode[] = [
       {
         year: 485,
         text: {
-          zh: '北魏统治的大部分地区以农耕为主，居民多是汉族，鲜卑原来的游牧习俗和统治方式难以适应。冯太后临朝时开始改革，485年[[m-nanbei-485|颁布均田令]]，把国家掌握的土地按人口分给农民耕种，农民向国家交纳租调。',
-          en: 'Most of the land the Wei ruled was farmland and most of its people were Han; old Xianbei pastoral customs and ways of ruling fitted badly. Reform began under Empress Dowager Feng: in 485 [[m-nanbei-485|the equal-field law was issued]], giving state-held land to farmers by head count in return for grain and cloth taxes.',
+          zh: '北魏统治的大部分地区以农耕为主，居民多是汉族，鲜卑原来的游牧习俗和统治方式难以适应。冯太后临朝时开始改革，485年[[m-nanbei-485|颁布均田令]]，推行均田制：把国家掌握的土地按人口分给农民耕种，农民向国家交纳租调。',
+          en: 'Most of the land the Wei ruled was farmland and most of its people were Han; old Xianbei pastoral customs and ways of ruling fitted badly. Reform began under Empress Dowager Feng: in 485 [[m-nanbei-485|the equal-field law was issued]], setting up the equal-field system: state-held land was given to farmers by head count in return for grain and cloth taxes.',
         },
       },
     ],
@@ -702,8 +702,8 @@ export const WEIJIN: Episode[] = [
       {
         year: 496,
         text: {
-          zh: '迁都后，孝文帝推行一系列改革：官员和百姓改穿汉服，朝廷上改说汉语，[[l-nanbei-8|鲜卑姓改为汉姓]]，皇族拓跋氏改姓元；鼓励鲜卑贵族与汉族士族通婚；采用汉族的官制和律令，尊崇孔子。',
-          en: 'After the move came a string of reforms: officials and people wore Han dress; Chinese replaced Xianbei at court; [[l-nanbei-8|Xianbei surnames became Han ones]], the royal Tuoba becoming Yuan; Xianbei nobles were encouraged to marry into Han gentry families; and Han official titles and laws were adopted, and Confucius honoured.',
+          zh: '迁都后，孝文帝推行一系列汉化改革：官员和百姓改穿汉服，朝廷上改说汉语，[[l-nanbei-8|鲜卑姓改为汉姓]]，皇族拓跋氏改姓元；鼓励鲜卑贵族与汉族士族通婚；采用汉族的官制和律令，尊崇孔子。',
+          en: 'After the move came a string of reforms adopting Han ways: officials and people wore Han dress; Chinese replaced Xianbei at court; [[l-nanbei-8|Xianbei surnames became Han ones]], the royal Tuoba becoming Yuan; Xianbei nobles were encouraged to marry into Han gentry families; and Han official titles and laws were adopted, and Confucius honoured.',
         },
       },
     ],

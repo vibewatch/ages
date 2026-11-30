@@ -25,8 +25,8 @@ export const MINGQING: Episode[] = [
       {
         year: 1363,
         text: {
-          zh: '元朝末年，朝政腐败、赋役沉重，红巾军起义席卷各地。出身贫苦的朱元璋在起义军中崛起，1356年[[m-yuan-1356|攻占集庆]]，改名应天府，作为根据地。1363年他在[[m-yuan-1363|鄱阳湖之战]]中大败陈友谅，随后又消灭了张士诚，成为南方最强的力量。',
-          en: 'In the last years of Yuan, corrupt government and heavy taxes and labour drove the Red Turban rebellions across the land. Zhu Yuanzhang, born into a poor family, rose among the rebels; in 1356 he [[m-yuan-1356|took Jiqing]], renamed it Yingtian and made it his base. In 1363 he crushed Chen Youliang at the [[m-yuan-1363|Battle of Lake Poyang]], then destroyed Zhang Shicheng, becoming the strongest power in the south.',
+          zh: '元朝末年，朝政腐败、赋役沉重，红巾军起义席卷各地。出身贫苦的朱元璋在起义军中崛起，又任用刘基等谋士。1356年[[m-yuan-1356|攻占集庆]]，改名应天府，作为根据地。1363年他在[[m-yuan-1363|鄱阳湖之战]]中大败陈友谅，随后又消灭了张士诚，成为南方最强的力量。',
+          en: 'In the last years of Yuan, corrupt government and heavy taxes and labour drove the Red Turban rebellions across the land. Zhu Yuanzhang, born into a poor family, rose among the rebels and took advisers such as Liu Ji into his service; in 1356 he [[m-yuan-1356|took Jiqing]], renamed it Yingtian and made it his base. In 1363 he crushed Chen Youliang at the [[m-yuan-1363|Battle of Lake Poyang]], then destroyed Zhang Shicheng, becoming the strongest power in the south.',
         },
       },
       {
@@ -156,7 +156,7 @@ export const MINGQING: Episode[] = [
       {
         year: 1399,
         text: {
-          zh: '建文帝即位后，担心手握重兵的叔父们威胁皇位，接连削夺藩王的权力。镇守北平的燕王朱棣久经沙场，实力最强。1399年，他以“清君侧”为名[[m-ming-1399|在北平起兵]]，史称“靖难之役”。',
+          zh: '建文帝即位后，担心手握重兵的叔父们威胁皇位，接连削夺藩王的权力。镇守北平的燕王朱棣久经沙场，实力最强。1399年，他以“清君侧”（清除皇帝身边的奸臣）为名[[m-ming-1399|在北平起兵]]，史称“靖难之役”。',
           en: 'The Jianwen Emperor, fearing that his uncles with their armies might threaten the throne, stripped the princes of their power one after another. The strongest was Zhu Di, Prince of Yan, a seasoned commander guarding Beiping. In 1399 he [[m-ming-1399|rose in arms at Beiping]], claiming to rid the emperor of evil advisers: the Jingnan war.',
         },
       },
@@ -435,8 +435,8 @@ export const MINGQING: Episode[] = [
       {
         year: 1508,
         text: {
-          zh: '思想上，[[ep-ming-yangming|王守仁在贵州龙场悟道]]，此后提出“致良知”“知行合一”，认为人人心中都有良知，不必死守书本教条。后来的李贽更大胆，反对把孔子的话当作判断是非的唯一标准。这些思想在城市和读书人中影响很大。',
-          en: 'In thought, [[ep-ming-yangming|Wang Shouren had his awakening at Longchang in Guizhou]] and went on to teach “extending innate knowing” and “the unity of knowing and acting”: everyone has moral knowledge within, and need not cling to bookish dogma. Later Li Zhi went further, refusing to treat Confucius’s words as the only test of right and wrong. Such ideas spread widely among townsfolk and scholars.',
+          zh: '思想上，[[ep-ming-yangming|王守仁在贵州龙场悟道]]，此后提出“致良知”“知行合一”，发展了心学。他认为人人心中都有良知，不必死守书本教条。后来的李贽更大胆，反对把孔子的话当作判断是非的唯一标准。这些思想在城市和读书人中影响很大。',
+          en: 'In thought, [[ep-ming-yangming|Wang Shouren had his awakening at Longchang in Guizhou]] and went on to teach “extending innate knowing” and “the unity of knowing and acting”, developing the School of Mind: everyone has moral knowledge within, and need not cling to bookish dogma. Later Li Zhi went further, refusing to treat Confucius’s words as the only test of right and wrong. Such ideas spread widely among townsfolk and scholars.',
         },
       },
       {
@@ -938,7 +938,7 @@ export const MINGQING: Episode[] = [
       {
         year: 1712,
         text: {
-          zh: '统一完成后，清朝社会安定，经济恢复。1712年康熙帝宣布[[l-qing-12|“滋生人丁，永不加赋”]]，雍正帝又[[m-qing-1723|推行摊丁入亩]]，把人头税并入田赋，不再按人口征税。农业发展，加上玉米、番薯的推广，人口迅速增长，到乾隆末年已超过三亿。',
+          zh: '统一完成后，清朝社会安定，经济恢复。1712年康熙帝宣布[[l-qing-12|“滋生人丁，永不加赋”]]（此后新增的人口不再加征丁税），雍正帝又[[m-qing-1723|推行摊丁入亩]]，把人头税并入田赋，不再按人口征税。农业发展，加上玉米、番薯的推广，人口迅速增长，到乾隆末年已超过三亿。',
           en: 'With unification done, Qing society was settled and the economy recovered. In 1712 Kangxi declared that [[l-qing-12|the poll tax would never be raised on the growing population]], and Yongzheng [[m-qing-1723|merged the poll tax into the land tax]], so that tax no longer fell on heads. Farming grew, maize and sweet potatoes spread, and the population rose fast, passing three hundred million by the end of Qianlong’s reign.',
         },
       },
@@ -959,8 +959,8 @@ export const MINGQING: Episode[] = [
       },
       {
         text: {
-          zh: '清朝还大兴“文字狱”，从文人的诗文中挑出字句，罗织罪名，许多人被杀或流放。乾隆时组织学者编成[[l-qing-20|《四库全书》]]，保存了大量典籍，但修书过程中也销毁、删改了许多被认为“违碍”的书籍。读书人不敢议论时政，只好埋头考据古书。',
-          en: 'The Qing also mounted “literary inquisitions”, picking words out of writers’ poems and essays to frame charges; many were executed or exiled. Under Qianlong scholars compiled the [[l-qing-20|Complete Library of the Four Treasuries]], preserving a great body of writing — but in the process many books judged offensive were destroyed or cut. Scholars dared not discuss current affairs and buried themselves in textual study of the classics.',
+          zh: '清朝还大兴“文字狱”，从文人的诗文中挑出字句，罗织罪名，许多人被杀或流放。乾隆时组织纪昀等学者编成[[l-qing-20|《四库全书》]]，保存了大量典籍，但修书过程中也销毁、删改了许多被认为“违碍”的书籍。读书人不敢议论时政，只好埋头考据古书。',
+          en: 'The Qing also mounted “literary inquisitions”, picking words out of writers’ poems and essays to frame charges; many were executed or exiled. Under Qianlong, Ji Yun and other scholars compiled the [[l-qing-20|Complete Library of the Four Treasuries]], preserving a great body of writing — but in the process many books judged offensive were destroyed or cut. Scholars dared not discuss current affairs and buried themselves in textual study of the classics.',
         },
       },
       {

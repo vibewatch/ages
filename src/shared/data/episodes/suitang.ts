@@ -61,8 +61,8 @@ export const SUITANG: Episode[] = [
     impact: [
       {
         text: {
-          zh: '大运河成为古代南北交通的大动脉，江南的粮食和物资可以经水路运到北方，加强了南北经济文化交流，也让中央更好地控制南方，巩固了统一。三省六部制和科举制则被后来的王朝继承和完善，影响了中国一千多年。',
-          en: 'The Grand Canal became the great artery between north and south: southern grain and goods could travel north by water, trade and culture flowed between the regions, and the centre could control the south more firmly, making unity secure. The three departments and six ministries and the examinations were inherited and refined by later dynasties and shaped China for more than a thousand years.',
+          zh: '大运河是古代世界最长的运河，成为古代南北交通的大动脉，江南的粮食和物资可以经水路运到北方，加强了南北经济文化交流，也让中央更好地控制南方，巩固了统一。三省六部制和科举制则被后来的王朝继承和完善，影响了中国一千多年。隋朝的工程技术也很高超，工匠李春主持修建的赵州桥，是世界上现存最古老的敞肩石拱桥。',
+          en: 'The Grand Canal, the longest canal of the ancient world, became the great artery between north and south: southern grain and goods could travel north by water, trade and culture flowed between the regions, and the centre could control the south more firmly, making unity secure. The three departments and six ministries and the examinations were inherited and refined by later dynasties and shaped China for more than a thousand years. Sui engineering was impressive too: the Zhaozhou Bridge, built under the craftsman Li Chun, is the oldest open-spandrel stone arch bridge still standing in the world.',
         },
       },
       {
@@ -417,8 +417,8 @@ export const SUITANG: Episode[] = [
       {
         year: 690,
         text: {
-          zh: '690年，[[wuzetian|武则天称帝]]，改国号为周，是中国历史上唯一的女皇帝。她重视选拔人才，开创殿试，[[l-tang-27|设立武举]]，让更多出身普通的人进入官场；她还奖励农桑，社会经济继续发展，后人称其“政启开元，治宏贞观”。',
-          en: 'In 690 [[wuzetian|Wu Zetian declared herself emperor]] and renamed the dynasty Zhou, the only woman emperor in Chinese history. She took pains to find talent, began the palace examination and [[l-tang-27|created military examinations]], bringing more people of ordinary birth into office; she encouraged farming and silk-making, and the economy went on growing. Later writers said her rule “opened the way to Kaiyuan and carried on Zhenguan”.',
+          zh: '690年，[[wuzetian|武则天称帝]]，改国号为周，是中国历史上唯一的女皇帝。她重视选拔人才，任用狄仁杰等贤臣，开创殿试，[[l-tang-27|设立武举]]，让更多出身普通的人进入官场；她还奖励农桑，社会经济继续发展，后人称赞她“政启开元，治宏贞观”，意思是她的统治继承了贞观的成就，又为开元盛世开了路。',
+          en: 'In 690 [[wuzetian|Wu Zetian declared herself emperor]] and renamed the dynasty Zhou, the only woman emperor in Chinese history. She took pains to find talent, employed able ministers such as Di Renjie, began the palace examination and [[l-tang-27|created military examinations]], bringing more people of ordinary birth into office; she encouraged farming and silk-making, and the economy went on growing. Later writers said her rule “opened the way to Kaiyuan and carried on Zhenguan”.',
         },
       },
     ],
@@ -1089,8 +1089,8 @@ export const SUITANG: Episode[] = [
       },
       {
         text: {
-          zh: '南方则先后出现吴、南唐、吴越、闽、楚、南汉、前蜀、后蜀等国，加上北方的北汉，合称“十国”。南方战争较少，统治者大多重视生产，吴越王钱镠[[l-wudai-2|修筑捍海石塘]]，[[m-wudai-937|南唐]]和后蜀经济文化都很发达。',
-          en: 'In the south arose Wu, Southern Tang, Wuyue, Min, Chu, Southern Han, Former Shu, Later Shu and others; with the Northern Han in the north they are called the “Ten Kingdoms”. The south saw less war and most of its rulers cared for production: King Qian Liu of Wuyue [[l-wudai-2|built stone sea walls against the tides]], and [[m-wudai-937|the Southern Tang]] and Later Shu had flourishing economies and culture.',
+          zh: '南方则先后出现吴、南唐、吴越、闽、楚、南汉、前蜀、后蜀等国，加上北方的北汉，合称“十国”，这一时期因此史称“五代十国”。南方战争较少，统治者大多重视生产，吴越王钱镠[[l-wudai-2|修筑捍海石塘]]，[[m-wudai-937|南唐]]和后蜀经济文化都很发达。',
+          en: 'In the south arose Wu, Southern Tang, Wuyue, Min, Chu, Southern Han, Former Shu, Later Shu and others; with the Northern Han in the north they are called the “Ten Kingdoms”, which is why the age is known as the Five Dynasties and Ten Kingdoms. The south saw less war and most of its rulers cared for production: King Qian Liu of Wuyue [[l-wudai-2|built stone sea walls against the tides]], and [[m-wudai-937|the Southern Tang]] and Later Shu had flourishing economies and culture.',
         },
       },
     ],

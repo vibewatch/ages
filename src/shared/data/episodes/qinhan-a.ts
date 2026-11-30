@@ -38,8 +38,8 @@ export const QINHAN_A: Episode[] = [
     course: [
       {
         text: {
-          zh: '嬴政认为自己的功业超过古代的“三皇五帝”，自称始皇帝。皇帝独揽大权，中央设丞相、太尉、御史大夫，分管政务、军事和监察。丞相王绾建议分封皇子，廷尉李斯反对，秦始皇采纳李斯的意见，把全国分为三十六郡，郡下设县，郡县长官都由皇帝任免。',
-          en: 'Ying Zheng held that his deeds surpassed those of the legendary Three Sovereigns and Five Emperors and took the title First Emperor. The emperor held all power; at court a chancellor, a grand commandant and an imperial counsellor ran government, the army and inspection. When Chancellor Wang Wan proposed making the princes kings, the Commandant of Justice Li Si objected, and the emperor sided with Li Si: the realm was divided into thirty-six commanderies, each with counties under it, all their officials appointed and removed by the emperor.',
+          zh: '嬴政认为自己的功业超过古代的“三皇五帝”，自称始皇帝。皇帝独揽大权，中央设丞相、太尉、御史大夫，合称“三公”，分管政务、军事和监察。丞相王绾建议分封皇子，廷尉李斯反对，秦始皇采纳李斯的意见，把全国分为三十六郡，郡下设县，郡县长官都由皇帝任免。',
+          en: 'Ying Zheng held that his deeds surpassed those of the legendary Three Sovereigns and Five Emperors and took the title First Emperor. The emperor held all power; at court a chancellor, a grand commandant and an imperial counsellor, the “three senior ministers”, ran government, the army and inspection. When Chancellor Wang Wan proposed making the princes kings, the Commandant of Justice Li Si objected, and the emperor sided with Li Si: the realm was divided into thirty-six commanderies, each with counties under it, all their officials appointed and removed by the emperor.',
         },
       },
       {
@@ -185,8 +185,8 @@ export const QINHAN_A: Episode[] = [
       {
         year: -206,
         text: {
-          zh: '项羽在[[l-qin-16|鸿门宴]]上放走了刘邦，随后[[l-qin-17|分封十八诸侯，自立为西楚霸王]]，刘邦被封为汉王。不久楚汉开战，打了四年。刘邦重用萧何、张良、韩信，[[l-qin-19|韩信在井陉背水破赵]]；前202年，[[han_found|垓下之战]]项羽兵败自杀，刘邦[[m-xihan--202|在定陶称帝]]。',
-          en: 'Xiang Yu let Liu Bang slip away at [[l-qin-16|the Feast at Hongmen]], then [[l-qin-17|divided the land among eighteen lords and made himself Hegemon-King of Western Chu]]; Liu Bang was made king of Han. Soon Chu and Han were at war, for four years. Liu Bang relied on Xiao He, Zhang Liang and Han Xin; [[l-qin-19|Han Xin beat Zhao at Jingxing with his back to a river]]. In 202 BCE Xiang Yu was beaten [[han_found|at Gaixia]] and took his own life, and Liu Bang [[m-xihan--202|declared himself emperor at Dingtao]].',
+          zh: '项羽在[[l-qin-16|鸿门宴]]上放走了刘邦，随后[[l-qin-17|分封十八诸侯，自立为西楚霸王]]，刘邦被封为汉王。不久，项羽和刘邦之间的楚汉之争开始了，前后打了四年。刘邦重用萧何、张良、韩信，[[l-qin-19|韩信在井陉背水破赵]]；前202年，[[han_found|垓下之战]]项羽兵败自杀，刘邦[[m-xihan--202|在定陶称帝]]。',
+          en: 'Xiang Yu let Liu Bang slip away at [[l-qin-16|the Feast at Hongmen]], then [[l-qin-17|divided the land among eighteen lords and made himself Hegemon-King of Western Chu]]; Liu Bang was made king of Han. Soon the Chu–Han contest between Xiang Yu and Liu Bang began, and it lasted four years. Liu Bang relied on Xiao He, Zhang Liang and Han Xin; [[l-qin-19|Han Xin beat Zhao at Jingxing with his back to a river]]. In 202 BCE Xiang Yu was beaten [[han_found|at Gaixia]] and took his own life, and Liu Bang [[m-xihan--202|declared himself emperor at Dingtao]].',
         },
       },
     ],
@@ -327,8 +327,8 @@ export const QINHAN_A: Episode[] = [
     impact: [
       {
         text: {
-          zh: '经过六十多年的休养生息，社会经济得到恢复和发展。到汉武帝初年，京城库房里的钱多年不用，串钱的绳子都朽断了；太仓里的粮食陈粮压着陈粮，堆到仓外以致腐烂。这是统一王朝中第一个被后人称道的治世。',
-          en: 'After some sixty years of rest and recovery the economy revived and grew. By the start of Emperor Wu’s reign the coins in the capital’s treasury had lain unused so long that the strings holding them had rotted, and grain in the great granary was piled old on old until it overflowed and spoiled. It was the first age of good government in a unified empire that later generations praised.',
+          zh: '经过六十多年的休养生息，社会经济得到恢复和发展，文帝、景帝时期史称“文景之治”。到汉武帝初年，京城库房里的钱多年不用，串钱的绳子都朽断了；国家粮仓太仓里的粮食陈粮压着陈粮，堆到仓外以致腐烂。这是统一王朝中第一个被后人称道的治世。',
+          en: 'After some sixty years of rest and recovery the economy revived and grew; the reigns of Wen and Jing are remembered as “the rule of Wen and Jing”. By the start of Emperor Wu’s reign the coins in the capital’s treasury had lain unused so long that the strings holding them had rotted, and grain in the great granary was piled old on old until it overflowed and spoiled. It was the first age of good government in a unified empire that later generations praised.',
         },
       },
       {

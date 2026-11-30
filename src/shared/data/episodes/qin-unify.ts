@@ -29,7 +29,7 @@ export const QIN_UNIFY: Episode = {
     },
     {
       text: {
-        zh: '国力还来自水利和人才。李冰主持修建[[dujiangyan|都江堰]]，成都平原从此“水旱从人”；韩国水工郑国主持开凿的[[l-zhanguo-22|郑国渠]]灌溉了关中。秦王嬴政亲政后，听从李斯[[l-zhanguo-26|《谏逐客书》]]的劝谏，没有驱逐来自各国的客卿，东方的人才继续为秦所用。',
+        zh: '国力还来自水利和人才。李冰主持修建[[dujiangyan|都江堰]]，成都平原从此“水旱从人”（旱涝都能由人控制）；韩国水工郑国主持开凿的[[l-zhanguo-22|郑国渠]]灌溉了关中。秦王嬴政亲政后，听从李斯[[l-zhanguo-26|《谏逐客书》]]的劝谏，没有驱逐来自各国的客卿，东方的人才继续为秦所用。',
         en: 'Strength also came from water and from people. Li Bing’s [[dujiangyan|Dujiangyan]] made the Chengdu plain proof against flood and drought, and the [[l-zhanguo-22|Zhengguo Canal]], dug under the Han engineer Zheng Guo, watered Guanzhong. When King Zheng took power he heeded Li Si’s [[l-zhanguo-26|Memorial against Expelling Guest Ministers]] and did not expel the advisers who had come from other states, so talent from the east went on serving Qin.',
       },
     },

@@ -39,14 +39,14 @@ export const PRC: Episode[] = [
     course: [
       {
         text: {
-          zh: '1949年9月，中国人民政治协商会议第一届全体会议在北平召开，各党派、各团体、各民族的代表共商建国大计。会议通过起临时宪法作用的《共同纲领》，决定定都北平并改名北京，以五星红旗为国旗，以《义勇军进行曲》为代国歌，选举毛泽东为中央人民政府主席。',
-          en: 'In September 1949 the first plenary session of the Chinese People’s Political Consultative Conference met in Beiping, bringing together parties, organisations and nationalities to plan the new state. It adopted the Common Programme as a provisional constitution, made Beiping the capital under the name Beijing, chose the five-star red flag as the national flag and the March of the Volunteers as the provisional anthem, and elected Mao Zedong chairman of the Central People’s Government.',
+          zh: '1949年9月，中国人民政治协商会议第一届全体会议在北平召开，各党派、各团体、各民族的代表共商建国大计。会议通过起临时宪法作用的《共同纲领》，决定定都北平并改名北京，以五星红旗为国旗，以《义勇军进行曲》为代国歌，选举毛泽东为中央人民政府主席，朱德、宋庆龄等为副主席。',
+          en: 'In September 1949 the first plenary session of the Chinese People’s Political Consultative Conference met in Beiping, bringing together parties, organisations and nationalities to plan the new state. It adopted the Common Programme as a provisional constitution, made Beiping the capital under the name Beijing, chose the five-star red flag as the national flag and the March of the Volunteers as the provisional anthem, and elected Mao Zedong chairman of the Central People’s Government, with Zhu De, Soong Ching-ling and others as vice-chairs.',
         },
       },
       {
         text: {
-          zh: '1949年10月1日下午，北京天安门广场举行[[founding|开国大典]]。毛泽东在城楼上宣告中华人民共和国中央人民政府成立，并按动电钮升起第一面五星红旗，随后举行了阅兵。新中国成立后，解放军继续进军，到1950年，除西藏等地外，大陆基本获得解放。',
-          en: 'On the afternoon of 1 October 1949 the [[founding|founding ceremony]] was held in Tian’anmen Square. From the gate tower Mao Zedong proclaimed the Central People’s Government of the People’s Republic of China, pressed the button that raised the first five-star red flag, and a military parade followed. The PLA kept advancing, and by 1950 the mainland, apart from Tibet and a few other areas, had been liberated.',
+          zh: '1949年10月1日下午，北京天安门广场举行[[founding|开国大典]]。毛泽东在城楼上宣告中华人民共和国中央人民政府成立，并按动电钮升起第一面五星红旗，随后朱德总司令检阅了受阅部队。当天，周恩来被任命为政务院总理兼外交部长。新中国成立后，解放军继续进军，到1950年，除西藏等地外，大陆基本获得解放。',
+          en: 'On the afternoon of 1 October 1949 the [[founding|founding ceremony]] was held in Tian’anmen Square. From the gate tower Mao Zedong proclaimed the Central People’s Government of the People’s Republic of China, pressed the button that raised the first five-star red flag; then the commander-in-chief Zhu De reviewed the parade. That day Zhou Enlai was appointed premier of the Government Administration Council and foreign minister. The PLA kept advancing, and by 1950 the mainland, apart from Tibet and a few other areas, had been liberated.',
         },
       },
     ],
@@ -284,15 +284,15 @@ export const PRC: Episode[] = [
     course: [
       {
         text: {
-          zh: '1953年，[[five_year|第一个五年计划]]开始实施，重点发展重工业。鞍山钢铁公司扩建投产，沈阳制造出第一架喷气式飞机；1956年，[[l-prc-4|长春第一汽车制造厂生产出第一辆国产汽车]]；1957年，[[l-prc-5|武汉长江大桥建成通车]]，南北交通从此畅通。到1957年，“一五”计划超额完成。',
-          en: 'In 1953 the [[five_year|First Five-Year Plan]] began, centred on heavy industry. The Anshan steelworks was expanded, and Shenyang built China’s first jet aircraft; in 1956 [[l-prc-4|the First Automobile Works in Changchun built the first Chinese-made lorry]]; in 1957 [[l-prc-5|the Wuhan Yangtze River Bridge opened]], linking north and south. By 1957 the plan had been more than fulfilled.',
+          zh: '1953年，周恩来等主持编制的[[five_year|第一个五年计划]]开始实施，重点发展重工业。鞍山钢铁公司扩建投产，沈阳制造出第一架喷气式飞机；1956年，[[l-prc-4|长春第一汽车制造厂生产出第一辆国产汽车]]；1957年，[[l-prc-5|武汉长江大桥建成通车]]，南北交通从此畅通。到1957年，“一五”计划超额完成。',
+          en: 'In 1953 the [[five_year|First Five-Year Plan]], drawn up under Zhou Enlai and others, began, centred on heavy industry. The Anshan steelworks was expanded, and Shenyang built China’s first jet aircraft; in 1956 [[l-prc-4|the First Automobile Works in Changchun built the first Chinese-made lorry]]; in 1957 [[l-prc-5|the Wuhan Yangtze River Bridge opened]], linking north and south. By 1957 the plan had been more than fulfilled.',
         },
       },
       {
         year: 1954,
         text: {
-          zh: '1954年，第一届全国人民代表大会在北京召开，通过了[[constitution54|《中华人民共和国宪法》]]。这是我国第一部社会主义类型的宪法，它以根本大法的形式确认人民是国家的主人，人民代表大会制度成为我国的根本政治制度。',
-          en: 'In 1954 the first National People’s Congress met in Beijing and adopted [[constitution54|the Constitution of the PRC]], the country’s first socialist constitution. As the fundamental law it confirmed that the people were masters of the country, and the people’s congress system became the fundamental political system.',
+          zh: '1954年，第一届全国人民代表大会在北京召开，通过了以毛泽东为首的宪法起草委员会起草的[[constitution54|《中华人民共和国宪法》]]。这是我国第一部社会主义类型的宪法，它以根本大法的形式确认人民是国家的主人，人民代表大会制度成为我国的根本政治制度。',
+          en: 'In 1954 the first National People’s Congress met in Beijing and adopted [[constitution54|the Constitution of the PRC]], drafted by a committee headed by Mao Zedong: the country’s first socialist constitution. As the fundamental law it confirmed that the people were masters of the country, and the people’s congress system became the fundamental political system.',
         },
       },
       {
@@ -414,8 +414,8 @@ export const PRC: Episode[] = [
       },
       {
         text: {
-          zh: '1960年冬，党中央开始纠正错误，随后实行“调整、巩固、充实、提高”的方针，国民经济逐步恢复。困难中的建设仍有成就：工人们在东北荒原上建成[[daqing|大庆油田]]，涌现出“铁人”王进喜、县委书记焦裕禄等榜样。',
-          en: 'From the winter of 1960 the Party began correcting its errors and then adopted the policy of “adjusting, consolidating, filling out and raising standards”, and the economy slowly recovered. Construction went on even in hard times: workers built the [[daqing|Daqing oilfield]] on the wild north-eastern plains, and models such as “Iron Man” Wang Jinxi and the county Party secretary Jiao Yulu emerged.',
+          zh: '1960年冬，党中央开始纠正错误，随后实行“调整、巩固、充实、提高”的八字方针，国民经济逐步恢复。困难中的建设仍有成就：工人们在东北荒原上建成[[daqing|大庆油田]]，涌现出“铁人”王进喜、县委书记焦裕禄、解放军战士雷锋等榜样。',
+          en: 'From the winter of 1960 the Party began correcting its errors and then adopted the eight-character policy of “adjusting, consolidating, filling out and raising standards”, and the economy slowly recovered. Construction went on even in hard times: workers built the [[daqing|Daqing oilfield]] on the wild north-eastern plains, and models such as “Iron Man” Wang Jinxi, the county Party secretary Jiao Yulu and the PLA soldier Lei Feng emerged.',
         },
       },
       {
@@ -538,8 +538,8 @@ export const PRC: Episode[] = [
       {
         year: 1978,
         text: {
-          zh: '1978年12月，[[third_plenum|中共十一届三中全会]]召开。会议重新确立解放思想、实事求是的思想路线，停止使用“以阶级斗争为纲”的口号，把党和国家的工作重心转移到经济建设上来，作出了实行改革开放的历史性决策。',
-          en: 'In December 1978 the [[third_plenum|Third Plenum of the 11th Central Committee]] met. It restored the line of freeing the mind and seeking truth from facts, dropped the slogan “take class struggle as the key link”, shifted the work of Party and state to economic construction, and made the historic decision for reform and opening-up.',
+          zh: '1978年12月，[[third_plenum|中共十一届三中全会]]召开。会前，邓小平发表《解放思想，实事求是，团结一致向前看》的讲话，为会议定下了基调。会议重新确立解放思想、实事求是的思想路线，停止使用“以阶级斗争为纲”的口号，把党和国家的工作重心转移到经济建设上来，作出了实行改革开放的历史性决策。',
+          en: 'In December 1978 the [[third_plenum|Third Plenum of the 11th Central Committee]] met. Just before it, Deng Xiaoping’s speech “Emancipate the Mind, Seek Truth from Facts and Unite as One in Looking to the Future” set its tone. The plenum restored the line of freeing the mind and seeking truth from facts, dropped the slogan “take class struggle as the key link”, shifted the work of Party and state to economic construction, and made the historic decision for reform and opening-up.',
         },
       },
       {
@@ -923,8 +923,8 @@ export const PRC: Episode[] = [
       {
         year: 1972,
         text: {
-          zh: '美国此时也希望改善对华关系。1972年2月，[[l-prc-10|美国总统尼克松访华]]，中美在上海发表联合公报，两国关系开始正常化。同年中日建交；1979年1月1日，中美正式建立外交关系。',
-          en: 'The United States, too, now wanted better relations. In February 1972 [[l-prc-10|President Nixon visited China]], and the two sides issued a joint communiqué in Shanghai, beginning normalisation. China and Japan established ties that year, and on 1 January 1979 China and the US formally established diplomatic relations.',
+          zh: '美国此时也希望改善对华关系。1972年2月，[[l-prc-10|美国总统尼克松访华]]，毛泽东会见了他，中美在上海发表联合公报，两国关系开始正常化。同年中日建交；1979年1月1日，中美正式建立外交关系。',
+          en: 'The United States, too, now wanted better relations. In February 1972 [[l-prc-10|President Nixon visited China]] and met Mao Zedong, and the two sides issued a joint communiqué in Shanghai, beginning normalisation. China and Japan established ties that year, and on 1 January 1979 China and the US formally established diplomatic relations.',
         },
       },
     ],
@@ -946,7 +946,6 @@ export const PRC: Episode[] = [
     people: [
       { name: { zh: '周恩来', en: 'Zhou Enlai' }, role: { zh: '国务院总理兼外交部长，提出和平共处五项原则和“求同存异”方针', en: 'Premier and foreign minister; proposed the Five Principles and “common ground”' }, person: 'zhouenlai' },
       { name: { zh: '毛泽东', en: 'Mao Zedong' }, role: { zh: '1972年会见来访的尼克松', en: 'Met the visiting President Nixon in 1972' }, person: 'maozedong' },
-      { name: { zh: '彭德怀', en: 'Peng Dehuai' }, role: { zh: '志愿军司令员，后主持国防工作', en: 'Volunteers’ commander, later in charge of defence' }, person: 'pengdehuai' },
     ],
     terms: [
       { term: { zh: '和平共处五项原则', en: 'Five Principles of Peaceful Coexistence' }, def: { zh: '周恩来提出的处理国与国关系的准则：互相尊重主权和领土完整、互不侵犯、互不干涉内政、平等互利、和平共处。', en: 'Zhou Enlai’s norms for relations between states: mutual respect for sovereignty and territorial integrity, non-aggression, non-interference, equality and mutual benefit, and peaceful coexistence.' } },

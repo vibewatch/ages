@@ -301,8 +301,8 @@ export const ROC: Episode[] = [
       {
         year: 1921,
         text: {
-          zh: '1921年7月，各地早期组织的代表在上海秘密召开[[cpc_found|中国共产党第一次全国代表大会]]。会议遭到法租界巡捕搜查，最后一天转移到浙江嘉兴南湖的一艘游船上举行。大会确定党的名称为中国共产党，奋斗目标是推翻资产阶级政权、建立无产阶级专政、实现共产主义。',
-          en: 'In July 1921 delegates of the early groups met secretly in Shanghai for [[cpc_found|the First National Congress of the Communist Party of China]]. When police of the French Concession searched the meeting, the last day was held on a pleasure boat on South Lake in Jiaxing, Zhejiang. The congress named the party the Communist Party of China and set its aim: to overthrow bourgeois rule, establish the dictatorship of the proletariat and achieve communism.',
+          zh: '1921年7月，各地早期组织的13名代表（其中有湖南的毛泽东）在上海秘密召开[[cpc_found|中国共产党第一次全国代表大会]]。会议遭到法租界巡捕搜查，最后一天转移到浙江嘉兴南湖的一艘游船上举行。大会确定党的名称为中国共产党，奋斗目标是推翻资产阶级政权、建立无产阶级专政、实现共产主义。',
+          en: 'In July 1921 thirteen delegates of the early groups, Mao Zedong of Hunan among them, met secretly in Shanghai for [[cpc_found|the First National Congress of the Communist Party of China]]. When police of the French Concession searched the meeting, the last day was held on a pleasure boat on South Lake in Jiaxing, Zhejiang. The congress named the party the Communist Party of China and set its aim: to overthrow bourgeois rule, establish the dictatorship of the proletariat and achieve communism.',
         },
       },
       {
@@ -453,7 +453,7 @@ export const ROC: Episode[] = [
       {
         year: 1928,
         text: {
-          zh: '北伐沉重打击了北洋军阀的统治。1928年，国民党军队继续北进，张学良宣布[[m-roc-1928|东北易帜]]，南京国民政府在形式上统一了全国。但大革命的失败使大批共产党员和工农群众惨遭杀害，革命转入低潮。',
+          zh: '北伐沉重打击了北洋军阀的统治。1928年，国民党军队继续北进，张学良宣布[[m-roc-1928|东北易帜]]，改挂国民政府的旗帜，南京国民政府在形式上统一了全国。但大革命的失败使大批共产党员和工农群众惨遭杀害，革命转入低潮。',
           en: 'The Northern Expedition dealt the Beiyang warlords a heavy blow. In 1928 Kuomintang armies pressed on north, Zhang Xueliang [[m-roc-1928|brought the Northeast under the Nanjing flag]], and the Nanjing government united China in form. But the revolution’s defeat had cost the lives of many Communists, workers and peasants, and the revolution ebbed.',
         },
       },
@@ -843,8 +843,8 @@ export const ROC: Episode[] = [
       {
         year: 1938,
         text: {
-          zh: '1938年春，李宗仁指挥中国军队在[[taierzhuang|台儿庄战役]]中歼灭日军1万余人，取得全国抗战以来正面战场的最大胜利。同年[[l-roc-22|武汉会战]]后，日军已无力发动大规模的战略进攻，抗战进入战略相持阶段，日军把主要兵力转向敌后战场。',
-          en: 'In spring 1938 Li Zongren’s armies destroyed more than ten thousand Japanese troops at [[taierzhuang|Taierzhuang]], the greatest victory on the front lines since the war began. After [[l-roc-22|the Battle of Wuhan]] that year Japan could no longer mount large strategic offensives; the war entered a stalemate, and Japan turned its main forces against the resistance behind its own lines.',
+          zh: '1938年春，李宗仁指挥中国军队在[[taierzhuang|台儿庄战役]]中歼灭日军1万余人，取得全国抗战以来正面战场的最大胜利。同年[[l-roc-22|武汉会战]]后，日军已无力发动大规模的战略进攻，抗战进入战略相持阶段，日军把主要兵力转向敌后战场。相持阶段里正面战场仍在坚持抗战，1940年国民党将领张自忠在枣宜会战中壮烈殉国。',
+          en: 'In spring 1938 Li Zongren’s armies destroyed more than ten thousand Japanese troops at [[taierzhuang|Taierzhuang]], the greatest victory on the front lines since the war began. After [[l-roc-22|the Battle of Wuhan]] that year Japan could no longer mount large strategic offensives; the war entered a stalemate, and Japan turned its main forces against the resistance behind its own lines. The front lines still held during the stalemate; in 1940 the Nationalist general Zhang Zizhong fell in battle at Zaoyang–Yichang.',
         },
       },
       {
@@ -1086,8 +1086,8 @@ export const ROC: Episode[] = [
       {
         year: 1865,
         text: {
-          zh: '鸦片战争后，外国廉价的机制棉纱、棉布大量涌入，冲击了男耕女织的自然经济。为了“自强”“求富”，洋务派兴办近代工业，[[l-qing-34|江南制造总局]]、[[l-qing-36|轮船招商局]]等相继出现，[[l-qing-37|唐胥铁路]]也建成通车，中国的近代化由此起步。',
-          en: 'After the Opium War cheap machine-made yarn and cloth poured in from abroad and undercut the household economy of men farming and women weaving. Seeking “self-strengthening” and “wealth”, reformers built modern industry: [[l-qing-34|the Jiangnan Arsenal]], [[l-qing-36|the China Merchants Steam Navigation Company]] and others appeared, [[l-qing-37|the Tangshan–Xugezhuang railway]] opened, and China’s modernisation began.',
+          zh: '鸦片战争后，外国廉价的机制棉纱、棉布大量涌入，冲击了男耕女织的自然经济。为了“自强”“求富”，洋务派兴办近代工业，李鸿章创办的[[l-qing-34|江南制造总局]]、[[l-qing-36|轮船招商局]]等相继出现，[[l-qing-37|唐胥铁路]]也建成通车，中国的近代化由此起步。',
+          en: 'After the Opium War cheap machine-made yarn and cloth poured in from abroad and undercut the household economy of men farming and women weaving. Seeking “self-strengthening” and “wealth”, reformers built modern industry: Li Hongzhang’s [[l-qing-34|Jiangnan Arsenal]], [[l-qing-36|China Merchants Steam Navigation Company]] and others appeared, [[l-qing-37|the Tangshan–Xugezhuang railway]] opened, and China’s modernisation began.',
         },
       },
       {

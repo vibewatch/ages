@@ -292,8 +292,8 @@ export const QINHAN_B: Episode[] = [
       {
         year: 9,
         text: {
-          zh: '西汉后期，豪强大量兼并土地，许多农民失去田地，沦为佃农甚至奴婢；皇帝多年幼或无能，外戚掌握大权。外戚王莽以恭俭博得名声，逐步控制朝政，公元9年[[wangmang_xin|夺取皇位，改国号为“新”]]。',
-          en: 'In the late Western Han magnates swallowed land on a huge scale; many farmers lost their fields and became tenants or even slaves. Emperors were often children or weak, and the empresses’ kin held power. One of them, Wang Mang, won a name for modesty and thrift, took control of the court step by step, and in 9 CE [[wangmang_xin|seized the throne and named his dynasty Xin]].',
+          zh: '西汉后期，土地兼并十分严重：豪强大量占有土地，许多农民失去田地，沦为佃农甚至奴婢；皇帝多年幼或无能，外戚掌握大权。外戚王莽以恭俭博得名声，逐步控制朝政，公元9年[[wangmang_xin|夺取皇位，改国号为“新”]]。',
+          en: 'In the late Western Han land engrossment grew severe: magnates swallowed land on a huge scale; many farmers lost their fields and became tenants or even slaves. Emperors were often children or weak, and the empresses’ kin held power. One of them, Wang Mang, won a name for modesty and thrift, took control of the court step by step, and in 9 CE [[wangmang_xin|seized the throne and named his dynasty Xin]].',
         },
       },
       {

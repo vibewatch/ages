@@ -40,8 +40,8 @@ export const PREHISTORY_ZHOU: Episode[] = [
       {
         year: -700_000,
         text: {
-          zh: '北京周口店龙骨山的洞穴里，生活过距今约70万—20万年的[[peking_man|北京人]]。他们还保留着前额低平、眉骨粗大等猿的特征，但已能直立行走。他们用石块打制出砍砸器、刮削器，靠采集和狩猎为生，过着群居生活，因为一个人很难单独活下来。',
-          en: 'In the caves of Dragon Bone Hill at Zhoukoudian near Beijing lived [[peking_man|Peking Man]], 700,000 to 200,000 years ago. They still had ape-like low foreheads and heavy brows, but walked upright. They chipped stones into choppers and scrapers, lived by gathering and hunting, and lived in groups, because no one could survive alone.',
+          zh: '北京周口店龙骨山的洞穴里，生活过距今约70万—20万年的[[peking_man|北京人]]。他们还保留着前额低平、眉骨粗大等猿的特征，但已能直立行走。他们用石块打制出砍砸器、刮削器，靠采集和狩猎为生，过着群居生活，因为一个人很难单独活下来。1929年，考古学家裴文中在这里发掘出第一个完整的北京人头盖骨。',
+          en: 'In the caves of Dragon Bone Hill at Zhoukoudian near Beijing lived [[peking_man|Peking Man]], 700,000 to 200,000 years ago. They still had ape-like low foreheads and heavy brows, but walked upright. They chipped stones into choppers and scrapers, lived by gathering and hunting, and lived in groups, because no one could survive alone. In 1929 the archaeologist Pei Wenzhong dug up the first complete Peking Man skullcap here.',
         },
       },
       {
@@ -153,8 +153,8 @@ export const PREHISTORY_ZHOU: Episode[] = [
       {
         year: -5000,
         text: {
-          zh: '大约一万年前，我国进入新石器时代：人们学会把石器磨得光滑锋利，开始烧制陶器。在长期采集中，人们发现掉在地上的种子会发芽长大，就试着自己播种。种植比采集狩猎可靠，收获的粮食可以储存，人们不必再四处奔波。',
-          en: 'About ten thousand years ago China entered the New Stone Age: people ground their stone tools smooth and sharp and began to fire pottery. Long years of gathering showed them that dropped seeds sprouted and grew, so they tried sowing seeds themselves. Growing food was more reliable than finding it, grain could be stored, and people no longer had to keep moving.',
+          zh: '大约一万年前，我国进入新石器时代：人们学会把石器磨得光滑锋利，开始烧制陶器。在长期采集中，人们发现掉在地上的种子会发芽长大，就试着自己播种。种植比采集狩猎可靠，收获的粮食可以储存，人们不必再四处奔波。古人传说是神农氏教人耕种、后稷擅长种庄稼，其实农业是无数先民在长期劳动中共同摸索出来的。',
+          en: 'About ten thousand years ago China entered the New Stone Age: people ground their stone tools smooth and sharp and began to fire pottery. Long years of gathering showed them that dropped seeds sprouted and grew, so they tried sowing seeds themselves. Growing food was more reliable than finding it, grain could be stored, and people no longer had to keep moving. Legend says Shennong taught people to farm and Hou Ji was a master grower, but farming was in truth worked out by countless people over long ages.',
         },
       },
       {
@@ -715,7 +715,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
       },
       {
         text: {
-          zh: '和分封相配合的是宗法制：天子、诸侯、卿大夫的位置由嫡长子继承，其他儿子另外分封，按血缘亲疏排定尊卑。周公还“制礼作乐”，规定不同等级在祭祀、宴会、丧葬中使用的礼器和音乐，不许越级。血缘和礼制把整个统治集团连成一张网。',
+          zh: '和分封相配合的是宗法制：天子、诸侯、卿大夫的位置由嫡长子（正妻所生的长子）继承，其他儿子另外分封，按血缘亲疏排定尊卑。周公还“制礼作乐”，规定不同等级在祭祀、宴会、丧葬中使用的礼器和音乐，不许越级。血缘和礼制把整个统治集团连成一张网。',
           en: 'Working with enfeoffment was the lineage system: the places of king, lords and nobles passed to the eldest son of the principal wife, other sons were granted lands of their own, and rank followed closeness of kin. The Duke of Zhou also “made the rites and music”, fixing what vessels and music each rank could use in sacrifice, feasts and funerals, with no overstepping. Kinship and ritual bound the ruling class into one web.',
         },
       },
@@ -845,14 +845,14 @@ export const PREHISTORY_ZHOU: Episode[] = [
       {
         year: -632,
         text: {
-          zh: '齐国衰落后，晋文公在[[chengpu|城濮之战]]中“退避三舍”，以退为进大败楚军，成为新的霸主。西方的[[ep-qinmu|秦穆公]]兼并众多戎人部落，称霸西戎。南方的楚庄王陈兵周境、“问鼎”周室，又在[[ep-chuzhuang|邲之战]]中打败晋军，称霸中原。',
-          en: 'As Qi faded, Duke Wen of Jin “withdrew three days’ march” before Chu at [[chengpu|Chengpu]], then turned and crushed it to become the new hegemon. In the west [[ep-qinmu|Duke Mu of Qin]] absorbed many Rong peoples and dominated the western Rong. In the south King Zhuang of Chu paraded troops on the Zhou border, “asked about the cauldrons”, and then beat Jin at [[ep-chuzhuang|Bi]] to dominate the Central Plain.',
+          zh: '齐国衰落后，晋文公在[[chengpu|城濮之战]]中“退避三舍”（主动后撤九十里），以退为进大败楚军，成为新的霸主。西方的[[ep-qinmu|秦穆公]]兼并众多戎人部落，称霸西戎。南方的楚庄王陈兵周境，打听象征天子权力的九鼎有多重（“问鼎”），又在[[ep-chuzhuang|邲之战]]中打败晋军，称霸中原。',
+          en: 'As Qi faded, Duke Wen of Jin “withdrew three days’ march” before Chu at [[chengpu|Chengpu]], then turned and crushed it to become the new hegemon. In the west [[ep-qinmu|Duke Mu of Qin]] absorbed many Rong peoples and dominated the western Rong. In the south King Zhuang of Chu paraded troops on the Zhou border and asked how heavy the Nine Cauldrons, symbols of royal power, were (“asking about the cauldrons”), and then beat Jin at [[ep-chuzhuang|Bi]] to dominate the Central Plain.',
         },
       },
       {
         year: -494,
         text: {
-          zh: '春秋后期，长江下游的吴、越兴起。公元前494年吴王夫差打败越国，越王[[goujian|勾践卧薪尝胆]]，发愤图强，经过多年积蓄，终于在公元前473年灭掉吴国，随后北上会盟，也成为霸主。',
+          zh: '春秋后期，长江下游的吴、越兴起。公元前494年吴王夫差打败越国，越王[[goujian|勾践卧薪尝胆]]（睡柴草、尝苦胆，提醒自己不忘亡国之耻），发愤图强，经过多年积蓄，终于在公元前473年灭掉吴国，随后北上会盟，也成为霸主。',
           en: 'Late in the period Wu and Yue rose on the lower Yangtze. In 494 BCE King Fuchai of Wu defeated Yue; King [[goujian|Goujian of Yue slept on brushwood and tasted gall]] to keep his resolve, built up his strength for years, destroyed Wu in 473 BCE and went north to hold covenants as a hegemon too.',
         },
       },
@@ -1111,7 +1111,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
     course: [
       {
         text: {
-          zh: '春秋晚期，[[ep-laozi|老子]]创立道家，认为事物都有对立面，并会相互转化，主张统治者“无为”，不要过多干预百姓。[[confucius|孔子]]创立儒家，主张“仁”，即爱人，希望统治者以德治国；他兴办私学，提出“有教无类”“因材施教”，弟子把他的言行编成《论语》。',
+          zh: '春秋晚期，[[ep-laozi|老子]]创立道家，认为事物都有对立面，并会相互转化，主张统治者“无为”，不要过多干预百姓。[[confucius|孔子]]创立儒家，主张“仁”，即爱人，希望统治者以德治国；他兴办私学，提出“有教无类”（不论贵贱都可以来学）、“因材施教”（按学生的特点来教），弟子把他的言行编成《论语》。',
           en: 'In the late Spring and Autumn period [[ep-laozi|Laozi]] founded Daoism: everything has its opposite and opposites turn into one another, so rulers should practise “non-action” and leave the people be. [[confucius|Confucius]] founded Confucianism: he taught ren, benevolence, which is loving others, and wanted rulers to govern by virtue. He opened a private school, taught “all without distinction” and “each according to his gifts”, and his disciples gathered his words as the Analects.',
         },
       },
@@ -1139,8 +1139,8 @@ export const PREHISTORY_ZHOU: Episode[] = [
       },
       {
         text: {
-          zh: '百家争鸣是我国思想文化史上第一个繁荣时期。各派在辩论中相互吸收、相互影响，奠定了中华传统思想文化的基础。“仁者爱人”“民为贵”“有教无类”等思想，至今仍在影响着我们。',
-          en: 'The Hundred Schools were the first great flowering of Chinese thought. Debating, the schools borrowed from and shaped one another, laying the foundations of China’s traditional thought and culture. Ideas such as “the benevolent love others”, “the people matter most” and “teaching all without distinction” still shape us today.',
+          zh: '百家争鸣是我国思想文化史上第一个繁荣时期，推动了当时社会的进步和学术文化的发展。各派在辩论中相互吸收、相互影响，奠定了中华传统思想文化的基础。“仁者爱人”“民为贵”“有教无类”等思想，至今仍在影响着我们。',
+          en: 'The Hundred Schools were the first great flowering of Chinese thought, and they pushed forward both society and learning in their day. Debating, the schools borrowed from and shaped one another, laying the foundations of China’s traditional thought and culture. Ideas such as “the benevolent love others”, “the people matter most” and “teaching all without distinction” still shape us today.',
         },
       },
     ],

@@ -45,15 +45,15 @@ export const SONGYUAN: Episode[] = [
       },
       {
         text: {
-          zh: '在地方，朝廷派文臣担任知州，又[[l-beisong-2|在各州设通判]]分知州之权；各路设转运使，把地方财赋运往中央；地方精兵挑入禁军。在中央，参知政事、枢密使、三司使分掉了宰相的行政、军事和财政大权。科举录取人数扩大，[[l-beisong-3|殿试]]成为定制，读书人成了朝廷最主要的依靠。',
-          en: 'In the provinces the court sent civil officials to govern the prefectures and [[l-beisong-2|placed a vice-prefect in each]] to share and check their power; fiscal commissioners shipped local revenue to the capital; the best local soldiers were drafted into the palace army. At court, the vice-chief minister, the head of the Bureau of Military Affairs and the finance commissioner divided the chief minister’s civil, military and financial powers. The examinations took far more candidates, the [[l-beisong-3|palace examination]] became a fixed stage, and educated men became the court’s main support.',
+          zh: '在地方，宋太祖采纳谋臣赵普的建议，削弱节度使的权力：朝廷派文臣担任知州，又[[l-beisong-2|在各州设通判]]分知州之权；各路设转运使，把地方财赋运往中央；地方精兵挑入禁军。在中央，参知政事、枢密使、三司使分掉了宰相的行政、军事和财政大权。科举录取人数扩大，[[l-beisong-3|殿试]]成为定制，读书人成了朝廷最主要的依靠。',
+          en: 'In the provinces Taizu followed his adviser Zhao Pu and cut the governors down: the court sent civil officials to govern the prefectures and [[l-beisong-2|placed a vice-prefect in each]] to share and check their power; fiscal commissioners shipped local revenue to the capital; the best local soldiers were drafted into the palace army. At court, the vice-chief minister, the head of the Bureau of Military Affairs and the finance commissioner divided the chief minister’s civil, military and financial powers. The examinations took far more candidates, the [[l-beisong-3|palace examination]] became a fixed stage, and educated men became the court’s main support.',
         },
       },
       {
         year: 979,
         text: {
-          zh: '统一战争按“先南后北”进行：宋军[[m-beisong-965|攻灭后蜀]]，[[m-beisong-975|攻破金陵灭南唐]]，[[m-beisong-978|吴越纳土归宋]]。979年，宋太宗[[m-beisong-979|亲征太原，北汉灭亡]]，五代十国的分裂局面基本结束。但燕云十六州仍在契丹手中。',
-          en: 'Unification went “south first, then north”: Song armies [[m-beisong-965|conquered Later Shu]], [[m-beisong-975|took Jinling and ended Southern Tang]], and [[m-beisong-978|Wuyue handed over its lands]]. In 979 Emperor Taizong [[m-beisong-979|led the attack on Taiyuan and Northern Han fell]], essentially ending the division of the Five Dynasties and Ten Kingdoms. But the Sixteen Prefectures stayed in Khitan hands.',
+          zh: '统一战争按“先南后北”进行：宋军[[m-beisong-965|攻灭后蜀]]，[[m-beisong-975|攻破金陵灭南唐]]，[[m-beisong-978|吴越纳土归宋]]。979年，宋太宗赵光义[[m-beisong-979|亲征太原，北汉灭亡]]，五代十国的分裂局面基本结束。但燕云十六州仍在契丹手中。',
+          en: 'Unification went “south first, then north”: Song armies [[m-beisong-965|conquered Later Shu]], [[m-beisong-975|took Jinling and ended Southern Tang]], and [[m-beisong-978|Wuyue handed over its lands]]. In 979 Emperor Taizong (Zhao Guangyi) [[m-beisong-979|led the attack on Taiyuan and Northern Han fell]], essentially ending the division of the Five Dynasties and Ten Kingdoms. But the Sixteen Prefectures stayed in Khitan hands.',
         },
       },
     ],
@@ -825,8 +825,8 @@ export const SONGYUAN: Episode[] = [
       {
         year: 1023,
         text: {
-          zh: '商业空前繁荣。四川通行铁钱，又重又不便携带，北宋前期当地商人发行[[jiaozi|交子]]，后来由官府接管发行，这是世界上最早的纸币。东京开封打破了坊与市的界限，店铺可以临街开设，夜市通宵营业，“瓦子”里说书、杂技天天上演。',
-          en: 'Trade boomed as never before. Sichuan used iron coins, heavy and awkward to carry, so in early Northern Song local merchants issued [[jiaozi|jiaozi]] notes, later taken over by the state — the world’s first paper money. In Kaifeng the walls between residential wards and markets came down: shops opened onto the streets, night markets ran until dawn, and storytellers and acrobats played every day in the “tile markets”.',
+          zh: '商业空前繁荣。四川通行铁钱，又重又不便携带，北宋前期当地商人发行[[jiaozi|交子]]，后来由官府接管发行，这是世界上最早的纸币。东京开封打破了坊与市的界限，店铺可以临街开设，夜市通宵营业，“瓦子”里说书、杂技天天上演。南宋初年，孟元老在《东京梦华录》中追忆了开封的这番繁华。',
+          en: 'Trade boomed as never before. Sichuan used iron coins, heavy and awkward to carry, so in early Northern Song local merchants issued [[jiaozi|jiaozi]] notes, later taken over by the state — the world’s first paper money. In Kaifeng the walls between residential wards and markets came down: shops opened onto the streets, night markets ran until dawn, and storytellers and acrobats played every day in the “tile markets”. In early Southern Song, Meng Yuanlao looked back on this splendour in his Dream of Splendour of the Eastern Capital.',
         },
       },
       {
