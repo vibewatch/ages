@@ -18,7 +18,7 @@ export const ADDED_PREHISTORY_ZHOU: HistEvent[] = [
   ev({ id: 'ep-sanxingdui', y: -1200, k: 'culture', at: [104.2, 31.0], w: 2, c: 'g7a.2 hs1.1',
     t: ['三星堆遗址', 'Sanxingdui'],
     s: ['四川广汉三星堆遗址出土了青铜大立人像、纵目面具、青铜神树和金杖，造型奇特，与中原风格很不相同；同时也有与中原相似的玉器和青铜器，显示出古蜀文明的独特面貌和它与中原的联系。',
-      'At Sanxingdui near Guanghan, Sichuan, were found a great standing bronze figure, masks with protruding eyes, bronze trees and a gold staff, unlike anything in the Central Plain; jades and bronzes like those of the Shang show its links with the north.'],
+      'At Sanxingdui near Guanghan, Sichuan, were found a great standing bronze figure, masks with protruding eyes, bronze trees and a gold staff, strange forms quite unlike the Central Plain’s; yet there are also jades and bronzes like those of the Central Plain. Together they show the distinctive character of ancient Shu civilisation and its links with the Central Plain.'],
     p: [['青铜大立人像', 'great standing bronze figure'], ['纵目面具', 'masks with protruding eyes'], ['古蜀文明', 'ancient Shu civilisation']],
     wiki: ['三星堆遗址', 'Sanxingdui'] }),
   ev({ id: 'ep-zhougong', y: -1042, k: 'politics', at: [112.45, 34.62], w: 2, c: 'g7a.2 hs1.1',

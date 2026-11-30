@@ -13,7 +13,7 @@ export const QINHAN_A: Episode[] = [
     },
     answer: {
       zh: '秦创立皇帝制度，在中央设三公、在地方推行郡县制，把权力集中到朝廷；又统一文字、货币和度量衡，开拓南北边疆。这套中央集权制度被后世沿用两千多年，但秦役使民力过度、刑罚严酷，也为自己的迅速灭亡埋下了伏笔。',
-      en: 'Qin created the office of emperor, set up three senior ministers at court and commanderies and counties across the land, gathering power to the centre; it standardised script, coinage and measures and pushed out its northern and southern frontiers. This centralised system lasted two thousand years, but Qin worked its people too hard and punished them too harshly, preparing its own swift fall.',
+      en: 'Qin created the office of emperor, set up three senior ministers at court and commanderies and counties across the land, gathering power to the centre; it standardised script, coinage and measures and pushed out its northern and southern frontiers. Later dynasties kept this centralised system for more than two thousand years, but Qin worked its people too hard and punished them too harshly, preparing its own swift fall.',
     },
     maps: [
       { year: -221, label: { zh: '前221年 · 秦一统', en: '221 BCE · Qin unites' } },
@@ -39,7 +39,7 @@ export const QINHAN_A: Episode[] = [
       {
         text: {
           zh: '嬴政认为自己的功业超过古代的“三皇五帝”，自称始皇帝。皇帝独揽大权，中央设丞相、太尉、御史大夫，分管政务、军事和监察。丞相王绾建议分封皇子，廷尉李斯反对，秦始皇采纳李斯的意见，把全国分为三十六郡，郡下设县，郡县长官都由皇帝任免。',
-          en: 'Ying Zheng held that his deeds surpassed the legendary sovereigns of old and took the title First Emperor. The emperor held all power; at court a chancellor, a grand commandant and an imperial counsellor ran government, the army and inspection. When Chancellor Wang Wan proposed making the princes kings, Li Si objected, and the emperor sided with Li Si: the realm was divided into thirty-six commanderies, each with counties under it, all their officials appointed and removed by the emperor.',
+          en: 'Ying Zheng held that his deeds surpassed those of the legendary Three Sovereigns and Five Emperors and took the title First Emperor. The emperor held all power; at court a chancellor, a grand commandant and an imperial counsellor ran government, the army and inspection. When Chancellor Wang Wan proposed making the princes kings, the Commandant of Justice Li Si objected, and the emperor sided with Li Si: the realm was divided into thirty-six commanderies, each with counties under it, all their officials appointed and removed by the emperor.',
         },
       },
       {
@@ -60,7 +60,7 @@ export const QINHAN_A: Episode[] = [
       {
         text: {
           zh: '皇帝制度和郡县制把权力集中在中央，被以后的王朝沿用了两千多年；统一的文字让各地的人能读懂同样的文书，促进了经济和文化交流。秦确立的疆域和制度，奠定了统一多民族国家的基础。',
-          en: 'The office of emperor and the system of commanderies and counties gathered power at the centre, and later dynasties kept them for two thousand years; a common script let people everywhere read the same documents, easing trade and cultural exchange. The territory and institutions Qin established laid the foundation of a unified multi-ethnic state.',
+          en: 'The office of emperor and the system of commanderies and counties gathered power at the centre, and later dynasties kept them for more than two thousand years; a common script let people everywhere read the same documents, easing trade and cultural exchange. The territory and institutions Qin established laid the foundation of a unified multi-ethnic state.',
         },
       },
       {
@@ -78,7 +78,7 @@ export const QINHAN_A: Episode[] = [
       { name: { zh: '蒙恬', en: 'Meng Tian' }, role: { zh: '秦将，北击匈奴，修长城和直道', en: 'Qin general who drove back the Xiongnu and built the Wall and the Straight Road' }, person: 'mengtian' },
     ],
     terms: [
-      { term: { zh: '皇帝制度', en: 'The imperial system' }, def: { zh: '皇帝独揽国家最高权力，皇位世袭，从秦始皇开始实行了两千多年。', en: 'Supreme power held by a hereditary emperor; begun by the First Emperor and kept for two thousand years.' } },
+      { term: { zh: '皇帝制度', en: 'The imperial system' }, def: { zh: '皇帝独揽国家最高权力，皇位世袭，从秦始皇开始实行了两千多年。', en: 'Supreme power held by a hereditary emperor; begun by the First Emperor and kept for more than two thousand years.' } },
       { term: { zh: '郡县制', en: 'Commanderies and counties' }, def: { zh: '把全国分为郡，郡下设县，长官由中央任免，不能世袭。', en: 'The realm divided into commanderies with counties beneath them, run by officials the centre appointed and removed, never inherited.' } },
       { term: { zh: '三公', en: 'The three senior ministers' }, def: { zh: '秦中央的丞相、太尉、御史大夫，分管政务、军事和监察。', en: 'Qin’s chancellor, grand commandant and imperial counsellor, in charge of government, the army and inspection.' } },
     ],
@@ -179,7 +179,7 @@ export const QINHAN_A: Episode[] = [
         year: -207,
         text: {
           zh: '陈胜起义失败后，反秦战争仍在继续。前207年，项羽在[[julu|巨鹿]]破釜沉舟，大败秦军主力。秦朝内部也在瓦解：[[l-qin-12|赵高害死李斯]]，又[[l-qin-15|逼杀秦二世]]。刘邦率军从另一路攻入关中，[[m-qin--206|秦王子婴出降]]，秦朝灭亡。',
-          en: 'Chen Sheng’s rising was crushed, but the war on Qin went on. In 207 BCE Xiang Yu, at [[julu|Julu]], sank his boats and smashed his cooking pots, and routed Qin’s main army. Qin was rotting from within: [[l-qin-12|Zhao Gao destroyed Li Si]] and then [[l-qin-15|drove the Second Emperor to his death]]. Liu Bang entered Guanzhong by another road, [[m-qin--206|Ziying, king of Qin, surrendered]], and the Qin dynasty was over.',
+          en: 'Chen Sheng’s rising was crushed, but the war on Qin went on. In 207 BCE Xiang Yu, at [[julu|Julu]], sank his boats and smashed his cooking pots, and routed Qin’s main army. Qin was rotting from within: [[l-qin-12|Zhao Gao had Li Si put to death]] and then [[l-qin-15|drove the Second Emperor to his death]]. Liu Bang entered Guanzhong by another road, [[m-qin--206|Ziying, king of Qin, surrendered]], and the Qin dynasty was over.',
         },
       },
       {
@@ -279,7 +279,7 @@ export const QINHAN_A: Episode[] = [
     },
     answer: {
       zh: '汉初统治者看到秦因役使民力过度而亡，于是减轻赋役和刑罚，让百姓安心耕作；对匈奴暂时和亲，避免大战。文帝、景帝坚持这些政策并厉行节俭，经济得到恢复，国家仓库充实，史称“文景之治”。',
-      en: 'The early Han rulers saw that Qin had fallen by overworking its people, so they lightened taxes, labour service and punishments and let people farm in peace, and bought time with the Xiongnu through marriage alliances. Emperors Wen and Jing kept to this course and lived frugally; the economy recovered and the state granaries filled, an age remembered as the rule of Wen and Jing.',
+      en: 'The early Han rulers saw that Qin had fallen by overworking its people, so they lightened taxes, labour service and punishments and let people farm in peace, and for the time being made marriage alliances with the Xiongnu to avoid a major war. Emperors Wen and Jing kept to this course and lived frugally; the economy recovered and the state granaries filled, an age remembered as the rule of Wen and Jing.',
     },
     maps: [
       { year: -202, label: { zh: '前202年 · 西汉建立', en: '202 BCE · Han founded' } },
@@ -335,7 +335,7 @@ export const QINHAN_A: Episode[] = [
         year: -141,
         text: {
           zh: '但问题并没有完全解决：王国仍然不小，匈奴不断南下侵扰，地方豪强也在壮大。前141年，汉武帝即位，他继承了前辈积累的雄厚国力。他会怎样运用这份家底，去巩固大一统？',
-          en: 'Yet the old problems were not fully solved: the kingdoms were still large, the Xiongnu kept raiding the south, and powerful local families were growing. In 141 BCE Emperor Wu came to the throne, heir to the wealth his forebears had built. How would he use it to make the great unity secure?',
+          en: 'Yet the old problems were not fully solved: the kingdoms were still large, the Xiongnu kept raiding southward, and powerful local families were growing. In 141 BCE Emperor Wu came to the throne, heir to the wealth his forebears had built. How would he use it to make the great unity secure?',
         },
       },
     ],

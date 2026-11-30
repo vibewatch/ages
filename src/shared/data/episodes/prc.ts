@@ -25,7 +25,7 @@ export const PRC: Episode[] = [
         year: 1948,
         text: {
           zh: '1948年秋到1949年初，人民解放军接连进行[[sanda|三大战役]]，国民党军队的主力基本被消灭，长江以北的大部分地区获得解放。国民党政府想借和谈争取时间，但拒绝在国内和平协定上签字，战争只能继续下去。',
-          en: 'From autumn 1948 to early 1949 the People’s Liberation Army fought [[sanda|three great campaigns]] that destroyed most of the Kuomintang’s main forces and freed most of the land north of the Yangtze. The Kuomintang government used peace talks to buy time but refused to sign the agreement, so the war went on.',
+          en: 'From autumn 1948 to early 1949 the People’s Liberation Army fought [[sanda|three great campaigns]] that destroyed most of the Kuomintang’s main forces and freed most of the land north of the Yangtze. The Kuomintang government used peace talks to buy time but refused to sign the Agreement on Internal Peace, so the war went on.',
         },
       },
       {
@@ -40,7 +40,7 @@ export const PRC: Episode[] = [
       {
         text: {
           zh: '1949年9月，中国人民政治协商会议第一届全体会议在北平召开，各党派、各团体、各民族的代表共商建国大计。会议通过起临时宪法作用的《共同纲领》，决定定都北平并改名北京，以五星红旗为国旗，以《义勇军进行曲》为代国歌，选举毛泽东为中央人民政府主席。',
-          en: 'In September 1949 the first plenary session of the Chinese People’s Political Consultative Conference met in Beiping, bringing together parties, organisations and nationalities to plan the new state. It adopted the Common Programme as a provisional constitution, made Beiping the capital under the name Beijing, chose the five-star red flag and the March of the Volunteers as the provisional anthem, and elected Mao Zedong chairman of the Central People’s Government.',
+          en: 'In September 1949 the first plenary session of the Chinese People’s Political Consultative Conference met in Beiping, bringing together parties, organisations and nationalities to plan the new state. It adopted the Common Programme as a provisional constitution, made Beiping the capital under the name Beijing, chose the five-star red flag as the national flag and the March of the Volunteers as the provisional anthem, and elected Mao Zedong chairman of the Central People’s Government.',
         },
       },
       {
@@ -292,7 +292,7 @@ export const PRC: Episode[] = [
         year: 1954,
         text: {
           zh: '1954年，第一届全国人民代表大会在北京召开，通过了[[constitution54|《中华人民共和国宪法》]]。这是我国第一部社会主义类型的宪法，它以根本大法的形式确认人民是国家的主人，人民代表大会制度成为我国的根本政治制度。',
-          en: 'In 1954 the first National People’s Congress met in Beijing and adopted [[constitution54|the Constitution of the PRC]], the country’s first socialist constitution. As the fundamental law it confirmed that the people were masters of the country, and the people’s congress system became the basic political system.',
+          en: 'In 1954 the first National People’s Congress met in Beijing and adopted [[constitution54|the Constitution of the PRC]], the country’s first socialist constitution. As the fundamental law it confirmed that the people were masters of the country, and the people’s congress system became the fundamental political system.',
         },
       },
       {
@@ -324,14 +324,14 @@ export const PRC: Episode[] = [
     ],
     terms: [
       { term: { zh: '第一个五年计划', en: 'First Five-Year Plan' }, def: { zh: '1953—1957年的国民经济计划，基本任务是集中力量发展重工业，建立工业化的初步基础。', en: 'The economic plan for 1953–57, chiefly to concentrate on heavy industry and lay the first base for industrialisation.' } },
-      { term: { zh: '人民代表大会制度', en: 'People’s congress system' }, def: { zh: '人民通过选举代表组成各级人民代表大会行使国家权力的制度，是我国的根本政治制度。', en: 'The system in which the people exercise state power through elected congresses at every level; China’s basic political system.' } },
+      { term: { zh: '人民代表大会制度', en: 'People’s congress system' }, def: { zh: '人民通过选举代表组成各级人民代表大会行使国家权力的制度，是我国的根本政治制度。', en: 'The system in which the people exercise state power through elected congresses at every level; China’s fundamental political system.' } },
       { term: { zh: '公私合营', en: 'Joint state–private ownership' }, def: { zh: '国家对资本主义工商业进行改造的形式，国家投资参与经营，原业主获得一定的利息，逐步变为公有。', en: 'The way private businesses were transformed: the state invested and joined in management, owners received fixed interest, and firms passed gradually into public ownership.' } },
     ],
     sources: [
       {
         quote: { zh: '中华人民共和国的一切权力属于人民。人民行使权力的机关是全国人民代表大会和地方各级人民代表大会。', en: 'All power in the People’s Republic of China belongs to the people. The organs through which the people exercise power are the National People’s Congress and the local people’s congresses at every level.' },
         cite: { zh: '《中华人民共和国宪法》第二条（1954年）', en: 'Constitution of the PRC, Article 2 (1954)' },
-        gloss: { zh: '宪法规定权力属于人民，并通过人民代表大会来行使，这就是我国的根本政治制度。', en: 'The constitution vests power in the people, exercised through the people’s congresses: China’s basic political system.' },
+        gloss: { zh: '宪法规定权力属于人民，并通过人民代表大会来行使，这就是我国的根本政治制度。', en: 'The constitution vests power in the people, exercised through the people’s congresses: China’s fundamental political system.' },
       },
     ],
     causes: ['prc-consolidate'],
@@ -415,7 +415,7 @@ export const PRC: Episode[] = [
       {
         text: {
           zh: '1960年冬，党中央开始纠正错误，随后实行“调整、巩固、充实、提高”的方针，国民经济逐步恢复。困难中的建设仍有成就：工人们在东北荒原上建成[[daqing|大庆油田]]，涌现出“铁人”王进喜、县委书记焦裕禄等榜样。',
-          en: 'From the winter of 1960 the Party began correcting its errors under the policy of “adjusting, consolidating, filling out and raising standards”, and the economy slowly recovered. Construction went on even in hard times: workers built the [[daqing|Daqing oilfield]] on the north-eastern plains, and models such as “Iron Man” Wang Jinxi and the county Party secretary Jiao Yulu emerged.',
+          en: 'From the winter of 1960 the Party began correcting its errors and then adopted the policy of “adjusting, consolidating, filling out and raising standards”, and the economy slowly recovered. Construction went on even in hard times: workers built the [[daqing|Daqing oilfield]] on the wild north-eastern plains, and models such as “Iron Man” Wang Jinxi and the county Party secretary Jiao Yulu emerged.',
         },
       },
       {
@@ -430,7 +430,7 @@ export const PRC: Episode[] = [
       {
         text: {
           zh: '二十年的探索有成就也有失误。在这期间，我国建立起独立的、比较完整的工业体系和国民经济体系，“两弹一星”等尖端科技取得突破；而“大跃进”和“文化大革命”的教训说明，建设必须尊重客观规律，实事求是。',
-          en: 'Twenty years of exploration brought both success and error. China built an independent and fairly complete system of industry and economy, and broke through in advanced fields such as the atomic bomb and satellites; the Great Leap and the Cultural Revolution showed that construction must respect objective laws and seek truth from facts.',
+          en: 'Twenty years of exploration brought both success and error. China built an independent and fairly complete system of industry and economy, and broke through in advanced fields such as the “two bombs and one satellite”; the Great Leap and the Cultural Revolution showed that construction must respect objective laws and seek truth from facts.',
         },
       },
       {
@@ -560,7 +560,7 @@ export const PRC: Episode[] = [
       {
         text: {
           zh: '十一届三中全会是新中国成立以来党的历史上具有深远意义的伟大转折，开启了改革开放和社会主义现代化建设的新时期。改革解放了生产力，人们的温饱问题逐步解决，经济特区成为对外开放的窗口。',
-          en: 'The Third Plenum was a great turning point of far-reaching significance in the Party’s history since 1949, opening a new period of reform, opening-up and socialist modernisation. Reform freed productive forces, most people came to have enough food and clothing, and the special zones became China’s windows on the world.',
+          en: 'The Third Plenum was a great turning point of far-reaching significance in the Party’s history since 1949, opening a new period of reform, opening-up and socialist modernisation. Reform freed productive forces, people gradually came to have enough food and clothing, and the special zones became China’s windows on the world.',
         },
       },
       {
@@ -646,7 +646,7 @@ export const PRC: Episode[] = [
         year: 1992,
         text: {
           zh: '20世纪80年代末90年代初，国内外形势复杂，关于改革“姓资还是姓社”的争论影响着人们的思想，许多人对要不要继续改革心存疑虑。1992年初，邓小平视察武昌、深圳、珠海、上海等地，发表了[[nanxun|南方谈话]]。',
-          en: 'Around 1990, amid a complex situation at home and abroad, a debate over whether reform was “capitalist or socialist” unsettled many, and some doubted whether to go on. In early 1992 Deng Xiaoping toured Wuchang, Shenzhen, Zhuhai, Shanghai and elsewhere and gave his [[nanxun|southern talks]].',
+          en: 'Around 1990, amid a complex situation at home and abroad, a debate over whether reform was “capitalist or socialist” unsettled people’s thinking, and many doubted whether to go on. In early 1992 Deng Xiaoping toured Wuchang, Shenzhen, Zhuhai, Shanghai and elsewhere and gave his [[nanxun|southern talks]].',
         },
       },
       {
@@ -682,7 +682,7 @@ export const PRC: Episode[] = [
       {
         text: {
           zh: '社会主义市场经济体制的建立，使改革开放进入新阶段。中国的经济总量不断跃升，人民生活从温饱走向小康，对外开放的大门越开越大，中国同世界的联系也越来越紧密。',
-          en: 'The socialist market economy took reform and opening into a new stage. China’s economy grew stage by stage, people’s lives went from having enough to moderate prosperity, the door to the world opened ever wider, and China’s ties with the world grew ever closer.',
+          en: 'The socialist market economy took reform and opening into a new stage. China’s economy kept leaping ahead, people’s lives went from having enough to moderate prosperity, the door to the world opened ever wider, and China’s ties with the world grew ever closer.',
         },
       },
       {
@@ -756,10 +756,10 @@ export const PRC: Episode[] = [
     },
     answer: {
       zh: '在国家统一领导下，各少数民族聚居的地方实行民族区域自治，既保证统一，又让少数民族当家作主。对历史遗留的港澳台问题，邓小平提出“一国两制”构想，香港、澳门因此和平回归；两岸达成“九二共识”，交流日益密切。',
-      en: 'Under unified state leadership, regions where minorities live together practise regional autonomy, keeping the country one while letting minorities run their own affairs. For the questions history left over in Hong Kong, Macao and Taiwan, Deng Xiaoping proposed “one country, two systems”: Hong Kong and Macao returned peacefully, and the 1992 Consensus opened growing exchanges across the Strait.',
+      en: 'Under unified state leadership, regions where minorities live together practise regional autonomy, keeping the country one while letting minorities run their own affairs. For the questions history left over in Hong Kong, Macao and Taiwan, Deng Xiaoping proposed “one country, two systems”: Hong Kong and Macao returned peacefully, and the two sides of the Strait reached the 1992 Consensus, with ever closer exchanges.',
     },
     maps: [
-      { year: 1947, label: { zh: '1947年 · 内蒙古自治区成立', en: '1947 · Inner Mongolia autonomous' } },
+      { year: 1947, label: { zh: '1947年 · 内蒙古自治区成立', en: '1947 · Inner Mongolia Autonomous Region founded' } },
       { year: 1999, label: { zh: '1999年 · 澳门回归', en: '1999 · Macao returns' } },
     ],
     at: [106, 33, 55],
@@ -810,7 +810,7 @@ export const PRC: Episode[] = [
       {
         text: {
           zh: '台湾自古以来就是中国的领土。随着两岸人员往来和经贸联系越来越密切，两岸同胞的亲情不断加深。坚持一个中国原则，实现祖国完全统一，是海峡两岸同胞的共同愿望，也是中华民族伟大复兴的必然要求。',
-          en: 'Taiwan has been Chinese territory since ancient times. As visits, trade and investment across the Strait have grown, the bonds between compatriots have deepened. Upholding the one-China principle, complete reunification is the shared wish of compatriots on both sides of the Strait and a necessary part of the great rejuvenation of the Chinese nation.',
+          en: 'Taiwan has been Chinese territory since ancient times. As visits, trade and investment across the Strait have grown, the bonds between compatriots have deepened. To uphold the one-China principle and achieve complete reunification is the shared wish of compatriots on both sides of the Strait and a necessary part of the great rejuvenation of the Chinese nation.',
         },
       },
     ],
@@ -860,7 +860,7 @@ export const PRC: Episode[] = [
       {
         q: { zh: '下列事件按时间先后排列，正确的是', en: 'Which order is correct?' },
         options: [
-          { zh: '香港回归—澳门回归—内蒙古自治区成立', en: 'Hong Kong returns – Macao returns – Inner Mongolia autonomous' },
+          { zh: '香港回归—澳门回归—内蒙古自治区成立', en: 'Hong Kong returns – Macao returns – Inner Mongolia Autonomous Region founded' },
           { zh: '内蒙古自治区成立—西藏自治区成立—香港回归—澳门回归', en: 'Inner Mongolia – Tibet Autonomous Region – Hong Kong returns – Macao returns' },
           { zh: '西藏自治区成立—内蒙古自治区成立—澳门回归—香港回归', en: 'Tibet – Inner Mongolia – Macao – Hong Kong' },
           { zh: '澳门回归—香港回归—九二共识', en: 'Macao – Hong Kong – 1992 Consensus' },
@@ -883,7 +883,7 @@ export const PRC: Episode[] = [
     },
     answer: {
       zh: '新中国坚持独立自主的和平外交政策：抗美援朝维护了国家安全；周恩来提出和平共处五项原则，在万隆会议上“求同存异”，团结了亚非国家；1971年恢复在联合国的合法席位，此后中美关系正常化，1979年中美建交，新中国在世界上的地位大大提高。',
-      en: 'The new China kept to an independent foreign policy of peace: the Korean War secured the country; Zhou Enlai put forward the Five Principles of Peaceful Coexistence and at Bandung sought common ground with Asian and African states; in 1971 the PRC regained its lawful seat at the UN, relations with the US were normalised, and in 1979 the two established diplomatic ties.',
+      en: 'The new China kept to an independent foreign policy of peace: the Korean War secured the country; Zhou Enlai put forward the Five Principles of Peaceful Coexistence and at Bandung sought common ground with Asian and African states; in 1971 the PRC regained its lawful seat at the UN, relations with the US were normalised, and in 1979 the two established diplomatic ties; the new China’s standing in the world rose greatly.',
     },
     maps: [
       { year: 1955, label: { zh: '1955年 · 万隆会议', en: '1955 · Bandung' } },
@@ -990,7 +990,7 @@ export const PRC: Episode[] = [
           { zh: '苏联让出了自己的席位', en: 'The USSR giving up its seat' },
         ],
         answer: 1,
-        why: { zh: '决议主要由亚非拉国家提出和支持；美国当时反对，入世是2001年的事。', en: 'The resolution was sponsored and backed mainly by developing countries; the US opposed it, and WTO entry came in 2001.' },
+        why: { zh: '决议主要由亚非拉国家提出和支持；美国当时反对，入世是2001年的事。', en: 'The resolution was sponsored and backed mainly by Asian, African and Latin American countries; the US opposed it, and WTO entry came in 2001.' },
       },
       {
         q: { zh: '中美两国正式建立外交关系是在', en: 'China and the US formally established diplomatic relations in' },

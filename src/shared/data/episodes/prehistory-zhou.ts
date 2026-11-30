@@ -74,7 +74,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
     ],
     events: ['yuanmou', 'peking_man', 'shandingdong'],
     people: [
-      { name: { zh: '北京人', en: 'Peking Man' }, role: { zh: '生活在周口店的古人类，会使用天然火', en: 'Early humans of Zhoukoudian who used fire' }, person: 'pekingman' },
+      { name: { zh: '北京人', en: 'Peking Man' }, role: { zh: '生活在周口店的古人类，会使用天然火', en: 'Early humans of Zhoukoudian who used natural fire' }, person: 'pekingman' },
       { name: { zh: '裴文中', en: 'Pei Wenzhong' }, role: { zh: '考古学家，1929年在周口店发现第一个北京人头盖骨', en: 'Archaeologist who found the first Peking Man skullcap at Zhoukoudian in 1929' }, person: 'peiwenzhong' },
     ],
     terms: [
@@ -581,7 +581,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
       {
         text: {
           zh: '在远离殷都的四川广汉，[[ep-sanxingdui|三星堆]]出土了青铜大立人像、纵目面具和青铜神树，造型奇特，与中原风格很不相同；但那里也有和中原相似的玉器与青铜器。这说明长江上游有自己独特的文明，同时又与中原有交流。',
-          en: 'Far from Yin, at Guanghan in Sichuan, [[ep-sanxingdui|Sanxingdui]] has yielded a great standing bronze figure, masks with protruding eyes and bronze trees, strange and quite unlike the Central Plain; yet it also holds jades and bronzes like those of the Shang. The upper Yangtze had a civilisation of its own that was still in touch with the north.',
+          en: 'Far from Yin, at Guanghan in Sichuan, [[ep-sanxingdui|Sanxingdui]] has yielded a great standing bronze figure, masks with protruding eyes and bronze trees, strange and quite unlike the Central Plain; yet it also holds jades and bronzes like those of the Shang. The upper Yangtze had a civilisation of its own that was still in touch with the Central Plain.',
         },
       },
     ],
@@ -654,7 +654,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
         q: { zh: '三星堆青铜器与中原风格很不相同，又有相似之处，说明了什么？', en: 'Sanxingdui bronzes differ greatly from those of the Central Plain yet share some features. What does this show?' },
         options: [
           { zh: '三星堆是商朝的都城', en: 'Sanxingdui was the Shang capital' },
-          { zh: '长江上游有独特的文明，并与中原有交流', en: 'The upper Yangtze had its own civilisation in contact with the north' },
+          { zh: '长江上游有独特的文明，并与中原有交流', en: 'The upper Yangtze had its own civilisation in contact with the Central Plain' },
           { zh: '三星堆青铜器是外国传入的', en: 'The bronzes came from abroad' },
           { zh: '中原的青铜技术是从三星堆学来的', en: 'The Central Plain learned bronze from Sanxingdui' },
         ],
@@ -877,7 +877,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
       { name: { zh: '管仲', en: 'Guan Zhong' }, role: { zh: '齐国国相，主持改革', en: 'Chancellor of Qi who led its reforms' }, person: 'guanzhong' },
       { name: { zh: '晋文公', en: 'Duke Wen of Jin' }, role: { zh: '城濮之战败楚，成为霸主', en: 'Defeated Chu at Chengpu and became hegemon' }, person: 'chonger' },
       { name: { zh: '楚庄王', en: 'King Zhuang of Chu' }, role: { zh: '问鼎中原，邲之战败晋', en: 'Asked about the cauldrons; beat Jin at Bi' }, person: 'chuzhuangwang' },
-      { name: { zh: '勾践', en: 'Goujian' }, role: { zh: '越王，卧薪尝胆，灭吴称霸', en: 'King of Yue who endured, destroyed Wu and became hegemon' }, person: 'goujian' },
+      { name: { zh: '勾践', en: 'Goujian' }, role: { zh: '越王，卧薪尝胆，灭吴称霸', en: 'King of Yue who slept on brushwood and tasted gall, destroyed Wu and became hegemon' }, person: 'goujian' },
     ],
     terms: [
       { term: { zh: '霸主', en: 'Hegemon' }, def: { zh: '春秋时期凭实力召集诸侯会盟、号令诸侯的强国国君。', en: 'In the Spring and Autumn period, the ruler strong enough to call the lords to covenant and command them.' } },

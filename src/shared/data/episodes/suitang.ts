@@ -160,7 +160,7 @@ export const SUITANG: Episode[] = [
       {
         text: {
           zh: '他一即位就营建东都洛阳，同时开凿大运河，每月役使的民工多达上百万；又多次乘龙舟巡游江都，还[[l-sui-12|西巡到张掖]]，接见西域使者。工程一个接一个，徭役兵役没有休止，许多百姓被迫离开田地，农业生产受到严重破坏。',
-          en: 'As soon as he took power he began building an eastern capital at Luoyang and digging the Grand Canal at once, each employing labourers by the million; he sailed his dragon boats to Jiangdu again and again, and [[l-sui-12|toured west as far as Zhangye]] to receive envoys from the Western Regions. Project followed project and labour and army service never stopped; many people were dragged from their fields and farming suffered badly.',
+          en: 'As soon as he took power he began building an eastern capital at Luoyang and digging the Grand Canal at once, each employing labourers by the million every month; he sailed his dragon boats to Jiangdu again and again, and [[l-sui-12|toured west as far as Zhangye]] to receive envoys from the Western Regions. Project followed project and labour and army service never stopped; many people were dragged from their fields and farming suffered badly.',
         },
       },
     ],
@@ -399,7 +399,7 @@ export const SUITANG: Episode[] = [
     },
     answer: {
       zh: '武则天虽然改朝称帝，却延续了重视人才、发展生产的政策，社会经济继续上升；唐玄宗即位后整顿吏治、任用贤相、发展生产，农业、手工业和商业都空前繁荣。几代人的积累，使开元年间成为唐朝的全盛时期。',
-      en: 'Wu Zetian changed the dynasty’s name but kept to the policies of seeking talent and promoting farming, so the economy kept rising; Emperor Xuanzong, once on the throne, cleaned up government, employed fine ministers and developed production, and farming, crafts and trade flourished as never before. The gains of several generations made the Kaiyuan years the height of the Tang.',
+      en: 'Wu Zetian founded a dynasty of her own and took the throne, but kept to the policies of seeking talent and promoting farming, so the economy kept rising; Emperor Xuanzong, once on the throne, cleaned up government, employed fine ministers and developed production, and farming, crafts and trade flourished as never before. The gains of several generations made the Kaiyuan years the height of the Tang.',
     },
     maps: [
       { year: 690, label: { zh: '690年 · 武则天称帝', en: '690 · Wu Zetian takes the throne' } },
@@ -659,7 +659,7 @@ export const SUITANG: Episode[] = [
       {
         text: {
           zh: '唐朝前期国力强盛，陆路有丝绸之路通往西域和更远的地方，海上从广州、扬州等港口可以通往各国，唐朝还[[l-tang-32|在广州设市舶使]]管理对外贸易。统治者对外来的宗教、物产和人才比较包容，这是中外交流兴盛的基础。',
-          en: 'The early Tang was strong: overland the Silk Road led to the Western Regions and beyond, and by sea ports such as Guangzhou and Yangzhou connected with many lands; the Tang even [[l-tang-32|appointed a maritime trade commissioner at Guangzhou]] to manage foreign trade. Its rulers were fairly tolerant of foreign religions, goods and people, and this was the ground on which exchange flourished.',
+          en: 'The early Tang was strong: overland the Silk Road led to the Western Regions and beyond, and by sea ports such as Guangzhou and Yangzhou connected with many lands; the Tang also [[l-tang-32|appointed a maritime trade commissioner at Guangzhou]] to manage foreign trade. Its rulers were fairly tolerant of foreign religions, goods and people, and this was the ground on which exchange flourished.',
         },
       },
       {
@@ -941,7 +941,7 @@ export const SUITANG: Episode[] = [
         year: 755,
         text: {
           zh: '755年，安禄山与史思明在范阳起兵，[[anshi|安史之乱]]爆发。叛军很快攻占洛阳，次年[[l-tang-47|潼关失守]]，唐玄宗逃往四川，途中发生[[m-tang-756|马嵬驿兵变]]，杨国忠和杨贵妃被杀，太子在灵武即位。郭子仪等[[m-tang-757|借回纥兵收复两京]]，763年[[m-tang-763|叛乱终于平定]]。',
-          en: 'In 755 An Lushan and Shi Siming rose at Fanyang and [[anshi|the An–Shi rebellion]] began. The rebels soon took Luoyang; the next year [[l-tang-47|Tong Pass fell]] and Xuanzong fled towards Sichuan. On the way came [[m-tang-756|the mutiny at Mawei]], where Yang Guozhong and Consort Yang were killed, and the crown prince took the throne at Lingwu. Guo Ziyi and others [[m-tang-757|retook both capitals with Uyghur help]], and in 763 [[m-tang-763|the rebellion was finally crushed]].',
+          en: 'In 755 An Lushan and Shi Siming rose at Fanyang and [[anshi|the An Lushan rebellion]] began. The rebels soon took Luoyang; the next year [[l-tang-47|Tong Pass fell]] and Xuanzong fled towards Sichuan. On the way came [[m-tang-756|the mutiny at Mawei]], where Yang Guozhong and Consort Yang were killed, and the crown prince took the throne at Lingwu. Guo Ziyi and others [[m-tang-757|retook both capitals with Uyghur help]], and in 763 [[m-tang-763|the rebellion was finally crushed]].',
         },
       },
       {
@@ -1028,10 +1028,10 @@ export const SUITANG: Episode[] = [
       {
         q: { zh: '下列事件按时间先后排列正确的是？', en: 'Which order of events is correct?' },
         options: [
-          { zh: '黄巢起义 → 安史之乱 → 朱温灭唐', en: 'Huang Chao’s rising → the An–Shi rebellion → Zhu Wen ends the Tang' },
-          { zh: '安史之乱 → 黄巢起义 → 朱温灭唐', en: 'The An–Shi rebellion → Huang Chao’s rising → Zhu Wen ends the Tang' },
-          { zh: '安史之乱 → 朱温灭唐 → 黄巢起义', en: 'The An–Shi rebellion → Zhu Wen ends the Tang → Huang Chao’s rising' },
-          { zh: '朱温灭唐 → 安史之乱 → 黄巢起义', en: 'Zhu Wen ends the Tang → the An–Shi rebellion → Huang Chao’s rising' },
+          { zh: '黄巢起义 → 安史之乱 → 朱温灭唐', en: 'Huang Chao’s rising → the An Lushan rebellion → Zhu Wen ends the Tang' },
+          { zh: '安史之乱 → 黄巢起义 → 朱温灭唐', en: 'The An Lushan rebellion → Huang Chao’s rising → Zhu Wen ends the Tang' },
+          { zh: '安史之乱 → 朱温灭唐 → 黄巢起义', en: 'The An Lushan rebellion → Zhu Wen ends the Tang → Huang Chao’s rising' },
+          { zh: '朱温灭唐 → 安史之乱 → 黄巢起义', en: 'Zhu Wen ends the Tang → the An Lushan rebellion → Huang Chao’s rising' },
         ],
         answer: 1,
         why: { zh: '安史之乱在755年，黄巢起义在875年，朱温灭唐在907年；朱温原是黄巢的部将。', en: 'The rebellion was 755, Huang Chao’s rising 875, the end of the Tang 907 — Zhu Wen had once been Huang Chao’s general.' },
@@ -1090,7 +1090,7 @@ export const SUITANG: Episode[] = [
       {
         text: {
           zh: '南方则先后出现吴、南唐、吴越、闽、楚、南汉、前蜀、后蜀等国，加上北方的北汉，合称“十国”。南方战争较少，统治者大多重视生产，吴越王钱镠[[l-wudai-2|修筑捍海石塘]]，[[m-wudai-937|南唐]]和后蜀经济文化都很发达。',
-          en: 'In the south arose Wu, Southern Tang, Wuyue, Min, Chu, Southern Han, Former Shu, Later Shu and others; with the Northern Han in the north they are called the “Ten Kingdoms”. The south saw less war and most of its rulers cared for production: King Qian Liu of Wuyue [[l-wudai-2|built stone sea walls against the tides]], and [[m-wudai-937|the Southern Tang]] and Later Shu were rich in trade and culture.',
+          en: 'In the south arose Wu, Southern Tang, Wuyue, Min, Chu, Southern Han, Former Shu, Later Shu and others; with the Northern Han in the north they are called the “Ten Kingdoms”. The south saw less war and most of its rulers cared for production: King Qian Liu of Wuyue [[l-wudai-2|built stone sea walls against the tides]], and [[m-wudai-937|the Southern Tang]] and Later Shu had flourishing economies and culture.',
         },
       },
     ],

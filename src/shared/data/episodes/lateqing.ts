@@ -55,7 +55,7 @@ export const LATEQING: Episode[] = [
         year: 1842,
         text: {
           zh: '1842年，英军沿长江西进，攻占镇江，军舰开到南京江面。清政府被迫求和，8月签订[[m-qing-1842|中英《南京条约》]]：割香港岛给英国，赔款2100万银元，开放广州、厦门、福州、宁波、上海五处为通商口岸，英商进出口货物的税率须由中英双方协商。',
-          en: 'In 1842 British forces pushed up the Yangtze, took Zhenjiang and brought their warships to Nanjing. The Qing sued for peace and in August signed [[m-qing-1842|the Treaty of Nanking]]: Hong Kong Island was ceded to Britain, an indemnity of 21 million dollars paid, five ports — Guangzhou, Xiamen, Fuzhou, Ningbo and Shanghai — opened, and tariffs on British goods were to be settled jointly with Britain.',
+          en: 'In 1842 British forces pushed up the Yangtze, took Zhenjiang and brought their warships to Nanjing. The Qing sued for peace and in August signed [[m-qing-1842|the Treaty of Nanking]]: Hong Kong Island was ceded to Britain, an indemnity of 21 million silver dollars paid, five ports — Guangzhou, Xiamen, Fuzhou, Ningbo and Shanghai — opened, and tariffs on British goods were to be settled jointly with Britain.',
         },
       },
     ],
@@ -64,7 +64,7 @@ export const LATEQING: Episode[] = [
         year: 1844,
         text: {
           zh: '《南京条约》是中国近代第一个不平等条约。第二年英国又取得领事裁判权和片面最惠国待遇，1844年美、法也逼签了[[l-qing-29|《望厦条约》《黄埔条约》]]。中国的领土、关税和司法主权遭到破坏，开始从独立的封建国家沦为半殖民地半封建社会。',
-          en: 'The Treaty of Nanking was modern China’s first unequal treaty. The next year Britain also won consular jurisdiction and one-sided most-favoured-nation treatment, and in 1844 the United States and France forced [[l-qing-29|the treaties of Wangxia and Whampoa]]. China lost control of its territory, tariffs and justice, and began to slide from an independent feudal state into a semi-colonial, semi-feudal society.',
+          en: 'The Treaty of Nanking was modern China’s first unequal treaty. The next year Britain also won consular jurisdiction and one-sided most-favoured-nation treatment, and in 1844 the United States and France forced [[l-qing-29|the treaties of Wangxia and Whampoa]]. China’s sovereignty over its territory, tariffs and justice was broken, and it began to slide from an independent feudal state into a semi-colonial, semi-feudal society.',
         },
       },
       {
@@ -78,7 +78,7 @@ export const LATEQING: Episode[] = [
     people: [
       { name: { zh: '林则徐', en: 'Lin Zexu' }, role: { zh: '钦差大臣，主持虎门销烟', en: 'Imperial commissioner who destroyed the opium at Humen' }, person: 'linzexu' },
       { name: { zh: '关天培', en: 'Guan Tianpei' }, role: { zh: '广东水师提督，在虎门战死', en: 'Admiral of Guangdong, killed defending Humen' }, person: 'guantianpei' },
-      { name: { zh: '魏源', en: 'Wei Yuan' }, role: { zh: '编成《海国图志》，主张“师夷长技以制夷”', en: 'Compiler of the Illustrated Treatise on the Maritime Kingdoms' }, person: 'weiyuan' },
+      { name: { zh: '魏源', en: 'Wei Yuan' }, role: { zh: '编成《海国图志》，主张“师夷长技以制夷”', en: 'Compiler of the Illustrated Treatise on the Maritime Kingdoms, who urged learning the foreigners’ superior skills to master them' }, person: 'weiyuan' },
       { name: { zh: '道光帝', en: 'Daoguang Emperor' }, role: { zh: '清朝皇帝，先禁烟后求和', en: 'Qing emperor who banned opium, then sued for peace' }, person: 'daoguang' },
     ],
     terms: [
@@ -666,7 +666,7 @@ export const LATEQING: Episode[] = [
     },
     answer: {
       zh: '日本经过明治维新迅速强大，蓄谋已久地发动战争；清朝政治腐败、指挥无能，北洋舰队全军覆没。《马关条约》割让台湾、赔款二亿两，并允许日本在华设厂，中国半殖民地化程度大大加深，列强随即掀起瓜分中国的狂潮，民族危机空前严重。',
-      en: 'Japan, quickly strengthened by the Meiji reforms, had long planned the war; the Qing was corrupt and badly led, and the Beiyang Fleet was destroyed. The Treaty of Shimonoseki ceded Taiwan, imposed 200 million taels and let Japan build factories in China. China sank much deeper into semi-colonial status, the powers launched a scramble to carve it up, and the national crisis became graver than ever.',
+      en: 'Japan, quickly strengthened by the Meiji reforms, had long planned the war; the Qing was corrupt and badly led, and the Beiyang Fleet was destroyed. The Treaty of Shimonoseki ceded Taiwan, imposed an indemnity of 200 million taels and let Japan build factories in China. China sank much deeper into semi-colonial status, the powers launched a scramble to carve it up, and the national crisis became graver than ever.',
     },
     maps: [
       { year: 1894, label: { zh: '1894年 · 甲午战争', en: '1894 · war with Japan' } },
@@ -693,7 +693,7 @@ export const LATEQING: Episode[] = [
         year: 1894,
         text: {
           zh: '1894年9月，北洋舰队与日本舰队在黄海激战。“致远”舰受重伤、弹药将尽，管带邓世昌下令开足马力冲向日舰“吉野”，不幸被鱼雷击中，他与舰上大部分官兵壮烈殉国。战后李鸿章为保存实力，命令北洋舰队躲进威海卫港内。11月，[[l-qing-43|日军攻陷旅顺]]，屠杀全城军民。',
-          en: 'In September 1894 the Beiyang Fleet fought the Japanese in the Yellow Sea. The Zhiyuan, badly damaged and nearly out of shells, was ordered by its captain Deng Shichang to charge the Japanese cruiser Yoshino at full speed; struck by a torpedo, it sank with him and nearly all its crew. Afterwards Li Hongzhang, to preserve the fleet, kept it inside Weihaiwei harbour. In November [[l-qing-43|the Japanese took Lüshun]] and massacred its people.',
+          en: 'In September 1894 the Beiyang Fleet fought the Japanese in the Yellow Sea. The Zhiyuan, badly damaged and nearly out of shells, was ordered by its captain Deng Shichang to charge the Japanese cruiser Yoshino at full speed; struck by a torpedo, it sank with him and most of its crew. Afterwards Li Hongzhang, to preserve the fleet, kept it inside Weihaiwei harbour. In November [[l-qing-43|the Japanese took Lüshun]] and massacred its people.',
         },
       },
       {
@@ -816,7 +816,7 @@ export const LATEQING: Episode[] = [
         year: 1897,
         text: {
           zh: '此后，维新派在北京、上海等地创办报刊、组织学会：梁启超主编《时务报》，严复翻译《天演论》，宣传“物竞天择，适者生存”，警醒国人。1897年[[l-qing-47|德国强占胶州湾]]，瓜分狂潮袭来，变法更显得刻不容缓。',
-          en: 'The reformers then founded papers and study societies in Beijing, Shanghai and elsewhere: Liang Qichao edited the Shiwu Bao, and Yan Fu’s translation Tianyan Lun (Evolution and Ethics) spread the warning that “in the struggle of things, nature selects the fittest”. In 1897 [[l-qing-47|Germany seized Jiaozhou Bay]] and the scramble began; reform could not wait.',
+          en: 'The reformers then founded papers and study societies in Beijing, Shanghai and elsewhere: Liang Qichao edited the Shiwu Bao, and Yan Fu’s translation Tianyan Lun (Evolution and Ethics) spread the warning that “creatures compete, nature selects, and the fittest survive”. In 1897 [[l-qing-47|Germany seized Jiaozhou Bay]] and the scramble began; reform could not wait.',
         },
       },
     ],
@@ -1047,7 +1047,7 @@ export const LATEQING: Episode[] = [
     },
     answer: {
       zh: '孙中山建立革命团体、成立同盟会、提出三民主义，革命党人多次起义；1911年武昌起义成功，各省纷纷独立，1912年中华民国成立，清帝退位。它推翻了统治中国两千多年的君主专制制度，使民主共和观念深入人心；但没有改变半殖民地半封建社会的性质，果实很快被袁世凯窃取。',
-      en: 'Sun Yat-sen founded revolutionary societies, then the Tongmenghui and the Three Principles of the People, and revolutionaries rose again and again; in 1911 the Wuchang rising succeeded, province after province broke away, the Republic of China was founded in 1912 and the Qing emperor abdicated. The revolution ended two thousand years of monarchy and planted the idea of a democratic republic, but it did not change China’s semi-colonial, semi-feudal nature, and Yuan Shikai soon seized its fruits.',
+      en: 'Sun Yat-sen founded revolutionary societies and then the Tongmenghui and put forward the Three Principles of the People; revolutionaries rose again and again; in 1911 the Wuchang rising succeeded, province after province broke away, the Republic of China was founded in 1912 and the Qing emperor abdicated. The revolution ended two thousand years of monarchy and planted the idea of a democratic republic, but it did not change China’s semi-colonial, semi-feudal nature, and Yuan Shikai soon seized its fruits.',
     },
     maps: [
       { year: 1905, label: { zh: '1905年 · 同盟会成立', en: '1905 · the Tongmenghui founded' } },
@@ -1067,7 +1067,7 @@ export const LATEQING: Episode[] = [
         year: 1905,
         text: {
           zh: '1894年，孙中山在檀香山建立兴中会，提出“驱除鞑虏，恢复中华，创立合众政府”。1905年，革命团体在东京联合成立[[tongmenghui|中国同盟会]]，孙中山任总理，并把纲领阐发为三民主义：民族、民权、民生。',
-          en: 'In 1894 Sun Yat-sen founded the Revive China Society in Honolulu, calling to “drive out the Manchus, restore China and found a federal government”. In 1905 the revolutionary groups united in Tokyo as [[tongmenghui|the Tongmenghui (Revolutionary Alliance)]], with Sun as leader, and he set out its programme as the Three Principles of the People: nationalism, democracy and the people’s livelihood.',
+          en: 'In 1894 Sun Yat-sen founded the Revive China Society in Honolulu, calling to “drive out the Manchus, restore China and found a republican government”. In 1905 the revolutionary groups united in Tokyo as [[tongmenghui|the Tongmenghui (Revolutionary Alliance)]], with Sun as leader, and he set out its programme as the Three Principles of the People: nationalism, democracy and the people’s livelihood.',
         },
       },
     ],

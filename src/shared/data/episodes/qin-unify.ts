@@ -30,7 +30,7 @@ export const QIN_UNIFY: Episode = {
     {
       text: {
         zh: '国力还来自水利和人才。李冰主持修建[[dujiangyan|都江堰]]，成都平原从此“水旱从人”；韩国水工郑国主持开凿的[[l-zhanguo-22|郑国渠]]灌溉了关中。秦王嬴政亲政后，听从李斯[[l-zhanguo-26|《谏逐客书》]]的劝谏，没有驱逐来自各国的客卿，东方的人才继续为秦所用。',
-        en: 'Strength also came from water and from people. Li Bing’s [[dujiangyan|Dujiangyan]] made the Chengdu plain proof against flood and drought, and the [[l-zhanguo-22|Zhengguo Canal]], dug under the Han engineer Zheng Guo, watered Guanzhong. When King Zheng took power he heeded Li Si’s [[l-zhanguo-26|Memorial against Expelling Guest Ministers]] and kept the advisers who had come from other states.',
+        en: 'Strength also came from water and from people. Li Bing’s [[dujiangyan|Dujiangyan]] made the Chengdu plain proof against flood and drought, and the [[l-zhanguo-22|Zhengguo Canal]], dug under the Han engineer Zheng Guo, watered Guanzhong. When King Zheng took power he heeded Li Si’s [[l-zhanguo-26|Memorial against Expelling Guest Ministers]] and did not expel the advisers who had come from other states, so talent from the east went on serving Qin.',
       },
     },
   ],
@@ -61,7 +61,7 @@ export const QIN_UNIFY: Episode = {
       year: -221,
       text: {
         zh: '秦的统一结束了春秋战国以来五百多年的诸侯割据，各地之间的往来与交流变得容易。“大一统”从此成为后世王朝反复追求的目标，奠定了统一多民族国家的基本格局。',
-        en: 'Unification ended five centuries of rival lords since the Spring and Autumn period and made contact between regions far easier. “Great unity” became the goal that later dynasties pursued again and again, setting the basic shape of a unified multi-ethnic state.',
+        en: 'Unification ended more than five centuries of rival lords since the Spring and Autumn period and made contact between regions far easier. “Great unity” became the goal that later dynasties pursued again and again, setting the basic shape of a unified multi-ethnic state.',
       },
     },
     {
@@ -74,7 +74,7 @@ export const QIN_UNIFY: Episode = {
   events: ['shangyang', 'changping', 'dujiangyan', 'l-zhanguo-22', 'l-zhanguo-26', 'm-zhanguo--230', 'm-zhanguo--228', 'l-zhanguo-28', 'm-zhanguo--225', 'm-zhanguo--223', 'm-zhanguo--222', 'm-qin--221', 'qin_unify'],
   people: [
     { name: { zh: '嬴政', en: 'Ying Zheng' }, role: { zh: '秦王，统一后称始皇帝', en: 'King of Qin, then the First Emperor' }, person: 'qinshihuang' },
-    { name: { zh: '李斯', en: 'Li Si' }, role: { zh: '楚国人，入秦为客卿，后任丞相', en: 'A man of Chu who served Qin, later chancellor' }, person: 'lisi' },
+    { name: { zh: '李斯', en: 'Li Si' }, role: { zh: '楚国人，入秦为客卿，后任丞相', en: 'A man of Chu who came to Qin as a guest minister; later chancellor' }, person: 'lisi' },
     { name: { zh: '王翦', en: 'Wang Jian' }, role: { zh: '秦将，灭赵、灭楚', en: 'Qin general who conquered Zhao and Chu' }, person: 'wangjian' },
     { name: { zh: '李冰', en: 'Li Bing' }, role: { zh: '秦蜀郡守，主持修建都江堰', en: 'Qin governor of Shu who built Dujiangyan' }, person: 'libing' },
   ],

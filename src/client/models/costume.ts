@@ -225,6 +225,8 @@ const PERSON_LOOK: Record<string, Partial<Look>> = {
   忽必烈: { w: 1.12, top: '#e7dcc4', bottom: '#292524', accent: '#eab308', outfit: 'deel', pattern: 'yuan', piling: '#991b1b', badge: '#eab308', hat: 'boli', hatColor: '#5c3a21', hatBadge: '#ef4444', beard: 'full', hairStyle: 'braid' },
   关汉卿: { top: '#2c5e6b', accent: '#c99a3e', outfit: 'deel', pattern: 'yuan', hat: 'boli', hatColor: '#3b2a1f', beard: 'goatee' },
   郭守敬: { top: '#1e3a5f', accent: '#eab308', outfit: 'deel', pattern: 'yuan', hat: 'boli', hatColor: '#292524', beard: 'long' },
+  // a Tibetan lama: maroon robe over a saffron shirt, bareheaded and shaven, as 萨迦 monks still dress
+  萨迦班智达: { top: '#7f1d1d', bottom: '#7f1d1d', accent: '#d97706', cape: '#7f1d1d', hairStyle: 'bald', beard: 'none' },
   脱脱: { top: '#881337', accent: '#eab308', outfit: 'deel', pattern: 'yuan', badge: '#eab308', hat: 'boli', hatColor: '#451a03', hatBadge: '#eab308', beard: 'moustache', hairStyle: 'braid' },
 
   // ---- Ming (明) ----

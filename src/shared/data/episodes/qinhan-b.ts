@@ -25,7 +25,7 @@ export const QINHAN_B: Episode[] = [
         year: -141,
         text: {
           zh: '公元前141年汉武帝即位时，经过文景之治，国库里的钱粮多得用不完。但隐患也在积累：诸侯王的封国仍然很大，十几年前还发生过七国之乱；地方豪强兼并土地；北方的匈奴骑兵年年南下侵扰，汉朝只能靠和亲换取暂时的安宁。',
-          en: 'When Emperor Wu came to the throne in 141 BCE, the years of Wen and Jing had left the treasuries overflowing with coin and grain. But dangers had built up too: the princes still held large kingdoms, and the Rebellion of the Seven States was barely a dozen years past; local magnates were swallowing land; and Xiongnu horsemen raided from the north every year, held off only by marriage alliances.',
+          en: 'When Emperor Wu came to the throne in 141 BCE, the years of Wen and Jing had left the treasuries overflowing with coin and grain. But dangers had built up too: the princes still held large kingdoms, and the revolt of the seven kingdoms was barely a dozen years past; local magnates were swallowing land; and Xiongnu horsemen raided from the north every year, held off only by marriage alliances.',
         },
       },
       {
@@ -166,7 +166,7 @@ export const QINHAN_B: Episode[] = [
       {
         text: {
           zh: '去西域必须穿过匈奴控制的河西走廊，危险极大。担任郎官的张骞应募，带领一百多人从长安出发。这条路在当时的中原人看来几乎是一片空白，没有人知道西边到底有哪些国家。',
-          en: 'The way west ran through the Hexi Corridor, held by the Xiongnu, and was extremely dangerous. Zhang Qian, a palace attendant, volunteered and set out from Chang’an with over a hundred men. To people in the central plains the road was almost a blank; no one knew what lands lay to the west.',
+          en: 'The way west ran through the Hexi Corridor, held by the Xiongnu, and was extremely dangerous. Zhang Qian, a palace attendant, volunteered and set out from Chang’an with over a hundred men. To people in the Central Plain the road was almost a blank; no one knew what lands lay to the west.',
         },
       },
     ],
@@ -187,7 +187,7 @@ export const QINHAN_B: Episode[] = [
         year: 91,
         text: {
           zh: '匈奴分裂衰落后，[[l-xihan-22|呼韩邪单于入朝称臣]]，汉元帝时[[zhaojun|王昭君出塞]]嫁给他，汉匈和好几十年。西汉末年，西域和中原又断了联系。东汉时[[m-donghan-73|班超出使西域]]，经营三十年，东汉[[m-donghan-91|重设西域都护]]，班超还派[[l-donghan-9|甘英出使大秦]]，一直走到西海边。',
-          en: 'As the Xiongnu split and weakened, [[l-xihan-22|Chanyu Huhanye came to court as a vassal]], and under Emperor Yuan [[zhaojun|Wang Zhaojun went beyond the frontier]] to marry him; Han and Xiongnu stayed at peace for decades. At the end of the Western Han the link with the west broke again. Under the Eastern Han [[m-donghan-73|Ban Chao went to the Western Regions]] and worked there for thirty years; the Han [[m-donghan-91|restored the Protectorate]], and Ban Chao sent [[l-donghan-9|Gan Ying towards Daqin]], who got as far as the shore of the western sea.',
+          en: 'As the Xiongnu split and weakened, [[l-xihan-22|Chanyu Huhanye came to court as a vassal]], and under Emperor Yuan [[zhaojun|Wang Zhaojun went beyond the frontier]] to marry him; Han and Xiongnu stayed at peace for decades. At the end of the Western Han the link with the west broke again. Under the Eastern Han [[m-donghan-73|Ban Chao went to the Western Regions]] and worked there for thirty years; the Han [[m-donghan-91|restored the Protectorate]], and Gan Ying, whom Ban Chao [[l-donghan-9|sent towards Daqin]], got as far as the shore of the Western Sea.',
         },
       },
     ],
@@ -293,7 +293,7 @@ export const QINHAN_B: Episode[] = [
         year: 9,
         text: {
           zh: '西汉后期，豪强大量兼并土地，许多农民失去田地，沦为佃农甚至奴婢；皇帝多年幼或无能，外戚掌握大权。外戚王莽以恭俭博得名声，逐步控制朝政，公元9年[[wangmang_xin|夺取皇位，改国号为“新”]]。',
-          en: 'In the late Western Han magnates swallowed land on a huge scale; many farmers lost their fields and became tenants or even slaves. Emperors were often children or weak, and the empresses’ kin held power. One of them, Wang Mang, won a name for modesty, took control of the court step by step, and in 9 CE [[wangmang_xin|seized the throne and named his dynasty Xin]].',
+          en: 'In the late Western Han magnates swallowed land on a huge scale; many farmers lost their fields and became tenants or even slaves. Emperors were often children or weak, and the empresses’ kin held power. One of them, Wang Mang, won a name for modesty and thrift, took control of the court step by step, and in 9 CE [[wangmang_xin|seized the throne and named his dynasty Xin]].',
         },
       },
       {
@@ -320,7 +320,7 @@ export const QINHAN_B: Episode[] = [
       {
         text: {
           zh: '东汉中期以后，皇帝多是幼年即位，太后临朝，外戚掌权；皇帝长大后又依靠宦官夺回权力，于是外戚、宦官交替专权。汉桓帝依靠宦官[[l-donghan-15|诛杀外戚梁冀]]，宦官却更加专横。士人批评朝政，遭到[[l-donghan-16|党锢之祸]]的打击。公元184年，张角领导[[huangjin|黄巾起义]]，席卷各地。',
-          en: 'From the middle of the Eastern Han most emperors came to the throne as children, empresses dowager ruled for them and their kin held power; grown emperors then used eunuchs to win it back, so kin and eunuchs ruled by turns. Emperor Huan used eunuchs to [[l-donghan-15|destroy the consort Liang Ji]], but the eunuchs became more overbearing still. Scholars who criticised the court were struck down in [[l-donghan-16|the Proscription of the Factions]]. In 184 Zhang Jue led [[huangjin|the Yellow Turban rising]], which swept across the land.',
+          en: 'From the middle of the Eastern Han most emperors came to the throne as children, empresses dowager ruled for them and their kin held power; grown emperors then used eunuchs to win it back, so kin and eunuchs ruled by turns. Emperor Huan used eunuchs to [[l-donghan-15|destroy Liang Ji, the empress’s brother]], but the eunuchs became more overbearing still. Scholars who criticised the court were struck down in [[l-donghan-16|the Proscription of the Factions]]. In 184 Zhang Jue led [[huangjin|the Yellow Turban rising]], which swept across the land.',
         },
       },
     ],
@@ -329,7 +329,7 @@ export const QINHAN_B: Episode[] = [
         year: 196,
         text: {
           zh: '为镇压起义，朝廷让州郡长官自行招兵，地方势力从此拥兵自重。公元189年，[[m-donghan-189|董卓率兵进入洛阳]]，废立皇帝；[[l-donghan-19|关东诸侯起兵讨伐董卓]]，却各怀打算，互相混战。[[m-donghan-196|曹操把汉献帝迎到许县]]，东汉朝廷已经名存实亡。',
-          en: 'To crush the rising, the court let governors raise their own troops, and local powers now held armies of their own. In 189 [[m-donghan-189|Dong Zhuo marched into Luoyang]] and set up an emperor of his choosing; [[l-donghan-19|the eastern lords rose against him]], but each had his own aims and they fell to fighting one another. When [[m-donghan-196|Cao Cao brought Emperor Xian to Xu]], the Eastern Han court survived in name only.',
+          en: 'To crush the rising, the court let governors raise their own troops, and local powers now held armies of their own. In 189 [[m-donghan-189|Dong Zhuo marched into Luoyang]], deposed the emperor and set up another; [[l-donghan-19|the eastern lords rose against him]], but each had his own aims and they fell to fighting one another. When [[m-donghan-196|Cao Cao brought Emperor Xian to Xu]], the Eastern Han court survived in name only.',
         },
       },
       {
@@ -362,7 +362,7 @@ export const QINHAN_B: Episode[] = [
       {
         quote: { zh: '亲贤臣，远小人，此先汉所以兴隆也；亲小人，远贤臣，此后汉所以倾颓也。', en: 'Drawing worthy ministers close and keeping petty men away: that is why the Former Han flourished. Drawing petty men close and keeping worthy ministers away: that is why the Later Han fell.' },
         cite: { zh: '诸葛亮《出师表》（227年）', en: 'Zhuge Liang, Memorial on Sending Out the Army (227 CE)' },
-        gloss: { zh: '三国时的诸葛亮把东汉衰亡归结为用人不当，即宦官等“小人”当道。', en: 'Writing soon after, Zhuge Liang blamed the Later Han’s fall on trusting the wrong men, such as the eunuchs.' },
+        gloss: { zh: '三国时的诸葛亮把东汉衰亡归结为用人不当，即宦官等“小人”当道。', en: 'In the Three Kingdoms age, Zhuge Liang blamed the Later Han’s fall on trusting the wrong men, such as the eunuchs.' },
       },
     ],
     causes: ['han-wudi'],
@@ -464,7 +464,7 @@ export const QINHAN_B: Episode[] = [
       {
         text: {
           zh: '与外界的交往也带来了新的思想。西汉末年，佛教经西域传入中原，[[l-xihan-26|大月氏使者口授佛经]]；东汉在洛阳修建[[baimasi|白马寺]]。同一时期，本土的道教也逐渐形成。此后儒、佛、道相互影响，共同塑造了中国人的思想世界。',
-          en: 'Contact with the outside world brought new ideas too. At the end of the Western Han Buddhism reached the central plains through the Western Regions, when [[l-xihan-26|a Yuezhi envoy recited a Buddhist scripture]]; the Eastern Han built the [[baimasi|White Horse Temple]] at Luoyang. In the same age the native Daoist religion took shape. From then on Confucianism, Buddhism and Daoism shaped one another and the Chinese world of ideas.',
+          en: 'Contact with the outside world brought new ideas too. At the end of the Western Han Buddhism reached the Central Plain through the Western Regions, when [[l-xihan-26|a Yuezhi envoy recited a Buddhist scripture]]; the Eastern Han built the [[baimasi|White Horse Temple]] at Luoyang. In the same age the native Daoist religion took shape. From then on Confucianism, Buddhism and Daoism shaped one another and the Chinese world of ideas.',
         },
       },
       {

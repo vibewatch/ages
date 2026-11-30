@@ -32,7 +32,7 @@ export const WEIJIN: Episode[] = [
       {
         text: {
           zh: '南方也有新的力量在成长。[[l-donghan-21|孙策渡江攻取江东]]，他死后由弟弟孙权继承。刘备兵少地小，四处依附他人，直到[[l-donghan-25|三顾茅庐]]请出诸葛亮。诸葛亮为他谋划：联合孙权，夺取荆州和益州，再图天下。',
-          en: 'New powers were rising in the south too. [[l-donghan-21|Sun Ce crossed the Yangtze and took the lands to its south]]; after his death his brother Sun Quan took over. Liu Bei, with few troops and no land, served one patron after another until he [[l-donghan-25|visited Zhuge Liang’s cottage three times]]. Zhuge Liang’s plan: ally with Sun Quan, seize Jing and Yi provinces, then contend for the realm.',
+          en: 'New powers were rising in the south too. [[l-donghan-21|Sun Ce crossed the Yangtze and took the lands to its south]]; after his death his brother Sun Quan took over. Liu Bei, with few troops and little land, served one patron after another until he [[l-donghan-25|visited Zhuge Liang’s cottage three times]]. Zhuge Liang’s plan: ally with Sun Quan, seize Jing and Yi provinces, then contend for the realm.',
         },
       },
     ],
@@ -48,7 +48,7 @@ export const WEIJIN: Episode[] = [
         year: 208,
         text: {
           zh: '公元208年，曹操率大军南下，想一举平定南方。孙权与刘备结成联盟，在[[chibi|赤壁之战]]中由周瑜指挥，用火攻大破曹军。曹军多是北方人，不习水战，军中又流行疾病，只得退回北方。',
-          en: 'In 208 Cao Cao led a great army south to finish off the southern powers. Sun Quan and Liu Bei allied, and at [[chibi|Chibi]], under Zhou Yu’s command, they used fire to smash Cao Cao’s fleet. His men were northerners unused to fighting on water, and sickness was spreading among them; he had to withdraw north.',
+          en: 'In 208 Cao Cao led a great army south to finish off the southern powers. Sun Quan and Liu Bei allied, and at [[chibi|Chibi]], under Zhou Yu’s command, they used fire to smash Cao Cao’s army. His men were northerners unused to fighting on water, and sickness was spreading among them; he had to withdraw north.',
         },
       },
       {
@@ -69,7 +69,7 @@ export const WEIJIN: Episode[] = [
       {
         text: {
           zh: '鼎立虽是分裂，却比东汉末年的混战安定得多，三国都要靠发展生产来增强国力。它们各自是怎样治理和开发自己的地区的？',
-          en: 'Three states was still division, but it was far more settled than the chaos of the late Han, and each state had to grow its economy to grow its strength. How did each govern and develop its own region?',
+          en: 'Division into three was still division, but it was far more settled than the chaos of the late Han, and each state had to grow its economy to grow its strength. How did each govern and develop its own region?',
         },
       },
     ],
@@ -180,7 +180,7 @@ export const WEIJIN: Episode[] = [
         year: 230,
         text: {
           zh: '孙吴占据长江中下游以南。北方南下的人口带来劳动力，吴国兴修水利、屯田垦荒，江南的农业有了发展；造船业也很发达。公元230年，[[weiwen_yizhou|孙权派卫温率船队到达夷洲]]，即今台湾，加强了大陆与台湾的联系。',
-          en: 'Wu held the lands south of the middle and lower Yangtze. People fleeing the north brought labour; Wu built irrigation works and set up farms on new land, and farming south of the Yangtze grew. Shipbuilding flourished too. In 230 [[weiwen_yizhou|Sun Quan sent Wei Wen with a fleet to Yizhou]], today’s Taiwan, strengthening links between the mainland and Taiwan.',
+          en: 'Wu held the lands south of the middle and lower Yangtze. People fleeing the north brought labour; Wu built irrigation works and set up state farms to clear waste land, and farming south of the Yangtze grew. Shipbuilding flourished too. In 230 [[weiwen_yizhou|Sun Quan sent Wei Wen with a fleet to Yizhou]], today’s Taiwan, strengthening links between the mainland and Taiwan.',
         },
       },
       {
@@ -573,7 +573,7 @@ export const WEIJIN: Episode[] = [
         year: 383,
         text: {
           zh: '383年，苻坚不听劝阻，率大军南下，想一举灭晋。东晋由谢安主持，谢玄率北府兵迎战。在[[feishui|淝水之战]]中，秦军后撤准备诱晋军渡河，阵势一乱便无法控制，晋军乘势猛攻，秦军大败而逃。',
-          en: 'In 383 Fu Jian ignored the warnings and led a great army south to finish the Jin at a stroke. Xie An directed the Jin defence and Xie Xuan led the Beifu army into battle. At [[feishui|the Fei River]] the Qin army drew back to let the Jin cross and be caught midstream, but once its ranks fell into disorder there was no stopping the retreat; the Jin charged and the Qin army fled in rout.',
+          en: 'In 383 Fu Jian ignored the warnings and led a great army south to finish the Jin at a stroke. Xie An directed the Jin defence and Xie Xuan led the Beifu army into battle. At [[feishui|the Fei River]] the Qin army drew back to lure the Jin across the river, but once its ranks fell into disorder there was no stopping the retreat; the Jin charged and the Qin army fled in rout.',
         },
       },
     ],
@@ -917,7 +917,7 @@ export const WEIJIN: Episode[] = [
     span: [220, 589],
     question: {
       zh: '魏晋南北朝是一个政权分立、战乱频繁的时代，为什么科技和文化反而取得了许多重要成就？',
-      en: 'The centuries after the Han were an age of rival states and frequent war. Why did science and culture achieve so much all the same?',
+      en: 'The Wei, Jin and Northern and Southern Dynasties were an age of rival states and frequent war. Why did science and culture achieve so much all the same?',
     },
     answer: {
       zh: '各族交融和南北交流带来了新的知识与风格，佛教的传入丰富了思想和艺术，江南的开发和生产的需要推动了科技的总结。许多学者和艺术家在动荡中坚持探索，取得了领先世界的成就，为隋唐文化的繁荣打下了基础。',
@@ -948,7 +948,7 @@ export const WEIJIN: Episode[] = [
         year: 462,
         text: {
           zh: '科技方面，西晋[[l-sanguo-15|裴秀总结了制图的方法]]。南朝[[zuchongzhi|祖冲之]]把圆周率精确到3.1415926至3.1415927之间，领先世界近一千年。北魏[[l-nanbei-11|郦道元]]著《水经注》，记载了一千多条河流；[[qimin|贾思勰]]总结黄河中下游的农牧经验，写成《齐民要术》。',
-          en: 'In science, [[l-sanguo-15|Pei Xiu of the Western Jin set out the principles of map-making]]. [[zuchongzhi|Zu Chongzhi]] of the Southern Dynasties fixed pi between 3.1415926 and 3.1415927, nearly a thousand years ahead of the rest of the world. In the Northern Wei, [[l-nanbei-11|Li Daoyuan]] wrote the Commentary on the Water Classic, describing over a thousand rivers, and [[qimin|Jia Sixie]] gathered the farming and herding experience of the lower Yellow River into the Essential Arts for the People.',
+          en: 'In science, [[l-sanguo-15|Pei Xiu of the Western Jin set out the principles of map-making]]. [[zuchongzhi|Zu Chongzhi]] of the Southern Dynasties fixed pi between 3.1415926 and 3.1415927, nearly a thousand years ahead of the rest of the world. In the Northern Wei, [[l-nanbei-11|Li Daoyuan]] wrote the Commentary on the Water Classic, describing over a thousand rivers, and [[qimin|Jia Sixie]] gathered the farming and herding experience of the middle and lower Yellow River into the Essential Arts for the People.',
         },
       },
       {
@@ -990,7 +990,7 @@ export const WEIJIN: Episode[] = [
     ],
     terms: [
       { term: { zh: '圆周率', en: 'Pi (π)' }, def: { zh: '圆的周长与直径的比值。祖冲之算出的数值精确到小数点后第七位。', en: 'The ratio of a circle’s circumference to its diameter; Zu Chongzhi’s value was correct to seven decimal places.' } },
-      { term: { zh: '《齐民要术》', en: 'Essential Arts for the People' }, def: { zh: '贾思勰所著农书，是我国现存最早、最完整的农书。', en: 'Jia Sixie’s book on farming, the oldest complete agricultural treatise surviving in China.' } },
+      { term: { zh: '《齐民要术》', en: 'Essential Arts for the People' }, def: { zh: '贾思勰所著农书，是我国现存最早、最完整的农书。', en: 'Jia Sixie’s book on farming, the oldest and most complete agricultural treatise surviving in China.' } },
       { term: { zh: '石窟艺术', en: 'Cave-temple art' }, def: { zh: '在山崖上开凿洞窟，并在其中雕塑佛像、绘制壁画的佛教艺术。', en: 'Buddhist art of caves cut into cliffs and filled with carved statues and wall paintings.' } },
     ],
     sources: [

@@ -465,8 +465,8 @@ export const MINGQING: Episode[] = [
       { name: { zh: '王守仁', en: 'Wang Shouren' }, role: { zh: '号阳明，心学的代表人物', en: 'Known as Yangming; leader of the School of Mind' }, person: 'wangyangming' },
       { name: { zh: '李贽', en: 'Li Zhi' }, role: { zh: '思想家，批判僵化的正统观念', en: 'Thinker who attacked rigid orthodoxy' }, person: 'lizhi' },
       { name: { zh: '李时珍', en: 'Li Shizhen' }, role: { zh: '医药学家，著《本草纲目》', en: 'Physician, author of the Compendium of Materia Medica' }, person: 'lishizhen' },
-      { name: { zh: '宋应星', en: 'Song Yingxing' }, role: { zh: '科学家，著《天工开物》', en: 'Scholar of technology, author of the Tiangong Kaiwu' }, person: 'songyingxing' },
-      { name: { zh: '徐光启', en: 'Xu Guangqi' }, role: { zh: '科学家，著《农政全书》，与利玛窦合译《几何原本》', en: 'Scholar of farming who translated Euclid with Ricci' }, person: 'xuguangqi' },
+      { name: { zh: '宋应星', en: 'Song Yingxing' }, role: { zh: '科学家，著《天工开物》', en: 'Scientist, author of the Exploitation of the Works of Nature (Tiangong Kaiwu)' }, person: 'songyingxing' },
+      { name: { zh: '徐光启', en: 'Xu Guangqi' }, role: { zh: '科学家，著《农政全书》，与利玛窦合译《几何原本》', en: 'Scientist, author of the Complete Treatise on Agriculture, who translated Euclid with Matteo Ricci' }, person: 'xuguangqi' },
     ],
     terms: [
       { term: { zh: '商帮', en: 'Merchant groups (shangbang)' }, def: { zh: '明清时以地域和乡亲关系结成的商人群体，以徽商、晋商最为著名。', en: 'Ming–Qing groups of merchants bound by home region and kinship; the Huizhou and Shanxi merchants were the best known.' } },
@@ -565,7 +565,7 @@ export const MINGQING: Episode[] = [
         year: 1619,
         text: {
           zh: '这时东北的女真族崛起。努尔哈赤统一女真各部，创建八旗制度，1616年[[later_jin|建立后金]]。1619年在[[m-ming-1619|萨尔浒之战]]中大败明军，此后攻占辽东大片土地。1626年袁崇焕在[[m-ming-1626|宁远]]用火炮击退后金，但明朝已经无力收复失地。1636年[[m-ming-1636|皇太极改国号为清]]。',
-          en: 'Meanwhile the Jurchens of the northeast were rising. Nurhaci united their tribes, created the Eight Banners, and in 1616 [[later_jin|founded the Later Jin]]. In 1619 he crushed the Ming at the [[m-ming-1619|Battle of Sarhu]] and went on to take most of Liaodong. In 1626 Yuan Chonghuan drove him back with cannon at [[m-ming-1626|Ningyuan]], but the Ming could no longer win back what it had lost. In 1636 [[m-ming-1636|Hong Taiji renamed the state Qing]].',
+          en: 'Meanwhile the Jurchens of the northeast were rising. Nurhaci united their tribes, created the Eight Banners, and in 1616 [[later_jin|founded the Later Jin]]. In 1619 he crushed the Ming at the [[m-ming-1619|Battle of Sarhu]] and went on to take large parts of Liaodong. In 1626 Yuan Chonghuan drove him back with cannon at [[m-ming-1626|Ningyuan]], but the Ming could no longer win back what it had lost. In 1636 [[m-ming-1636|Hong Taiji renamed the state Qing]].',
         },
       },
       {
@@ -812,7 +812,7 @@ export const MINGQING: Episode[] = [
       {
         text: {
           zh: '在西北，蒙古准噶尔部的首领噶尔丹势力强大，在沙俄支持下进攻喀尔喀蒙古，威胁清朝北部边疆。西藏的局势也与蒙古各部紧密相连，清朝早在1653年就[[m-qing-1653|册封了五世达赖喇嘛]]。',
-          en: 'In the northwest Galdan, leader of the Dzungar Mongols, grew powerful and, backed by Russia, attacked the Khalkha Mongols, threatening Qing’s northern frontier. Tibet’s affairs were closely tied to the Mongol tribes too; as early as 1653 the Qing had [[m-qing-1653|granted a title to the Fifth Dalai Lama]].',
+          en: 'In the northwest Galdan, leader of the Dzungar Mongols, grew powerful and, backed by Russia, attacked the Khalkha Mongols, threatening the Qing’s northern frontier. Tibet’s affairs were closely tied to the Mongol tribes too; as early as 1653 the Qing had [[m-qing-1653|granted a title to the Fifth Dalai Lama]].',
         },
       },
     ],
@@ -939,7 +939,7 @@ export const MINGQING: Episode[] = [
         year: 1712,
         text: {
           zh: '统一完成后，清朝社会安定，经济恢复。1712年康熙帝宣布[[l-qing-12|“滋生人丁，永不加赋”]]，雍正帝又[[m-qing-1723|推行摊丁入亩]]，把人头税并入田赋，不再按人口征税。农业发展，加上玉米、番薯的推广，人口迅速增长，到乾隆末年已超过三亿。',
-          en: 'With unification done, Qing society was settled and the economy recovered. In 1712 Kangxi declared that [[l-qing-12|the poll tax would never rise for new-born subjects]], and Yongzheng [[m-qing-1723|merged the poll tax into the land tax]], so that tax no longer fell on heads. Farming grew, maize and sweet potatoes spread, and the population rose fast, passing three hundred million by the end of Qianlong’s reign.',
+          en: 'With unification done, Qing society was settled and the economy recovered. In 1712 Kangxi declared that [[l-qing-12|the poll tax would never be raised on the growing population]], and Yongzheng [[m-qing-1723|merged the poll tax into the land tax]], so that tax no longer fell on heads. Farming grew, maize and sweet potatoes spread, and the population rose fast, passing three hundred million by the end of Qianlong’s reign.',
         },
       },
       {

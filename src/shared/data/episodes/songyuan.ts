@@ -53,7 +53,7 @@ export const SONGYUAN: Episode[] = [
         year: 979,
         text: {
           zh: '统一战争按“先南后北”进行：宋军[[m-beisong-965|攻灭后蜀]]，[[m-beisong-975|攻破金陵灭南唐]]，[[m-beisong-978|吴越纳土归宋]]。979年，宋太宗[[m-beisong-979|亲征太原，北汉灭亡]]，五代十国的分裂局面基本结束。但燕云十六州仍在契丹手中。',
-          en: 'Unification went “south first, then north”: Song armies [[m-beisong-965|conquered Later Shu]], [[m-beisong-975|took Jinling and ended Southern Tang]], and [[m-beisong-978|Wuyue handed over its lands]]. In 979 Emperor Taizong [[m-beisong-979|led the attack on Taiyuan and Northern Han fell]], ending the division of the Five Dynasties and Ten Kingdoms. But the Sixteen Prefectures stayed in Khitan hands.',
+          en: 'Unification went “south first, then north”: Song armies [[m-beisong-965|conquered Later Shu]], [[m-beisong-975|took Jinling and ended Southern Tang]], and [[m-beisong-978|Wuyue handed over its lands]]. In 979 Emperor Taizong [[m-beisong-979|led the attack on Taiyuan and Northern Han fell]], essentially ending the division of the Five Dynasties and Ten Kingdoms. But the Sixteen Prefectures stayed in Khitan hands.',
         },
       },
     ],
@@ -214,7 +214,7 @@ export const SONGYUAN: Episode[] = [
       { name: { zh: '萧太后（萧绰）', en: 'Empress Dowager Xiao (Xiao Chuo)' }, role: { zh: '辽圣宗之母，主持辽的朝政，率军南下', en: 'Mother of Shengzong, who ran Liao’s government and led the march south' }, person: 'xiaochuo' },
       { name: { zh: '寇准', en: 'Kou Zhun' }, role: { zh: '北宋宰相，力劝宋真宗亲征澶州', en: 'Song chief minister who urged Zhenzong to go to Chanzhou' }, person: 'kouzhun' },
       { name: { zh: '宋真宗', en: 'Emperor Zhenzong' }, role: { zh: '北宋皇帝，与辽订立澶渊之盟', en: 'Song emperor who made the Treaty of Chanyuan' }, person: 'songzhenzong' },
-      { name: { zh: '杨业', en: 'Yang Ye' }, role: { zh: '北宋名将，雍熙北伐中被俘殉国', en: 'Song general captured and killed in the Yongxi campaign' }, person: 'yangye' },
+      { name: { zh: '杨业', en: 'Yang Ye' }, role: { zh: '北宋名将，雍熙北伐中被俘殉国', en: 'Song general who died a captive in the Yongxi campaign' }, person: 'yangye' },
     ],
     terms: [
       { term: { zh: '南北面官制', en: 'Northern and Southern administrations' }, def: { zh: '辽的双轨制度：北面官管理契丹等游牧部族，南面官管理汉人。', en: 'Liao’s two-track government: a Northern administration for the Khitan and other tribes, a Southern one for the Han.' } },
@@ -562,7 +562,7 @@ export const SONGYUAN: Episode[] = [
         year: 1120,
         text: {
           zh: '宋朝看到辽衰败，想趁机收复燕云。1120年，宋与金派使者渡海往来，[[m-beisong-1120|订立“海上之盟”]]：双方夹攻辽，事成后燕京等地归宋，宋把给辽的岁币转给金。同年江南爆发[[l-beisong-44|方腊起义]]，宋调兵镇压，攻辽一再拖延；金军则[[l-beisong-45|攻破了辽上京]]。',
-          en: 'Seeing Liao collapse, Song saw a chance to win back the north. In 1120 envoys crossed the sea between Song and Jin and [[m-beisong-1120|made the “Alliance at Sea”]]: the two would attack Liao together, Yanjing and its lands would go to Song, and Song would pay Jin what it had paid Liao. That year [[l-beisong-44|Fang La rose in revolt]] in the south; Song sent troops to crush him and kept putting off its attack, while Jin [[l-beisong-45|took the Liao Supreme Capital]].',
+          en: 'Seeing Liao collapse, Song saw a chance to win back the Sixteen Prefectures. In 1120 envoys crossed the sea between Song and Jin and [[m-beisong-1120|made the “Alliance at Sea”]]: the two would attack Liao together, Yanjing and its lands would go to Song, and Song would pay Jin what it had paid Liao. That year [[l-beisong-44|Fang La rose in revolt]] in the south; Song sent troops to crush him and kept putting off its attack, while Jin [[l-beisong-45|took the Liao Supreme Capital]].',
         },
       },
       {
@@ -621,7 +621,7 @@ export const SONGYUAN: Episode[] = [
       {
         q: { zh: '北宋与金订立“海上之盟”的目的是什么？', en: 'What was Song’s aim in the Alliance at Sea with Jin?' },
         options: [
-          { zh: '夹攻辽，收复燕云', en: 'To attack Liao together and win back the north' },
+          { zh: '夹攻辽，收复燕云', en: 'To attack Liao together and win back the Sixteen Prefectures' },
           { zh: '共同抵御西夏', en: 'To resist Xia together' },
           { zh: '开展海上贸易', en: 'To open sea trade' },
           { zh: '向金称臣求和', en: 'To submit to Jin and buy peace' },
@@ -699,7 +699,7 @@ export const SONGYUAN: Episode[] = [
         year: 1141,
         text: {
           zh: '宋高宗和宰相秦桧却一心求和，一天之内连发十二道金字牌把岳飞召回，又解除了岳飞、韩世忠等大将的兵权。1141年宋金[[m-nansong-1141|订立绍兴和议]]：宋向金称臣，东以淮河、西以大散关为界，每年向金交纳银、绢各二十五万两、匹。不久，岳飞[[l-nansong-8|以“莫须有”的罪名被害]]。',
-          en: 'Gaozong and his chief minister Qin Hui wanted only peace: twelve gold-lettered tablets in one day called Yue Fei back, and Yue, Han Shizhong and the other great generals lost their commands. In 1141 Song and Jin [[m-nansong-1141|made the Shaoxing peace]]: Song became Jin’s vassal, the border ran along the Huai River in the east and the Dasan Pass in the west, and Song paid 250,000 each of silver taels and bolts of silk a year. Soon afterwards Yue Fei [[l-nansong-8|was put to death on a charge of “perhaps”]].',
+          en: 'Gaozong and his chief minister Qin Hui wanted only peace: twelve gold-lettered tablets in one day called Yue Fei back, and Yue, Han Shizhong and the other great generals lost their commands. In 1141 Song and Jin [[m-nansong-1141|made the Shaoxing peace]]: Song became Jin’s vassal, the border ran along the Huai River in the east and the Dasan Pass in the west, and Song paid 250,000 taels of silver and 250,000 bolts of silk a year. Soon afterwards Yue Fei [[l-nansong-8|was put to death on a groundless charge — “mo xu you”, “perhaps there was something”]].',
         },
       },
       {
@@ -840,7 +840,7 @@ export const SONGYUAN: Episode[] = [
         year: 1150,
         text: {
           zh: '靖康之变后，又一次大规模的人口南迁到来。南方远离战火，自然条件优越，北方移民带来了劳动力和生产技术，江南的稻田越开越多，[[m-nansong-1138|临安]]成为繁华的大都市。南宋时，“苏湖熟，天下足”，[[south_shift|经济重心南移]]最终完成。',
-          en: 'After Jingkang came another great migration south. The south was far from the fighting and well endowed by nature; northern settlers brought labour and skills, the paddies of the delta spread, and [[m-nansong-1138|Lin’an]] grew into a thriving metropolis. By Southern Song “when Suzhou and Huzhou ripen, the realm has enough”: [[south_shift|the economic centre had moved south]].',
+          en: 'After Jingkang came another great migration south. The south was far from the fighting and well endowed by nature; northern settlers brought labour and skills, the paddies of the delta spread, and [[m-nansong-1138|Lin’an]] grew into a thriving metropolis. By Southern Song “when Suzhou and Huzhou ripen, the realm has enough”: [[south_shift|the economic centre had finally moved south]].',
         },
       },
     ],
@@ -878,7 +878,7 @@ export const SONGYUAN: Episode[] = [
       },
       {
         quote: { zh: '雕车竞驻于天街，宝马争驰于御路。', en: 'Carved carriages vie for room on the imperial avenue; fine horses race along the royal road.' },
-        cite: { zh: '孟元老《东京梦华录·序》', en: 'Meng Yuanlao, Dream of Splendour of the Eastern Capital, preface' },
+        cite: { zh: '孟元老《东京梦华录·序》', en: 'Meng Yuanlao, Dreams of Splendour of the Eastern Capital, preface' },
         gloss: { zh: '孟元老追忆北宋开封的繁华，与《清明上河图》一起展现了宋代城市的热闹。', en: 'Meng recalls the splendour of Kaifeng; with the Qingming scroll it shows how lively Song cities were.' },
       },
     ],
@@ -933,7 +933,7 @@ export const SONGYUAN: Episode[] = [
     },
     answer: {
       zh: '宋朝重用文臣，科举扩大，读书人增多；城市繁荣、印刷术普及，书籍容易得到。毕昇发明活字印刷，指南针用于航海，火药武器用于战争；朱熹集理学之大成，宋词和《资治通鉴》流传后世。理学深刻影响了元明清，三大发明经阿拉伯人传到欧洲，推动了世界文明的发展。',
-      en: 'Song relied on civil officials and widened the examinations, so more people studied; thriving cities and cheap printing made books easy to get. Bi Sheng invented movable type, the compass guided ships and gunpowder weapons went to war; Zhu Xi brought Neo-Confucianism to completion, and Song lyrics and the Comprehensive Mirror endured. Neo-Confucianism shaped Yuan, Ming and Qing, and three great inventions reached Europe through the Arabs, driving world civilisation forward.',
+      en: 'Song relied on civil officials and widened the examinations, so more people studied; thriving cities and widespread printing made books easy to get. Bi Sheng invented movable type, the compass guided ships and gunpowder weapons went to war; Zhu Xi brought Neo-Confucianism to completion, and Song lyrics and the Comprehensive Mirror endured. Neo-Confucianism shaped Yuan, Ming and Qing, and three great inventions reached Europe through the Arabs, driving world civilisation forward.',
     },
     maps: [
       { year: 1045, label: { zh: '1045年 · 北宋', en: '1045 · Northern Song' } },
@@ -1015,7 +1015,7 @@ export const SONGYUAN: Episode[] = [
       },
       {
         quote: { zh: '大江东去，浪淘尽，千古风流人物。', en: 'The great river flows east; its waves have washed away the heroes of a thousand ages.' },
-        cite: { zh: '苏轼《念奴娇·赤壁怀古》（1082年）', en: 'Su Shi, “Recalling the Red Cliff” (1082)' },
+        cite: { zh: '苏轼《念奴娇·赤壁怀古》（1082年）', en: 'Su Shi, “Recalling the Past at Red Cliff”, to the tune Niannujiao (1082)' },
         gloss: { zh: '苏轼在黄州写下这首词，气势雄浑，是豪放派宋词的代表作。', en: 'Written at Huangzhou, this sweeping lyric is the model of the bold style of Song ci.' },
       },
     ],
@@ -1127,7 +1127,7 @@ export const SONGYUAN: Episode[] = [
       {
         text: {
           zh: '文天祥被押到大都后，元朝多次劝降，他始终不屈，最终从容就义，表现了崇高的民族气节。元朝统一了全国，但面对如此辽阔的疆域、如此众多的民族和差异巨大的各地风俗，它该如何治理？',
-          en: 'Taken to Dadu, Wen Tianxiang refused every offer to change sides and went calmly to his death — a lasting example of integrity. Yuan had united the country; but how would it govern so vast a land, so many peoples and such different local ways?',
+          en: 'Taken to Dadu, Wen Tianxiang refused every offer to change sides and went calmly to his death, showing the noblest loyalty to his people. Yuan had united the country; but how would it govern so vast a land, so many peoples and such different local ways?',
         },
       },
     ],
@@ -1169,7 +1169,7 @@ export const SONGYUAN: Episode[] = [
           { zh: '金灭辽', en: 'Jin destroyed Liao' },
         ],
         answer: 0,
-        why: { zh: '1206年蒙古政权建立；定都大都在1272年，南宋亡于1279年，金灭辽在1125年。', en: '1206 founded the Mongol state; Dadu became capital in 1272, Song fell in 1279 and Liao in 1125.' },
+        why: { zh: '1206年蒙古政权建立；定都大都在1272年，南宋亡于1279年，金灭辽在1125年。', en: 'The Mongol state was founded in 1206; Dadu became the capital in 1272, Southern Song fell in 1279, and Jin destroyed Liao in 1125.' },
       },
       {
         q: { zh: '蒙古（元）灭亡下列政权的先后顺序是——', en: 'In what order did the Mongols (Yuan) destroy these states?' },

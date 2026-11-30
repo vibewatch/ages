@@ -68,7 +68,7 @@ export const ROC: Episode[] = [
     ],
     events: ['roc_found', 'l-roc-1', 'l-roc-2', 'l-roc-4', 'huguo', 'm-roc-1916', 'l-roc-6'],
     people: [
-      { name: { zh: '袁世凯', en: 'Yuan Shikai' }, role: { zh: '北洋军阀首领，窃取革命果实，后复辟帝制', en: 'Head of the Beiyang army; took over the revolution, then made himself emperor' }, person: 'yuanshikai' },
+      { name: { zh: '袁世凯', en: 'Yuan Shikai' }, role: { zh: '北洋军阀首领，窃取革命果实，后复辟帝制', en: 'Head of the Beiyang army; seized the fruits of the revolution, then restored the monarchy' }, person: 'yuanshikai' },
       { name: { zh: '孙中山', en: 'Sun Yat-sen' }, role: { zh: '中华民国临时大总统，领导二次革命、护法运动', en: 'Provisional president; led the Second Revolution and the Constitution Protection Movement' }, person: 'sunzhongshan' },
       { name: { zh: '宋教仁', en: 'Song Jiaoren' }, role: { zh: '国民党领导人，主张责任内阁，1913年遇刺', en: 'Kuomintang leader who sought cabinet government; assassinated in 1913' }, person: 'songjiaoren' },
       { name: { zh: '蔡锷', en: 'Cai E' }, role: { zh: '在云南发动护国战争，反对袁世凯称帝', en: 'Launched the National Protection War in Yunnan against Yuan’s monarchy' }, person: 'caie' },
@@ -218,7 +218,7 @@ export const ROC: Episode[] = [
       {
         quote: { zh: '中国的土地可以征服而不可以断送！中国的人民可以杀戮而不可以低头！', en: 'China’s land may be conquered but not signed away! China’s people may be slaughtered but will not bow their heads!' },
         cite: { zh: '《北京学界全体宣言》（1919年5月4日）', en: 'Manifesto of All Beijing Students (4 May 1919)' },
-        gloss: { zh: '学生游行时散发的宣言，表达了反对把山东权益交给日本、维护国家主权的决心。', en: 'Handed out on the march, it voiced the resolve not to let Shandong go to Japan.' },
+        gloss: { zh: '学生游行时散发的宣言，表达了反对把山东权益交给日本、维护国家主权的决心。', en: 'Handed out on the march, it voiced the resolve not to let Shandong go to Japan and to defend China’s sovereignty.' },
       },
     ],
     causes: ['beiyang'],
@@ -408,7 +408,7 @@ export const ROC: Episode[] = [
     },
     maps: [
       { year: 1924, label: { zh: '1924年 · 国共合作', en: '1924 · the alliance' } },
-      { year: 1928, label: { zh: '1928年 · 东北易帜', en: '1928 · the Northeast submits' } },
+      { year: 1928, label: { zh: '1928年 · 东北易帜', en: '1928 · the Northeast changes flags' } },
     ],
     at: [114.5, 30, 42],
     background: [
@@ -541,7 +541,7 @@ export const ROC: Episode[] = [
     },
     answer: {
       zh: '南昌起义打响武装反抗的第一枪，八七会议确定土地革命和武装反抗的方针。毛泽东率秋收起义部队转向农村，建立井冈山根据地，开辟了农村包围城市、武装夺取政权的道路。第五次反“围剿”失败后红军长征，遵义会议挽救了党和红军，三大主力会师，革命转危为安。',
-      en: 'The Nanchang Uprising fired the first shot of armed resistance, and the August 7 Meeting set the line of land revolution and armed struggle. Mao Zedong led the Autumn Harvest troops into the countryside and built the Jinggangshan base, opening the road of encircling the cities from the countryside and seizing power by arms. When the fifth counter-campaign failed the Red Army set out on the Long March; the Zunyi Meeting saved the party and army, and the three main forces joined up. The revolution came through.',
+      en: 'The Nanchang Uprising fired the first shot of armed resistance, and the August 7 Meeting set the line of land revolution and armed struggle. Mao Zedong led the Autumn Harvest troops into the countryside and built the Jinggangshan base, opening the road of encircling the cities from the countryside and seizing power by arms. When the fifth campaign against encirclement failed the Red Army set out on the Long March; the Zunyi Meeting saved the party and army, and the three main forces joined up. The revolution came through.',
     },
     maps: [
       { year: 1927, label: { zh: '1927年 · 南昌起义', en: '1927 · Nanchang Uprising' } },
@@ -575,7 +575,7 @@ export const ROC: Episode[] = [
         year: 1931,
         text: {
           zh: '1929年[[gutian|古田会议]]确立了思想建党、政治建军的原则。毛泽东总结经验，逐步形成了农村包围城市、武装夺取政权的思想。各地根据地不断扩大，1931年[[ruijin|中华苏维埃共和国临时中央政府在瑞金成立]]。',
-          en: 'In 1929 [[gutian|the Gutian Conference]] laid down that the party is built through ideas and the army led by politics. Drawing on experience, Mao worked out the idea of encircling the cities from the countryside and seizing power by arms. The bases grew, and in 1931 [[ruijin|the Provisional Central Government of the Chinese Soviet Republic was set up at Ruijin]].',
+          en: 'In 1929 [[gutian|the Gutian Conference]] laid down the principles of building the party through ideology and the army through politics. Drawing on experience, Mao worked out the idea of encircling the cities from the countryside and seizing power by arms. The bases grew, and in 1931 [[ruijin|the Provisional Central Government of the Chinese Soviet Republic was set up at Ruijin]].',
         },
       },
       {
@@ -602,7 +602,7 @@ export const ROC: Episode[] = [
     ],
     events: ['nanchang', 'ep-baqi', 'jinggang', 'gutian', 'ruijin', 'long_march', 'zunyi', 'l-roc-18'],
     people: [
-      { name: { zh: '毛泽东', en: 'Mao Zedong' }, role: { zh: '领导秋收起义，创建井冈山根据地，遵义会议后进入党中央领导核心', en: 'Led the Autumn Harvest Uprising and built Jinggangshan; at the head of the party after Zunyi' }, person: 'maozedong' },
+      { name: { zh: '毛泽东', en: 'Mao Zedong' }, role: { zh: '领导秋收起义，创建井冈山根据地，遵义会议后进入党中央领导核心', en: 'Led the Autumn Harvest Uprising and built Jinggangshan; joined the party’s leading core after Zunyi' }, person: 'maozedong' },
       { name: { zh: '朱德', en: 'Zhu De' }, role: { zh: '参与领导南昌起义，率部上井冈山与毛泽东会师', en: 'A leader of the Nanchang Uprising who joined Mao at Jinggangshan' }, person: 'zhude' },
       { name: { zh: '周恩来', en: 'Zhou Enlai' }, role: { zh: '南昌起义的主要领导者', en: 'Chief leader of the Nanchang Uprising' }, person: 'zhouenlai' },
       { name: { zh: '贺龙', en: 'He Long' }, role: { zh: '参与领导南昌起义，后率红二方面军长征', en: 'A leader of the Nanchang Uprising, later of the Second Front Army on the march' }, person: 'helong' },
@@ -610,7 +610,7 @@ export const ROC: Episode[] = [
     terms: [
       { term: { zh: '农村包围城市', en: 'Encircling the cities from the countryside' }, def: { zh: '在敌人力量薄弱的农村建立根据地，积蓄力量，最后夺取城市、夺取全国政权的革命道路。', en: 'The road of building bases in the weakly held countryside, gathering strength, and finally taking the cities and national power.' } },
       { term: { zh: '土地革命', en: 'Land revolution' }, def: { zh: '没收地主土地分给农民，让农民获得土地，以此动员农民参加革命。', en: 'Taking landlords’ land and giving it to the peasants, to win them to the revolution.' } },
-      { term: { zh: '长征', en: 'The Long March' }, def: { zh: '1934—1936年红军主力从南方各根据地向陕北的战略转移。', en: 'The Red Army’s strategic retreat of 1934–36 from the southern bases to northern Shaanxi.' } },
+      { term: { zh: '长征', en: 'The Long March' }, def: { zh: '1934—1936年红军主力从南方各根据地向陕北的战略转移。', en: 'The Red Army’s strategic transfer of 1934–36 from the southern bases to northern Shaanxi.' } },
     ],
     sources: [
       {
@@ -844,7 +844,7 @@ export const ROC: Episode[] = [
         year: 1938,
         text: {
           zh: '1938年春，李宗仁指挥中国军队在[[taierzhuang|台儿庄战役]]中歼灭日军1万余人，取得全国抗战以来正面战场的最大胜利。同年[[l-roc-22|武汉会战]]后，日军已无力发动大规模的战略进攻，抗战进入战略相持阶段，日军把主要兵力转向敌后战场。',
-          en: 'In spring 1938 Li Zongren’s armies destroyed more than ten thousand Japanese troops at [[taierzhuang|Taierzhuang]], the greatest victory on the front lines since the war began. After [[l-roc-22|the Battle of Wuhan]] that year Japan could no longer mount large strategic offensives; the war entered a stalemate, and Japan turned its main forces on the fronts behind its lines.',
+          en: 'In spring 1938 Li Zongren’s armies destroyed more than ten thousand Japanese troops at [[taierzhuang|Taierzhuang]], the greatest victory on the front lines since the war began. After [[l-roc-22|the Battle of Wuhan]] that year Japan could no longer mount large strategic offensives; the war entered a stalemate, and Japan turned its main forces against the resistance behind its own lines.',
         },
       },
       {
@@ -1075,7 +1075,7 @@ export const ROC: Episode[] = [
     },
     answer: {
       zh: '外国商品的涌入冲击了自给自足的自然经济，洋务运动开启了中国的近代化，甲午战后“实业救国”推动民族工业兴起。轮船、铁路、电报改变了出行和通讯；废科举、办学堂、出版新书和新文化运动更新了教育和思想，社会习俗也随之变化。但这些变化主要集中在沿海和城市。',
-      en: 'Foreign goods broke up the self-sufficient farm economy, the Self-Strengthening Movement began China’s modernisation, and after 1895 “saving the nation through industry” spurred native industry. Steamships, railways and the telegraph changed travel and communication; the end of the examinations, new schools, new publishing and the New Culture Movement renewed education and thought, and customs changed too. But the changes were concentrated on the coast and in the cities.',
+      en: 'Foreign goods undermined the self-sufficient farm economy, the Self-Strengthening Movement began China’s modernisation, and after 1895 “saving the nation through industry” spurred native industry. Steamships, railways and the telegraph changed travel and communication; the end of the examinations, new schools, new publishing and the New Culture Movement renewed education and thought, and customs changed too. But the changes were concentrated on the coast and in the cities.',
     },
     maps: [
       { year: 1872, label: { zh: '1872年 · 洋务企业', en: '1872 · Self-Strengthening enterprises' } },
@@ -1117,7 +1117,7 @@ export const ROC: Episode[] = [
         year: 1912,
         text: {
           zh: '[[roc_found|中华民国成立]]后，政府提倡剪辫、禁止缠足，废除跪拜礼，改称“先生”“君”，中山装、西装逐渐流行。[[xinwenhua|新文化运动]]提倡白话文和新道德，进一步冲击了旧礼俗。报纸、电影也走进了城市居民的生活。',
-          en: 'Once [[roc_found|the Republic was founded]] the government urged men to cut their queues, banned foot-binding and replaced kowtowing and lordly titles with bows and “Mr.”; Sun Yat-sen suits and Western suits caught on. [[xinwenhua|The New Culture Movement]] championed the vernacular and a new morality and further shook old customs. Newspapers and films entered city life.',
+          en: 'Once [[roc_found|the Republic was founded]] the government urged men to cut their queues, banned foot-binding and abolished the kowtow, and people now called one another “Mr.” (xiansheng or jun); Sun Yat-sen suits and Western suits caught on. [[xinwenhua|The New Culture Movement]] championed the vernacular and a new morality and further shook old customs. Newspapers and films entered city life.',
         },
       },
     ],
@@ -1139,7 +1139,7 @@ export const ROC: Episode[] = [
     people: [
       { name: { zh: '张謇', en: 'Zhang Jian' }, role: { zh: '状元实业家，创办大生纱厂，走“实业救国”道路', en: 'Top-graduate industrialist who founded the Dasheng mill to save the nation through industry' }, person: 'zhangjian' },
       { name: { zh: '詹天佑', en: 'Zhan Tianyou' }, role: { zh: '铁路工程师，主持修建京张铁路', en: 'Railway engineer who built the Beijing–Zhangjiakou line' }, person: 'zhantianyou' },
-      { name: { zh: '李鸿章', en: 'Li Hongzhang' }, role: { zh: '洋务派代表，创办江南制造总局、轮船招商局', en: 'Self-Strengthening leader; founded the Jiangnan Arsenal and the Merchants Steam Navigation Company' }, person: 'lihongzhang' },
+      { name: { zh: '李鸿章', en: 'Li Hongzhang' }, role: { zh: '洋务派代表，创办江南制造总局、轮船招商局', en: 'Self-Strengthening leader; founded the Jiangnan Arsenal and the China Merchants Steam Navigation Company' }, person: 'lihongzhang' },
     ],
     terms: [
       { term: { zh: '自然经济', en: 'Natural economy' }, def: { zh: '以家庭为单位、男耕女织、生产主要为了自己消费的自给自足经济。', en: 'A self-sufficient household economy — men farming, women weaving — producing mainly for its own use.' } },

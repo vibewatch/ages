@@ -12,7 +12,7 @@ export const ADDED_ROC: HistEvent[] = [
   ev({ id: 'ep-marxism', y: 1918, k: 'culture', at: [116.39, 39.92], w: 2, m: 'scroll', c: 'g8a.4 hs1.7',
     t: ['李大钊宣传十月革命和马克思主义', 'Li Dazhao champions the October Revolution and Marxism'],
     s: ['俄国十月革命胜利后，李大钊在1918年发表《庶民的胜利》《布尔什维主义的胜利》等文章，热情宣传十月革命，成为我国最早传播马克思主义的先驱。',
-      'After the October Revolution in Russia, Li Dazhao wrote “The Victory of the Common People” and “The Victory of Bolshevism” in 1918, becoming the first to spread Marxism in China.'],
+      'After the October Revolution in Russia, Li Dazhao wrote “The Victory of the Common People” and “The Victory of Bolshevism” in 1918, becoming a pioneer of spreading Marxism in China.'],
     p: [['十月革命的影响', 'impact of the October Revolution'], ['《庶民的胜利》', 'The Victory of the Common People'], ['传播马克思主义', 'spreading Marxism']],
     who: [['李大钊', 'Li Dazhao']], wiki: ['李大钊', 'Li Dazhao'] }),
   ev({ id: 'ep-june3', y: 1919, k: 'revolution', at: 'shanghai', w: 2, m: 'flag', c: 'g8a.4 hs1.7',
