@@ -1,0 +1,38 @@
+/**
+ * The episodes (篇章): the history told as one question at a time (docs/design/episodes.md). Each era's episodes are in
+ * order; an era without episodes yet is read in the annals only.
+ */
+import type { Episode, I18n } from '../types.ts';
+import { QIN_UNIFY } from './qin-unify.ts';
+import { QINHAN } from './qinhan.ts';
+
+/** Cross-era threads an episode can belong to (专题). */
+export const THEMES: { id: string; name: I18n }[] = [
+  { id: 'unity', name: { zh: '大一统与国家治理', en: 'Unity and governing the state' } },
+  { id: 'frontier', name: { zh: '民族关系与边疆', en: 'Peoples and frontiers' } },
+  { id: 'exchange', name: { zh: '中外交流', en: 'China and the world' } },
+  { id: 'society', name: { zh: '经济与社会', en: 'Economy and society' } },
+  { id: 'culture', name: { zh: '思想、科技与文化', en: 'Thought, science and culture' } },
+  { id: 'change', name: { zh: '起义与王朝更替', en: 'Uprisings and the fall of dynasties' } },
+];
+export const THEME = new Map(THEMES.map(t => [t.id, t]));
+
+export const EPISODES: Episode[] = [QIN_UNIFY, ...QINHAN];
+export const EPISODE = new Map(EPISODES.map(e => [e.id, e]));
+
+/** The episodes of an era, in order. */
+export const eraEpisodes = (era: string): Episode[] => EPISODES.filter(e => e.era === era);
+
+/** The `[[id|words]]` references of a text, in order. */
+export const refsOf = (text: string): { id: string; words: string }[] =>
+  [...text.matchAll(/\[\[([^|\]]+)\|([^\]]+)\]\]/g)].map(m => ({ id: m[1], words: m[2] }));
+
+/** A text with its references reduced to their words (for search, speech and summaries). */
+export const plainText = (text: string): string => text.replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, '$1');
+
+/** Every paragraph of an episode, in reading order, with its section. */
+export const beatsOf = (e: Episode) => [
+  ...e.background.map(b => ({ part: 'background' as const, ...b })),
+  ...e.course.map(b => ({ part: 'course' as const, ...b })),
+  ...e.impact.map(b => ({ part: 'impact' as const, ...b })),
+];

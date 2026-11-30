@@ -158,7 +158,7 @@ export class Shell {
     const { hub, settings, period } = this.p;
     this.p.timeline.covered = this.popOpen || this.panel.open;
     const front = !period.view.hidden ? 'b-details' : !hub.el.hidden ? 'b-hub' : !settings.el.hidden ? 'b-settings'
-      : this.panel.top === this.p.views[0].el ? 'b-path' : this.panel.open ? '' : 'b-annals';
+      : this.panel.top === this.p.views[0].el ? 'b-path' : this.panel.top?.classList.contains('episode') ? 'b-annals' : this.panel.open ? '' : 'b-annals';
     for (const b of this.root.querySelectorAll<HTMLElement>('.col-tabs .tab, .b-settings')) {
       const on = b.classList.contains(front);
       b.classList.toggle('on', on);

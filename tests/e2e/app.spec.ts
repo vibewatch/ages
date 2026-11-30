@@ -1185,6 +1185,54 @@ test.describe('Ages atlas', () => {
     await expect(ls).toBeHidden();
   });
 
+  test('episodes: an era lists its episodes; reading one keeps the camera still, marks its events and changes the map', async ({ page }) => {
+    await openApp(page, 'y=-225&lang=zh');
+    await page.locator('.b-annals').click();
+    const ep = page.locator('[data-testid=episode]');
+    const item = page.locator('.an-era[data-era=zhanguo] .an-ep[data-ep=qin-unify]');
+    await item.scrollIntoViewIfNeeded();
+    await item.click();
+    await expect(ep).toBeVisible();
+    await expect(ep.locator('.ep-title')).toHaveText('秦灭六国');
+    await expect(page.locator('.b-annals')).toHaveClass(/\bon\b/);
+    expect(await page.evaluate(() => location.hash)).toContain('ep=qin-unify');
+    // the first map: the seven states; the first paragraph's first event is marked
+    await expect.poll(() => state(page).then(s => s.year)).toBe(-230);
+    await expect(ep.locator('.ep-map.on')).toContainText('前230');
+    await expect(ep.locator('.ep-p.cur')).toHaveCount(1);
+    await expect.poll(() => state(page).then(s => s.focus?.mode)).toBe('episode');
+    await expect.poll(() => state(page).then(s => s.focus?.current)).toBe('shangyang');
+    // (the one flight of the opening lands first)
+    await expect.poll(() => page.evaluate(() => (window as any).__atlas.atlas.view.flying), { timeout: 20_000 }).toBe(false);
+    const pose = await page.evaluate(() => (window as any).__atlas.atlas.view.pose());
+    // reading on: the paragraph that says 221 BCE turns the map; the camera has not moved
+    await ep.locator('.ep-body').evaluate(el => { el.scrollTop = el.scrollHeight; });
+    await expect.poll(() => state(page).then(s => s.year)).toBe(-221);
+    await expect(ep.locator('.ep-map.on')).toContainText('前221');
+    await page.waitForTimeout(1500);
+    expect(await page.evaluate(() => (window as any).__atlas.atlas.view.flying)).toBe(false);
+    const after = await page.evaluate(() => (window as any).__atlas.atlas.view.pose());
+    expect(Math.abs(after.lon - pose.lon) + Math.abs(after.lat - pose.lat)).toBeLessThan(0.01);
+    // a link marks its event; again opens its card, closing it returns to the episode
+    const ref = ep.locator('.ep-ref[data-ev=changping]');
+    await ref.scrollIntoViewIfNeeded();
+    await ref.click();
+    await expect.poll(() => state(page).then(s => s.focus?.current)).toBe('changping');
+    await ref.click();
+    await expect(page.locator('.card')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(ep).toBeVisible();
+    expect(await page.evaluate(() => location.hash)).toContain('ep=qin-unify');
+    // a check answers in place
+    const chk = ep.locator('.ep-chk').first();
+    await chk.scrollIntoViewIfNeeded();
+    await chk.locator('.ls-opt').nth(3).click();
+    await expect(chk.locator('.ep-why.ok')).toBeVisible();
+    // the annals tab leaves the episode
+    await page.locator('.b-annals').click();
+    await expect(ep).toBeHidden();
+  });
+
   test('works offline after the first visit, and switches rendering quality in settings', async ({ browser }) => {
     const ctx = await browser.newContext({ serviceWorkers: 'allow', viewport: { width: 1440, height: 900 } });
     const page = await ctx.newPage();

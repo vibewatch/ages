@@ -25,10 +25,16 @@ The map carries nothing but the map.
 
 A fixed "now" line sits at `--line-n`% of the stream's height (30% on desktop, 26% on phones). The row crossing it is
 the entry on the map. Between two rows the year is interpolated, so borders change as you read, not only at the
-entries. When the reader pauses (450 ms), the camera glides to the entry at a reading distance.
+entries. When the reader pauses (420 ms), the camera glides to the entry at a reading distance — only if the entry is not
+already well inside the free part of the map, so reading along one region keeps the map still.
 
 Space per period follows the amount of history, not the calendar. Busy centuries are long, quiet ones short. This is
 the non-linear axis the old timeline needed its lens for.
+
+## Episodes
+
+An era's opening lists its episodes (篇章, docs/design/episodes.md): the annals are for browsing time, episodes for
+learning it. An episode opens as a view of the column over the stream.
 
 ## Lenses and modes
 

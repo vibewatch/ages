@@ -1,11 +1,12 @@
 import { ERAS } from '../../shared/data/eras.ts';
 import { EVENT } from '../../shared/data/events.ts';
 import { JOURNEYS, PERSON, type Journey, type Person } from '../../shared/data/corpus.ts';
+import { EPISODE } from '../../shared/data/episodes/index.ts';
 import { LESSON } from '../../shared/data/lessons/index.ts';
 import { LIFE, type LifeItem } from '../../shared/data/life.ts';
 import { PLACE } from '../../shared/data/places.ts';
 import { TRAIL, type Trail } from '../../shared/data/trails.ts';
-import type { Era, HistEvent, Lesson, Place, Year } from '../../shared/data/types.ts';
+import type { Episode, Era, HistEvent, Lesson, Place, Year } from '../../shared/data/types.ts';
 import type { Hit } from '../../shared/lib/search.ts';
 import { clampYear } from '../../shared/lib/timeline.ts';
 import type { LinkState } from '../lib/link.ts';
@@ -21,6 +22,7 @@ export type Subject =
   | { kind: 'person'; p: Person }
   | { kind: 'life'; x: LifeItem }
   | { kind: 'lesson'; l: Lesson; resume?: boolean }
+  | { kind: 'episode'; ep: Episode }
   | { kind: 'trail'; trail: Trail; stop: number }
   | { kind: 'journey'; j: Journey }
   | { kind: 'year'; y: Year };
@@ -53,6 +55,8 @@ export function linkSubjects(l: LinkState): Subject[] {
   // another event shares that event, with the trail bar still at its stop)
   const trail = l.trail ? TRAIL.get(l.trail) : undefined;
   if (trail) out.push({ kind: 'trail', trail, stop: l.trailStop ?? 0 });
+  const ep = l.episode ? EPISODE.get(l.episode) : undefined;
+  if (ep) out.push({ kind: 'episode', ep });
   const card = cardSubject(l);
   if (card) out.push(card);
   const lesson = l.lesson ? LESSON.get(l.lesson) : undefined;
@@ -68,6 +72,8 @@ export function hashSubject(l: LinkState): Subject | null {
   if (card) return card;
   const lesson = l.lesson ? LESSON.get(l.lesson) : undefined;
   if (lesson) return { kind: 'lesson', l: lesson, resume: true };
+  const ep = l.episode ? EPISODE.get(l.episode) : undefined;
+  if (ep) return { kind: 'episode', ep };
   const j = l.journey ? JOURNEYS.find(x => x.id === l.journey) : undefined;
   if (j) return { kind: 'journey', j };
   return l.year != null ? { kind: 'year', y: clampYear(l.year) } : null;
@@ -78,6 +84,8 @@ export function linkYear(l: LinkState): Year | undefined {
   const e = l.event ? EVENT.get(l.event) : undefined;
   const era = l.era ? ERAS.find(x => x.id === l.era) : undefined;
   const person = l.person ? PERSON.get(l.person) : undefined;
+  const ep = l.episode ? EPISODE.get(l.episode) : undefined;
+  if (ep && !e) return ep.maps[0].year;
   const eraYear = era ? Math.max(era.start, Math.min(era.end, era.start < -10000 ? era.start : era.start + 1)) : undefined;
   return e?.year ?? l.year ?? eraYear ?? (person ? Math.round((person.span[0] + person.span[1]) / 2) : undefined);
 }

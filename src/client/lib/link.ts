@@ -1,22 +1,22 @@
 /**
- * Shareable deep links in the hash: #e=<event>, #p=<place>, #person=<id>, #life=<id>, #j=<journey>, #lesson=<id> or #y=<year>, plus
+ * Shareable deep links in the hash: #e=<event>, #p=<place>, #person=<id>, #life=<id>, #j=<journey>, #lesson=<id>, #ep=<episode> or #y=<year>, plus
  * &lang=zh|en. An older style of query (?year=&place=&person=&lang=) is read too.
  */
 import type { Lang } from '../../shared/data/types.ts';
 
-export interface LinkState { event?: string; era?: string; place?: string; person?: string; life?: string; journey?: string; lesson?: string; trail?: string; trailStop?: number; year?: number; compare?: number; lang?: Lang }
+export interface LinkState { event?: string; era?: string; place?: string; person?: string; life?: string; journey?: string; lesson?: string; episode?: string; trail?: string; trailStop?: number; year?: number; compare?: number; lang?: Lang }
 
 export function readLink(hash = location.hash, search = typeof location === 'undefined' ? '' : location.search): LinkState {
   const out: LinkState = {};
   for (const [i, p] of [new URLSearchParams(search), new URLSearchParams(hash.replace(/^#/, ''))].entries()) {
-    const e = p.get('e') ?? p.get('event'), er = p.get('era'), pl = p.get('p') ?? p.get('place'), pe = p.get('person'), li = p.get('life'), j = p.get('j') ?? p.get('journey'), le = p.get('lesson'), tr = p.get('trail');
+    const e = p.get('e') ?? p.get('event'), er = p.get('era'), pl = p.get('p') ?? p.get('place'), pe = p.get('person'), li = p.get('life'), j = p.get('j') ?? p.get('journey'), le = p.get('lesson'), ep = p.get('ep'), tr = p.get('trail');
     const ts = p.get('ts') ?? p.get('stop');
     const y = p.get('y') ?? p.get('year'), cmp = p.get('cmp') ?? p.get('compare'), l = p.get('lang');
     const year = y && /^-?\d+$/.test(y) ? Number(y) : null;
     const compare = cmp && /^-?\d+$/.test(cmp) ? Number(cmp) : null;
     const trailStop = ts && /^\d+$/.test(ts) ? Number(ts) : null;
-    if (i && (e || er || pl || pe || li || j || le || tr || (year !== null && Number.isSafeInteger(year)))) {
-      delete out.event; delete out.era; delete out.place; delete out.person; delete out.life; delete out.journey; delete out.lesson; delete out.trail; delete out.trailStop; delete out.compare;
+    if (i && (e || er || pl || pe || li || j || le || ep || tr || (year !== null && Number.isSafeInteger(year)))) {
+      delete out.event; delete out.era; delete out.place; delete out.person; delete out.life; delete out.journey; delete out.lesson; delete out.episode; delete out.trail; delete out.trailStop; delete out.compare;
     }
     if (e) out.event = e;
     if (er) out.era = er;
@@ -25,6 +25,7 @@ export function readLink(hash = location.hash, search = typeof location === 'und
     if (li) out.life = li;
     if (j) out.journey = j;
     if (le) out.lesson = le;
+    if (ep) out.episode = ep;
     if (tr) out.trail = tr;
     if (trailStop !== null && Number.isSafeInteger(trailStop)) out.trailStop = trailStop;
     if (year !== null && Number.isSafeInteger(year)) out.year = year;
@@ -37,6 +38,7 @@ export function readLink(hash = location.hash, search = typeof location === 'und
 export function writeLink(s: LinkState): void {
   const p = new URLSearchParams();
   if (s.lesson) p.set('lesson', s.lesson);
+  else if (s.episode) p.set('ep', s.episode);
   else if (s.event) p.set('e', s.event);
   else if (s.era) { p.set('era', s.era); if (s.year != null) p.set('y', String(Math.round(s.year))); }
   else if (s.place) { p.set('p', s.place); if (s.year != null) p.set('y', String(Math.round(s.year))); }

@@ -247,3 +247,52 @@ export type StoryStep =
   | { do: 'orbit'; deg: number; dur: number; par?: boolean }
   | { do: 'highlight'; polity: string; dur?: number; par?: boolean }
   | { do: 'wait'; dur: number };
+
+/**
+ * A paragraph of an episode. Its text may name events inline as `[[event-id|words]]`: the words become a link carrying
+ * the event's number on the map. `year` (optional) is the map's year while this paragraph is being read; otherwise the
+ * map keeps the episode's current state.
+ */
+export interface EpisodeBeat { text: I18n; year?: Year }
+
+/** A primary source quoted in an episode: the original words (classical Chinese; `en` a translation), where they come
+ * from, and what they say in plain words. */
+export interface EpisodeSource { quote: I18n; cite: I18n; gloss: I18n }
+
+/**
+ * An episode (篇章) — the learning unit of the history (docs/design/episodes.md): one stretch of time with one question,
+ * told in our own words as background → course → impact, on one still map whose events are numbered. Events hang under
+ * episodes as evidence; textbook lessons, themes and people point at episodes.
+ */
+export interface Episode {
+  /** `<era>-<slug>`, e.g. qin-unify */
+  id: string;
+  /** the era (lane-0 ERAS id) it belongs to */
+  era: string;
+  title: I18n;
+  span: [Year, Year];
+  /** the question the episode answers (核心问题) */
+  question: I18n;
+  /** the answer, in two or three sentences (shown after the reading, before the checks) */
+  answer: I18n;
+  /** the map's states, in order (e.g. before and after); the first is shown on opening unless a paragraph sets a year */
+  maps: { year: Year; label: I18n }[];
+  /** the camera: lon, lat, distance (default: framed over the episode's events) */
+  at?: [number, number, number];
+  background: EpisodeBeat[];
+  course: EpisodeBeat[];
+  impact: EpisodeBeat[];
+  /** the episode's events in teaching order (numbered on the map); every event named in the text must be here */
+  events: string[];
+  people: { name: I18n; role: I18n; person?: string }[];
+  terms: { term: I18n; def: I18n }[];
+  sources: EpisodeSource[];
+  /** episodes this one follows from (前因) and leads to (后果) */
+  causes: string[];
+  leads: string[];
+  /** where the textbook teaches it (统编版 book and unit) */
+  textbook: CurriculumRef[];
+  /** themes (cross-era threads) it belongs to */
+  themes: string[];
+  checks: { q: I18n; options: I18n[]; answer: number; why: I18n }[];
+}

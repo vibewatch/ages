@@ -2,12 +2,12 @@ import type { Chapter } from '../../shared/data/chapters.ts';
 import { ERAS } from '../../shared/data/eras.ts';
 import { EVENT } from '../../shared/data/events.ts';
 import type { Lang } from '../../shared/data/i18n.ts';
-import type { Journey, Person } from '../../shared/data/corpus.ts';
+import { PERSON, type Journey, type Person } from '../../shared/data/corpus.ts';
 import { LIFE, type LifeItem } from '../../shared/data/life.ts';
 import { PLACE } from '../../shared/data/places.ts';
 import { journeyStory } from '../../shared/data/stories.ts';
 import { TRAIL } from '../../shared/data/trails.ts';
-import type { Era, HistEvent, Lesson, Place, Wiki, Year } from '../../shared/data/types.ts';
+import type { Episode, Era, HistEvent, Lesson, Place, Wiki, Year } from '../../shared/data/types.ts';
 import { phaseAt } from '../../shared/lib/chronicle.ts';
 import { addYears, clampYear } from '../../shared/lib/timeline.ts';
 import { lang, onLang, setLang, t } from '../lib/i18n.ts';
@@ -40,6 +40,7 @@ import { SearchBox } from '../ui/searchbox.ts';
 import { Annals } from '../ui/annals.ts';
 import { TrailBar } from '../ui/trail.ts';
 import { learnFocus, sameFocus, type LearnFocus } from './focus.ts';
+import { EpisodeView } from '../ui/episode.ts';
 import { hashSubject, hitSubject, linkSubjects, linkYear, type Arrival, type Subject } from './router.ts';
 import { Shell } from './shell.ts';
 
@@ -75,6 +76,7 @@ export class App {
   player!: StoryPlayer;
   shell!: Shell;
   ready = false;
+  episode!: EpisodeView;
   /** the learning focus the map, timeline, period line and card follow */
   focus: LearnFocus | null = null;
   /** the learner's own map is on */
@@ -154,6 +156,20 @@ export class App {
       moved: () => this.refocus(),
       check: c => this.startChapterCheck(c),
     });
+    this.episode = new EpisodeView({
+      year: y => { this.timeline.setPlaying(false); this.timeline.set(y, true, false); this.atlas.setYear(y); },
+      frame: (at, evs) => this.frameEpisode(at, evs),
+      open: e => this.openEvent(e),
+      play: e => { this.openEvent(e, false); void this.playStory(e); },
+      person: id => { const p = PERSON.get(id); if (p) this.openPerson(p); },
+      change: id => {
+        this.root.classList.toggle('episode-on', !!id);
+        if (!this.card.open) writeLink(id ? { episode: id, ...this.linkExtras() } : { year: this.timeline.year, ...this.linkExtras() });
+        this.refocus();
+      },
+      moved: () => this.refocus(),
+    });
+    this.timeline.onEpisode = ep => this.openEpisode(ep);
     this.path = new PathView(this.progress, {
       lesson: (l, resume) => this.startLesson(l, resume),
       event: e => this.openEvent(e),
@@ -194,13 +210,14 @@ export class App {
       // the stack's root is the learning path
       views: [
         { el: this.path.el, close: () => this.showPath(false) },
+        { el: this.episode.el, close: () => this.episode.stop() },
         { el: this.lesson.el, close: () => this.lesson.stop() },
         { el: this.quiz.el, close: () => this.quiz.toggle(false) },
         { el: this.card.el, close: () => this.closeCard() },
       ],
     }, {
       learn: () => this.showPath(!(this.path.open && this.shell.panel.top === this.path.el)),
-      annals: () => { this.shell.pop(null); this.closeCard(); if (this.path.open) this.showPath(false); },
+      annals: () => { this.shell.pop(null); this.closeCard(); this.episode.stop(); if (this.path.open) this.showPath(false); },
       panelChanged: () => { this.refocus(); setTimeout(() => this.armBack(), 0); },
     });
     this.wire();
@@ -281,6 +298,7 @@ export class App {
         if (how === 'arrive') view.jump({ lon: s.x.lon, lat: s.x.lat - 0.6, dist: 14, tilt: 0.85 });
         return this.openLife(s.x);
       case 'lesson': return this.startLesson(s.l, s.resume);
+      case 'episode': return this.openEpisode(s.ep);
       case 'trail': return this.trail.start(s.trail, s.stop);
       case 'journey':
         if (how === 'arrive') {
@@ -317,6 +335,7 @@ export class App {
       case 'person': return s.p.id === this.card.person?.id;
       case 'life': return s.x.id === this.card.life?.id;
       case 'lesson': return s.l.id === this.lesson.id;
+      case 'episode': return s.ep.id === this.episode.id && !this.card.open;
       case 'year': return false;
       default: return false;
     }
@@ -356,6 +375,7 @@ export class App {
       path: { open: this.shell.panel.has(this.path.el), chapter: this.path.openChapterId },
       lesson: this.lesson.where,
       check: this.quiz.open && this.quiz.chapter ? this.quiz.chapter.id : null,
+      episode: this.episode?.episode ? { id: this.episode.episode.id, events: this.episode.episode.events, current: this.episode.current } : null,
     });
     // the learner's own map: every event to know, marked by mastery, while the path is on top
     const mine = !f && this.path.myMap && this.shell.panel.top === this.path.el;
@@ -370,7 +390,7 @@ export class App {
     this.period.setLearning(f?.chapter ?? null, this.timeline.detail);
     this.card.setTrack(f && f.events.length ? {
       ids: f.events,
-      label: (i, m) => (f.mode === 'lesson' || !f.chapter ? t('cardLessonTrack', { i, m }) : t('cardTrack', { n: f.chapter.n, i, m })),
+      label: (i, m) => (f.mode === 'episode' ? t('cardEpTrack', { i, m }) : f.mode === 'lesson' || !f.chapter ? t('cardLessonTrack', { i, m }) : t('cardTrack', { n: f.chapter.n, i, m })),
     } : null);
     this.root.classList.toggle('focus-on', !!f);
     if (f) this.root.dataset.focus = f.mode; else delete this.root.dataset.focus;
@@ -388,6 +408,31 @@ export class App {
     const dist = Math.min(60, Math.max(24, span * 2.2));
     // (the column's inset keeps the view centred in the free part of the map)
     void this.atlas.flyTo({ lon: (lo0 + lo1) / 2, lat: (la0 + la1) / 2 - dist * 0.05, dist, tilt: 0.75 }, 1.6);
+  }
+
+  /** Reads an episode: over the annals (and the path), the card and any lesson or quiz closed. */
+  openEpisode(ep: Episode): void {
+    this.shell.pop(null);
+    this.stopTimelineAndQuiz();
+    this.stopStory();
+    this.closeCard();
+    this.lesson.stop();
+    this.learn.toggle(false);
+    // a peeking phone sheet opens to read
+    if (this.shell.col.dataset.sheet === 'peek') this.shell.col.dataset.sheet = 'half';
+    this.episode.start(ep);
+  }
+
+  /** The episode's one camera move: its own frame, or over its events (those on the China map). */
+  private frameEpisode(at: [number, number, number] | null, evs: HistEvent[]): void {
+    this.atlas.select(null);
+    if (at) { void this.atlas.flyTo({ lon: at[0], lat: at[1] - at[2] * 0.05, dist: at[2], tilt: 0.7 }, 1.6); return; }
+    const pts = evs.filter(e => e.lon > 70 && e.lon < 140 && e.lat > 15 && e.lat < 55);
+    if (!pts.length) return;
+    const lons = pts.map(e => e.lon), lats = pts.map(e => e.lat);
+    const [lo0, lo1, la0, la1] = [Math.min(...lons), Math.max(...lons), Math.min(...lats), Math.max(...lats)];
+    const dist = Math.min(70, Math.max(24, Math.max(lo1 - lo0, (la1 - la0) * 1.4, 6) * 2.2));
+    void this.atlas.flyTo({ lon: (lo0 + lo1) / 2, lat: (la0 + la1) / 2 - dist * 0.05, dist, tilt: 0.7 }, 1.6);
   }
 
   /** Opens a chapter on the path (from the timeline's chapter row or the period popover). */
@@ -415,9 +460,11 @@ export class App {
     // taking the map (drag, zoom) cancels a pending glide to the entry being read
     for (const ev of ['pointerdown', 'wheel'] as const) this.atlas.view.canvas.addEventListener(ev, () => tl.cancelSettle(), { passive: true });
     tl.onReach = (e, settled) => {
-      if (this.player.state !== 'idle' || this.quiz.open || this.lesson.open || this.card.open || this.presenter.on) return;
+      if (this.player.state !== 'idle' || this.quiz.open || this.lesson.open || this.card.open || this.episode.open || this.presenter.on) return;
       this.atlas.select(e, false);
       if (e && settled) {
+        // the camera only moves when the entry is out of comfortable view: reading along a region keeps the map still
+        if (!tl.playing && this.inView(e.lon, e.lat)) return;
         const p = this.atlas.view.pose();
         void this.atlas.flyTo({ lon: e.lon, lat: e.lat - 0.8, dist: Math.min(60, Math.max(32, p.dist)), tilt: Math.min(p.tilt, 0.6), heading: p.heading }, tl.playing ? 1.2 : 1.4);
       }
@@ -757,7 +804,8 @@ export class App {
     this.root.classList.remove('card-on');
     // back to the lesson underneath, if any
     const id = this.lesson?.open ? this.lesson.id : null;
-    writeLink(id && !id.startsWith('test:') ? { lesson: id, ...this.linkExtras() } : { year: this.timeline.year, ...this.linkExtras() });
+    const ep = this.episode?.id;
+    writeLink(id && !id.startsWith('test:') ? { lesson: id, ...this.linkExtras() } : ep ? { episode: ep, ...this.linkExtras() } : { year: this.timeline.year, ...this.linkExtras() });
   }
 
   // ------------------------------------------------------------------------------------------------ stories
@@ -941,6 +989,7 @@ export class App {
       if ((e.target as HTMLElement).closest('.tl-track')) return;
       const dir = e.key === 'ArrowRight' ? 1 : -1;
       if (this.lesson.open && !this.card.open && this.player.state === 'idle') this.lesson.step(dir);
+      else if (this.episode.open && !this.card.open) return;
       else if (this.card.event) {
         // along the chapter or lesson being learned when the event is on it, else through every event
         const next = this.card.neighbor(dir);
@@ -968,6 +1017,7 @@ export class App {
     this.presenter.render();
     this.quiz.relabel();
     this.lesson.relabel();
+    this.episode.relabel();
     this.path.refresh();
     this.chronicle.relabel();
     this.period.relabel();
@@ -981,6 +1031,17 @@ export class App {
   // ------------------------------------------------------------------------------------------------ test hooks
 
   /** Test/automation hook: CSS-pixel position of a map point. */
+  /** Whether a point is well inside the part of the map the column leaves free (and not too far away to read). */
+  private inView(lon: number, lat: number): boolean {
+    const r = this.atlas.view.canvas.getBoundingClientRect();
+    const col = this.shell.col.getBoundingClientRect();
+    const phone = matchMedia('(max-width: 720px)').matches;
+    const right = phone ? r.right : Math.min(r.right, col.left), bottom = phone ? Math.min(r.bottom, col.top) : r.bottom;
+    const { x, y } = this.screenOf(lon, lat);
+    const mx = (right - r.left) * 0.14, my = (bottom - r.top) * 0.14;
+    return this.atlas.view.pose().dist <= 70 && x > r.left + mx && x < right - mx && y > r.top + my && y < bottom - my;
+  }
+
   screenOf(lon: number, lat: number): { x: number; y: number } {
     const v = this.atlas.view.project(this.atlas.geo.pos(lon, lat, 0));
     const r = this.atlas.view.canvas.getBoundingClientRect();

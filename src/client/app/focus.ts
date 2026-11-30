@@ -10,9 +10,11 @@ import type { Lesson } from '../../shared/data/types.ts';
  * - `chapter`: a chapter is open on the path. Its events to know are numbered on the map, the timeline zooms to it.
  * - `lesson`: a lesson is running. Its events are numbered in teaching order, the current step's event is marked, and
  *   the dynasty's figures and buildings step aside.
+ * - `episode`: an episode is being read. Its events are numbered as in its text, the one being read is marked, and the
+ *   map is quiet (docs/design/episodes.md).
  * - `check`: a lesson's check or a chapter check. The map is quiet and nothing is numbered (it would give answers away).
  */
-export type FocusMode = 'chapter' | 'lesson' | 'check';
+export type FocusMode = 'chapter' | 'lesson' | 'check' | 'episode';
 
 export interface LearnFocus {
   mode: FocusMode;
@@ -31,6 +33,8 @@ export interface FocusInput {
   lesson: { id: string; phase: 'steps' | 'check' | 'done'; step: number } | null;
   /** an open chapter check */
   check: string | null;
+  /** the episode being read and its marked event */
+  episode?: { id: string; events: string[]; current: string | null } | null;
 }
 
 const stepEvents = (l: Lesson): string[] => [...new Set(l.steps.flatMap(s => (s.ev ? [s.ev] : [])))];
@@ -47,6 +51,7 @@ export function learnFocus(i: FocusInput): LearnFocus | null {
     const current = i.lesson.phase === 'steps' ? l.steps[i.lesson.step]?.ev ?? null : null;
     return { mode: 'lesson', chapter, lesson: l, events: stepEvents(l), current };
   }
+  if (i.episode) return { mode: 'episode', chapter: null, lesson: null, events: i.episode.events.slice(), current: i.episode.current };
   const c = i.path.open && i.path.chapter ? CHAPTER.get(i.path.chapter) : undefined;
   return c ? { mode: 'chapter', chapter: c, lesson: null, events: c.keys.slice(), current: null } : null;
 }

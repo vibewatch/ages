@@ -1788,3 +1788,104 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 }
 /* a story: the card steps aside and the annals show through, following the story's years */
 .story-on .app-col .panel { opacity: 0; pointer-events: none; }
+
+/* ======================================================================================== v3 — episodes (篇章)
+ * docs/design/episodes.md: one question, read as background → course → impact on a map that holds still. The text's
+ * event links carry the numbers of the map's pins; the paragraph being read is marked. */
+.an-eps { margin: 2px 0 12px; padding: 8px 0 2px; border-top: 1px solid var(--rule); }
+.an-eps-k { margin: 0 0 4px; font-size: var(--t-2xs); font-weight: 700; letter-spacing: .08em; color: var(--ink-3); }
+.an-ep { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; width: 100%; margin: 0 0 2px; padding: 7px 8px 7px 4px; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.an-ep:hover { background: var(--zhu-fill); }
+.an-ep-n { width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; font-size: 11px; line-height: 20px; text-align: center; color: #fff; background: var(--c, var(--zhu)); }
+.an-ep-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.an-ep-t strong { font: 700 15px/1.35 var(--serif); letter-spacing: .02em; color: var(--ink); }
+.an-ep-t small { font-size: var(--t-xs); line-height: 1.5; color: var(--ink-2); }
+.an-ep:hover strong { color: var(--zhu-ink); }
+
+.episode { display: flex; flex-direction: column; background: var(--panel-solid); }
+.ep-head { display: block; padding: 10px 14px 10px; border-bottom: 1px solid var(--rule); }
+.ep-top { display: flex; align-items: center; gap: 8px; }
+.ep-k { font-size: var(--t-xs); font-weight: 700; letter-spacing: .06em; color: color-mix(in srgb, var(--c, var(--zhu)) 80%, #000); }
+.ep-span { flex: 1; font-size: var(--t-xs); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.ep-head .ep-x { width: 28px; height: 28px; margin-right: -6px; }
+.view-head h2.ep-title { margin: 2px 0 0; font: 700 23px/1.25 var(--serif); letter-spacing: .04em; }
+.ep-q { margin: 12px 0 0; padding: 8px 10px; font: 600 14px/1.6 var(--serif); color: var(--ink); background: var(--zhu-fill); border-left: 3px solid var(--zhu); }
+.ep-q span { display: block; margin-bottom: 1px; font: 700 var(--t-2xs)/1.4 var(--font-ui); letter-spacing: .08em; color: var(--zhu-ink); }
+.ep-maps { display: flex; gap: 4px; margin-top: 8px; }
+.ep-map { flex: 1; min-width: 0; padding: 5px 6px; border: 0; background: var(--well); font: inherit; font-size: var(--t-xs); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.ep-map:hover { color: var(--ink); background: var(--well-2); }
+.ep-map.on { color: #fff; background: var(--ink); font-weight: 600; }
+
+.ep-body { padding: 4px 14px 20px; scroll-padding-top: 30%; }
+.ep-part { margin-top: 10px; }
+.ep-h { margin: 14px 0 6px; font-size: var(--t-2xs); font-weight: 700; letter-spacing: .1em; color: var(--ink-3); }
+.ep-p { position: relative; margin: 0 0 10px; padding: 2px 0 2px 10px; font-size: 15px; line-height: 1.85; color: var(--ink-2); transition: color .2s; }
+.ep-p::before { content: ''; position: absolute; left: 0; top: 6px; bottom: 6px; width: 2px; background: var(--rule); transition: background .2s; }
+.ep-p.cur { color: var(--ink); }
+.ep-p.cur::before { background: var(--zhu); }
+:root:lang(en) .ep-p { font-size: 14.5px; line-height: 1.7; }
+.ep-ref { color: var(--ink); text-decoration: underline 1px var(--rule-2); text-underline-offset: 4px; cursor: pointer; }
+.ep-ref:hover, .ep-ref.cur { color: var(--zhu-ink); text-decoration-color: var(--zhu); }
+/* (inline, not inline-block: a line never breaks between the number and the punctuation after it) */
+.ep-n { display: inline; margin: 0 1px 0 2px; padding: 1px 4px; border-radius: 8px; font: 700 10px/1 var(--font-ui); vertical-align: 2px; color: var(--ink-2); background: var(--well-2); }
+.ep-ref.cur .ep-n, .ep-ev.cur .ep-n { color: #fff; background: var(--zhu); }
+
+.ep-sec { margin-top: 18px; }
+.ep-src { margin: 0 0 10px; padding: 10px 12px; background: var(--well); }
+.ep-src blockquote { margin: 0; font: 500 15px/1.75 var(--serif); letter-spacing: .03em; color: var(--ink); }
+.ep-src figcaption { margin-top: 4px; font-size: var(--t-xs); color: var(--ink-3); text-align: right; }
+.ep-src p { margin: 6px 0 0; font-size: var(--t-s); line-height: 1.6; color: var(--ink-2); }
+.ep-ans { margin-top: 16px; border: 1px solid var(--rule-2); }
+.ep-ans summary { padding: 9px 12px; font-size: var(--t-s); font-weight: 700; color: var(--zhu-ink); cursor: pointer; }
+.ep-ans p { margin: 0; padding: 0 12px 12px; font: 500 14.5px/1.8 var(--serif); color: var(--ink); }
+.ep-ppl ul { margin: 0; padding: 0; list-style: none; }
+.ep-ppl li { display: flex; align-items: baseline; gap: 8px; padding: 3px 0; font-size: var(--t-s); }
+.ep-ppl li span { color: var(--ink-2); }
+.ep-who { flex: none; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--link); cursor: pointer; }
+.ep-who:hover { text-decoration: underline; }
+.ep-ppl b { flex: none; }
+.ep-terms dl { margin: 0; }
+.ep-terms dt { font-size: var(--t-s); font-weight: 700; }
+.ep-terms dd { margin: 1px 0 8px; font-size: var(--t-s); line-height: 1.6; color: var(--ink-2); }
+.ep-evs { margin: 0; padding: 0; list-style: none; }
+.ep-evs li { display: flex; align-items: center; gap: 2px; }
+.ep-ev { flex: 1; min-width: 0; display: grid; grid-template-columns: 22px 48px minmax(0, 1fr); align-items: baseline; gap: 4px; padding: 5px 4px; border: 0; background: none; text-align: left; font: inherit; font-size: var(--t-s); color: var(--ink); cursor: pointer; }
+.ep-ev:hover, .ep-ev.cur { background: var(--zhu-fill); }
+.ep-ev time { font: 500 11.5px/1.4 "Geist Mono", var(--cjk); color: var(--ink-3); text-align: right; }
+.ep-ev .ep-n { justify-self: start; margin: 0; padding: 2px 5px; }
+.ep-evs .ep-play { flex: none; width: 28px; height: 28px; background: none; color: var(--zhu-ink); }
+.ep-chk { margin-bottom: 14px; }
+.ep-chk-q { margin: 0 0 6px; font-size: var(--t-s); font-weight: 600; line-height: 1.55; }
+.ep-why { margin: 6px 0 0; font-size: var(--t-s); line-height: 1.6; color: var(--ink-2); }
+.ep-why.ok b { color: var(--ok-ink); }
+.ep-why.bad b { color: var(--zhu-ink); }
+.ep-rel { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ep-rel .ep-h { margin-top: 0; }
+.ep-link { display: flex; flex-direction: column; width: 100%; margin-bottom: 4px; padding: 7px 9px; border: 0; background: var(--well); text-align: left; font: inherit; color: inherit; cursor: pointer; }
+.ep-link:hover { background: var(--zhu-fill); }
+.ep-link small { font-size: var(--t-2xs); color: var(--ink-3); }
+.ep-link span { font: 700 14px/1.4 var(--serif); }
+.ep-tags { display: flex; flex-wrap: wrap; gap: 4px; margin: 16px 0 0; }
+.ep-tag { padding: 2px 8px; font-size: var(--t-2xs); color: var(--ink-2); background: var(--well); }
+.ep-tag.th { color: var(--link); }
+.ep-nav { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; border-top: 1px solid var(--rule); background: var(--rule); }
+.ep-nav .btn { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0; height: auto; padding: 7px 12px; border: 0; border-radius: 0; background: var(--panel-solid); box-shadow: none; clip-path: none; text-align: left; }
+.ep-nav .ep-next { align-items: flex-end; text-align: right; }
+.ep-nav .btn small { font-size: var(--t-2xs); color: var(--ink-3); }
+.ep-nav .btn span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 13.5px/1.4 var(--serif); color: var(--ink); }
+.ep-nav .btn:not(:disabled):hover span { color: var(--zhu-ink); }
+.ep-nav .btn:disabled { opacity: .4; }
+
+/* the "now" in English: the era's longer name and the year share the row with the controls */
+.tl-now { flex-wrap: wrap; row-gap: 0; }
+.tl-year { white-space: nowrap; }
+:root:lang(en) .tl-era { font-size: 18px; }
+:root:lang(en) .tl-year { font-size: 22px; }
+@media (max-width: 720px) {
+  /* reading an episode: the search steps aside, the head is compact */
+  #app.episode-on .app-col .col-head { display: none; }
+  .view-head h2.ep-title { font-size: 19px; }
+  .ep-head { padding: 8px 12px; }
+  .ep-maps { margin-top: 6px; }
+  .ep-body { padding: 2px 12px 16px; }
+}

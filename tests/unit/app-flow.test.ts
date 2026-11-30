@@ -58,11 +58,16 @@ describe('router', () => {
     expect(linkYear({ year: 1000 })).toBe(1000);
     const l = linkSubjects({ lesson: 'g7b-1' })[0];
     expect(l).toMatchObject({ kind: 'lesson', resume: true });
+    // an episode opens under the card a link also names; its own link starts at its first map
+    expect(linkSubjects({ episode: 'qin-unify', event: 'qin_unify' }).map(s => s.kind)).toEqual(['episode', 'event']);
+    expect(linkYear({ episode: 'qin-unify' })).toBe(-230);
+    expect(linkSubjects({ episode: 'no-such' })).toEqual([]);
   });
 
   it('opens one subject per hash change, the year when nothing else is named', () => {
     expect(hashSubject({ event: 'grand_canal', lesson: 'g7b-1' })?.kind).toBe('event');
     expect(hashSubject({ lesson: 'g7b-1' })?.kind).toBe('lesson');
+    expect(hashSubject({ episode: 'qin-unify' })?.kind).toBe('episode');
     expect(hashSubject({ year: 99999 })).toMatchObject({ kind: 'year' });
     expect(hashSubject({})).toBeNull();
   });

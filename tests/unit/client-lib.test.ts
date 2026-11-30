@@ -94,6 +94,7 @@ describe('deep links', () => {
     expect(readLink('#y=-221&cmp=750&lang=en')).toEqual({ year: -221, compare: 750, lang: 'en' });
     expect(readLink('#y=12abc&cmp=bad&lang=fr')).toEqual({});
     expect(readLink('')).toEqual({});
+    expect(readLink('#ep=qin-unify')).toEqual({ episode: 'qin-unify' });
   });
 
   it('reads places, people, trails and journeys, from the hash or the query string', () => {

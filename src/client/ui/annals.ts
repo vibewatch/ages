@@ -1,9 +1,10 @@
 import { CHAPTERS, chapterAt, type Chapter } from '../../shared/data/chapters.ts';
 import { reignAt, regionalReignsAt } from '../../shared/data/corpus.ts';
 import { ERAS } from '../../shared/data/eras.ts';
+import { eraEpisodes } from '../../shared/data/episodes/index.ts';
 import { EVENTS } from '../../shared/data/events.ts';
 import { tr } from '../../shared/data/i18n.ts';
-import type { Era, HistEvent, Year } from '../../shared/data/types.ts';
+import type { Episode, Era, HistEvent, Year } from '../../shared/data/types.ts';
 import { clampYear, eraAt, formatYear, rulerAt, YEAR_MAX } from '../../shared/lib/timeline.ts';
 import { kindName, lang, t } from '../lib/i18n.ts';
 import { load, save } from '../lib/storage.ts';
@@ -62,6 +63,8 @@ export class Annals {
   /** an entry's "more" — its full card */
   onEvent: (e: HistEvent) => void = () => {};
   onEra: (eraId: string) => void = () => {};
+  /** an episode of an era's opening — read it */
+  onEpisode: (ep: Episode) => void = () => {};
   onPlay: (on: boolean) => void = () => {};
   onRender: (y: Year) => void = () => {};
   onChapter: (c: Chapter) => void = () => {};
@@ -124,7 +127,8 @@ export class Annals {
         h('h2', {}, h('button', { type: 'button', class: 'an-era-n', text: tr(era.name, lang), onclick: () => this.onEra(era.id) })),
         h('span', { text: `${formatYear(era.start, lang)} – ${era.end >= YEAR_MAX ? '' : formatYear(era.end, lang)}` }));
       const sec = h('section', { class: 'an-era', style: `--c:${era.color}`, 'data-era': era.id }, head,
-        era.summary ? h('p', { class: 'an-era-sum', text: tr(era.summary, lang) }) : null);
+        era.summary ? h('p', { class: 'an-era-sum', text: tr(era.summary, lang) }) : null,
+        this.episodes(era));
       this.rows.push({ year: era.start, el: head, era, top: 0 });
       // the entries of the era's years (earlier ones open the first era)
       while (k < events.length && events[k].year < until) {
@@ -145,6 +149,17 @@ export class Annals {
     })));
     this.active = -1;
     this.measure(false);
+  }
+
+  /** An era's episodes (篇章), read one question at a time: the way in to learning it. */
+  private episodes(era: Era): HTMLElement | null {
+    const eps = eraEpisodes(era.id);
+    if (!eps.length) return null;
+    return h('nav', { class: 'an-eps', 'aria-label': `${tr(era.name, lang)} · ${t('epList')}` },
+      h('p', { class: 'an-eps-k', text: `${t('epList')} · ${t('epCount', { n: eps.length })}` }),
+      ...eps.map((ep, i) => h('button', { type: 'button', class: 'an-ep', 'data-ep': ep.id, onclick: () => this.onEpisode(ep) },
+        h('b', { class: 'an-ep-n', text: String(i + 1) }),
+        h('span', { class: 'an-ep-t' }, h('strong', { text: tr(ep.title, lang) }), h('small', { text: tr(ep.question, lang) })))));
   }
 
   private entry(e: HistEvent): HTMLElement {
