@@ -123,6 +123,7 @@ const S = {
   pvMore: { zh: '地图来源、世界同期与对比', en: 'Map sources, the world at the time and compare' },
   pvPhase: { zh: '此刻的疆域阶段', en: 'The borders right now' },
   cardTrack: { zh: '第{n}讲 · {i}/{m}', en: 'Chapter {n} · {i}/{m}' },
+  cardEpisodes: { zh: '篇章', en: 'Episode' },
   cardEpTrack: { zh: '本篇 · {i}/{m}', en: 'Episode · {i}/{m}' },
   cardLessonTrack: { zh: '本课 · {i}/{m}', en: 'Lesson · {i}/{m}' },
   cardMore: { zh: '教材、专题与出处', en: 'Textbook, trails and sources' },

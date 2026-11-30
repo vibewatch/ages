@@ -5,6 +5,14 @@
 import type { Episode, I18n } from '../types.ts';
 import { QIN_UNIFY } from './qin-unify.ts';
 import { QINHAN } from './qinhan.ts';
+import { PREHISTORY_ZHOU } from './prehistory-zhou.ts';
+import { WEIJIN } from './weijin.ts';
+import { SUITANG } from './suitang.ts';
+import { SONGYUAN } from './songyuan.ts';
+import { MINGQING } from './mingqing.ts';
+import { LATEQING } from './lateqing.ts';
+import { ROC } from './roc.ts';
+import { PRC } from './prc.ts';
 
 /** Cross-era threads an episode can belong to (专题). */
 export const THEMES: { id: string; name: I18n }[] = [
@@ -17,7 +25,8 @@ export const THEMES: { id: string; name: I18n }[] = [
 ];
 export const THEME = new Map(THEMES.map(t => [t.id, t]));
 
-export const EPISODES: Episode[] = [QIN_UNIFY, ...QINHAN];
+/** Every episode, in the order of the history (and so of ← → between them). */
+export const EPISODES: Episode[] = [...PREHISTORY_ZHOU, QIN_UNIFY, ...QINHAN, ...WEIJIN, ...SUITANG, ...SONGYUAN, ...MINGQING, ...LATEQING, ...ROC, ...PRC];
 export const EPISODE = new Map(EPISODES.map(e => [e.id, e]));
 
 /** The episodes of an era, in order. */
@@ -36,3 +45,8 @@ export const beatsOf = (e: Episode) => [
   ...e.course.map(b => ({ part: 'course' as const, ...b })),
   ...e.impact.map(b => ({ part: 'impact' as const, ...b })),
 ];
+
+/** The episodes that tell an event (most events belong to one), in order. */
+const BY_EVENT = new Map<string, Episode[]>();
+for (const e of EPISODES) for (const id of e.events) BY_EVENT.set(id, [...(BY_EVENT.get(id) ?? []), e]);
+export const episodesOf = (eventId: string): Episode[] => BY_EVENT.get(eventId) ?? [];

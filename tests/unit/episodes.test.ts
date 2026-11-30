@@ -56,6 +56,12 @@ describe('episodes', () => {
     }
   });
 
+  it('cover every era of the history (the short Xin dynasty is told within the Han)', () => {
+    for (const era of ERAS.filter(x => x.scope === 'china' && x.id !== 'xin')) expect(EPISODES.some(e => e.era === era.id), era.id).toBe(true);
+    // the events written for the episodes are numbered in one
+    for (const id of EVENT.keys()) if (id.startsWith('ep-')) expect(EPISODES.some(e => e.events.includes(id)), id).toBe(true);
+  });
+
   it('have answerable checks', () => {
     for (const e of EPISODES) {
       expect(e.checks.length, e.id).toBeGreaterThanOrEqual(2);

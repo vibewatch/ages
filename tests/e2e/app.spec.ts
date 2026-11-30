@@ -1220,6 +1220,8 @@ test.describe('Ages atlas', () => {
     await expect.poll(() => state(page).then(s => s.focus?.current)).toBe('changping');
     await ref.click();
     await expect(page.locator('.card')).toBeVisible();
+    // the card names the episode that tells the event
+    await expect(page.locator('[data-testid=card-eps] [data-ep=qin-unify]')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(ep).toBeVisible();
     expect(await page.evaluate(() => location.hash)).toContain('ep=qin-unify');

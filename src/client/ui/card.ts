@@ -5,11 +5,12 @@ import { ERAS, RULERS } from '../../shared/data/eras.ts';
 import { EVENT, EVENTS, hasStory } from '../../shared/data/events.ts';
 import { tr } from '../../shared/data/i18n.ts';
 import { JOURNEYS, PEOPLE, dynastyOfEra, eraIdOfDyn, journeysOf, personNamed, type Journey, type Person } from '../../shared/data/corpus.ts';
+import { episodesOf } from '../../shared/data/episodes/index.ts';
 import { LESSON } from '../../shared/data/lessons/index.ts';
 import { PLACE, isCapital, placeName } from '../../shared/data/places.ts';
 import { SNAPSHOTS } from '../../shared/data/territories.ts';
 import { trailsForEvent, trailsForPlace, type Trail } from '../../shared/data/trails.ts';
-import type { Era, EventKind, HistEvent, I18n, Lesson, ModelRecipe, Place, Wiki, Year } from '../../shared/data/types.ts';
+import type { Episode, Era, EventKind, HistEvent, I18n, Lesson, ModelRecipe, Place, Wiki, Year } from '../../shared/data/types.ts';
 import { phaseAt } from '../../shared/lib/chronicle.ts';
 import { eraAt, formatYear } from '../../shared/lib/timeline.ts';
 import { kindName, lang, t } from '../lib/i18n.ts';
@@ -31,6 +32,8 @@ export interface CardHooks {
   place?(p: Place): void;
   lesson?(l: Lesson): void;
   trail?(trail: Trail, stopIndex: number): void;
+  /** opens an episode that tells the event */
+  episode?(ep: Episode): void;
   compare?(year: Year): void;
   compareYear?(): Year | null;
   eraQuiz?(eraId: string): void;
@@ -515,6 +518,9 @@ export class Card {
         this.progress.watched.has(e.id) ? h('span', { class: 'badge seen', text: '✓ ' + t('watched') }) : null,
       ]),
       h('p', { class: 'sum', text: tr(e.summary, L) }),
+      this.hooks.episode && episodesOf(e.id).length ? h('p', { class: 'card-eps', 'data-testid': 'card-eps' },
+        h('b', { text: t('cardEpisodes') }),
+        ...episodesOf(e.id).map(ep => h('button', { type: 'button', class: 'chip link', 'data-ep': ep.id, onclick: () => this.hooks.episode?.(ep) }, tr(ep.title, L)))) : null,
       WHY[e.id] ? h('p', { class: 'why', 'data-testid': 'card-why' }, h('b', { text: t('whyTitle') }), h('span', { text: tr(WHY[e.id], L) })) : null,
       h('div', { class: 'acts' }, playBtn, e.wiki ? this.wikiBtn(e.wiki, tr(e.title, L)) : null, learnBtn),
       e.points.length ? this.sec(t('keyPoints'), true, h('ul', { class: 'points' }, ...e.points.map(p => h('li', { text: tr(p, L) })))) : null,

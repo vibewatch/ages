@@ -1214,6 +1214,7 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 
 /* Trail Cross-Links, Era Territorial Phases, Place Capitals, Chronicle Filters */
 .ty-trail { color: var(--gold-ink); }
+.ty-episode { color: var(--gold-ink); }
 .trail-chip { border-color: color-mix(in srgb, var(--tc, var(--gold)) 55%, var(--rule)); }
 .trail-chip::before {
   content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%;
@@ -1889,3 +1890,7 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
   .ep-maps { margin-top: 6px; }
   .ep-body { padding: 2px 12px 16px; }
 }
+
+/* an event card: the episodes that tell it */
+.card .card-eps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 0; }
+.card .card-eps b { font-size: var(--t-2xs); font-weight: 700; letter-spacing: .06em; color: var(--muted); }

@@ -366,7 +366,7 @@ export const QINHAN_B: Episode[] = [
       },
     ],
     causes: ['han-wudi'],
-    leads: [],
+    leads: ['sanguo-rise'],
     textbook: [{ book: 'g7a', unit: 3 }, { book: 'hs1', unit: 1 }],
     themes: ['change', 'society'],
     checks: [
@@ -500,7 +500,7 @@ export const QINHAN_B: Episode[] = [
       },
     ],
     causes: ['han-wudi'],
-    leads: [],
+    leads: ['six-culture'],
     textbook: [{ book: 'g7a', unit: 3 }, { book: 'hs1', unit: 1 }],
     themes: ['culture', 'exchange'],
     checks: [

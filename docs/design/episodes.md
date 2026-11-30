@@ -1,6 +1,6 @@
 # Episodes (篇章)
 
-Status: sample — 秦汉 (8 episodes), 2026-11-30. The annals (docs/design/annals.md) stay the way to browse time;
+Status: all eras — 80 episodes from 远古人类 to today (2026-11-30), following the 统编版 units. The annals (docs/design/annals.md) stay the way to browse time;
 episodes are the way to *learn* it.
 
 ## Why
@@ -14,7 +14,7 @@ answers *why*.
 
 ```
 时代 Era (≈28)               the frame: what the age was like
-  └ 篇章 Episode (≈150–200)  one stretch of time, one question — the learning unit
+  └ 篇章 Episode (80)        one stretch of time, one question — the learning unit
        └ 事件 Event (945+)   facts, hung under episodes as evidence
 threads: 人物 people · 地点 places · 专题 themes (THEMES in src/shared/data/episodes/index.ts)
 ```
@@ -41,7 +41,8 @@ marked on the map; a paragraph with a `year` changes the borders after a short p
 clicking it again opens its card. Then: sources, the answer, people, terms, the numbered events (card, ▶ story),
 checks, follows-from / leads-to, textbook and theme tags; previous / next episode at the foot.
 
-Ways in: an era's opening in the annals lists its episodes; `#ep=<id>` links.
+Ways in: an era's opening in the annals lists its episodes; an event card names the episode(s) that tell it
+(本篇 / 篇章, `episodesOf`); search finds episodes by title, question or year; `#ep=<id>` links.
 
 ## Writing
 
@@ -53,8 +54,13 @@ Model: src/shared/data/episodes/qin-unify.ts. Rules (checked by tests/unit/episo
 - zh and en name the same events in the same order; every named event is in `events`;
 - sources only when the exact wording is certain; checks test understanding, not only recall.
 
+Files: one per textbook block in src/shared/data/episodes/ (prehistory-zhou, qin-unify + qinhan, weijin, suitang,
+songyuan, mingqing, lateqing, roc, prc), in the order of the history. Where a core event was missing it was added as
+a curated event (`ep-…`, the added-*.ts files, gathered in added.ts): a curated event hides any chronicle entry within
+±1 year and 1.5° (importedEvents), so each was checked not to. Quotes after 1840 are short exact quotes from historical
+documents; a foreign text is our own translation.
+
 ## Next
 
-- the other eras' episodes;
 - the 课本 / 专题 / 人物 tabs as filters over episodes;
-- an event card's "本篇" link back to its episode; episodes in search.
+- more episodes where a unit is thin (e.g. 新 within 汉, 近代 society by decade).

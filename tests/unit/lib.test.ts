@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { decodeRing, encodeRing } from '../../src/shared/lib/rings.ts';
 import { ERAS } from '../../src/shared/data/eras.ts';
+import { EPISODES } from '../../src/shared/data/episodes/index.ts';
 import { EVENTS } from '../../src/shared/data/events.ts';
 import { JOURNEYS, PEOPLE } from '../../src/shared/data/corpus.ts';
 import { PLACES } from '../../src/shared/data/places.ts';
@@ -65,6 +66,12 @@ describe('search', () => {
     expect(search('长安', src).some(h => h.type === 'place' && h.id === 'xian')).toBe(true);
     expect(search('tang', src).some(h => h.type === 'era' && h.id === 'tang')).toBe(true);
     expect(search('', src)).toEqual([]);
+  });
+  it('finds episodes by title and by question, and the episode over a year', () => {
+    const all = { ...src, episodes: EPISODES };
+    expect(search('秦灭六国', all)[0]).toMatchObject({ type: 'episode', id: 'qin-unify' });
+    expect(search('偏居西方', all).some(h => h.type === 'episode' && h.id === 'qin-unify')).toBe(true);
+    expect(search('前225年', all).some(h => h.type === 'episode' && h.id === 'qin-unify')).toBe(true);
   });
   it('finds people (by alias), journeys and places by their old names', () => {
     const all = { ...src, people: PEOPLE, journeys: JOURNEYS };

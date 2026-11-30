@@ -102,5 +102,6 @@ export function hitSubject(x: Hit): Subject | null {
     case 'trail': { const tl = TRAIL.get(x.id); return tl ? { kind: 'trail', trail: tl, stop: 0 } : null; }
     case 'journey': { const j = JOURNEYS.find(i => i.id === x.id); return j ? { kind: 'journey', j } : null; }
     case 'place': { const p = PLACE.get(x.id); return p ? { kind: 'place', p } : null; }
+    case 'episode': { const ep = EPISODE.get(x.id); return ep ? { kind: 'episode', ep } : null; }
   }
 }

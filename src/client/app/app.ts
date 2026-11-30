@@ -97,6 +97,7 @@ export class App {
       place: p => this.openPlace(p),
       lesson: l => this.startLesson(l),
       trail: (tl, idx) => this.trail.start(tl, idx),
+      episode: ep => this.openEpisode(ep),
       compare: y => {
         const curSnap = this.period.compareYear != null ? phaseAt(this.period.compareYear)?.snap.id : null;
         const targetSnap = phaseAt(y)?.snap.id ?? null;
@@ -412,6 +413,8 @@ export class App {
 
   /** Reads an episode: over the annals (and the path), the card and any lesson or quiz closed. */
   openEpisode(ep: Episode): void {
+    // (from a card over the same episode: back to the reading where it was)
+    if (this.episode.id === ep.id && this.card.event) { this.closeCard(); return; }
     this.shell.pop(null);
     this.stopTimelineAndQuiz();
     this.stopStory();

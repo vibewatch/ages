@@ -9,13 +9,15 @@ export type Hit =
   | { type: 'journey'; id: string; label: I18n; score: number }
   | { type: 'life'; id: string; label: I18n; score: number; sub?: I18n }
   | { type: 'lesson'; id: string; label: I18n; score: number; sub?: I18n }
-  | { type: 'trail'; id: string; label: I18n; score: number; sub?: I18n };
+  | { type: 'trail'; id: string; label: I18n; score: number; sub?: I18n }
+  | { type: 'episode'; id: string; label: I18n; year: number; score: number };
 
 export interface SearchPerson { id: string; name: I18n; title: I18n; aliases: string[] }
 export interface SearchJourney { id: string; title: I18n; short: I18n }
 export interface SearchLife { id: string; name: I18n; desc: I18n }
 export interface SearchLesson { id: string; title: I18n; blurb: I18n; sub?: I18n }
 export interface SearchTrail { id: string; title: I18n; subtitle: I18n }
+export interface SearchEpisode { id: string; title: I18n; question: I18n; span: [number, number] }
 
 const norm = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[’'`·\-\s]/g, '');
 
@@ -69,6 +71,7 @@ export function search(
     life?: SearchLife[];
     lessons?: SearchLesson[];
     trails?: SearchTrail[];
+    episodes?: SearchEpisode[];
   },
   limit = 12,
 ): Hit[] {
@@ -137,6 +140,12 @@ export function search(
   for (const tr of src.trails ?? []) {
     const s = best(q, tr.title.zh, tr.title.en) * 2.4 || (best(q, tr.subtitle.zh, tr.subtitle.en) > 0 ? 1.1 : 0);
     if (s) hits.push({ type: 'trail', id: tr.id, label: tr.title, score: s + 0.35 });
+  }
+  for (const ep of src.episodes ?? []) {
+    // the episode that tells a subject ranks with its best events
+    let s = best(q, ep.title.zh, ep.title.en) * 3.2 || (best(q, ep.question.zh, ep.question.en) > 0 ? 1.2 : 0);
+    if (yr !== null && yr >= ep.span[0] && yr <= ep.span[1]) s = Math.max(s, 6.5);
+    if (s) hits.push({ type: 'episode', id: ep.id, label: ep.title, year: ep.span[0], score: s + 0.6 });
   }
   return hits.sort((a, b) => b.score - a.score).slice(0, limit);
 }

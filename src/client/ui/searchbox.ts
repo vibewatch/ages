@@ -1,4 +1,5 @@
 import { ERAS } from '../../shared/data/eras.ts';
+import { EPISODES } from '../../shared/data/episodes/index.ts';
 import { EVENTS } from '../../shared/data/events.ts';
 import { tr } from '../../shared/data/i18n.ts';
 import { JOURNEYS, PEOPLE } from '../../shared/data/corpus.ts';
@@ -13,7 +14,7 @@ import { h, icon } from './dom.ts';
 
 const LIFE_SEARCH = LIFE.filter(l => !l.person);
 
-/** Bilingual search over years, events, eras, places, people, journeys, life items and lessons with keyboard navigation. */
+/** Bilingual search over years, events, eras, places, people, journeys, life items, lessons and episodes with keyboard navigation. */
 export class SearchBox {
   readonly el: HTMLElement;
   readonly input: HTMLInputElement;
@@ -50,13 +51,14 @@ export class SearchBox {
       life: LIFE_SEARCH,
       lessons: LESSONS,
       trails: TRAILS,
+      episodes: EPISODES,
     }, 8) : [];
     this.cur = 0;
     if (!q) { this.show(false); return; }
     this.list.replaceChildren(...(this.hits.length ? this.hits.map((x, i) => h('li', {
       role: 'option', id: `search-hit-${i}`, class: i === this.cur ? 'cur' : '', 'aria-selected': String(i === this.cur),
       onmousedown: (e: Event) => { e.preventDefault(); this.pick(x); },
-    }, h('span', { class: `ty ty-${x.type}`, 'aria-hidden': 'true', text: ({ year: '⏱', event: '◆', era: '▬', place: '●', person: '☺', journey: '⇢', life: '✦', lesson: '✎', trail: '⤳' } as const)[x.type] }),
+    }, h('span', { class: `ty ty-${x.type}`, 'aria-hidden': 'true', text: ({ year: '⏱', event: '◆', era: '▬', place: '●', person: '☺', journey: '⇢', life: '✦', lesson: '✎', trail: '⤳', episode: '❖' } as const)[x.type] }),
       h('span', { class: 'lb', text: tr(x.label, lang) }, 'sub' in x && x.sub ? h('small', { text: ' ' + tr(x.sub, lang) }) : null),
       'year' in x ? h('span', { class: 'yr', text: formatYear(x.year, lang, { short: true }) }) : null)) : [h('li', { class: 'none', text: t('noHits') })]));
     this.show(true);

@@ -2,11 +2,12 @@ import { withHero } from './heroes.ts';
 import { EVENTS_EARLY } from './events-early.ts';
 import { EVENTS_MIDDLE } from './events-middle.ts';
 import { EVENTS_MODERN } from './events-modern.ts';
+import { EVENTS_EPISODES } from './episodes/added.ts';
 import { importedEvents } from './corpus.ts';
 import { STORIES, autoStory } from './stories.ts';
 import type { HistEvent, StoryStep } from './types.ts';
 
-const CURATED = [...EVENTS_EARLY, ...EVENTS_MIDDLE, ...EVENTS_MODERN];
+const CURATED = [...EVENTS_EARLY, ...EVENTS_MIDDLE, ...EVENTS_MODERN, ...EVENTS_EPISODES];
 
 /** All events (curated textbook events + the imported chronicle), sorted by year, with scripted stories attached. */
 export const EVENTS: HistEvent[] = [...CURATED, ...importedEvents(CURATED)]
