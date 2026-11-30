@@ -344,8 +344,8 @@ export const WEIJIN: Episode[] = [
     events: ['wjin_unify', 'm-xijin-291', 'm-xijin-304', 'l-xijin-5', 'xijin_fall', 'm-xijin-316', 'm-dongjin-319', 'l-xijin-6', 'dongjin'],
     people: [
       { name: { zh: '司马炎', en: 'Sima Yan' }, role: { zh: '晋武帝，统一全国并分封宗室', en: 'Emperor Wu of Jin, who united the land and enfeoffed his kin' }, person: 'simayan' },
-      { name: { zh: '刘渊', en: 'Liu Yuan' }, role: { zh: '匈奴贵族，起兵建立汉国', en: 'Xiongnu noble who rose and founded the state of Han' } },
-      { name: { zh: '司马睿', en: 'Sima Rui' }, role: { zh: '晋朝宗室，东晋的建立者', en: 'Jin prince who founded the Eastern Jin' } },
+      { name: { zh: '刘渊', en: 'Liu Yuan' }, role: { zh: '匈奴贵族，起兵建立汉国', en: 'Xiongnu noble who rose and founded the state of Han' }, person: 'liuyuan' },
+      { name: { zh: '司马睿', en: 'Sima Rui' }, role: { zh: '晋朝宗室，东晋的建立者', en: 'Jin prince who founded the Eastern Jin' }, person: 'simarui' },
     ],
     terms: [
       { term: { zh: '八王之乱', en: 'War of the Eight Princes' }, def: { zh: '291—306年西晋宗室诸王为争夺中央政权而进行的混战。', en: 'The fighting among Jin princes for control of the court, 291–306.' } },
@@ -465,7 +465,7 @@ export const WEIJIN: Episode[] = [
     ],
     events: ['xijin_fall', 'l-xijin-6', 'dongjin', 'l-xijin-8', 'l-dongjin-1', 'l-dongjin-3', 'feishui', 'm-dongjin-403', 'l-dongjin-10', 'm-dongjin-417', 'm-nanbei-420'],
     people: [
-      { name: { zh: '司马睿', en: 'Sima Rui' }, role: { zh: '东晋开国皇帝（晋元帝）', en: 'Founding emperor of the Eastern Jin (Emperor Yuan)' } },
+      { name: { zh: '司马睿', en: 'Sima Rui' }, role: { zh: '东晋开国皇帝（晋元帝）', en: 'Founding emperor of the Eastern Jin (Emperor Yuan)' }, person: 'simarui' },
       { name: { zh: '王导', en: 'Wang Dao' }, role: { zh: '辅佐司马睿建立东晋的大族领袖', en: 'Clan leader who helped Sima Rui found the Eastern Jin' }, person: 'wangdao' },
       { name: { zh: '桓温', en: 'Huan Wen' }, role: { zh: '东晋权臣，多次北伐', en: 'Powerful Jin general who led several northern expeditions' }, person: 'huanwen' },
       { name: { zh: '刘裕', en: 'Liu Yu' }, role: { zh: '东晋将领，后建立南朝宋', en: 'Jin general who founded the Song of the Southern Dynasties' }, person: 'liuyu' },
@@ -854,9 +854,9 @@ export const WEIJIN: Episode[] = [
     events: ['m-nanbei-420', 'l-nanbei-4', 'm-nanbei-479', 'm-nanbei-502', 'l-nanbei-10', 'm-nanbei-548', 'm-nanbei-554', 'm-nanbei-557', 'm-sui-589'],
     people: [
       { name: { zh: '刘裕', en: 'Liu Yu' }, role: { zh: '南朝宋的建立者（宋武帝）', en: 'Founder of the Song (Emperor Wu of Song)' }, person: 'liuyu' },
-      { name: { zh: '萧衍', en: 'Xiao Yan' }, role: { zh: '梁朝的建立者（梁武帝），笃信佛教', en: 'Founder of the Liang (Emperor Wu of Liang), a devout Buddhist' } },
-      { name: { zh: '侯景', en: 'Hou Jing' }, role: { zh: '东魏降将，起兵叛梁，攻破建康', en: 'Defector from Eastern Wei who rebelled and sacked Jiankang' } },
-      { name: { zh: '陈霸先', en: 'Chen Baxian' }, role: { zh: '陈朝的建立者', en: 'Founder of the Chen' } },
+      { name: { zh: '萧衍', en: 'Xiao Yan' }, role: { zh: '梁朝的建立者（梁武帝），笃信佛教', en: 'Founder of the Liang (Emperor Wu of Liang), a devout Buddhist' }, person: 'xiaoyan' },
+      { name: { zh: '侯景', en: 'Hou Jing' }, role: { zh: '东魏降将，起兵叛梁，攻破建康', en: 'Defector from Eastern Wei who rebelled and sacked Jiankang' }, person: 'houjing' },
+      { name: { zh: '陈霸先', en: 'Chen Baxian' }, role: { zh: '陈朝的建立者', en: 'Founder of the Chen' }, person: 'chenbaxian' },
     ],
     terms: [
       { term: { zh: '南朝', en: 'Southern Dynasties' }, def: { zh: '420—589年先后建都建康的宋、齐、梁、陈四个朝代。', en: 'The four dynasties, Song, Qi, Liang and Chen, that ruled from Jiankang between 420 and 589.' } },

@@ -207,7 +207,7 @@ export const MINGQING: Episode[] = [
     people: [
       { name: { zh: '朱棣', en: 'Zhu Di' }, role: { zh: '明成祖，年号永乐', en: 'The Yongle Emperor' }, person: 'zhudi' },
       { name: { zh: '郑和', en: 'Zheng He' }, role: { zh: '宦官，七次率船队下西洋', en: 'Court eunuch who led seven voyages' }, person: 'zhenghe' },
-      { name: { zh: '宋礼', en: 'Song Li' }, role: { zh: '工部尚书，主持重开会通河', en: 'Minister of Works who reopened the Huitong Canal' } },
+      { name: { zh: '宋礼', en: 'Song Li' }, role: { zh: '工部尚书，主持重开会通河', en: 'Minister of Works who reopened the Huitong Canal' }, person: 'songli' },
     ],
     terms: [
       { term: { zh: '靖难之役', en: 'The Jingnan war' }, def: { zh: '1399—1402年燕王朱棣起兵夺取皇位的战争。', en: 'The war of 1399–1402 in which Zhu Di, Prince of Yan, seized the throne.' } },
@@ -336,8 +336,8 @@ export const MINGQING: Episode[] = [
     people: [
       { name: { zh: '于谦', en: 'Yu Qian' }, role: { zh: '兵部侍郎，领导北京保卫战', en: 'Vice-minister of war who led the defence of Beijing' }, person: 'yuqian' },
       { name: { zh: '戚继光', en: 'Qi Jiguang' }, role: { zh: '抗倭名将，组建戚家军', en: 'General who raised the Qi family army against the pirates' }, person: 'qijiguang' },
-      { name: { zh: '俞大猷', en: 'Yu Dayou' }, role: { zh: '抗倭名将，与戚继光并称', en: 'Fellow general of the anti-pirate wars' } },
-      { name: { zh: '俺答汗', en: 'Altan Khan' }, role: { zh: '蒙古首领，受封顺义王', en: 'Mongol leader made Prince Shunyi' } },
+      { name: { zh: '俞大猷', en: 'Yu Dayou' }, role: { zh: '抗倭名将，与戚继光并称', en: 'Fellow general of the anti-pirate wars' }, person: 'yudayou' },
+      { name: { zh: '俺答汗', en: 'Altan Khan' }, role: { zh: '蒙古首领，受封顺义王', en: 'Mongol leader made Prince Shunyi' }, person: 'anda' },
     ],
     terms: [
       { term: { zh: '倭寇', en: 'Wokou' }, def: { zh: '元末至明朝骚扰中国沿海的日本武士、商人和海盗，后来也有中国海盗、走私商人与之勾结。', en: 'Japanese warriors, traders and pirates who raided China’s coast from late Yuan through Ming, later joined by Chinese pirates and smugglers.' } },

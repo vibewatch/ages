@@ -77,7 +77,7 @@ export const SONGYUAN: Episode[] = [
       { name: { zh: '赵匡胤', en: 'Zhao Kuangyin' }, role: { zh: '宋太祖，发动陈桥兵变建立宋朝', en: 'Emperor Taizu, who founded Song by the Chenqiao mutiny' }, person: 'zhaokuangyin' },
       { name: { zh: '赵光义', en: 'Zhao Guangyi' }, role: { zh: '宋太宗，灭北汉，完成统一', en: 'Emperor Taizong, who ended Northern Han and completed unification' }, person: 'zhaoguangyi' },
       { name: { zh: '柴荣', en: 'Chai Rong' }, role: { zh: '后周世宗，整顿禁军，为统一打下基础', en: 'Emperor Shizong of Later Zhou, who rebuilt the palace army and paved the way to unity' }, person: 'chairong' },
-      { name: { zh: '赵普', en: 'Zhao Pu' }, role: { zh: '宋初宰相，主张收回节度使的权力', en: 'Early Song chief minister who urged taking power from the governors' } },
+      { name: { zh: '赵普', en: 'Zhao Pu' }, role: { zh: '宋初宰相，主张收回节度使的权力', en: 'Early Song chief minister who urged taking power from the governors' }, person: 'zhaopu' },
     ],
     terms: [
       { term: { zh: '杯酒释兵权', en: 'Releasing military power over a cup of wine' }, def: { zh: '宋太祖在宴席上劝禁军大将交出兵权的事件，是宋初收兵权的开端。', en: 'Taizu’s banquet at which he persuaded the palace army’s generals to give up their commands; the start of Song’s recovery of military power.' } },
@@ -337,7 +337,7 @@ export const SONGYUAN: Episode[] = [
     events: ['m-beisong-982', 'm-beisong-1002', 'm-beisong-1020', 'm-beisong-1028', 'm-beisong-1036', 'l-beisong-13', 'xixia_found', 'l-beisong-14', 'l-beisong-15', 'm-beisong-1044', 'm-beisong-1081', 'l-beisong-32', 'l-nansong-23', 'm-nansong-1227'],
     people: [
       { name: { zh: '元昊', en: 'Yuanhao' }, role: { zh: '党项首领，1038年称帝建立西夏', en: 'Tangut leader who founded Western Xia in 1038' }, person: 'yuanhao' },
-      { name: { zh: '李继迁', en: 'Li Jiqian' }, role: { zh: '元昊的祖父，起兵抗宋，攻占灵州', en: 'Yuanhao’s grandfather, who rose against Song and took Lingzhou' } },
+      { name: { zh: '李继迁', en: 'Li Jiqian' }, role: { zh: '元昊的祖父，起兵抗宋，攻占灵州', en: 'Yuanhao’s grandfather, who rose against Song and took Lingzhou' }, person: 'lijiqian' },
       { name: { zh: '野利仁荣', en: 'Yeli Renrong' }, role: { zh: '西夏大臣，主持创制西夏文字', en: 'Xia minister who created the Tangut script' }, person: 'yelirenrong' },
       { name: { zh: '范仲淹', en: 'Fan Zhongyan' }, role: { zh: '北宋大臣，主持西北防务', en: 'Song statesman in charge of the northwest defences' }, person: 'fanzhongyan' },
     ],
@@ -467,7 +467,7 @@ export const SONGYUAN: Episode[] = [
     people: [
       { name: { zh: '范仲淹', en: 'Fan Zhongyan' }, role: { zh: '主持庆历新政', en: 'Leader of the Qingli reforms' }, person: 'fanzhongyan' },
       { name: { zh: '王安石', en: 'Wang Anshi' }, role: { zh: '宋神宗时宰相，主持变法', en: 'Shenzong’s chief minister, who led the reforms' }, person: 'wanganshi' },
-      { name: { zh: '宋神宗', en: 'Emperor Shenzong' }, role: { zh: '北宋皇帝，支持王安石变法', en: 'Song emperor who backed the reforms' } },
+      { name: { zh: '宋神宗', en: 'Emperor Shenzong' }, role: { zh: '北宋皇帝，支持王安石变法', en: 'Song emperor who backed the reforms' }, person: 'songshenzong' },
       { name: { zh: '司马光', en: 'Sima Guang' }, role: { zh: '反对变法，神宗死后主政，废除新法', en: 'Opponent of the reforms, who abolished them after Shenzong’s death' }, person: 'simaguang' },
     ],
     terms: [
@@ -598,8 +598,8 @@ export const SONGYUAN: Episode[] = [
     people: [
       { name: { zh: '完颜阿骨打', en: 'Wanyan Aguda' }, role: { zh: '女真首领，1115年建立金', en: 'Jurchen leader who founded Jin in 1115' }, person: 'aguda' },
       { name: { zh: '宋徽宗', en: 'Emperor Huizong' }, role: { zh: '北宋皇帝，靖康之变中被俘', en: 'Song emperor captured in the Jingkang disaster' }, person: 'songhuizong' },
-      { name: { zh: '宋钦宗', en: 'Emperor Qinzong' }, role: { zh: '徽宗之子，北宋最后一位皇帝', en: 'Huizong’s son, the last Northern Song emperor' } },
-      { name: { zh: '李纲', en: 'Li Gang' }, role: { zh: '北宋大臣，主持开封防守', en: 'Song minister who led the defence of Kaifeng' } },
+      { name: { zh: '宋钦宗', en: 'Emperor Qinzong' }, role: { zh: '徽宗之子，北宋最后一位皇帝', en: 'Huizong’s son, the last Northern Song emperor' }, person: 'songqinzong' },
+      { name: { zh: '李纲', en: 'Li Gang' }, role: { zh: '北宋大臣，主持开封防守', en: 'Song minister who led the defence of Kaifeng' }, person: 'ligang' },
     ],
     terms: [
       { term: { zh: '女真', en: 'Jurchen' }, def: { zh: '生活在东北黑龙江、松花江流域的民族，建立了金。', en: 'A people of the Heilong and Songhua valleys in the northeast, who founded Jin.' } },
@@ -862,7 +862,7 @@ export const SONGYUAN: Episode[] = [
     people: [
       { name: { zh: '宋真宗', en: 'Emperor Zhenzong' }, role: { zh: '推广占城稻，赐名景德镇', en: 'Spread Champa rice and named Jingdezhen' }, person: 'songzhenzong' },
       { name: { zh: '张择端', en: 'Zhang Zeduan' }, role: { zh: '北宋画家，作《清明上河图》', en: 'Northern Song painter of Along the River at Qingming' }, person: 'zhangzeduan' },
-      { name: { zh: '孟元老', en: 'Meng Yuanlao' }, role: { zh: '南宋初年写成《东京梦华录》，追记开封的繁华', en: 'Wrote the Dream of Splendour of the Eastern Capital in early Southern Song, recalling Kaifeng' } },
+      { name: { zh: '孟元老', en: 'Meng Yuanlao' }, role: { zh: '南宋初年写成《东京梦华录》，追记开封的繁华', en: 'Wrote the Dream of Splendour of the Eastern Capital in early Southern Song, recalling Kaifeng' }, person: 'mengyuanlao' },
     ],
     terms: [
       { term: { zh: '交子', en: 'Jiaozi' }, def: { zh: '北宋前期出现在四川的纸币，是世界上最早的纸币。', en: 'Paper money that appeared in Sichuan in early Northern Song — the world’s first.' } },
@@ -1271,7 +1271,7 @@ export const SONGYUAN: Episode[] = [
     events: ['m-nansong-1247', 'xingsheng', 'm-yuan-1288', 'l-yuan-2', 'm-yuan-1344', 'l-yuan-17', 'm-yuan-1351', 'm-yuan-1356', 'm-yuan-1363', 'm-yuan-1368'],
     people: [
       { name: { zh: '忽必烈', en: 'Khubilai' }, role: { zh: '元世祖，确立行省制度', en: 'Emperor Shizu, who set up the provincial system' }, person: 'kublaikhan' },
-      { name: { zh: '萨迦班智达', en: 'Sakya Pandita' }, role: { zh: '西藏萨迦派首领，凉州会谈促成西藏归附', en: 'Head of the Sakya school, whose Liangzhou meeting brought Tibet into the Mongol realm' } },
+      { name: { zh: '萨迦班智达', en: 'Sakya Pandita' }, role: { zh: '西藏萨迦派首领，凉州会谈促成西藏归附', en: 'Head of the Sakya school, whose Liangzhou meeting brought Tibet into the Mongol realm' }, person: 'sabanzhida' },
       { name: { zh: '八思巴', en: 'Phagpa' }, role: { zh: '元朝帝师，统领佛教和西藏事务，创制蒙古新字', en: 'Yuan Imperial Preceptor over Buddhism and Tibet, creator of a new Mongolian script' }, person: 'basiba' },
       { name: { zh: '朱元璋', en: 'Zhu Yuanzhang' }, role: { zh: '在元末起义中崛起，建立明朝', en: 'Rose in the late Yuan revolts and founded Ming' }, person: 'zhuyuanzhang' },
     ],

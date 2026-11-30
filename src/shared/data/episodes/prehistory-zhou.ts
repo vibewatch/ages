@@ -75,7 +75,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
     events: ['yuanmou', 'peking_man', 'shandingdong'],
     people: [
       { name: { zh: '北京人', en: 'Peking Man' }, role: { zh: '生活在周口店的古人类，会使用天然火', en: 'Early humans of Zhoukoudian who used fire' }, person: 'pekingman' },
-      { name: { zh: '裴文中', en: 'Pei Wenzhong' }, role: { zh: '考古学家，1929年在周口店发现第一个北京人头盖骨', en: 'Archaeologist who found the first Peking Man skullcap at Zhoukoudian in 1929' } },
+      { name: { zh: '裴文中', en: 'Pei Wenzhong' }, role: { zh: '考古学家，1929年在周口店发现第一个北京人头盖骨', en: 'Archaeologist who found the first Peking Man skullcap at Zhoukoudian in 1929' }, person: 'peiwenzhong' },
     ],
     terms: [
       { term: { zh: '化石', en: 'Fossil' }, def: { zh: '埋在地层中、经过漫长岁月变成石头一样的古代生物遗体或遗迹。', en: 'Remains or traces of ancient life buried in the earth and turned to stone over ages.' } },
@@ -201,8 +201,8 @@ export const PREHISTORY_ZHOU: Episode[] = [
     ],
     events: ['hemudu', 'banpo', 'ep-dawenkou'],
     people: [
-      { name: { zh: '神农氏', en: 'Shennong' }, role: { zh: '传说中发明农具、教人耕种的首领', en: 'Legendary chief said to have invented farm tools and taught farming' } },
-      { name: { zh: '后稷', en: 'Hou Ji' }, role: { zh: '传说中周人的始祖，擅长种植庄稼', en: 'Legendary ancestor of the Zhou, skilled at growing crops' } },
+      { name: { zh: '神农氏', en: 'Shennong' }, role: { zh: '传说中发明农具、教人耕种的首领', en: 'Legendary chief said to have invented farm tools and taught farming' }, person: 'shennong' },
+      { name: { zh: '后稷', en: 'Hou Ji' }, role: { zh: '传说中周人的始祖，擅长种植庄稼', en: 'Legendary ancestor of the Zhou, skilled at growing crops' }, person: 'houji' },
     ],
     terms: [
       { term: { zh: '新石器时代', en: 'New Stone Age' }, def: { zh: '以使用磨制石器、出现陶器和原始农业为特征的时代，我国约从一万年前开始。', en: 'The age of ground stone tools, pottery and early farming; in China from about ten thousand years ago.' } },
@@ -331,9 +331,9 @@ export const PREHISTORY_ZHOU: Episode[] = [
     events: ['hongshan', 'liangzhu', 'taosi', 'huangdi', 'shanrang'],
     people: [
       { name: { zh: '黄帝', en: 'Yellow Emperor' }, role: { zh: '传说中的部落联盟首领，被尊为人文初祖', en: 'Legendary alliance leader honoured as a first ancestor' }, person: 'huangdi' },
-      { name: { zh: '炎帝', en: 'Yan Emperor' }, role: { zh: '传说中与黄帝联合的部落首领', en: 'Legendary chief who allied with the Yellow Emperor' } },
-      { name: { zh: '尧', en: 'Yao' }, role: { zh: '传说中的部落联盟首领，禅让给舜', en: 'Legendary leader who abdicated to Shun' } },
-      { name: { zh: '舜', en: 'Shun' }, role: { zh: '传说中的部落联盟首领，禅让给禹', en: 'Legendary leader who abdicated to Yu' } },
+      { name: { zh: '炎帝', en: 'Yan Emperor' }, role: { zh: '传说中与黄帝联合的部落首领', en: 'Legendary chief who allied with the Yellow Emperor' }, person: 'yandi' },
+      { name: { zh: '尧', en: 'Yao' }, role: { zh: '传说中的部落联盟首领，禅让给舜', en: 'Legendary leader who abdicated to Shun' }, person: 'yao' },
+      { name: { zh: '舜', en: 'Shun' }, role: { zh: '传说中的部落联盟首领，禅让给禹', en: 'Legendary leader who abdicated to Yu' }, person: 'shun' },
     ],
     terms: [
       { term: { zh: '多元一体', en: 'Many sources, one whole' }, def: { zh: '中华文明由各地多种文化起源，在交流融合中形成统一整体的格局。', en: 'The pattern of Chinese civilisation: many regional origins that merged through contact into one whole.' } },
@@ -467,8 +467,8 @@ export const PREHISTORY_ZHOU: Episode[] = [
     events: ['shanrang', 'xia_found', 'ep-erlitou', 'shang_found'],
     people: [
       { name: { zh: '禹', en: 'Yu' }, role: { zh: '传说中治水的英雄，夏朝的建立者', en: 'Legendary tamer of the floods, founder of Xia' }, person: 'dayu' },
-      { name: { zh: '启', en: 'Qi' }, role: { zh: '禹的儿子，继承王位，开始王位世袭', en: 'Son of Yu, whose succession began hereditary kingship' } },
-      { name: { zh: '桀', en: 'Jie' }, role: { zh: '夏朝最后一个王，以暴虐著称', en: 'Last king of Xia, remembered for cruelty' } },
+      { name: { zh: '启', en: 'Qi' }, role: { zh: '禹的儿子，继承王位，开始王位世袭', en: 'Son of Yu, whose succession began hereditary kingship' }, person: 'xiaqi' },
+      { name: { zh: '桀', en: 'Jie' }, role: { zh: '夏朝最后一个王，以暴虐著称', en: 'Last king of Xia, remembered for cruelty' }, person: 'xiajie' },
       { name: { zh: '商汤', en: 'Tang of Shang' }, role: { zh: '商部落首领，灭夏建立商朝', en: 'Shang leader who overthrew Xia and founded Shang' }, person: 'shangtang' },
     ],
     terms: [
@@ -602,7 +602,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
     events: ['shang_found', 'pangeng', 'houmuwu', 'ep-sanxingdui'],
     people: [
       { name: { zh: '商汤', en: 'Tang of Shang' }, role: { zh: '商朝的建立者', en: 'Founder of the Shang dynasty' }, person: 'shangtang' },
-      { name: { zh: '伊尹', en: 'Yi Yin' }, role: { zh: '辅佐商汤灭夏的贤臣', en: 'Able minister who helped Tang overthrow Xia' } },
+      { name: { zh: '伊尹', en: 'Yi Yin' }, role: { zh: '辅佐商汤灭夏的贤臣', en: 'Able minister who helped Tang overthrow Xia' }, person: 'yiyin' },
       { name: { zh: '盘庚', en: 'Pangeng' }, role: { zh: '商王，迁都殷', en: 'Shang king who moved the capital to Yin' }, person: 'pangeng' },
       { name: { zh: '妇好', en: 'Fu Hao' }, role: { zh: '商王武丁的王后，曾带兵出征', en: 'Consort of King Wu Ding who led armies' }, person: 'fuhao' },
     ],
@@ -739,8 +739,8 @@ export const PREHISTORY_ZHOU: Episode[] = [
     people: [
       { name: { zh: '周武王', en: 'King Wu of Zhou' }, role: { zh: '牧野之战灭商，建立西周', en: 'Overthrew Shang at Muye and founded Western Zhou' }, person: 'zhouwuwang' },
       { name: { zh: '周公', en: 'Duke of Zhou' }, role: { zh: '辅佐成王，东征平叛，制礼作乐', en: 'Regent for King Cheng; crushed the revolt, made the rites and music' }, person: 'zhougong' },
-      { name: { zh: '周厉王', en: 'King Li of Zhou' }, role: { zh: '因暴政被国人驱逐', en: 'Driven out by his people for his tyranny' } },
-      { name: { zh: '周平王', en: 'King Ping of Zhou' }, role: { zh: '迁都洛邑，东周开始', en: 'Moved the capital to Luoyi, beginning Eastern Zhou' } },
+      { name: { zh: '周厉王', en: 'King Li of Zhou' }, role: { zh: '因暴政被国人驱逐', en: 'Driven out by his people for his tyranny' }, person: 'zhouliwang' },
+      { name: { zh: '周平王', en: 'King Ping of Zhou' }, role: { zh: '迁都洛邑，东周开始', en: 'Moved the capital to Luoyi, beginning Eastern Zhou' }, person: 'zhoupingwang' },
     ],
     terms: [
       { term: { zh: '分封制', en: 'Enfeoffment' }, def: { zh: '西周把土地和人民分封给王族、功臣等，建立诸侯国以拱卫王室的制度。', en: 'The Western Zhou system of granting land and people to kin and allies as lords to guard the royal house.' } },
@@ -876,7 +876,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
       { name: { zh: '齐桓公', en: 'Duke Huan of Qi' }, role: { zh: '春秋第一个霸主', en: 'First hegemon of the Spring and Autumn period' }, person: 'qihuangong' },
       { name: { zh: '管仲', en: 'Guan Zhong' }, role: { zh: '齐国国相，主持改革', en: 'Chancellor of Qi who led its reforms' }, person: 'guanzhong' },
       { name: { zh: '晋文公', en: 'Duke Wen of Jin' }, role: { zh: '城濮之战败楚，成为霸主', en: 'Defeated Chu at Chengpu and became hegemon' }, person: 'chonger' },
-      { name: { zh: '楚庄王', en: 'King Zhuang of Chu' }, role: { zh: '问鼎中原，邲之战败晋', en: 'Asked about the cauldrons; beat Jin at Bi' } },
+      { name: { zh: '楚庄王', en: 'King Zhuang of Chu' }, role: { zh: '问鼎中原，邲之战败晋', en: 'Asked about the cauldrons; beat Jin at Bi' }, person: 'chuzhuangwang' },
       { name: { zh: '勾践', en: 'Goujian' }, role: { zh: '越王，卧薪尝胆，灭吴称霸', en: 'King of Yue who endured, destroyed Wu and became hegemon' }, person: 'goujian' },
     ],
     terms: [
@@ -1011,8 +1011,8 @@ export const PREHISTORY_ZHOU: Episode[] = [
     ],
     events: ['tieli', 'sanjia', 'm-zhanguo--386', 'ep-likui', 'l-zhanguo-1', 'l-zhanguo-3', 'shangyang'],
     people: [
-      { name: { zh: '李悝', en: 'Li Kui' }, role: { zh: '在魏国主持变法', en: 'Led the reforms in Wei' } },
-      { name: { zh: '魏文侯', en: 'Marquis Wen of Wei' }, role: { zh: '魏国国君，任用李悝变法', en: 'Ruler of Wei who employed Li Kui' } },
+      { name: { zh: '李悝', en: 'Li Kui' }, role: { zh: '在魏国主持变法', en: 'Led the reforms in Wei' }, person: 'likui' },
+      { name: { zh: '魏文侯', en: 'Marquis Wen of Wei' }, role: { zh: '魏国国君，任用李悝变法', en: 'Ruler of Wei who employed Li Kui' }, person: 'weiwenhou' },
       { name: { zh: '吴起', en: 'Wu Qi' }, role: { zh: '在楚国主持变法，后被旧贵族杀害', en: 'Led reforms in Chu; killed by the old nobles' }, person: 'wuqi' },
       { name: { zh: '商鞅', en: 'Shang Yang' }, role: { zh: '在秦国主持变法', en: 'Led the reforms in Qin' }, person: 'shangyang' },
     ],

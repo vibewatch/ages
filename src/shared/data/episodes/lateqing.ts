@@ -79,7 +79,7 @@ export const LATEQING: Episode[] = [
       { name: { zh: '林则徐', en: 'Lin Zexu' }, role: { zh: '钦差大臣，主持虎门销烟', en: 'Imperial commissioner who destroyed the opium at Humen' }, person: 'linzexu' },
       { name: { zh: '关天培', en: 'Guan Tianpei' }, role: { zh: '广东水师提督，在虎门战死', en: 'Admiral of Guangdong, killed defending Humen' }, person: 'guantianpei' },
       { name: { zh: '魏源', en: 'Wei Yuan' }, role: { zh: '编成《海国图志》，主张“师夷长技以制夷”', en: 'Compiler of the Illustrated Treatise on the Maritime Kingdoms' }, person: 'weiyuan' },
-      { name: { zh: '道光帝', en: 'Daoguang Emperor' }, role: { zh: '清朝皇帝，先禁烟后求和', en: 'Qing emperor who banned opium, then sued for peace' } },
+      { name: { zh: '道光帝', en: 'Daoguang Emperor' }, role: { zh: '清朝皇帝，先禁烟后求和', en: 'Qing emperor who banned opium, then sued for peace' }, person: 'daoguang' },
     ],
     terms: [
       { term: { zh: '不平等条约', en: 'Unequal treaty' }, def: { zh: '列强用武力强迫签订、损害中国主权的条约，《南京条约》是第一个。', en: 'A treaty forced on China by arms that damaged its sovereignty; the Treaty of Nanking was the first.' } },
@@ -339,8 +339,8 @@ export const LATEQING: Episode[] = [
     ],
     events: ['m-qing-1856', 'l-qing-31', 'm-qing-1858', 'yuanmingyuan', 'l-qing-33', 'russia_land'],
     people: [
-      { name: { zh: '咸丰帝', en: 'Xianfeng Emperor' }, role: { zh: '清朝皇帝，联军进京时逃往热河', en: 'Qing emperor who fled to Rehe as the allies entered Beijing' } },
-      { name: { zh: '奕䜣', en: 'Prince Gong (Yixin)' }, role: { zh: '恭亲王，留京议和，后主持总理衙门', en: 'Stayed to negotiate, then headed the Zongli Yamen' } },
+      { name: { zh: '咸丰帝', en: 'Xianfeng Emperor' }, role: { zh: '清朝皇帝，联军进京时逃往热河', en: 'Qing emperor who fled to Rehe as the allies entered Beijing' }, person: 'xianfeng' },
+      { name: { zh: '奕䜣', en: 'Prince Gong (Yixin)' }, role: { zh: '恭亲王，留京议和，后主持总理衙门', en: 'Stayed to negotiate, then headed the Zongli Yamen' }, person: 'yixin' },
       { name: { zh: '雨果', en: 'Victor Hugo' }, role: { zh: '法国作家，谴责英法联军焚毁圆明园', en: 'French writer who condemned the burning of the palace' } },
     ],
     terms: [
@@ -598,7 +598,7 @@ export const LATEQING: Episode[] = [
     events: ['l-qing-38', 'zuo_xinjiang', 'l-qing-39', 'm-qing-1884', 'sino_french', 'l-qing-40', 'm-qing-1885', 'l-qing-41'],
     people: [
       { name: { zh: '左宗棠', en: 'Zuo Zongtang' }, role: { zh: '力主收复新疆并率军西征', en: 'Argued for and led the recovery of Xinjiang' }, person: 'zuozongtang' },
-      { name: { zh: '曾纪泽', en: 'Zeng Jize' }, role: { zh: '出使俄国，改订条约收回伊犁', en: 'Envoy to Russia who won back Ili' } },
+      { name: { zh: '曾纪泽', en: 'Zeng Jize' }, role: { zh: '出使俄国，改订条约收回伊犁', en: 'Envoy to Russia who won back Ili' }, person: 'zengjize' },
       { name: { zh: '冯子材', en: 'Feng Zicai' }, role: { zh: '老将，取得镇南关大捷', en: 'Veteran general, victor at Zhennan Pass' }, person: 'fengzicai' },
       { name: { zh: '刘铭传', en: 'Liu Mingchuan' }, role: { zh: '抗法守台，台湾首任巡抚', en: 'Defended Taiwan against France; its first governor' }, person: 'liumingchuan' },
     ],
@@ -980,7 +980,7 @@ export const LATEQING: Episode[] = [
     people: [
       { name: { zh: '慈禧太后', en: 'Empress Dowager Cixi' }, role: { zh: '掌握清廷实权，北京陷落时西逃', en: 'Real ruler of the Qing, who fled west as Beijing fell' }, person: 'cixi' },
       { name: { zh: '李鸿章', en: 'Li Hongzhang' }, role: { zh: '代表清政府签订《辛丑条约》', en: 'Signed the Boxer Protocol for the Qing' }, person: 'lihongzhang' },
-      { name: { zh: '聂士成', en: 'Nie Shicheng' }, role: { zh: '清军将领，在天津抗击联军时战死', en: 'Qing general killed fighting the allies at Tianjin' } },
+      { name: { zh: '聂士成', en: 'Nie Shicheng' }, role: { zh: '清军将领，在天津抗击联军时战死', en: 'Qing general killed fighting the allies at Tianjin' }, person: 'nieshicheng' },
     ],
     terms: [
       { term: { zh: '义和团', en: 'Boxers (Yihetuan)' }, def: { zh: '由山东、直隶民间组织义和拳发展而来的反帝群众组织，口号是“扶清灭洋”。', en: 'The anti-imperialist popular movement that grew from the Yihequan societies of Shandong and Zhili, under the slogan “Support the Qing, destroy the foreign”.' } },

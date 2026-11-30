@@ -77,7 +77,7 @@ export const QINHAN_B: Episode[] = [
       { name: { zh: '董仲舒', en: 'Dong Zhongshu' }, role: { zh: '儒家学者，建议独尊儒术', en: 'Confucian scholar who urged a single official teaching' }, person: 'dongzhongshu' },
       { name: { zh: '卫青', en: 'Wei Qing' }, role: { zh: '大将军，多次击败匈奴', en: 'Grand general who defeated the Xiongnu many times' }, person: 'weiqing' },
       { name: { zh: '霍去病', en: 'Huo Qubing' }, role: { zh: '骠骑将军，夺取河西、远征漠北', en: 'General who took Hexi and struck north of the Gobi' }, person: 'huoqubing' },
-      { name: { zh: '桑弘羊', en: 'Sang Hongyang' }, role: { zh: '理财大臣，主持盐铁官营', en: 'Finance minister who ran the salt and iron monopolies' } },
+      { name: { zh: '桑弘羊', en: 'Sang Hongyang' }, role: { zh: '理财大臣，主持盐铁官营', en: 'Finance minister who ran the salt and iron monopolies' }, person: 'sanghongyang' },
     ],
     terms: [
       { term: { zh: '推恩令', en: 'Edict of Grace (tui’en ling)' }, def: { zh: '允许诸侯王把封地分给所有儿子的法令，表面施恩，实际让王国越分越小。', en: 'A law letting princes share their land among all their sons: a favour on the surface, a way to shrink the kingdoms in fact.' } },

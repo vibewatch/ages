@@ -204,8 +204,8 @@ export const SUITANG: Episode[] = [
     people: [
       { name: { zh: '隋炀帝杨广', en: 'Emperor Yang of Sui (Yang Guang)' }, role: { zh: '隋朝第二位皇帝，滥用民力，死于江都兵变', en: 'Second Sui emperor, who exhausted the people and was killed at Jiangdu' }, person: 'yangguang' },
       { name: { zh: '李渊', en: 'Li Yuan' }, role: { zh: '太原起兵，建立唐朝，即唐高祖', en: 'Rose at Taiyuan and founded the Tang as Emperor Gaozu' }, person: 'liyuan' },
-      { name: { zh: '李密', en: 'Li Mi' }, role: { zh: '瓦岗军首领', en: 'Leader of the Wagang rebel army' } },
-      { name: { zh: '王薄', en: 'Wang Bo' }, role: { zh: '在长白山最早起兵反隋的农民首领', en: 'Peasant leader of the first rising against the Sui, at Mount Changbai' } },
+      { name: { zh: '李密', en: 'Li Mi' }, role: { zh: '瓦岗军首领', en: 'Leader of the Wagang rebel army' }, person: 'limi' },
+      { name: { zh: '王薄', en: 'Wang Bo' }, role: { zh: '在长白山最早起兵反隋的农民首领', en: 'Peasant leader of the first rising against the Sui, at Mount Changbai' }, person: 'wangbo-sui' },
     ],
     terms: [
       { term: { zh: '徭役', en: 'Corvée labour' }, def: { zh: '百姓必须无偿为官府服的劳役，如修宫殿、开河、运粮。', en: 'Unpaid labour the people owed the state, such as building palaces, digging canals and hauling grain.' } },
@@ -463,7 +463,8 @@ export const SUITANG: Episode[] = [
       { name: { zh: '武则天', en: 'Wu Zetian' }, role: { zh: '中国历史上唯一的女皇帝', en: 'The only woman emperor in Chinese history' }, person: 'wuzetian' },
       { name: { zh: '狄仁杰', en: 'Di Renjie' }, role: { zh: '武则天时的名相', en: 'Famous chief minister under Wu Zetian' }, person: 'direnjie' },
       { name: { zh: '唐玄宗李隆基', en: 'Emperor Xuanzong (Li Longji)' }, role: { zh: '开创开元盛世的皇帝', en: 'The emperor of the Kaiyuan golden age' }, person: 'tangxuanzong' },
-      { name: { zh: '姚崇、宋璟', en: 'Yao Chong and Song Jing' }, role: { zh: '开元初年的贤相', en: 'The fine chief ministers of early Kaiyuan' } },
+      { name: { zh: '姚崇', en: 'Yao Chong' }, role: { zh: '开元初年的贤相，力主捕蝗救灾', en: 'Fine chief minister of early Kaiyuan who fought the locusts' }, person: 'yaochong' },
+      { name: { zh: '宋璟', en: 'Song Jing' }, role: { zh: '继姚崇之后的贤相，敢于直谏', en: 'Fine chief minister after Yao Chong, unafraid to speak plainly' }, person: 'songjing' },
     ],
     terms: [
       { term: { zh: '殿试', en: 'Palace examination' }, def: { zh: '由皇帝亲自主持的科举考试，武则天时开创。', en: 'An examination presided over by the ruler in person, begun under Wu Zetian.' } },
@@ -586,8 +587,8 @@ export const SUITANG: Episode[] = [
       { name: { zh: '唐太宗', en: 'Emperor Taizong' }, role: { zh: '被北方各族尊为“天可汗”', en: 'Hailed by the northern peoples as “Heavenly Qaghan”' }, person: 'lishimin' },
       { name: { zh: '松赞干布', en: 'Songtsen Gampo' }, role: { zh: '吐蕃赞普，统一青藏高原', en: 'Tibetan king who united the plateau' }, person: 'songzanganbu' },
       { name: { zh: '文成公主', en: 'Princess Wencheng' }, role: { zh: '远嫁吐蕃，促进唐蕃友好', en: 'Married into Tibet, furthering Tang–Tibetan friendship' }, person: 'wencheng' },
-      { name: { zh: '大祚荣', en: 'Da Zuorong' }, role: { zh: '靺鞨首领，渤海政权建立者', en: 'Mohe leader who founded Bohai' } },
-      { name: { zh: '皮逻阁', en: 'Piluoge' }, role: { zh: '南诏首领，统一六诏', en: 'Nanzhao ruler who united the Six Zhao' } },
+      { name: { zh: '大祚荣', en: 'Da Zuorong' }, role: { zh: '靺鞨首领，渤海政权建立者', en: 'Mohe leader who founded Bohai' }, person: 'dazuorong' },
+      { name: { zh: '皮逻阁', en: 'Piluoge' }, role: { zh: '南诏首领，统一六诏', en: 'Nanzhao ruler who united the Six Zhao' }, person: 'piluoge' },
     ],
     terms: [
       { term: { zh: '和亲', en: 'Marriage alliance (heqin)' }, def: { zh: '中原王朝与周边民族政权首领之间的政治联姻。', en: 'A political marriage between a Chinese dynasty and the ruler of a neighbouring people.' } },
@@ -708,7 +709,7 @@ export const SUITANG: Episode[] = [
     people: [
       { name: { zh: '玄奘', en: 'Xuanzang' }, role: { zh: '唐朝高僧，西行天竺取经', en: 'Tang monk who travelled to India for scriptures' }, person: 'xuanzang' },
       { name: { zh: '鉴真', en: 'Jianzhen' }, role: { zh: '唐朝高僧，东渡日本传法', en: 'Tang monk who crossed to Japan to teach' }, person: 'jianzhen' },
-      { name: { zh: '阿倍仲麻吕（晁衡）', en: 'Abe no Nakamaro (Chao Heng)' }, role: { zh: '日本留学生，在唐朝做官', en: 'Japanese student who became a Tang official' } },
+      { name: { zh: '阿倍仲麻吕（晁衡）', en: 'Abe no Nakamaro (Chao Heng)' }, role: { zh: '日本留学生，在唐朝做官', en: 'Japanese student who became a Tang official' }, person: 'chaoheng' },
       { name: { zh: '李白', en: 'Li Bai' }, role: { zh: '诗人，晁衡的好友', en: 'Poet and friend of Chao Heng' }, person: 'libai' },
     ],
     terms: [
