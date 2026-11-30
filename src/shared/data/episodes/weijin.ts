@@ -932,7 +932,7 @@ export const WEIJIN: Episode[] = [
       {
         text: {
           zh: '这一时期国家分裂，但各族在交往中相互学习，北方人南迁又把中原的文化带到了江南。两汉之际传入的佛教这时广泛传播：三国时[[l-sanguo-12|康僧会到建业传播佛法]]，后来[[l-dongjin-9|鸠摩罗什在长安主持翻译佛经]]，大量佛典被译成汉文。',
-          en: 'The country was divided, but peoples learned from one another, and northern migrants carried the culture of the Central Plain south. Buddhism, which had arrived around the turn of the era, now spread widely: in the Three Kingdoms [[l-sanguo-12|Kang Senghui preached at Jianye]], and later [[l-dongjin-9|Kumarajiva led the translation of scriptures at Chang’an]], turning a great body of Buddhist texts into Chinese.',
+          en: 'The country was divided, but peoples learned from one another, and northern migrants carried the culture of the Central Plain south. Buddhism, which had arrived between the Western and Eastern Han, now spread widely: in the Three Kingdoms [[l-sanguo-12|Kang Senghui preached at Jianye]], and later [[l-dongjin-9|Kumarajiva led the translation of scriptures at Chang’an]], turning a great body of Buddhist texts into Chinese.',
         },
       },
       {

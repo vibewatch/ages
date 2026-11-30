@@ -1076,7 +1076,7 @@ export const LATEQING: Episode[] = [
         year: 1911,
         text: {
           zh: '同盟会成立后，革命党人发动了多次武装起义；1907年，秋瑾在绍兴准备起义，事情败露后被害。1911年4月，黄兴领导[[huanghuagang|广州起义]]，失败后烈士遗骸葬于黄花岗。5月，清政府宣布“铁路国有”，把民间集资修筑的铁路权出卖给列强，四川爆发[[l-qing-55|保路运动]]，清政府调湖北新军入川镇压。',
-          en: 'After 1905 the revolutionaries launched one armed rising after another; in 1907 Qiu Jin, preparing a rising at Shaoxing, was discovered and executed. In April 1911 Huang Xing led [[huanghuagang|the Guangzhou rising]]; it failed, and its martyrs were buried at Huanghuagang. In May the Qing announced it would nationalise the railways — handing lines built with private money to foreign lenders — and [[l-qing-55|the Railway Protection Movement]] broke out in Sichuan; the government sent Hubei’s New Army into Sichuan to crush it.',
+          en: 'After 1905 the revolutionaries launched one armed rising after another; in 1907 Qiu Jin was preparing a rising at Shaoxing when the plot was discovered, and she was executed. In April 1911 Huang Xing led [[huanghuagang|the Guangzhou rising]]; it failed, and its martyrs were buried at Huanghuagang. In May the Qing announced it would nationalise the railways — handing lines built with private money to foreign lenders — and [[l-qing-55|the Railway Protection Movement]] broke out in Sichuan; the government sent Hubei’s New Army into Sichuan to crush it.',
         },
       },
       {

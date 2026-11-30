@@ -160,7 +160,7 @@ export const SUITANG: Episode[] = [
       {
         text: {
           zh: '他一即位就营建东都洛阳，同时开凿大运河，每月役使的民工多达上百万；又多次乘龙舟巡游江都，还[[l-sui-12|西巡到张掖]]，接见西域使者。工程一个接一个，徭役兵役没有休止，许多百姓被迫离开田地，农业生产受到严重破坏。',
-          en: 'As soon as he took power he began building an eastern capital at Luoyang and digging the Grand Canal at once, each employing labourers by the million every month; he sailed his dragon boats to Jiangdu again and again, and [[l-sui-12|toured west as far as Zhangye]] to receive envoys from the Western Regions. Project followed project and labour and army service never stopped; many people were dragged from their fields and farming suffered badly.',
+          en: 'As soon as he took power he began building an eastern capital at Luoyang and digging the Grand Canal at once, employing labourers by the million every month; he sailed his dragon boats to Jiangdu again and again, and [[l-sui-12|toured west as far as Zhangye]] to receive envoys from the Western Regions. Project followed project and labour and army service never stopped; many people were dragged from their fields and farming suffered badly.',
         },
       },
     ],
@@ -418,7 +418,7 @@ export const SUITANG: Episode[] = [
         year: 690,
         text: {
           zh: '690年，[[wuzetian|武则天称帝]]，改国号为周，是中国历史上唯一的女皇帝。她重视选拔人才，任用狄仁杰等贤臣，开创殿试，[[l-tang-27|设立武举]]，让更多出身普通的人进入官场；她还奖励农桑，社会经济继续发展，后人称赞她“政启开元，治宏贞观”，意思是她的统治继承了贞观的成就，又为开元盛世开了路。',
-          en: 'In 690 [[wuzetian|Wu Zetian declared herself emperor]] and renamed the dynasty Zhou, the only woman emperor in Chinese history. She took pains to find talent, employed able ministers such as Di Renjie, began the palace examination and [[l-tang-27|created military examinations]], bringing more people of ordinary birth into office; she encouraged farming and silk-making, and the economy went on growing. Later writers said her rule “opened the way to Kaiyuan and carried on Zhenguan”.',
+          en: 'In 690 [[wuzetian|Wu Zetian declared herself emperor]] and renamed the dynasty Zhou, the only woman emperor in Chinese history. She took pains to find talent, employed able ministers such as Di Renjie, began the palace examination and [[l-tang-27|created military examinations]], bringing more people of ordinary birth into office; she encouraged farming and silk-making, and the economy went on growing. Later writers praised her rule as one that “opened the way to Kaiyuan and carried on Zhenguan”: it built on the achievements of Zhenguan and prepared the way for the Kaiyuan golden age.',
         },
       },
     ],

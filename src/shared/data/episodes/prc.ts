@@ -674,7 +674,7 @@ export const PRC: Episode[] = [
         year: 2021,
         text: {
           zh: '2012年中共十八大后，国家把脱贫攻坚作为头等大事。2021年，我国宣告[[ep-poverty|脱贫攻坚战取得全面胜利]]，现行标准下的农村贫困人口全部脱贫，困扰中华民族几千年的绝对贫困问题得到历史性解决；同年宣告全面建成小康社会。',
-          en: 'After the 18th Party Congress in 2012 the state made ending poverty its first priority. In 2021 China declared [[ep-poverty|complete victory over poverty]]: by the current standard every rural poor person had left poverty, and the absolute poverty that had troubled the nation for thousands of years was historically resolved. That year a moderately prosperous society was declared built in all respects.',
+          en: 'After the 18th Party Congress in 2012 the state made ending poverty its first priority. In 2021 China declared [[ep-poverty|complete victory over poverty]]: by the current standard every rural poor person had left poverty, and the absolute poverty that had troubled the nation for thousands of years was eliminated — a historic achievement. That year a moderately prosperous society was declared built in all respects.',
         },
       },
     ],
@@ -682,7 +682,7 @@ export const PRC: Episode[] = [
       {
         text: {
           zh: '社会主义市场经济体制的建立，使改革开放进入新阶段。中国的经济总量不断跃升，人民生活从温饱走向小康，对外开放的大门越开越大，中国同世界的联系也越来越紧密。',
-          en: 'The socialist market economy took reform and opening into a new stage. China’s economy kept leaping ahead, people’s lives went from having enough to moderate prosperity, the door to the world opened ever wider, and China’s ties with the world grew ever closer.',
+          en: 'The socialist market economy took reform and opening into a new stage. China’s total output rose to one new level after another, people’s lives went from having enough to moderate prosperity, the door to the world opened ever wider, and China’s ties with the world grew ever closer.',
         },
       },
       {
@@ -735,7 +735,7 @@ export const PRC: Episode[] = [
         options: [
           { zh: '我国从此不再需要发展经济', en: 'China no longer needs to grow' },
           { zh: '我国已经全面实现了现代化', en: 'China is fully modernised' },
-          { zh: '困扰中华民族几千年的绝对贫困问题得到历史性解决', en: 'Absolute poverty, a problem for thousands of years, was historically resolved' },
+          { zh: '困扰中华民族几千年的绝对贫困问题得到历史性解决', en: 'Absolute poverty, a problem for thousands of years, was at last eliminated' },
           { zh: '标志着改革开放的开始', en: 'It marked the start of reform' },
         ],
         answer: 2,

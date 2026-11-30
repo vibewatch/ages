@@ -25,8 +25,8 @@ export const MINGQING: Episode[] = [
       {
         year: 1363,
         text: {
-          zh: '元朝末年，朝政腐败、赋役沉重，红巾军起义席卷各地。出身贫苦的朱元璋在起义军中崛起，又任用刘基等谋士。1356年[[m-yuan-1356|攻占集庆]]，改名应天府，作为根据地。1363年他在[[m-yuan-1363|鄱阳湖之战]]中大败陈友谅，随后又消灭了张士诚，成为南方最强的力量。',
-          en: 'In the last years of Yuan, corrupt government and heavy taxes and labour drove the Red Turban rebellions across the land. Zhu Yuanzhang, born into a poor family, rose among the rebels and took advisers such as Liu Ji into his service; in 1356 he [[m-yuan-1356|took Jiqing]], renamed it Yingtian and made it his base. In 1363 he crushed Chen Youliang at the [[m-yuan-1363|Battle of Lake Poyang]], then destroyed Zhang Shicheng, becoming the strongest power in the south.',
+          zh: '元朝末年，朝政腐败、赋役沉重，红巾军起义席卷各地。出身贫苦的朱元璋在起义军中崛起，1356年[[m-yuan-1356|攻占集庆]]，改名应天府，作为根据地，后来又任用刘基等谋士。1363年他在[[m-yuan-1363|鄱阳湖之战]]中大败陈友谅，随后又消灭了张士诚，成为南方最强的力量。',
+          en: 'In the last years of Yuan, corrupt government and heavy taxes and labour drove the Red Turban rebellions across the land. Zhu Yuanzhang, born into a poor family, rose among the rebels; in 1356 he [[m-yuan-1356|took Jiqing]], renamed it Yingtian and made it his base, and later took advisers such as Liu Ji into his service. In 1363 he crushed Chen Youliang at the [[m-yuan-1363|Battle of Lake Poyang]], then destroyed Zhang Shicheng, becoming the strongest power in the south.',
         },
       },
       {

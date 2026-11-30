@@ -664,7 +664,7 @@ export const SONGYUAN: Episode[] = [
     },
     answer: {
       zh: '金军渡江南下，却在江南水乡和各地军民的抗击中受挫，岳飞、韩世忠等人的抗金斗争让南宋稳住了局面。宋高宗和秦桧一心求和，解除了岳飞等大将的兵权，1141年与金订立绍兴和议，以淮河至大散关为界，随即害死岳飞。南北对峙的格局由此确立，延续近百年。',
-      en: 'Jin armies crossed the Yangtze but were checked by the southern waterways and by soldiers and people everywhere; the resistance of Yue Fei, Han Shizhong and others steadied Southern Song. Gaozong and Qin Hui wanted peace: they stripped Yue Fei and the other great generals of command, made the Shaoxing peace with Jin in 1141, with the border on the Huai River and the Dasan Pass, and had Yue Fei put to death — a north–south standoff that lasted nearly a century.',
+      en: 'Jin armies crossed the Yangtze but were checked by the southern waterways and by soldiers and people everywhere; the resistance of Yue Fei, Han Shizhong and others steadied Southern Song. Gaozong and Qin Hui wanted peace: they stripped Yue Fei and the other great generals of command, made the Shaoxing peace with Jin in 1141, with the border on the Huai River and the Dasan Pass, and then had Yue Fei put to death. The north–south standoff this settled lasted nearly a century.',
     },
     maps: [
       { year: 1130, label: { zh: '1130年 · 金军南下', en: '1130 · Jin drives south' } },

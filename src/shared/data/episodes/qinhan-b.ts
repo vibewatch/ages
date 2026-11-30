@@ -527,7 +527,7 @@ export const QINHAN_B: Episode[] = [
         why: { zh: '只记一个朝代的是班固的《汉书》；《史记》贯通古今，开创了纪传体。', en: 'The single-dynasty history is Ban Gu’s History of the Han; the Records spans the ages and began the biographical form.' },
       },
       {
-        q: { zh: '佛教在两汉之际传入中原，主要得益于', en: 'What chiefly made it possible for Buddhism to reach China around the turn of the era?' },
+        q: { zh: '佛教在两汉之际传入中原，主要得益于', en: 'What chiefly made it possible for Buddhism to reach China between the Western and Eastern Han?' },
         options: [
           { zh: '丝绸之路使中原与西域往来频繁', en: 'The Silk Road brought frequent contact with the Western Regions' },
           { zh: '汉武帝下令独尊佛教', en: 'Emperor Wu made Buddhism the sole official teaching' },
