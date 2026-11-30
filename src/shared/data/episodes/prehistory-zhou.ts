@@ -146,7 +146,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
     },
     maps: [
       { year: -5000, label: { zh: '约7000年前 · 河姆渡', en: 'c. 7,000 years ago · Hemudu' } },
-      { year: -3500, label: { zh: '约5500年前 · 大汶口', en: 'c. 5,500 years ago · Dawenkou' } },
+      { year: -3000, label: { zh: '约5000年前 · 大汶口晚期', en: 'c. 5,000 years ago · late Dawenkou' } },
     ],
     at: [115, 33, 36],
     background: [
@@ -178,7 +178,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
         },
       },
       {
-        year: -3500,
+        year: -3000,
         text: {
           zh: '在今山东一带的[[ep-dawenkou|大汶口文化]]中，变化出现了：晚期墓葬大小悬殊，少数大墓里有玉器、象牙器和成堆的陶器，多数小墓却几乎什么也没有。粮食和财物有了剩余，就有人占有得多、有人占有得少，贫富分化由此产生。',
           en: 'In the [[ep-dawenkou|Dawenkou culture]] of today’s Shandong something changed: later graves differ sharply, a few large tombs holding jade, ivory and heaps of pots while most small ones hold almost nothing. Once grain and goods were left over, some held much and others little, and rich and poor emerged.',
@@ -377,7 +377,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
           { zh: '当时人们以捕鱼为主要生活来源', en: 'People lived mainly by fishing' },
         ],
         answer: 0,
-        why: { zh: '大工程要有人规划、指挥和调动人力，这正是早期国家形态的表现；铁器要到春秋时期才出现。', en: 'Great works need planning, command and labour: the mark of an early state. Iron came only in the Spring and Autumn period.' },
+        why: { zh: '大工程要有人规划、指挥和调动人力，这正是早期国家形态的表现；铁农具要到春秋时期才出现。', en: 'Great works need planning, command and labour: the mark of an early state. Iron tools came only in the Spring and Autumn period.' },
       },
       {
         q: { zh: '对炎帝、黄帝和尧舜禹的故事，正确的看法是：', en: 'How should we treat the stories of the Yan and Yellow Emperors and of Yao, Shun and Yu?' },
@@ -552,8 +552,8 @@ export const PREHISTORY_ZHOU: Episode[] = [
       {
         year: -1600,
         text: {
-          zh: '约公元前1600年[[shang_found|商汤灭夏]]，在贤臣伊尹的辅佐下建立商朝。商朝吸取夏桀失败的教训，统治的地域比夏更大。但商朝前期政局不稳，都城多次迁移。',
-          en: 'Around 1600 BCE [[shang_found|Tang overthrew Xia]] and, with his able minister Yi Yin, founded the Shang. Learning from Jie’s fall, Shang ruled a wider land than Xia. But its early politics were unsettled, and the capital moved again and again.',
+          zh: '约公元前1600年[[shang_found|商汤灭夏]]，在贤臣伊尹的辅佐下建立商朝。商汤吸取夏桀灭亡的教训，对民众比较宽厚。商朝统治的地域比夏更大，但前期政局动荡，都城多次迁移。',
+          en: 'Around 1600 BCE [[shang_found|Tang overthrew Xia]] and, with his able minister Yi Yin, founded the Shang. Learning from Jie’s fall, Tang treated the people with some leniency. Shang ruled a wider land than Xia, but its early politics were unsettled, and the capital moved again and again.',
         },
       },
       {
@@ -709,8 +709,8 @@ export const PREHISTORY_ZHOU: Episode[] = [
       {
         year: -1040,
         text: {
-          zh: '于是周实行[[fenfeng|分封制]]：把土地和人民分给王族、功臣和古代帝王的后代，封他们为诸侯，建立诸侯国，如鲁、齐、燕、晋。诸侯在封国内可以再分封卿大夫，但必须服从周王，定期朝见、交纳贡赋、带兵随王作战。',
-          en: 'So Zhou practised [[fenfeng|enfeoffment]]: land and people were granted to royal kin, allies who had served, and descendants of earlier rulers, who became lords of states such as Lu, Qi, Yan and Jin. A lord could grant land in turn to his own nobles, but he had to obey the king, attend court, send tribute and lead troops at the king’s call.',
+          zh: '于是周大规模推行[[fenfeng|分封制]]：把土地和人民分给王族、功臣和古代帝王的后代，封他们为诸侯，建立诸侯国，如鲁、齐、燕、晋。诸侯在封国内可以再分封卿大夫，但必须服从周王，定期朝见、交纳贡赋、带兵随王作战。',
+          en: 'So Zhou practised [[fenfeng|enfeoffment]] on a large scale: land and people were granted to royal kin, allies who had served, and descendants of earlier rulers, who became lords of states such as Lu, Qi, Yan and Jin. A lord could grant land in turn to his own nobles, but he had to obey the king, attend court, send tribute and lead troops at the king’s call.',
         },
       },
       {
@@ -866,8 +866,8 @@ export const PREHISTORY_ZHOU: Episode[] = [
       },
       {
         text: {
-          zh: '到春秋末年，诸侯国已从上百个减少到几十个。各国内部，卿大夫的势力超过了国君，铁农具也开始出现。社会正在发生深刻的变化：在更加激烈的兼并中，各国要怎样才能生存和强大？',
-          en: 'By the end of the period the states had fallen from over a hundred to a few dozen. Within them, great nobles had grown stronger than their rulers, and iron tools were appearing. Society was changing deeply: in ever fiercer conquest, how could a state survive and grow strong?',
+          zh: '到春秋末年，诸侯国已从上百个减少到几十个。不少国家内部，卿大夫的势力超过了国君，铁农具也开始出现。社会正在发生深刻的变化：在更加激烈的兼并中，各国要怎样才能生存和强大？',
+          en: 'By the end of the period the states had fallen from over a hundred to a few dozen. Within many of them, great nobles had grown stronger than their rulers, and iron tools were appearing. Society was changing deeply: in ever fiercer conquest, how could a state survive and grow strong?',
         },
       },
     ],
@@ -1118,8 +1118,8 @@ export const PREHISTORY_ZHOU: Episode[] = [
       {
         year: -319,
         text: {
-          zh: '战国初期，[[ep-mozi|墨子]]创立墨家，主张“兼爱”“非攻”，反对掠夺战争，要求任用贤能不论贵贱。到了战国中期，[[baijia|百家争鸣]]进入高潮：孟子主张“仁政”和“民贵君轻”，庄子追求精神自由，荀子认为人要靠学习和礼法来改造。齐国的[[l-zhanguo-8|稷下学宫]]聚集了各派学者，自由讲学辩论。',
-          en: 'Early in the Warring States [[ep-mozi|Mozi]] founded Mohism: universal love, no wars of aggression, and the worthy employed whatever their birth. By the middle of the period [[baijia|the Hundred Schools]] were at their height: Mencius urged “benevolent government” and held the people above the ruler, Zhuangzi sought freedom of the spirit, and Xunzi taught that people must be shaped by learning, rites and law. At Qi’s [[l-zhanguo-8|Jixia Academy]] scholars of every school gathered to teach and debate freely.',
+          zh: '战国初期，[[ep-mozi|墨子]]创立墨家，主张“兼爱”“非攻”，反对掠夺战争，要求任用贤能不论贵贱。到了战国中期，[[baijia|百家争鸣]]进入高潮：孟子主张“仁政”和“民贵君轻”，庄子追求精神自由，稍后的荀子认为人要靠学习和礼法来改造。齐国的[[l-zhanguo-8|稷下学宫]]聚集了各派学者，自由讲学辩论。',
+          en: 'Early in the Warring States [[ep-mozi|Mozi]] founded Mohism: universal love, no wars of aggression, and the worthy employed whatever their birth. By the middle of the period [[baijia|the Hundred Schools]] were at their height: Mencius urged “benevolent government” and held the people above the ruler, Zhuangzi sought freedom of the spirit, and, a little later, Xunzi taught that people must be shaped by learning, rites and law. At Qi’s [[l-zhanguo-8|Jixia Academy]] scholars of every school gathered to teach and debate freely.',
         },
       },
       {
@@ -1184,7 +1184,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
           { zh: '国家统一，朝廷规定思想统一', en: 'A unified state imposing one official doctrine' },
         ],
         answer: 3,
-        why: { zh: '百家争鸣恰恰发生在分裂动荡、没有统一思想控制的时代；前三项都是它兴起的原因。', en: 'The schools flourished exactly because the realm was divided with no single doctrine imposed; the other three are real causes.' },
+        why: { zh: '百家争鸣恰恰发生在分裂动荡、没有统一思想控制的时代；其余三项都是它兴起的原因。', en: 'The schools flourished exactly because the realm was divided with no single doctrine imposed; the other three are real causes.' },
       },
       {
         q: { zh: '最适应战国兼并战争和建立统一国家需要的是哪一家的主张？', en: 'Which school’s ideas best suited the wars of conquest and the building of a unified state?' },

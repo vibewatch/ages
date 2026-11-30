@@ -352,7 +352,7 @@ export const LATEQING: Episode[] = [
       {
         quote: { zh: '一天，两个强盗闯进了夏宫（圆明园）。一个抢掠，一个放火。', en: 'One day two bandits broke into the Summer Palace. One plundered, the other burned.' },
         cite: { zh: '雨果致巴特勒上尉的信（1861年，据法文原文自译）', en: 'Victor Hugo, letter to Captain Butler (1861; our translation from the French)' },
-        gloss: { zh: '连英法两国的知名人士也谴责这场暴行，称侵略者为“强盗”。', en: 'Even a famous Frenchman condemned the outrage, calling the invaders bandits.' },
+        gloss: { zh: '连法国著名作家雨果也谴责这场暴行，称侵略者为“强盗”。', en: 'Even a famous Frenchman condemned the outrage, calling the invaders bandits.' },
       },
     ],
     causes: ['opium-war'],
@@ -458,8 +458,8 @@ export const LATEQING: Episode[] = [
       {
         year: 1894,
         text: {
-          zh: '但它只学技术不改制度，企业依赖外国、经营腐败，没能使中国富强。不久，西北和东南边疆接连告急；1894年，日本挑起甲午战争，三十年洋务的成果，将在战场上经受检验。',
-          en: 'But it borrowed technique without changing institutions, and its enterprises leaned on foreigners and were riddled with corruption; China did not become rich and strong. Soon the north-western and south-eastern frontiers were in danger, and in 1894 Japan started a war in which thirty years of self-strengthening would be put to the test.',
+          zh: '但它只学技术不改制度，企业依赖外国、经营腐败，没能使中国富强。这期间，西北和东南边疆接连告急；1894年，日本挑起甲午战争，三十年洋务的成果，将在战场上经受检验。',
+          en: 'But it borrowed technique without changing institutions, and its enterprises leaned on foreigners and were riddled with corruption; China did not become rich and strong. Meanwhile the north-western and south-eastern frontiers had come under threat, and in 1894 Japan started a war in which thirty years of self-strengthening would be put to the test.',
         },
       },
     ],
@@ -609,7 +609,7 @@ export const LATEQING: Episode[] = [
     sources: [
       {
         quote: { zh: '重新疆者所以保蒙古，保蒙古者所以卫京师。', en: 'Holding Xinjiang protects Mongolia, and protecting Mongolia defends the capital.' },
-        cite: { zh: '左宗棠奏折（1875年）', en: 'Zuo Zongtang, memorial to the throne (1875)' },
+        cite: { zh: '左宗棠《遵旨统筹全局折》（1877年）', en: 'Zuo Zongtang, memorial “Planning for the Whole Situation, as Commanded” (1877)' },
         gloss: { zh: '左宗棠说明新疆关系整个北方和京城的安全，所以必须收复。', en: 'Zuo explains that the safety of the whole north and of Beijing hung on Xinjiang, so it had to be recovered.' },
       },
     ],
@@ -1083,7 +1083,7 @@ export const LATEQING: Episode[] = [
         year: 1911,
         text: {
           zh: '湖北新军调走后武昌空虚。1911年10月10日，新军中的革命党人发动[[wuchang|武昌起义]]，占领武昌，成立湖北军政府。各省纷纷响应，一个多月内十几个省宣布独立。这一年是农历辛亥年，史称辛亥革命。',
-          en: 'With much of the Hubei New Army gone, Wuchang lay exposed. On 10 October 1911 revolutionaries inside the New Army launched [[wuchang|the Wuchang rising]], took the city and set up a Hubei military government. Other provinces answered; within about a month more than ten had declared independence. 1911 was a xinhai year, so this is called the Xinhai Revolution.',
+          en: 'With much of the Hubei New Army gone, Wuchang lay exposed. On 10 October 1911 revolutionaries inside the New Army launched [[wuchang|the Wuchang rising]], took the city and set up a Hubei military government. Other provinces answered; within little more than a month more than ten had declared independence. 1911 was a xinhai year, so this is called the Xinhai Revolution.',
         },
       },
       {

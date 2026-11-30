@@ -14,7 +14,7 @@ export const PRC: Episode[] = [
     },
     answer: {
       zh: '解放战争的胜利使国民党政府在大陆的统治覆灭；中国人民政治协商会议制定《共同纲领》、选出中央人民政府，开国大典宣告新中国成立。它结束了一百多年来被侵略、被奴役的历史，人民成为国家的主人，中国从此走上独立自主的道路。',
-      en: 'Victory in the War of Liberation ended Guomindang rule on the mainland; the CPPCC adopted the Common Programme and chose a Central People’s Government, and the founding ceremony proclaimed the new state. It ended more than a century of invasion and subjugation, made the people masters of the country and set China on an independent path.',
+      en: 'Victory in the War of Liberation ended Kuomintang rule on the mainland; the CPPCC adopted the Common Programme and chose a Central People’s Government, and the founding ceremony proclaimed the new state. It ended more than a century of invasion and subjugation, made the people masters of the country and set China on an independent path.',
     },
     maps: [
       { year: 1949, label: { zh: '1949年 · 新中国成立', en: '1949 · the PRC is founded' } },
@@ -25,14 +25,14 @@ export const PRC: Episode[] = [
         year: 1948,
         text: {
           zh: '1948年秋到1949年初，人民解放军接连进行[[sanda|三大战役]]，国民党军队的主力基本被消灭，长江以北的大部分地区获得解放。国民党政府想借和谈争取时间，但拒绝在国内和平协定上签字，战争只能继续下去。',
-          en: 'From autumn 1948 to early 1949 the People’s Liberation Army fought [[sanda|three great campaigns]] that destroyed most of the Guomindang’s main forces and freed most of the land north of the Yangtze. The Guomindang government used peace talks to buy time but refused to sign the agreement, so the war went on.',
+          en: 'From autumn 1948 to early 1949 the People’s Liberation Army fought [[sanda|three great campaigns]] that destroyed most of the Kuomintang’s main forces and freed most of the land north of the Yangtze. The Kuomintang government used peace talks to buy time but refused to sign the agreement, so the war went on.',
         },
       },
       {
         year: 1949,
         text: {
           zh: '1949年4月，解放军百万大军发起[[dujiang|渡江战役]]，横渡长江，23日占领南京，国民党在大陆的统治宣告覆灭。军事上的胜利已成定局，摆在中国共产党面前的问题变成了：怎样建立一个新的国家？',
-          en: 'In April 1949 a million PLA soldiers launched the [[dujiang|Yangtze crossing]] and took Nanjing on the 23rd: Guomindang rule on the mainland was finished. With victory in the field certain, the question before the Communist Party became how to build a new state.',
+          en: 'In April 1949 a million PLA soldiers launched the [[dujiang|Yangtze crossing]] and took Nanjing on the 23rd: Kuomintang rule on the mainland was finished. With victory in the field certain, the question before the Communist Party became how to build a new state.',
         },
       },
     ],
@@ -45,8 +45,8 @@ export const PRC: Episode[] = [
       },
       {
         text: {
-          zh: '1949年10月1日下午，北京天安门广场举行[[founding|开国大典]]。毛泽东在城楼上宣告中华人民共和国中央人民政府成立，并亲手升起第一面五星红旗，随后举行了阅兵。新中国成立后，解放军继续进军，到1950年，除西藏等地外，大陆基本获得解放。',
-          en: 'On the afternoon of 1 October 1949 the [[founding|founding ceremony]] was held in Tian’anmen Square. From the gate tower Mao Zedong proclaimed the Central People’s Government of the People’s Republic of China, raised the first five-star red flag, and a military parade followed. The PLA kept advancing, and by 1950 the mainland, apart from Tibet and a few other areas, had been liberated.',
+          zh: '1949年10月1日下午，北京天安门广场举行[[founding|开国大典]]。毛泽东在城楼上宣告中华人民共和国中央人民政府成立，并按动电钮升起第一面五星红旗，随后举行了阅兵。新中国成立后，解放军继续进军，到1950年，除西藏等地外，大陆基本获得解放。',
+          en: 'On the afternoon of 1 October 1949 the [[founding|founding ceremony]] was held in Tian’anmen Square. From the gate tower Mao Zedong proclaimed the Central People’s Government of the People’s Republic of China, pressed the button that raised the first five-star red flag, and a military parade followed. The PLA kept advancing, and by 1950 the mainland, apart from Tibet and a few other areas, had been liberated.',
         },
       },
     ],
@@ -545,7 +545,7 @@ export const PRC: Episode[] = [
       {
         text: {
           zh: '改革首先在农村取得突破。1978年，安徽凤阳[[xiaogang|小岗村]]的农民率先实行包产到户，第二年就获得丰收。此后家庭联产承包责任制在全国推广，农民有了生产和经营的自主权，积极性大大提高。1984年起，改革的重点转向城市，国有企业逐步扩大经营自主权。',
-          en: 'Reform broke through first in the countryside. In 1978 farmers at [[xiaogang|Xiaogang village]] in Fengyang, Anhui, secretly divided the land among households and reaped a good harvest the next year. The household responsibility system then spread nationwide, giving farmers control over what they grew and sold. From 1984 reform moved to the cities, and state enterprises gained more say over their business.',
+          en: 'Reform broke through first in the countryside. In 1978 farmers at [[xiaogang|Xiaogang village]] in Fengyang, Anhui, were the first to contract the land to households and reaped a good harvest the next year. The household responsibility system then spread nationwide, giving farmers control over what they grew and sold. From 1984 reform moved to the cities, and state enterprises gained more say over their business.',
         },
       },
       {
@@ -1013,7 +1013,7 @@ export const PRC: Episode[] = [
     },
     answer: {
       zh: '靠自力更生和科学家的献身，中国在艰苦条件下研制成功“两弹一星”，打破了核垄断；杂交水稻让粮食大幅增产；改革开放后，载人航天、探月工程不断突破。随着经济和科技的发展，人们的衣食住行和生活方式发生了巨大变化。',
-      en: 'Through self-reliance and the devotion of its scientists, China built the atomic bomb, the hydrogen bomb and a satellite under hard conditions, breaking the nuclear monopoly; hybrid rice raised grain yields; and after reform came crewed spaceflight and lunar missions. As the economy and science grew, food, clothing, housing, travel and ways of life were transformed.',
+      en: 'Through self-reliance and the devotion of its scientists, China built nuclear bombs, missiles and a satellite under hard conditions, breaking the nuclear monopoly; hybrid rice raised grain yields; and after reform came crewed spaceflight and lunar missions. As the economy and science grew, food, clothing, housing, travel and ways of life were transformed.',
     },
     maps: [
       { year: 1964, label: { zh: '1964年 · 原子弹爆炸成功', en: '1964 · first atomic test' } },
@@ -1039,8 +1039,8 @@ export const PRC: Episode[] = [
       {
         year: 1964,
         text: {
-          zh: '1964年，[[l-prc-7|中国第一颗原子弹爆炸成功]]；1967年，氢弹爆炸成功；1970年，[[l-prc-9|第一颗人造地球卫星“东方红一号”发射成功]]。这就是[[liangdan|“两弹一星”]]，它打破了超级大国的核垄断，增强了国防力量。',
-          en: 'In 1964 [[l-prc-7|China’s first atomic bomb was detonated]]; in 1967 came the hydrogen bomb; in 1970 [[l-prc-9|the first satellite, Dongfanghong-1, was launched]]. These were the [[liangdan|“two bombs and one satellite”]], which broke the superpowers’ nuclear monopoly and strengthened national defence.',
+          zh: '1964年，[[l-prc-7|中国第一颗原子弹爆炸成功]]；1966年，导弹核武器试验成功；1967年，氢弹爆炸成功；1970年，[[l-prc-9|第一颗人造地球卫星“东方红一号”发射成功]]。核弹、导弹和人造卫星合称[[liangdan|“两弹一星”]]，它打破了超级大国的核垄断，增强了国防力量。',
+          en: 'In 1964 [[l-prc-7|China’s first atomic bomb was detonated]]; in 1966 a nuclear-armed missile was tested; in 1967 came the hydrogen bomb; in 1970 [[l-prc-9|the first satellite, Dongfanghong-1, was launched]]. Nuclear bombs, missiles and the satellite together make up the [[liangdan|“two bombs and one satellite”]], which broke the superpowers’ nuclear monopoly and strengthened national defence.',
         },
       },
       {
@@ -1082,7 +1082,7 @@ export const PRC: Episode[] = [
       { name: { zh: '杨利伟', en: 'Yang Liwei' }, role: { zh: '中国进入太空的第一人', en: 'The first Chinese person in space' }, person: 'yangliwei' },
     ],
     terms: [
-      { term: { zh: '“两弹一星”', en: '“Two bombs and one satellite”' }, def: { zh: '指原子弹、氢弹（后也指导弹）和人造地球卫星，是新中国国防科技的标志性成就。', en: 'The atomic and hydrogen bombs (later also missiles) and the man-made satellite: the new China’s landmark defence technologies.' } },
+      { term: { zh: '“两弹一星”', en: '“Two bombs and one satellite”' }, def: { zh: '“两弹”最初指原子弹和导弹，后来指核弹（原子弹、氢弹）和导弹，“一星”指人造地球卫星，是新中国国防科技的标志性成就。', en: 'The “two bombs” first meant the atomic bomb and the missile, later nuclear bombs (atomic and hydrogen) and missiles; the “one satellite” is the man-made satellite. The new China’s landmark defence technologies.' } },
       { term: { zh: '杂交水稻', en: 'Hybrid rice' }, def: { zh: '利用两个品种杂交后代的优势培育的高产水稻，大大提高了粮食产量。', en: 'High-yield rice bred from the vigour of crossing two varieties; it greatly raised grain output.' } },
       { term: { zh: '载人航天', en: 'Crewed spaceflight' }, def: { zh: '用飞船等把人送入太空并安全返回的技术，2003年中国首次实现。', en: 'Sending people into space and bringing them back safely; China first did it in 2003.' } },
     ],

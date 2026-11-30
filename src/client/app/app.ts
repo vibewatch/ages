@@ -237,7 +237,7 @@ export class App {
     for (const s of subjects) this.navigate(s, 'arrive');
     const linked = subjects.length > 0 || link.year != null || link.compare != null;
     // a link that named nothing we know (#e=gone) or a year out of range: the address shows what is actually open
-    const named = location.hash.length > 1 && /(^|[#&])(e|event|era|p|place|person|life|j|journey|lesson|trail)=/.test(location.hash);
+    const named = location.hash.length > 1 && /(^|[#&])(e|event|era|p|place|person|life|j|journey|lesson|trail|ep)=/.test(location.hash);
     if ((named && !subjects.length) || (link.year != null && clampYear(link.year) !== link.year)) this.syncLink();
     // the learning path is the starting point: it opens on arrival unless a link names a subject or the learner closed it
     if (!linked && load<boolean>('pathOpen', true, v => typeof v === 'boolean')) this.showPath(true, false);
@@ -415,7 +415,7 @@ export class App {
   /** Reads an episode: over the annals (and the path), the card and any lesson or quiz closed. */
   openEpisode(ep: Episode): void {
     // (from a card over the same episode: back to the reading where it was)
-    if (this.episode.id === ep.id && this.card.event) { this.closeCard(); return; }
+    if (this.episode.id === ep.id && this.card.open) { this.closeCard(); return; }
     this.shell.pop(null);
     this.stopTimelineAndQuiz();
     this.stopStory();
@@ -619,7 +619,7 @@ export class App {
     if (this.card.place) writeLink({ place: this.card.place.p.id, year: y, ...this.linkExtras() });
     else if (this.card.era && y >= this.card.era.start && y <= this.card.era.end) writeLink({ era: this.card.era.id, year: y, ...this.linkExtras() });
     // an open person, life or lesson stays in the link (as syncLink writes it) while the year moves
-    else if (this.card.era || this.card.person || this.card.life || (this.lesson.open && this.lesson.id && !this.lesson.id.startsWith('test:'))) this.syncLink();
+    else if (this.card.era || this.card.person || this.card.life || (this.lesson.open && this.lesson.id && !this.lesson.id.startsWith('test:')) || this.episode?.open) this.syncLink();
     else if (!this.card.event) writeLink({ year: y, ...this.linkExtras() });
   }
 
@@ -632,6 +632,7 @@ export class App {
       : this.card.person ? { person: this.card.person.id }
       : this.card.life ? { life: this.card.life.id }
       : this.lesson.open && this.lesson.id && !this.lesson.id.startsWith('test:') ? { lesson: this.lesson.id }
+      : this.episode?.id ? { episode: this.episode.id }
       : { year: this.timeline.year };
     writeLink({ ...subject, ...this.linkExtras(l) });
   }
@@ -639,7 +640,7 @@ export class App {
   // ------------------------------------------------------------------------------------------------ the side panel's views
 
   private toggleQuiz(): void {
-    if (!this.quiz.open) { this.timeline.setPlaying(false); this.stopStory(); this.closeCard(); this.learn.toggle(false); this.lesson.stop(); }
+    if (!this.quiz.open) { this.timeline.setPlaying(false); this.stopStory(); this.closeCard(); this.episode.stop(); this.learn.toggle(false); this.lesson.stop(); }
     this.quiz.toggle();
     this.root.classList.toggle('quiz-on', this.quiz.open);
     this.refocus();
@@ -653,6 +654,7 @@ export class App {
     this.shell.pop(null);
     this.stopStory();
     this.closeCard();
+    this.episode.stop();
     if (this.quiz.open) this.toggleQuiz();
     this.lesson.stop();
     this.learn.toggle(false);
@@ -666,6 +668,7 @@ export class App {
     this.stopStory();
     this.closeCard();
     this.lesson.stop();
+    this.episode.stop();
     this.quiz.startMapChapter(c);
     this.root.classList.toggle('quiz-on', this.quiz.open);
   }
@@ -676,6 +679,7 @@ export class App {
     this.stopStory();
     this.closeCard();
     this.lesson.stop();
+    this.episode.stop();
     this.quiz.startReview(due);
     this.root.classList.add('quiz-on');
   }
@@ -687,6 +691,7 @@ export class App {
     this.closeCard();
     this.learn.toggle(false);
     this.lesson.stop();
+    this.episode.stop();
     this.quiz.startChapter(c);
     this.root.classList.add('quiz-on');
     this.refocus();
@@ -698,6 +703,7 @@ export class App {
     this.closeCard();
     this.learn.toggle(false);
     this.lesson.stop();
+    this.episode.stop();
     this.quiz.startEra(eraId);
     this.root.classList.add('quiz-on');
     this.refocus();
@@ -713,6 +719,7 @@ export class App {
     this.learn.toggle(false);
     this.stopStory();
     this.closeCard();
+    this.episode.stop();
     if (this.quiz.open) this.toggleQuiz();
     this.timeline.setPlaying(false);
   }
@@ -985,7 +992,7 @@ export class App {
       void this.atlas.home();
       return;
     }
-    if (e.key === ' ' && !(e.target as HTMLElement).closest('button')) {
+    if (e.key === ' ' && !e.defaultPrevented && !(e.target as HTMLElement).closest('button,[role=button]')) {
       if (this.player.state !== 'idle') this.player.toggle(); else this.timeline.setPlaying(!this.timeline.playing);
       e.preventDefault();
       return;

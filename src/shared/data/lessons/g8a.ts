@@ -233,7 +233,7 @@ export const G8A: Lesson[] = [
       },
       {
         ev: 'beifa',
-        body: { zh: '1926年国民革命军从广东出师北伐，打倒吴佩孚、孙传芳、张作霖等北洋军阀，叶挺独立团被誉为“铁军”。1927年蒋介石发动四一二反革命政变，国民大革命失败。', en: 'In 1926 the National Revolutionary Army marched north from Guangdong against the warlords Wu Peifu, Sun Chuanfang and Zhang Zuolin; Ye Ting’s regiment was called the Iron Army. Chiang Kai-shek’s coup of 12 April 1927 ended the revolution.' },
+        body: { zh: '1926年国民革命军从广东出师北伐，打倒吴佩孚、孙传芳、张作霖等北洋军阀，叶挺独立团作战英勇，所在的第四军赢得“铁军”称号。1927年蒋介石发动四一二反革命政变，国民大革命失败。', en: 'In 1926 the National Revolutionary Army marched north from Guangdong against the warlords Wu Peifu, Sun Chuanfang and Zhang Zuolin; Ye Ting’s regiment fought so hard that its Fourth Army won the name “Iron Army”. Chiang Kai-shek’s coup of 12 April 1927 ended the revolution.' },
       },
       { ev: 'nanchang' },
       { ev: 'jinggang' },

@@ -3,7 +3,7 @@ import type { HistEvent } from '../types.ts';
 
 /** Core textbook events the 史前·夏商周 episodes name that had no event of their own. */
 export const ADDED_PREHISTORY_ZHOU: HistEvent[] = [
-  ev({ id: 'ep-dawenkou', y: -3500, end: -2600, k: 'prehistory', at: [117.07, 35.97], w: 2, c: 'g7a.1 hs1.1',
+  ev({ id: 'ep-dawenkou', y: -3000, end: -2600, k: 'prehistory', at: [117.07, 35.97], w: 2, c: 'g7a.1 hs1.1',
     t: ['大汶口文化：贫富分化', 'Dawenkou: rich and poor graves'],
     s: ['大汶口文化分布在今山东一带。到了晚期，墓葬大小悬殊：少数大墓随葬玉器、象牙器和大量陶器，多数小墓随葬品很少甚至没有，说明社会已出现贫富分化。',
       'The Dawenkou culture lay in today’s Shandong. In its later phase graves differ sharply: a few large tombs hold jade, ivory and many pots, while most small ones hold little or nothing, a sign that rich and poor had appeared.'],

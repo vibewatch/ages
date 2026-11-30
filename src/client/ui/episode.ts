@@ -42,6 +42,8 @@ export class EpisodeView {
   private yearTimer = 0;
   private scrollQ = 0;
   private picked = new Map<number, number>();
+  /** the paragraph last marked as read (-1: none yet) */
+  private lastP = -1;
 
   constructor(private hooks: EpisodeHooks) {
     this.head = h('header', { class: 'view-head ep-head' });
@@ -57,9 +59,12 @@ export class EpisodeView {
 
   start(ep: Episode): void {
     const same = this.ep?.id === ep.id && this.open;
+    // (a keyboard user moving on from inside the page keeps their place: focus goes to the new title)
+    const hadFocus = this.el.contains(document.activeElement);
     this.ep = ep;
     this.picked.clear();
     this.current = null;
+    this.lastP = -1;
     this.mapYear = null;
     this.render();
     this.el.hidden = false;
@@ -69,6 +74,7 @@ export class EpisodeView {
     this.hooks.change(ep.id);
     // (the column lays the view out once it is on top of the stack)
     requestAnimationFrame(() => this.track());
+    if (hadFocus) this.head.querySelector<HTMLElement>('.ep-title')?.focus({ preventScroll: true });
   }
 
   stop(): void {
@@ -82,8 +88,23 @@ export class EpisodeView {
   relabel(): void {
     if (!this.open) return;
     const top = this.body.scrollTop;
+    const focus = (document.activeElement as HTMLElement | null)?.dataset;
+    const ev = focus?.ev, sel = document.activeElement?.classList.contains('ep-map') ? focus?.i : undefined;
+    const at = this.lastP, marked = this.current;
     this.render();
     this.body.scrollTop = top;
+    // the paragraph being read stays at the reading line in the new language (the text reflows), and keeps the event
+    // the reader marked
+    const p = at >= 0 ? this.body.querySelectorAll<HTMLElement>('.ep-p')[at] : undefined;
+    if (p) {
+      const box = this.body.getBoundingClientRect();
+      this.body.scrollTop += p.getBoundingClientRect().top - (box.top + this.readingLine(box) - 8);
+      p.classList.add('cur');
+    }
+    this.track(false);
+    if (marked) this.mark(marked);
+    if (ev) this.el.querySelector<HTMLElement>(`[data-ev="${ev}"]`)?.focus({ preventScroll: true });
+    else if (sel != null) this.head.querySelector<HTMLElement>(`.ep-map[data-i="${sel}"]`)?.focus({ preventScroll: true });
   }
 
   // ------------------------------------------------------------------------------------------------ reading
@@ -104,13 +125,16 @@ export class EpisodeView {
     if (now) go(); else this.yearTimer = window.setTimeout(go, 260);
   }
 
-  /** The paragraph at the reading line (a third down the page) is the one being read. */
-  private track(): void {
+  /**
+   * The paragraph at the reading line (a third down the page) is the one being read; a new one marks its first event
+   * (`mark` false: only note which it is, keeping the event the reader marked — after a language switch).
+   */
+  private track(mark = true): void {
     if (!this.ep) return;
     const ps = [...this.body.querySelectorAll<HTMLElement>('.ep-p')];
     if (!ps.length || !this.body.clientHeight) return;
     const box = this.body.getBoundingClientRect();
-    const line = box.top + Math.min(box.height * 0.34, 220);
+    const line = box.top + this.readingLine(box);
     let at = 0;
     for (const [i, p] of ps.entries()) if (p.getBoundingClientRect().top <= line) at = i;
     // at the very end, the last paragraph
@@ -120,17 +144,27 @@ export class EpisodeView {
     if (was !== ps[at]) {
       was?.classList.remove('cur');
       ps[at].classList.add('cur');
-      const first = refsOf(tr(beatsOf(this.ep)[at].text, lang))[0]?.id ?? null;
+      // (a new paragraph marks its first event; the same one, re-rendered, keeps the event the reader marked)
+      const first = at === this.lastP || !mark ? null : refsOf(tr(beatsOf(this.ep)[at].text, lang))[0]?.id ?? null;
+      this.lastP = at;
       if (first) this.mark(first);
     }
     this.setYear(this.yearAt(at));
   }
 
+  /** The reading line, from the top of the text: a third down, at most 220 px. */
+  private readingLine(box: DOMRect): number { return Math.min(box.height * 0.34, 220); }
+
   private mark(id: string | null): void {
-    if (id === this.current) return;
+    const changed = id !== this.current;
     this.current = id;
+    this.paintMark();
+    if (changed) this.hooks.moved();
+  }
+
+  private paintMark(): void {
+    const id = this.current;
     for (const r of this.body.querySelectorAll<HTMLElement>('.ep-ref, .ep-ev')) r.classList.toggle('cur', !!id && r.dataset.ev === id);
-    this.hooks.moved();
   }
 
   // ------------------------------------------------------------------------------------------------ rendering
@@ -183,7 +217,7 @@ export class EpisodeView {
         h('small', { class: 'ep-k', style: era ? `--c:${era.color}` : '', text: t('epKicker', { era: era ? tr(era.name, L) : '', k }) }),
         h('span', { class: 'ep-span', text: SPAN(ep.span) }),
         iconBtn('close', t('close'), () => this.stop(), 'ep-x')),
-      h('h2', { class: 'ep-title', text: tr(ep.title, L) }),
+      h('h2', { class: 'ep-title', tabindex: -1, text: tr(ep.title, L) }),
       ep.maps.length > 1 ? h('div', { class: 'ep-maps', role: 'group', 'aria-label': t('epMap') }, ...ep.maps.map((m, i) => h('button', {
         type: 'button', class: 'ep-map', 'data-i': String(i), 'aria-pressed': 'false', text: tr(m.label, L),
         onclick: () => this.setYear(m.year, true),
@@ -236,7 +270,7 @@ export class EpisodeView {
       h('button', { type: 'button', class: 'btn ep-next', disabled: !next, onclick: () => next && this.start(next) },
         h('small', { text: `${t('epNext')} →` }), h('span', { text: next ? tr(next.title, L) : '' })));
     this.paintMaps();
-    if (this.current) this.mark(this.current);
+    this.paintMark();
   }
 
   private check(c: Episode['checks'][number], qi: number): HTMLElement {
@@ -247,9 +281,14 @@ export class EpisodeView {
       h('p', { class: 'ep-chk-q', text: `${qi + 1}. ${tr(c.q, L)}` }),
       h('div', { class: 'ls-opts' }, ...c.options.map((o, k) => h('button', {
         type: 'button', class: 'ls-opt' + (done ? (k === c.answer ? ' ok' : k === picked ? ' bad' : ' dim') : ''), disabled: done,
-        onclick: () => { this.picked.set(qi, k); box.replaceWith(this.check(c, qi)); },
+        onclick: () => {
+          this.picked.set(qi, k);
+          const next = this.check(c, qi);
+          box.replaceWith(next);
+          next.querySelector<HTMLElement>('.ep-why')?.focus({ preventScroll: true });
+        },
       }, h('i', { text: 'ABCDE'[k] }), h('span', { text: tr(o, L) })))),
-      done ? h('p', { class: 'ep-why ' + (picked === c.answer ? 'ok' : 'bad') }, h('b', { text: picked === c.answer ? t('epRight') : t('epWrong') }), ' ', tr(c.why, L)) : null);
+      done ? h('p', { class: 'ep-why ' + (picked === c.answer ? 'ok' : 'bad'), tabindex: -1, role: 'status' }, h('b', { text: picked === c.answer ? t('epRight') : t('epWrong') }), ' ', tr(c.why, L)) : null);
     return box;
   }
 }

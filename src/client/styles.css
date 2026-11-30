@@ -1883,8 +1883,11 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 :root:lang(en) .tl-era { font-size: 18px; }
 :root:lang(en) .tl-year { font-size: 22px; }
 @media (max-width: 720px) {
-  /* reading an episode: the search steps aside, the head is compact */
-  #app.episode-on .app-col .col-head { display: none; }
+  /* reading an episode: the search, the tabs and the reign / area lines step aside (the episode has its own close),
+     and the half sheet is taller, so the reading gets the room */
+  #app.episode-on .app-col .col-head, #app.episode-on .app-col .col-tabs { display: none; }
+  #app.episode-on .app-col .col-now > :not(.tl-head) { display: none; }
+  #app.episode-on .app-col:not([data-sheet]), #app.episode-on .app-col[data-sheet=half] { height: 62%; }
   .view-head h2.ep-title { font-size: 19px; }
   .ep-head { padding: 8px 12px; }
   .ep-maps { margin-top: 6px; }

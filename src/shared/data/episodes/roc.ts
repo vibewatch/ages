@@ -365,7 +365,7 @@ export const ROC: Episode[] = [
           { zh: '北洋政府的大力支持', en: 'Strong support from the Beiyang government' },
         ],
         answer: 3,
-        why: { zh: '一大是秘密召开的，还遭到巡捕搜查，根本谈不上政府支持。前三项都是建党的条件。', en: 'The congress met in secret and was raided by police — no government supported it. The other three were the conditions.' },
+        why: { zh: '一大是秘密召开的，还遭到巡捕搜查，根本谈不上政府支持。其余三项都是建党的条件。', en: 'The congress met in secret and was raided by police — no government supported it. The other three were the conditions.' },
       },
       {
         q: { zh: '中共二大最重要的历史贡献是什么？', en: 'What was the Second Congress’s most important contribution?' },
@@ -437,8 +437,8 @@ export const ROC: Episode[] = [
       {
         year: 1926,
         text: {
-          zh: '1926年7月，国民革命军从广东[[beifa|出师北伐]]，矛头指向吴佩孚、孙传芳、张作霖三大军阀。共产党员叶挺率领的独立团作战勇猛，被誉为“铁军”。工农群众带路、送情报、运军需，北伐军不到一年就打到长江流域，消灭了吴佩孚、孙传芳的主力。',
-          en: 'In July 1926 the National Revolutionary Army [[beifa|marched north from Guangdong]] against the three great warlords Wu Peifu, Sun Chuanfang and Zhang Zuolin. The Independent Regiment under the Communist Ye Ting fought so hard it was called the “Iron Army”. Workers and peasants guided the troops, carried intelligence and hauled supplies; within a year the army reached the Yangtze and broke the main forces of Wu and Sun.',
+          zh: '1926年7月，国民革命军从广东[[beifa|出师北伐]]，矛头指向吴佩孚、孙传芳、张作霖三大军阀。共产党员叶挺率领的独立团作战勇猛，屡建奇功，所在的第四军赢得了“铁军”的称号。工农群众带路、送情报、运军需，北伐军不到半年就打到长江流域，消灭了吴佩孚、孙传芳的主力。',
+          en: 'In July 1926 the National Revolutionary Army [[beifa|marched north from Guangdong]] against the three great warlords Wu Peifu, Sun Chuanfang and Zhang Zuolin. The Independent Regiment under the Communist Ye Ting fought with great courage and won victory after victory, and its Fourth Army earned the name “Iron Army”. Workers and peasants guided the troops, carried intelligence and hauled supplies; within half a year the army reached the Yangtze and broke the main forces of Wu and Sun.',
         },
       },
       {
@@ -468,7 +468,7 @@ export const ROC: Episode[] = [
     people: [
       { name: { zh: '孙中山', en: 'Sun Yat-sen' }, role: { zh: '主持国民党一大，实现第一次国共合作', en: 'Led the KMT First Congress and made the first alliance' }, person: 'sunzhongshan' },
       { name: { zh: '周恩来', en: 'Zhou Enlai' }, role: { zh: '黄埔军校政治部主任', en: 'Head of Whampoa’s political department' }, person: 'zhouenlai' },
-      { name: { zh: '叶挺', en: 'Ye Ting' }, role: { zh: '北伐中率领独立团，被誉为“铁军”', en: 'Led the Independent Regiment, the “Iron Army”, in the expedition' }, person: 'yeting' },
+      { name: { zh: '叶挺', en: 'Ye Ting' }, role: { zh: '北伐中率领独立团屡建奇功，所在的第四军被誉为“铁军”', en: 'Led the Independent Regiment in the expedition; its Fourth Army was hailed as the “Iron Army”' }, person: 'yeting' },
       { name: { zh: '蒋介石', en: 'Chiang Kai-shek' }, role: { zh: '黄埔军校校长、北伐军总司令，发动四一二政变', en: 'Whampoa commandant and commander of the expedition; staged the April 12 coup' }, person: 'jiangjieshi' },
     ],
     terms: [
@@ -505,7 +505,7 @@ export const ROC: Episode[] = [
         why: { zh: '1924年1月国民党一大接受了新三民主义，确立了合作，黄埔军校和北伐都是合作的成果。', en: 'The January 1924 congress adopted the New Three Principles and sealed the alliance; Whampoa and the expedition were its fruits.' },
       },
       {
-        q: { zh: '北伐军能在不到一年里打到长江流域，一个重要原因是什么？', en: 'One key reason the expedition reached the Yangtze within a year?' },
+        q: { zh: '北伐军能在不到半年里打到长江流域，一个重要原因是什么？', en: 'One key reason the expedition reached the Yangtze within half a year?' },
         options: [
           { zh: '列强出兵援助北伐军', en: 'Foreign powers sent troops to help' },
           { zh: '国共合作，工农群众大力支持', en: 'The alliance, and strong support from workers and peasants' },
@@ -843,8 +843,8 @@ export const ROC: Episode[] = [
       {
         year: 1938,
         text: {
-          zh: '1938年春，李宗仁指挥中国军队在[[taierzhuang|台儿庄战役]]中歼灭日军1万余人，取得正面战场的最大胜利。同年[[l-roc-22|武汉会战]]后，日军已无力发动大规模的战略进攻，抗战进入战略相持阶段，日军把主要兵力转向敌后战场。',
-          en: 'In spring 1938 Li Zongren’s armies destroyed more than ten thousand Japanese troops at [[taierzhuang|Taierzhuang]], the greatest victory on the front lines. After [[l-roc-22|the Battle of Wuhan]] that year Japan could no longer mount large strategic offensives; the war entered a stalemate, and Japan turned its main forces on the fronts behind its lines.',
+          zh: '1938年春，李宗仁指挥中国军队在[[taierzhuang|台儿庄战役]]中歼灭日军1万余人，取得全国抗战以来正面战场的最大胜利。同年[[l-roc-22|武汉会战]]后，日军已无力发动大规模的战略进攻，抗战进入战略相持阶段，日军把主要兵力转向敌后战场。',
+          en: 'In spring 1938 Li Zongren’s armies destroyed more than ten thousand Japanese troops at [[taierzhuang|Taierzhuang]], the greatest victory on the front lines since the war began. After [[l-roc-22|the Battle of Wuhan]] that year Japan could no longer mount large strategic offensives; the war entered a stalemate, and Japan turned its main forces on the fronts behind its lines.',
         },
       },
       {
@@ -961,8 +961,8 @@ export const ROC: Episode[] = [
       {
         year: 1946,
         text: {
-          zh: '谈判让共产党赢得了人心，蒋介石却借机调兵。1946年6月，国民党军队大举[[m-roc-1946|围攻中原解放区]]，全面内战爆发。当时国民党军队约430万人，有美国援助的大批武器；人民解放军约120万人，装备落后。',
-          en: 'The talks won the Communists public sympathy, while Chiang used the time to move his troops. In June 1946 Kuomintang armies [[m-roc-1946|attacked the Central Plains liberated area]] in force, and full civil war began. The Kuomintang had about 4.3 million troops and plentiful American arms; the People’s Liberation Army had about 1.2 million, poorly equipped.',
+          zh: '谈判让共产党赢得了人心，蒋介石却借机调兵。1946年6月，国民党军队大举[[m-roc-1946|围攻中原解放区]]，全面内战爆发。当时国民党军队约430万人，有美国援助的大批武器；人民解放军约127万人，装备落后。',
+          en: 'The talks won the Communists public sympathy, while Chiang used the time to move his troops. In June 1946 Kuomintang armies [[m-roc-1946|attacked the Central Plains liberated area]] in force, and full civil war began. The Kuomintang had about 4.3 million troops and plentiful American arms; the People’s Liberation Army had about 1.27 million, poorly equipped.',
         },
       },
     ],

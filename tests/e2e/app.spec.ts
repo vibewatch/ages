@@ -1246,12 +1246,42 @@ test.describe('Ages atlas', () => {
     await page.keyboard.press('Escape');
     await expect(ep).toBeVisible();
     expect(await page.evaluate(() => location.hash)).toContain('ep=qin-unify');
+    // the browser's Back from a card over the episode keeps the episode in the address
+    await ep.locator('.ep-ev[data-ev=dujiangyan]').click();
+    await expect(page.locator('.card')).toBeVisible();
+    await page.goBack();
+    await expect(page.locator('.card')).toBeHidden();
+    await expect.poll(() => page.evaluate(() => location.hash)).toContain('ep=qin-unify');
+    // Space on an event link marks it and never starts the timeline
+    const ref2 = ep.locator('.ep-ref[data-ev=dujiangyan]');
+    await ref2.focus();
+    // (focus scrolls the link into view; the reading settles first)
+    await page.waitForTimeout(400);
+    await page.keyboard.press('Space');
+    await expect.poll(() => state(page).then(s => s.focus?.current)).toBe('dujiangyan');
+    expect(await page.evaluate(() => (window as any).__atlas.timeline.playing)).toBe(false);
+    // the other language keeps the episode, its address and the marked event
+    await page.locator('.b-lang').click();
+    await expect(ep.locator('.ep-title')).toHaveText('Qin conquers the six states');
+    expect(await page.evaluate(() => location.hash)).toContain('ep=qin-unify');
+    await expect(ep.locator('.ep-ref.cur[data-ev=dujiangyan]')).toHaveCount(1);
+    await expect(ep.locator('.ep-p.cur')).toHaveCount(1);
+    await page.locator('.b-lang').click();
+    await expect(ep.locator('.ep-title')).toHaveText('秦灭六国');
     // a check answers in place
     const chk = ep.locator('.ep-chk').first();
     await chk.scrollIntoViewIfNeeded();
     await chk.locator('.ls-opt').nth(3).click();
     await expect(chk.locator('.ep-why.ok')).toBeVisible();
-    // the annals tab leaves the episode
+    // a lesson takes over: the episode closes rather than wait, stale, underneath
+    await page.evaluate(() => { location.hash = 'lesson=ch3-1'; });
+    await expect(page.locator('[data-testid=lesson]')).toBeVisible();
+    await expect(ep).toBeHidden();
+    await page.keyboard.press('Escape');
+    await expect(ep).toBeHidden();
+    // and the annals tab leaves an episode
+    await page.evaluate(() => { location.hash = 'ep=qin-unify'; });
+    await expect(ep).toBeVisible();
     await page.locator('.b-annals').click();
     await expect(ep).toBeHidden();
   });

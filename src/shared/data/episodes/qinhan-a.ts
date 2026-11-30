@@ -156,8 +156,8 @@ export const QINHAN_A: Episode[] = [
       {
         year: -210,
         text: {
-          zh: '秦统一后，修长城、戍边疆、建宫殿和陵墓，每年都征发成千上万的百姓，法律又极其严苛。前210年，[[m-qin--210|秦始皇在出巡途中死于沙丘]]，宦官赵高和丞相李斯伪造诏书，逼死太子扶苏，立少子胡亥为帝，就是秦二世。',
-          en: 'After unification Qin conscripted people by the tens of thousands every year for walls, garrisons, palaces and tombs, under extremely harsh laws. In 210 BCE [[m-qin--210|the First Emperor died at Shaqiu while on tour]]; the eunuch Zhao Gao and Chancellor Li Si forged his will, forced the heir Fusu to kill himself, and put the younger son Huhai on the throne as the Second Emperor.',
+          zh: '秦统一后，修长城、戍边疆、建宫殿和陵墓，每年都征发成千上万的百姓，法律又极其严苛。前210年，[[m-qin--210|秦始皇在出巡途中死于沙丘]]，宦官赵高和丞相李斯伪造诏书，逼死长子扶苏，立少子胡亥为帝，就是秦二世。',
+          en: 'After unification Qin conscripted people by the tens of thousands every year for walls, garrisons, palaces and tombs, under extremely harsh laws. In 210 BCE [[m-qin--210|the First Emperor died at Shaqiu while on tour]]; the eunuch Zhao Gao and Chancellor Li Si forged his will, forced the eldest son Fusu to kill himself, and put the younger son Huhai on the throne as the Second Emperor.',
         },
       },
       {
@@ -362,7 +362,7 @@ export const QINHAN_A: Episode[] = [
       {
         quote: { zh: '京师之钱累巨万，贯朽而不可校。太仓之粟陈陈相因，充溢露积于外，至腐败不可食。', en: 'In the capital the coins mounted to untold millions; the strings had rotted and they could no longer be counted. In the great granary old grain lay on old, overflowing to be heaped in the open until it rotted and could not be eaten.' },
         cite: { zh: '《史记·平准书》', en: 'Records of the Grand Historian, Treatise on Balanced Standards' },
-        gloss: { zh: '六十多年后国库和粮仓都已充实，与汉初的贫困形成鲜明对比。', en: 'Some sixty years on, treasury and granary were full, a striking contrast with the poverty at Han’s founding.' },
+        gloss: { zh: '汉朝建立七十多年后，国库和粮仓都已充实，与汉初的贫困形成鲜明对比。', en: 'Some seventy years after Han’s founding, treasury and granary were full, a striking contrast with the poverty at Han’s founding.' },
       },
     ],
     causes: ['qin-fall'],

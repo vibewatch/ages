@@ -140,7 +140,7 @@ export const WEIJIN: Episode[] = [
     span: [220, 280],
     question: {
       zh: '三国时期国家处于分裂之中，为什么北方、西南和江南的经济反而都有了发展？',
-      en: 'In the Three Kingdoms period the country was divided. Why, then, did the economies of the north, the southwest and the Yangtze delta all grow?',
+      en: 'In the Three Kingdoms period the country was divided. Why, then, did the economies of the north, the southwest and the lands south of the Yangtze all grow?',
     },
     answer: {
       zh: '三国彼此对峙，谁的国力强谁就能生存，所以都重视发展生产：魏在北方屯田、兴修水利，蜀汉改善与西南各族的关系，吴开发江南。分裂中的区域开发，为后来的统一准备了物质基础。',
@@ -186,8 +186,8 @@ export const WEIJIN: Episode[] = [
       {
         year: 263,
         text: {
-          zh: '魏国后期，大权逐渐落到司马氏手中，[[m-sanguo-249|司马懿发动高平陵之变]]，掌握了朝政。263年[[m-sanguo-263|魏军伐蜀]]，刘禅出降，蜀汉灭亡。不久[[m-sanguo-265|司马炎代魏称帝]]，建立晋朝。280年，[[l-sanguo-16|王濬率水军顺江东下]]，[[m-xijin-280|吴国灭亡]]。',
-          en: 'In Wei’s later years power drifted to the Sima family: [[m-sanguo-249|Sima Yi’s coup at Gaopingling]] gave him the court. In 263 [[m-sanguo-263|Wei armies invaded Shu]]; Liu Shan surrendered and Shu Han was gone. Soon [[m-sanguo-265|Sima Yan took the throne from Wei]] and founded the Jin. In 280 [[l-sanguo-16|Wang Jun’s fleet sailed down the Yangtze]] and [[m-xijin-280|Wu fell]].',
+          zh: '魏国后期，大权逐渐落到司马氏手中，[[m-sanguo-249|司马懿发动高平陵之变]]，掌握了朝政。263年[[m-sanguo-263|魏军伐蜀]]，刘禅出降，蜀汉灭亡。不久[[m-sanguo-265|司马炎代魏称帝]]，建立晋朝。279年，[[l-sanguo-16|王濬率水军从益州顺江东下]]，次年[[m-xijin-280|吴国灭亡]]。',
+          en: 'In Wei’s later years power drifted to the Sima family: [[m-sanguo-249|Sima Yi’s coup at Gaopingling]] gave him the court. In 263 [[m-sanguo-263|Wei armies invaded Shu]]; Liu Shan surrendered and Shu Han was gone. Soon [[m-sanguo-265|Sima Yan took the throne from Wei]] and founded the Jin. In 279 [[l-sanguo-16|Wang Jun’s fleet sailed down the Yangtze from Yi province]], and the next year [[m-xijin-280|Wu fell]].',
         },
       },
     ],
@@ -437,8 +437,8 @@ export const WEIJIN: Episode[] = [
       {
         year: 313,
         text: {
-          zh: '东晋初年，[[l-xijin-8|祖逖率部北伐]]，一度收复黄河以南的大片土地，但朝廷没有全力支持，成果很快丧失。大族势力过强也威胁着皇权，[[l-dongjin-1|王敦从武昌起兵攻入建康]]。后来[[l-dongjin-3|桓温北伐]]，进抵长安附近，仍未成功。',
-          en: 'Early on, [[l-xijin-8|Zu Ti led a northern expedition]] and won back much land south of the Yellow River, but the court gave him little support and the gains were soon lost. Overmighty clans threatened the throne itself: [[l-dongjin-1|Wang Dun marched from Wuchang into Jiankang]]. Later [[l-dongjin-3|Huan Wen’s expedition]] reached the outskirts of Chang’an, and still failed.',
+          zh: '早在313年，[[l-xijin-8|祖逖就率部北伐]]，到东晋初年一度收复黄河以南的大片土地，但朝廷没有全力支持，成果很快丧失。大族势力过强也威胁着皇权，[[l-dongjin-1|王敦从武昌起兵攻入建康]]。后来[[l-dongjin-3|桓温北伐]]，进抵长安附近，仍未成功。',
+          en: 'As early as 313 [[l-xijin-8|Zu Ti led a northern expedition]], and by the first years of the Eastern Jin he had won back much land south of the Yellow River, but the court gave him little support and the gains were soon lost. Overmighty clans threatened the throne itself: [[l-dongjin-1|Wang Dun marched from Wuchang into Jiankang]]. Later [[l-dongjin-3|Huan Wen’s expedition]] reached the outskirts of Chang’an, and still failed.',
         },
       },
       {
@@ -458,8 +458,8 @@ export const WEIJIN: Episode[] = [
       },
       {
         text: {
-          zh: '东晋一百年间，江南从相对落后的地区变成了重要的经济区，南北经济的差距开始缩小。此后南方的王朝虽然更替频繁，江南的开发会继续下去吗？',
-          en: 'In the Eastern Jin’s century the south went from a backward region to an important economic one, and the gap with the north began to close. Dynasties in the south would now change often; would the south’s development go on?',
+          zh: '东晋一百年间，江南得到了初步开发，南北经济的差距开始缩小。此后南方的王朝虽然更替频繁，江南的开发会继续下去吗？',
+          en: 'In the Eastern Jin’s century the south saw its first real development, and the gap with the north began to close. Dynasties in the south would now change often; would the south’s development go on?',
         },
       },
     ],
@@ -484,7 +484,7 @@ export const WEIJIN: Episode[] = [
       {
         quote: { zh: '祖逖不能清中原而复济者，有如大江！', en: 'If I, Zu Ti, cannot clear the Central Plain and yet cross back over, let the great river be my witness!' },
         cite: { zh: '《晋书·祖逖传》', en: 'Book of Jin, Biography of Zu Ti' },
-        gloss: { zh: '祖逖渡江北伐时在江心立誓，表达了收复北方的决心，但东晋朝廷并没有给他足够的支持。', en: 'Zu Ti swore this in midstream as he set out, but the Jin court never gave him the support his vow needed.' },
+        gloss: { zh: '祖逖渡江北伐时在江心立誓，表达了收复北方的决心，但司马睿给他的支持很少。', en: 'Zu Ti swore this in midstream as he set out, but Sima Rui gave him little support.' },
       },
     ],
     causes: ['jin-unity'],
@@ -501,7 +501,7 @@ export const WEIJIN: Episode[] = [
           { zh: '东晋北伐收复了中原', en: 'Jin expeditions recovered the Central Plain' },
         ],
         answer: 3,
-        why: { zh: '东晋的北伐都没有成功。前三项共同推动了江南的开发。', en: 'None of the Jin expeditions succeeded. The other three together drove the south’s development.' },
+        why: { zh: '东晋的北伐都没有成功。其余三项共同推动了江南的开发。', en: 'None of the Jin expeditions succeeded. The other three together drove the south’s development.' },
       },
       {
         q: { zh: '“王与马，共天下”反映了东晋政治的什么特点？', en: 'What does “the Wang and the Ma share the realm” show about Eastern Jin politics?' },
@@ -549,8 +549,8 @@ export const WEIJIN: Episode[] = [
       {
         year: 351,
         text: {
-          zh: '西晋灭亡后，北方各族政权你争我夺。羯族建立的后赵曾[[m-dongjin-329|统一北方大部]]，不久[[m-dongjin-350|政权被冉闵夺取]]，北方再陷混乱。351年，氐族[[m-dongjin-351|苻健在长安建立前秦]]。',
-          en: 'After the Western Jin fell, states of different peoples fought over the north. The Jie-founded Later Zhao [[m-dongjin-329|united most of it]], but soon [[m-dongjin-350|Ran Min seized its throne]] and the north fell into chaos again. In 351 [[m-dongjin-351|Fu Jiàn, a Di chieftain and uncle of the later ruler Fu Jiān, founded Former Qin at Chang’an]].',
+          zh: '西晋灭亡后，北方各族政权你争我夺。羯族建立的后赵曾[[m-dongjin-329|统一北方大部]]，350年[[m-dongjin-350|政权被冉闵夺取]]，北方再陷混乱。351年，氐族[[m-dongjin-351|苻健在长安建立前秦]]。',
+          en: 'After the Western Jin fell, states of different peoples fought over the north. The Jie-founded Later Zhao [[m-dongjin-329|united most of it]], but in 350 [[m-dongjin-350|Ran Min seized its throne]] and the north fell into chaos again. In 351 [[m-dongjin-351|Fu Jiàn, a Di chieftain and uncle of the later ruler Fu Jiān, founded Former Qin at Chang’an]].',
         },
       },
       {
@@ -687,7 +687,7 @@ export const WEIJIN: Episode[] = [
         year: 485,
         text: {
           zh: '北魏统治的大部分地区以农耕为主，居民多是汉族，鲜卑原来的游牧习俗和统治方式难以适应。冯太后临朝时开始改革，485年[[m-nanbei-485|颁布均田令]]，把国家掌握的土地按人口分给农民耕种，农民向国家交纳租调。',
-          en: 'Most of the land the Wei ruled was farmland and most of its people were Han; old Xianbei pastoral customs and ways of ruling fitted badly. Reform began under Empress Dowager Feng: in 485 [[m-nanbei-485|the equal-field law was issued]], giving state-held land to farmers by household size in return for grain and cloth taxes.',
+          en: 'Most of the land the Wei ruled was farmland and most of its people were Han; old Xianbei pastoral customs and ways of ruling fitted badly. Reform began under Empress Dowager Feng: in 485 [[m-nanbei-485|the equal-field law was issued]], giving state-held land to farmers by head count in return for grain and cloth taxes.',
         },
       },
     ],
@@ -729,7 +729,7 @@ export const WEIJIN: Episode[] = [
       { name: { zh: '杨坚', en: 'Yang Jian' }, role: { zh: '北周大臣，后建立隋朝', en: 'Northern Zhou minister who founded the Sui' }, person: 'yangjian' },
     ],
     terms: [
-      { term: { zh: '均田制', en: 'Equal-field system' }, def: { zh: '北魏起实行的土地制度：国家把掌握的土地按人口分给农民，农民承担赋税和徭役。', en: 'The land system begun by the Northern Wei: the state allotted land it held to farmers by household size, and they owed taxes and labour.' } },
+      { term: { zh: '均田制', en: 'Equal-field system' }, def: { zh: '北魏起实行的土地制度：国家把掌握的土地按人口分给农民，农民承担赋税和徭役。', en: 'The land system begun by the Northern Wei: the state allotted land it held to farmers by head count, and they owed taxes and labour.' } },
       { term: { zh: '汉化', en: 'Adopting Han ways' }, def: { zh: '少数民族学习和采用汉族的语言、服饰、制度和文化。', en: 'A non-Han people taking up Han language, dress, institutions and culture.' } },
       { term: { zh: '民族交融', en: 'Blending of peoples' }, def: { zh: '不同民族在长期交往中相互学习、相互影响，逐渐融合。', en: 'Different peoples learning from and influencing each other through long contact, and gradually merging.' } },
     ],
@@ -754,7 +754,7 @@ export const WEIJIN: Episode[] = [
           { zh: '平城已被南朝军队占领', en: 'Southern armies had captured Pingcheng' },
         ],
         answer: 3,
-        why: { zh: '南朝军队从未攻到平城。前三项都是孝文帝考虑的原因。', en: 'Southern armies never reached Pingcheng. The other three were all among Xiaowen’s reasons.' },
+        why: { zh: '南朝军队从未攻到平城。其余三项都是孝文帝考虑的原因。', en: 'Southern armies never reached Pingcheng. The other three were all among Xiaowen’s reasons.' },
       },
       {
         q: { zh: '孝文帝规定鲜卑贵族改汉姓、与汉族通婚，最主要的作用是', en: 'What did ordering Xianbei nobles to take Han surnames and marry Han families chiefly achieve?' },
@@ -825,8 +825,8 @@ export const WEIJIN: Episode[] = [
       {
         year: 548,
         text: {
-          zh: '548年，东魏降将[[m-nanbei-548|侯景起兵叛梁]]，攻破建康，繁华的都城和周围地区遭到严重破坏。不久[[m-nanbei-554|西魏攻破江陵]]，梁朝丧失大片土地。557年[[m-nanbei-557|陈霸先建立陈朝]]，陈是南朝中疆域最小的一个。',
-          en: 'In 548 [[m-nanbei-548|Hou Jing, a general who had defected from Eastern Wei, rebelled against Liang]] and took Jiankang; the rich capital and the country around it were ravaged. Soon [[m-nanbei-554|Western Wei took Jiangling]] and Liang lost huge territories. In 557 [[m-nanbei-557|Chen Baxian founded the Chen]], the smallest of the southern dynasties.',
+          zh: '548年，东魏降将[[m-nanbei-548|侯景起兵叛梁]]，次年攻破建康，繁华的都城和周围地区遭到严重破坏。不久[[m-nanbei-554|西魏攻破江陵]]，梁朝丧失大片土地。557年[[m-nanbei-557|陈霸先建立陈朝]]，陈是南朝中疆域最小的一个。',
+          en: 'In 548 [[m-nanbei-548|Hou Jing, a general who had defected from Eastern Wei, rebelled against Liang]] and the next year took Jiankang; the rich capital and the country around it were ravaged. Soon [[m-nanbei-554|Western Wei took Jiangling]] and Liang lost huge territories. In 557 [[m-nanbei-557|Chen Baxian founded the Chen]], the smallest of the southern dynasties.',
         },
       },
       {

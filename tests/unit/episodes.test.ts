@@ -71,5 +71,8 @@ describe('episodes', () => {
         expect(new Set(c.options.map(o => o.zh)).size, e.id).toBe(c.options.length);
       }
     }
+    // the right answers fall evenly on A–D: no letter can be guessed
+    const at = EPISODES.flatMap(e => e.checks.map(c => c.answer));
+    for (let k = 0; k < 4; k++) expect(at.filter(a => a === k).length / at.length).toBeLessThan(0.3);
   });
 });

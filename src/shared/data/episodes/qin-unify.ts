@@ -109,7 +109,7 @@ export const QIN_UNIFY: Episode = {
         { zh: '六国共同推举秦王为天子', en: 'The six states chose the king of Qin as Son of Heaven' },
       ],
       answer: 3,
-      why: { zh: '六国是被秦逐一攻灭的，并没有推举秦王。前三项都是秦强大的原因。', en: 'Qin conquered the six states one by one; none chose its king. The other three are all reasons for Qin’s strength.' },
+      why: { zh: '六国是被秦逐一攻灭的，并没有推举秦王。其余三项都是秦强大的原因。', en: 'Qin conquered the six states one by one; none chose its king. The other three are all reasons for Qin’s strength.' },
     },
     {
       q: { zh: '秦灭六国，最后一个灭亡的是哪一国？', en: 'Which of the six states fell last?' },

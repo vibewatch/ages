@@ -40,8 +40,8 @@ export const MINGQING: Episode[] = [
       {
         year: 1368,
         text: {
-          zh: '1368年，朱元璋在应天称帝，[[ming_found|建立明朝]]，年号洪武。同年，大将徐达北伐[[m-yuan-1368|攻入大都]]，元顺帝逃往漠北，元朝在中原的统治结束。此后明军继续进军四川、云南和辽东，逐步统一了全国。',
-          en: 'In 1368 Zhu Yuanzhang took the throne at Yingtian and [[ming_found|founded the Ming dynasty]], with the reign title Hongwu. That same year his general Xu Da marched north and [[m-yuan-1368|entered Dadu]]; the last Yuan emperor fled to the Mongolian steppe and Yuan rule in China proper was over. Ming armies went on into Sichuan, Yunnan and Liaodong, step by step unifying the country.',
+          zh: '1368年，朱元璋在应天称帝，[[ming_found|建立明朝]]，年号洪武。同年，大将徐达北伐[[m-yuan-1368|攻入大都]]，元顺帝向北逃走，元朝在中原的统治结束。此后明军继续进军四川、云南和辽东，逐步统一了全国。',
+          en: 'In 1368 Zhu Yuanzhang took the throne at Yingtian and [[ming_found|founded the Ming dynasty]], with the reign title Hongwu. That same year his general Xu Da marched north and [[m-yuan-1368|entered Dadu]]; the last Yuan emperor fled north and Yuan rule in China proper was over. Ming armies went on into Sichuan, Yunnan and Liaodong, step by step unifying the country.',
         },
       },
       {
@@ -105,7 +105,7 @@ export const MINGQING: Episode[] = [
           { zh: '为科举出身的人提供更多官职', en: 'To create more posts for examination graduates' },
         ],
         answer: 1,
-        why: { zh: '废丞相后六部直接对皇帝负责，大权集于皇帝一身。皇帝的负担反而更重了，所以第一项正好相反。', en: 'With no chancellor the ministries answered to the emperor, who held all power. His workload grew heavier, so the first option is the opposite of what happened.' },
+        why: { zh: '废丞相后六部直接对皇帝负责，大权集于皇帝一身。皇帝的负担反而更重了，所以“减轻皇帝的负担”正好相反。', en: 'With no chancellor the ministries answered to the emperor, who held all power. His workload grew heavier, so “lightening his workload” is the opposite of what happened.' },
       },
       {
         q: { zh: '明朝在地方设布政使司、按察使司、都指挥使司，三司互不统属。这样做的作用是', en: 'Ming split each province among three offices that did not command one another. What did this achieve?' },
@@ -183,8 +183,8 @@ export const MINGQING: Episode[] = [
       {
         year: 1405,
         text: {
-          zh: '1405年，明成祖派郑和率领庞大的船队[[m-ming-1405|从刘家港出发]]，开始[[zhenghe|下西洋]]。到1433年，郑和先后七次远航，访问了亚非三十多个国家和地区，[[l-ming-14|最后一次]]远达非洲东海岸。船队带去丝绸、瓷器，换回各地特产，许多国家派使者随船来访。',
-          en: 'In 1405 Yongle sent Zheng He with a great fleet [[m-ming-1405|out from Liujiagang]] on the first of the [[zhenghe|voyages to the Western Ocean]]. By 1433 Zheng He had sailed seven times, visiting more than thirty lands in Asia and Africa; the [[l-ming-14|last voyage]] reached the east coast of Africa. The fleets carried silk and porcelain, brought back local goods, and many states sent envoys home with them.',
+          zh: '1405年，明成祖派郑和率领庞大的船队[[m-ming-1405|从刘家港出发]]，开始[[zhenghe|下西洋]]。到1433年，郑和先后七次远航，访问了亚非三十多个国家和地区，最远到达非洲东海岸和红海沿岸；[[l-ming-14|最后一次]]出航在1431年。船队带去丝绸、瓷器，换回各地特产，许多国家派使者随船来访。',
+          en: 'In 1405 Yongle sent Zheng He with a great fleet [[m-ming-1405|out from Liujiagang]] on the first of the [[zhenghe|voyages to the Western Ocean]]. By 1433 Zheng He had sailed seven times, visiting more than thirty lands in Asia and Africa and reaching as far as the east coast of Africa and the Red Sea; the [[l-ming-14|last voyage]] set out in 1431. The fleets carried silk and porcelain, brought back local goods, and many states sent envoys home with them.',
         },
       },
     ],
@@ -434,8 +434,8 @@ export const MINGQING: Episode[] = [
       {
         year: 1508,
         text: {
-          zh: '思想上，[[ep-ming-yangming|王守仁在贵州龙场悟道]]，提出“致良知”“知行合一”，认为人人心中都有良知，不必死守书本教条。后来的李贽更大胆，反对把孔子的话当作判断是非的唯一标准。这些思想在城市和读书人中影响很大。',
-          en: 'In thought, [[ep-ming-yangming|Wang Shouren had his awakening at Longchang in Guizhou]] and taught “extending innate knowing” and “the unity of knowing and acting”: everyone has moral knowledge within, and need not cling to bookish dogma. Later Li Zhi went further, refusing to treat Confucius’s words as the only test of right and wrong. Such ideas spread widely among townsfolk and scholars.',
+          zh: '思想上，[[ep-ming-yangming|王守仁在贵州龙场悟道]]，此后提出“致良知”“知行合一”，认为人人心中都有良知，不必死守书本教条。后来的李贽更大胆，反对把孔子的话当作判断是非的唯一标准。这些思想在城市和读书人中影响很大。',
+          en: 'In thought, [[ep-ming-yangming|Wang Shouren had his awakening at Longchang in Guizhou]] and went on to teach “extending innate knowing” and “the unity of knowing and acting”: everyone has moral knowledge within, and need not cling to bookish dogma. Later Li Zhi went further, refusing to treat Confucius’s words as the only test of right and wrong. Such ideas spread widely among townsfolk and scholars.',
         },
       },
       {

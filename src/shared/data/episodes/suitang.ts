@@ -168,14 +168,14 @@ export const SUITANG: Episode[] = [
       {
         year: 612,
         text: {
-          zh: '最沉重的负担是战争。612年起，隋炀帝三次征讨高句丽，第一次就[[m-sui-612|大败于萨水]]。为了运送兵员和粮草，山东、河北一带的百姓被大批征发，死者无数。[[m-sui-611|王薄在长白山起兵]]，号召百姓不要到辽东去白白送死，各地农民纷纷响应。',
-          en: 'The heaviest burden was war. From 612 Emperor Yang attacked Goguryeo three times, and the first time [[m-sui-612|his army was crushed at the Salsu River]]. To move soldiers and supplies, the people of Shandong and Hebei were conscripted in vast numbers and died beyond counting. [[m-sui-611|Wang Bo raised a revolt at Mount Changbai]], urging people not to go and die for nothing in Liaodong, and peasants across the land joined in.',
+          zh: '最沉重的负担是战争。612年起，隋炀帝三次征讨高句丽，第一次就[[m-sui-612|大败于萨水]]。为了运送兵员和粮草，山东、河北一带的百姓被大批征发，死者无数。早在611年，[[m-sui-611|王薄就在长白山起兵]]，号召百姓不要到辽东去白白送死，各地农民纷纷响应。',
+          en: 'The heaviest burden was war. From 612 Emperor Yang attacked Goguryeo three times, and the first time [[m-sui-612|his army was crushed at the Salsu River]]. To move soldiers and supplies, the people of Shandong and Hebei were conscripted in vast numbers and died beyond counting. Already in 611 [[m-sui-611|Wang Bo had raised a revolt at Mount Changbai]] in Shandong, urging people not to go and die for nothing in Liaodong, and peasants across the land joined in.',
         },
       },
       {
         text: {
-          zh: '统治集团内部也开始分裂：613年，贵族[[m-sui-613|杨玄感在黎阳起兵]]，进逼东都。起义队伍越来越大，瓦岗军首领李密[[l-sui-14|攻占兴洛仓]]，开仓赈济饥民，声势浩大。隋炀帝却躲到江都，不再北返。',
-          en: 'The ruling class itself began to split: in 613 the noble [[m-sui-613|Yang Xuangan rebelled at Liyang]] and marched on the eastern capital. The risings kept growing; Li Mi, leader of the Wagang army, [[l-sui-14|seized the Xingluo granary]] and opened it to the starving, and his power swelled. Emperor Yang, meanwhile, withdrew to Jiangdu and never came north again.',
+          zh: '统治集团内部也开始分裂：613年，贵族[[m-sui-613|杨玄感在黎阳起兵]]，进逼东都。起义队伍越来越大，瓦岗军首领李密[[l-sui-14|攻占兴洛仓]]，开仓赈济饥民，声势浩大。隋炀帝却早在616年就躲到江都，不再北返。',
+          en: 'The ruling class itself began to split: in 613 the noble [[m-sui-613|Yang Xuangan rebelled at Liyang]] and marched on the eastern capital. The risings kept growing; Li Mi, leader of the Wagang army, [[l-sui-14|seized the Xingluo granary]] and opened it to the starving, and his power swelled. Emperor Yang, meanwhile, had withdrawn to Jiangdu in 616 and never came north again.',
         },
       },
       {
@@ -410,8 +410,8 @@ export const SUITANG: Episode[] = [
       {
         year: 655,
         text: {
-          zh: '唐太宗之后，唐高宗继位。655年，高宗[[l-tang-19|立武则天为皇后]]。高宗晚年多病，武则天参与处理朝政，权力越来越大。高宗死后，她先后废立两个儿子，[[l-tang-25|徐敬业在扬州起兵反对]]，很快被平定。',
-          en: 'After Taizong came Emperor Gaozong. In 655 Gaozong [[l-tang-19|made Wu Zetian his empress]]. In his last, sickly years she took part in running the government and her power kept growing. After his death she deposed and installed her sons in turn; [[l-tang-25|Xu Jingye rose against her at Yangzhou]] but was quickly put down.',
+          zh: '唐太宗之后，唐高宗继位。655年，高宗[[l-tang-19|立武则天为皇后]]。高宗体弱多病，武则天参与处理朝政，权力越来越大。高宗死后，她先后废立两个儿子，[[l-tang-25|徐敬业在扬州起兵反对]]，很快被平定。',
+          en: 'After Taizong came Emperor Gaozong. In 655 Gaozong [[l-tang-19|made Wu Zetian his empress]]. Gaozong was often ill, and she took part in running the government and her power kept growing. After his death she deposed and installed her sons in turn; [[l-tang-25|Xu Jingye rose against her at Yangzhou]] but was quickly put down.',
         },
       },
       {
@@ -556,7 +556,7 @@ export const SUITANG: Episode[] = [
       {
         text: {
           zh: '对北方和东北，唐朝多用册封。744年[[m-tang-744|回纥统一各部]]，唐玄宗封其首领为怀仁可汗；回纥后来出兵帮助唐朝平定安史之乱，788年[[l-tang-59|请求改称回鹘]]。靺鞨首领大祚荣[[m-tang-698|建立政权]]，713年[[l-tang-31|被唐朝封为渤海郡王]]，渤海仿照唐朝制度，被称为“海东盛国”。',
-          en: 'To the north and north-east the Tang mostly granted titles. When [[m-tang-744|the Uyghurs united their tribes]] in 744, Xuanzong named their leader the Huairen Qaghan; Uyghur troops later helped the Tang put down the An Lushan rebellion, and in 788 [[l-tang-59|they asked to be called Huihu]]. The Mohe leader Dae Joyeong [[m-tang-698|founded a state]] and in 713 [[l-tang-31|was made Prince of Bohai by the Tang]]; Bohai copied Tang institutions and was called “the flourishing state east of the sea”.',
+          en: 'To the north and north-east the Tang mostly granted titles. When [[m-tang-744|the Uyghurs united their tribes]] in 744, Xuanzong named their leader the Huairen Qaghan; Uyghur troops later helped the Tang put down the An Lushan rebellion, and in 788 [[l-tang-59|they asked to be called Huihu]]. The Mohe leader Da Zuorong [[m-tang-698|founded a state]] and in 713 [[l-tang-31|was made Prince of Bohai by the Tang]]; Bohai copied Tang institutions and was called “the flourishing state east of the sea”.',
         },
       },
       {
@@ -586,7 +586,7 @@ export const SUITANG: Episode[] = [
       { name: { zh: '唐太宗', en: 'Emperor Taizong' }, role: { zh: '被北方各族尊为“天可汗”', en: 'Hailed by the northern peoples as “Heavenly Qaghan”' }, person: 'lishimin' },
       { name: { zh: '松赞干布', en: 'Songtsen Gampo' }, role: { zh: '吐蕃赞普，统一青藏高原', en: 'Tibetan king who united the plateau' }, person: 'songzanganbu' },
       { name: { zh: '文成公主', en: 'Princess Wencheng' }, role: { zh: '远嫁吐蕃，促进唐蕃友好', en: 'Married into Tibet, furthering Tang–Tibetan friendship' }, person: 'wencheng' },
-      { name: { zh: '大祚荣', en: 'Dae Joyeong' }, role: { zh: '靺鞨首领，渤海政权建立者', en: 'Mohe leader who founded Bohai' } },
+      { name: { zh: '大祚荣', en: 'Da Zuorong' }, role: { zh: '靺鞨首领，渤海政权建立者', en: 'Mohe leader who founded Bohai' } },
       { name: { zh: '皮逻阁', en: 'Piluoge' }, role: { zh: '南诏首领，统一六诏', en: 'Nanzhao ruler who united the Six Zhao' } },
     ],
     terms: [
@@ -618,7 +618,7 @@ export const SUITANG: Episode[] = [
         why: { zh: '文成公主带去了中原的种子、工艺和书籍，唐蕃关系从此密切。吐蕃仍是独立的政权。', en: 'She brought seeds, crafts and books, and Tang–Tibet ties grew close; Tibet remained its own state.' },
       },
       {
-        q: { zh: '唐朝封大祚荣为渤海郡王、封皮逻阁为云南王，说明唐朝处理民族关系的一种方式是？', en: 'The Tang named Dae Joyeong Prince of Bohai and Piluoge Prince of Yunnan. Which method does this show?' },
+        q: { zh: '唐朝封大祚荣为渤海郡王、封皮逻阁为云南王，说明唐朝处理民族关系的一种方式是？', en: 'The Tang named Da Zuorong Prince of Bohai and Piluoge Prince of Yunnan. Which method does this show?' },
         options: [{ zh: '和亲', en: 'Marriage alliance' }, { zh: '册封', en: 'Investiture' }, { zh: '设置都护府', en: 'Protectorates' }, { zh: '修筑长城', en: 'Building walls' }],
         answer: 1,
         why: { zh: '授予封号、确立隶属关系就是册封，它把周边政权纳入唐朝的体系。', en: 'Granting titles and so establishing allegiance is investiture, which drew neighbouring states into the Tang order.' },
@@ -672,7 +672,7 @@ export const SUITANG: Episode[] = [
     course: [
       {
         text: {
-          zh: '日本先后十几次派出[[kentoshi|遣唐使]]，每次多达几百人。留学生在长安学习，有的如[[l-tang-34|阿倍仲麻吕]]（晁衡）还在唐朝做官，与李白等诗人结为好友。日本的大化改新以唐朝制度为蓝本，日本的都城也仿照长安布局。新罗也派了大量留学生来唐。',
+          zh: '日本先后十几次派出[[kentoshi|遣唐使]]，人数多时达五六百人。留学生在长安学习，有的如[[l-tang-34|阿倍仲麻吕]]（晁衡）还在唐朝做官，与李白等诗人结为好友。日本的大化改新以唐朝制度为蓝本，日本的都城也仿照长安布局。新罗也派了大量留学生来唐。',
           en: 'Japan sent [[kentoshi|embassies to the Tang]] more than a dozen times, sometimes several hundred people at once. Its students studied in Chang’an, and some, like [[l-tang-34|Abe no Nakamaro]] (Chao Heng), even served as Tang officials and befriended poets such as Li Bai. Japan’s Taika reforms took Tang institutions as their model, and its capitals copied Chang’an’s plan. Silla too sent many students.',
         },
       },
@@ -1075,8 +1075,8 @@ export const SUITANG: Episode[] = [
       {
         year: 923,
         text: {
-          zh: '北方先后经历后梁、后唐、后晋、后汉、后周五个朝代，合计只有五十多年。[[m-wudai-923|李存勖灭后梁、建后唐]]，三年后就[[l-wudai-6|死于兵变]]。皇帝由武将拥立，也由武将推翻，政局动荡，百姓饱受战乱之苦。',
-          en: 'The north passed through five dynasties — Later Liang, Later Tang, Later Jin, Later Han and Later Zhou — in little more than fifty years. [[m-wudai-923|Li Cunxu destroyed the Later Liang and founded the Later Tang]], only to [[l-wudai-6|die in a mutiny]] three years later. Emperors were made by generals and unmade by them; politics was unstable and the people suffered endless war.',
+          zh: '北方先后经历后梁、后唐、后晋、后汉、后周五个朝代，合计只有五十多年。[[m-wudai-923|李存勖建后唐、灭后梁]]，三年后就[[l-wudai-6|死于兵变]]。皇帝由武将拥立，也由武将推翻，政局动荡，百姓饱受战乱之苦。',
+          en: 'The north passed through five dynasties — Later Liang, Later Tang, Later Jin, Later Han and Later Zhou — in little more than fifty years. [[m-wudai-923|Li Cunxu founded the Later Tang and destroyed the Later Liang]], only to [[l-wudai-6|die in a mutiny]] three years later. Emperors were made by generals and unmade by them; politics was unstable and the people suffered endless war.',
         },
       },
       {
@@ -1130,7 +1130,7 @@ export const SUITANG: Episode[] = [
     ],
     causes: ['anshi'],
     leads: ['song-founding'],
-    textbook: [{ book: 'g7b', unit: 1 }, { book: 'hs1', unit: 3 }],
+    textbook: [{ book: 'g7b', unit: 1 }, { book: 'hs1', unit: 2 }],
     themes: ['change', 'frontier'],
     checks: [
       {

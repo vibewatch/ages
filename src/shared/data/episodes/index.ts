@@ -25,8 +25,18 @@ export const THEMES: { id: string; name: I18n }[] = [
 ];
 export const THEME = new Map(THEMES.map(t => [t.id, t]));
 
+/**
+ * The right answer at place `at`: the options are turned round (their order otherwise kept), so that across the
+ * episodes the answers fall evenly on A–D and no letter can be guessed.
+ */
+function balanced(c: Episode['checks'][number], at: number): Episode['checks'][number] {
+  const n = c.options.length, shift = (c.answer - at + n) % n;
+  return { ...c, options: c.options.map((_, j) => c.options[(j + shift) % n]), answer: at };
+}
+
 /** Every episode, in the order of the history (and so of ← → between them). */
-export const EPISODES: Episode[] = [...PREHISTORY_ZHOU, QIN_UNIFY, ...QINHAN, ...WEIJIN, ...SUITANG, ...SONGYUAN, ...MINGQING, ...LATEQING, ...ROC, ...PRC];
+export const EPISODES: Episode[] = [...PREHISTORY_ZHOU, QIN_UNIFY, ...QINHAN, ...WEIJIN, ...SUITANG, ...SONGYUAN, ...MINGQING, ...LATEQING, ...ROC, ...PRC]
+  .map((e, i) => ({ ...e, checks: e.checks.map((c, k) => balanced(c, (i * 3 + k) % c.options.length)) }));
 export const EPISODE = new Map(EPISODES.map(e => [e.id, e]));
 
 /** The episodes of an era, in order. */

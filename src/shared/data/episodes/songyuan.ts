@@ -182,8 +182,8 @@ export const SONGYUAN: Episode[] = [
       {
         year: 1004,
         text: {
-          zh: '1004年，辽圣宗和萧太后率大军南下，一直打到黄河边的澶州城下。朝中有人主张迁都南逃，宰相寇准力劝宋真宗亲征。真宗登上澶州城楼，宋军士气大振，辽军一员主将又中箭身亡。辽军孤军深入，宋也无心久战，双方开始议和。',
-          en: 'In 1004 Emperor Shengzong of Liao and the Empress Dowager Xiao led a great army south, right up to Chanzhou on the Yellow River. Some courtiers urged moving the capital south; the chief minister Kou Zhun pressed Emperor Zhenzong to take the field himself. When Zhenzong appeared on the walls of Chanzhou, Song morale soared, and a leading Liao general was killed by a crossbow bolt. Liao was far from home, Song had no wish to fight on, and talks began.',
+          zh: '1004年，辽圣宗和萧太后率大军南下，一直打到黄河边的澶州城下。朝中有人主张迁都南逃，宰相寇准力劝宋真宗亲征。辽军主将萧挞凛在澶州城下被宋军的床子弩射中身亡；真宗随后渡过黄河，登上澶州北城城楼，宋军士气大振。辽军孤军深入，宋也无心久战，双方开始议和。',
+          en: 'In 1004 Emperor Shengzong of Liao and the Empress Dowager Xiao led a great army south, right up to Chanzhou on the Yellow River. Some courtiers urged moving the capital south; the chief minister Kou Zhun pressed Emperor Zhenzong to take the field himself. The Liao commander Xiao Talin was killed below Chanzhou by a bolt from a Song siege crossbow; then Zhenzong crossed the Yellow River and appeared on the walls of Chanzhou’s northern town, and Song morale soared. Liao was far from home, Song had no wish to fight on, and talks began.',
         },
       },
       {
@@ -698,7 +698,7 @@ export const SONGYUAN: Episode[] = [
       {
         year: 1141,
         text: {
-          zh: '宋高宗和宰相秦桧却一心求和，用十二道金字牌把岳飞召回，又解除了岳飞、韩世忠等大将的兵权。1141年宋金[[m-nansong-1141|订立绍兴和议]]：宋向金称臣，东以淮河、西以大散关为界，每年给金银、绢各二十五万。不久，岳飞[[l-nansong-8|以“莫须有”的罪名被害]]。',
+          zh: '宋高宗和宰相秦桧却一心求和，一天之内连发十二道金字牌把岳飞召回，又解除了岳飞、韩世忠等大将的兵权。1141年宋金[[m-nansong-1141|订立绍兴和议]]：宋向金称臣，东以淮河、西以大散关为界，每年给金银、绢各二十五万。不久，岳飞[[l-nansong-8|以“莫须有”的罪名被害]]。',
           en: 'Gaozong and his chief minister Qin Hui wanted only peace: twelve gold-lettered tablets in one day called Yue Fei back, and Yue, Han Shizhong and the other great generals lost their commands. In 1141 Song and Jin [[m-nansong-1141|made the Shaoxing peace]]: Song became Jin’s vassal, the border ran along the Huai River in the east and the Dasan Pass in the west, and Song paid 250,000 each of silver taels and bolts of silk a year. Soon afterwards Yue Fei [[l-nansong-8|was put to death on a charge of “perhaps”]].',
         },
       },
@@ -1290,7 +1290,7 @@ export const SONGYUAN: Episode[] = [
       {
         quote: { zh: '石人一只眼，挑动黄河天下反。', en: 'A stone man with a single eye: dig him up by the Yellow River and the whole realm will rise.' },
         cite: { zh: '元末民谣', en: 'Folk rhyme of the late Yuan' },
-        gloss: { zh: '治河民工中流传的这首民谣，反映了沉重劳役下民众的不满，红巾军起义随之爆发。', en: 'Spread among the river labourers, the rhyme reflects anger under crushing labour service — and the Red Turbans soon rose.' },
+        gloss: { zh: '据记载，韩山童、刘福通等人事先埋下独眼石人，又散布这首民谣；它借治河民工对沉重劳役的不满发动起义，红巾军随之而起。', en: 'By the usual account, Han Shantong and Liu Futong buried the one-eyed statue and spread the rhyme themselves, turning the river labourers’ anger at forced labour into revolt — and the Red Turbans rose.' },
       },
     ],
     causes: ['mongol-rise'],
@@ -1355,8 +1355,8 @@ export const SONGYUAN: Episode[] = [
       {
         year: 1267,
         text: {
-          zh: '忽必烈决定把统治中心移到燕京一带。1267年，刘秉忠[[l-nansong-43|规划营建大都]]：城市方正，街道笔直，宫城居中，规模宏大。1272年元朝[[yuan_found|定都大都]]。大都既靠近蒙古草原，又便于控制中原，很快成为全国的政治中心和繁华的商业都市。',
-          en: 'Khubilai decided to move his seat to the Yanjing area. In 1267 Liu Bingzhong [[l-nansong-43|laid out Dadu]]: a square city of straight streets with the palace at its heart, built on a grand scale. In 1272 Yuan [[yuan_found|made Dadu its capital]]. Close to the steppe yet able to command the Central Plain, it soon became the political centre and a thriving commercial city.',
+          zh: '忽必烈决定把统治中心移到燕京一带。1267年，刘秉忠[[l-nansong-43|规划营建大都]]：城市方正，街道笔直，宫城坐落在全城的中轴线上，规模宏大。1272年元朝[[yuan_found|定都大都]]。大都既靠近蒙古草原，又便于控制中原，很快成为全国的政治中心和繁华的商业都市。',
+          en: 'Khubilai decided to move his seat to the Yanjing area. In 1267 Liu Bingzhong [[l-nansong-43|laid out Dadu]]: a square city of straight streets with the palace on its central axis, built on a grand scale. In 1272 Yuan [[yuan_found|made Dadu its capital]]. Close to the steppe yet able to command the Central Plain, it soon became the political centre and a thriving commercial city.',
         },
       },
       {
