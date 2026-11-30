@@ -1894,3 +1894,24 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 /* an event card: the episodes that tell it */
 .card .card-eps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 0; }
 .card .card-eps b { font-size: var(--t-2xs); font-weight: 700; letter-spacing: .06em; color: var(--muted); }
+
+/* 课本: a chapter's episodes, read first */
+.pl-eps { display: flex; flex-direction: column; gap: 4px; }
+.pl-ep { display: flex; align-items: flex-start; gap: 10px; width: 100%; padding: 8px 10px; border: 0; border-radius: var(--r-s); background: var(--well); color: var(--ink); text-align: left; }
+.pl-ep > i { flex: none; width: 20px; height: 20px; display: grid; place-items: center; margin-top: 1px; font-style: normal; font-size: var(--t-2xs); font-weight: 700; color: #fff; background: var(--c, var(--zhu)); border-radius: 50%; }
+.pl-ep > span { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.pl-ep b { font-size: var(--t-s); font-weight: 700; line-height: 1.4; }
+.pl-ep em { font-style: normal; font-size: var(--t-xs); line-height: 1.45; color: var(--ink-3); }
+.pl-ep:hover, .pl-ep:focus-visible { box-shadow: inset 0 0 0 1px var(--zhu); }
+.pl-ep:hover b { color: var(--zhu-ink); }
+
+/* 专题: a theme opens to its episodes across the eras */
+.hub-list.themes { gap: 0; }
+.th-item .jn { width: 100%; grid-template-columns: 32px 1fr auto; }
+.th-item .jn i { grid-row: auto; background: var(--zhu); }
+.th-item .tr-cnt { font-style: normal; font-size: var(--t-xs); color: var(--ink-3); }
+.th-item.open .jn { background: var(--well); }
+.th-eps { list-style: none; margin: 0; padding: 2px 0 8px 42px; display: flex; flex-direction: column; }
+.th-ep { display: flex; gap: 8px; width: 100%; padding: 5px 8px; border: 0; background: none; color: var(--ink); text-align: left; font-size: var(--t-s); }
+.th-ep small { flex: none; width: 3.4em; font-size: var(--t-2xs); color: var(--ink-3); padding-top: 2px; }
+.th-ep:hover, .th-ep:focus-visible { background: var(--well); color: var(--zhu-ink); }

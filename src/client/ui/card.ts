@@ -5,7 +5,7 @@ import { ERAS, RULERS } from '../../shared/data/eras.ts';
 import { EVENT, EVENTS, hasStory } from '../../shared/data/events.ts';
 import { tr } from '../../shared/data/i18n.ts';
 import { JOURNEYS, PEOPLE, dynastyOfEra, eraIdOfDyn, journeysOf, personNamed, type Journey, type Person } from '../../shared/data/corpus.ts';
-import { episodesOf } from '../../shared/data/episodes/index.ts';
+import { episodesOf, personEpisodes } from '../../shared/data/episodes/index.ts';
 import { LESSON } from '../../shared/data/lessons/index.ts';
 import { PLACE, isCapital, placeName } from '../../shared/data/places.ts';
 import { SNAPSHOTS } from '../../shared/data/territories.ts';
@@ -398,6 +398,13 @@ export class Card {
     return [t(p.fl ? 'active' : 'lifespan'), p.alive ? `${a} –` : `${a} – ${b}`];
   }
 
+  /** The episodes that tell a subject, as links (篇章). */
+  private episodeChips(eps: Episode[]): HTMLElement | null {
+    if (!this.hooks.episode || !eps.length) return null;
+    return h('p', { class: 'card-eps', 'data-testid': 'card-eps' }, h('b', { text: t('cardEpisodes') }),
+      ...eps.map(ep => h('button', { type: 'button', class: 'chip link', 'data-ep': ep.id, onclick: () => this.hooks.episode?.(ep) }, tr(ep.title, lang))));
+  }
+
   private renderPerson(p: Person): void {
     const L = lang;
     const evs = this.personEvents(p);
@@ -410,6 +417,7 @@ export class Card {
       this.title(null, tr(p.name, L), tr(p.title, L)),
       this.stats(this.lifespan(p), era ? [t('dynasty'), this.eraLink(era)] : null),
       bio?.zh ? h('p', { class: 'sum', text: tr(bio, L) }) : null,
+      this.episodeChips(personEpisodes(p.id)),
       p.aliases.length && L === 'zh' ? h('p', { class: 'sum', text: '又称 ' + p.aliases.join('、') }) : null,
       h('div', { class: 'acts' },
         ...this.journeyBtn(p),
@@ -518,9 +526,7 @@ export class Card {
         this.progress.watched.has(e.id) ? h('span', { class: 'badge seen', text: '✓ ' + t('watched') }) : null,
       ]),
       h('p', { class: 'sum', text: tr(e.summary, L) }),
-      this.hooks.episode && episodesOf(e.id).length ? h('p', { class: 'card-eps', 'data-testid': 'card-eps' },
-        h('b', { text: t('cardEpisodes') }),
-        ...episodesOf(e.id).map(ep => h('button', { type: 'button', class: 'chip link', 'data-ep': ep.id, onclick: () => this.hooks.episode?.(ep) }, tr(ep.title, L)))) : null,
+      this.episodeChips(episodesOf(e.id)),
       WHY[e.id] ? h('p', { class: 'why', 'data-testid': 'card-why' }, h('b', { text: t('whyTitle') }), h('span', { text: tr(WHY[e.id], L) })) : null,
       h('div', { class: 'acts' }, playBtn, e.wiki ? this.wikiBtn(e.wiki, tr(e.title, L)) : null, learnBtn),
       e.points.length ? this.sec(t('keyPoints'), true, h('ul', { class: 'points' }, ...e.points.map(p => h('li', { text: tr(p, L) })))) : null,

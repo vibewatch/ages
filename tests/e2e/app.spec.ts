@@ -1116,9 +1116,21 @@ test.describe('Ages atlas', () => {
     await page.locator('.tl-ch[data-tl-chapter=song-yuan]').click();
     await expect(path.locator('.pl.open [data-chapter=song-yuan]')).toBeVisible();
     await expect.poll(() => state(page).then(s => s.year)).toBe(960);
-    // Explore keeps the free-roaming material only
+    // a chapter lists its episodes first; one opens to read
+    const ep = path.locator('.pl.open .pl-ep[data-ep=song-founding]');
+    await expect(ep).toBeVisible();
+    await ep.click();
+    await expect(page.locator('[data-testid=episode] .ep-title')).toBeVisible();
+    // 专题: themes, journeys and trails; a theme opens to its episodes across the eras
     await page.locator('.b-hub').click();
-    await expect(page.locator('.hub-tabs [data-tab]')).toHaveCount(2);
+    await expect(page.locator('.hub-tabs [data-tab]')).toHaveCount(3);
+    await page.locator('.hub-tabs [data-tab=themes]').click();
+    await page.locator('[data-testid=hub-themes] [data-theme=frontier]').click();
+    await page.locator('[data-testid=hub-themes] .th-ep[data-ep=tang-ethnic]').click();
+    await expect(page.locator('[data-testid=episode] .ep-title')).toHaveText('The Tang and its neighbouring peoples');
+    // a person's card names the episodes they appear in
+    await page.locator('[data-testid=episode] .ep-who').first().click();
+    await expect(page.locator('.card [data-testid=card-eps] [data-ep=tang-ethnic]')).toBeVisible();
     expect(errs).toEqual([]);
   });
 

@@ -2,8 +2,9 @@ import { CHAPTERS, WHY, chapterAt, type Chapter } from '../../shared/data/chapte
 import { ERAS } from '../../shared/data/eras.ts';
 import { EVENT } from '../../shared/data/events.ts';
 import { tr } from '../../shared/data/i18n.ts';
+import { EPISODES } from '../../shared/data/episodes/index.ts';
 import { LESSON } from '../../shared/data/lessons/index.ts';
-import type { HistEvent, Lesson, Year } from '../../shared/data/types.ts';
+import type { Episode, HistEvent, Lesson, Year } from '../../shared/data/types.ts';
 import { dueToday, level, score, summarize, type Level } from '../../shared/lib/mastery.ts';
 import { formatYear } from '../../shared/lib/timeline.ts';
 import { lang, t } from '../lib/i18n.ts';
@@ -16,6 +17,14 @@ export const ALL_KEYS: string[] = [...new Set(CHAPTERS.flatMap(c => c.keys))];
 const LEVEL_KEY: Record<Level, 'mNew' | 'mSeen' | 'mPractised' | 'mMastered' | 'mDue' | 'mWeak'> = {
   new: 'mNew', seen: 'mSeen', practised: 'mPractised', mastered: 'mMastered', due: 'mDue', weak: 'mWeak',
 };
+/** A chapter's episodes: those of its eras (an era split between chapters, as the Qing at 1840, by the episode's middle year). */
+export const chapterEpisodes = (c: Chapter): Episode[] => EPISODES.filter(ep => {
+  const home = CHAPTERS.filter(x => x.eras.includes(ep.era));
+  if (home.length < 2) return home[0] === c;
+  const mid = (ep.span[0] + ep.span[1]) / 2;
+  return (home.find(x => mid >= x.span[0] && mid < x.span[1]) ?? home[0]) === c;
+});
+
 export const levelName = (lv: Level): string => t(LEVEL_KEY[lv]);
 
 export interface PathHooks {
@@ -40,6 +49,8 @@ export interface PathHooks {
   /** the classroom playlist, optionally filled with a chapter's events */
   classroom: (c?: Chapter) => void;
   course: () => void;
+  /** opens an episode (篇章) */
+  episode: (ep: Episode) => void;
   close: () => void;
   /** the open chapter changed (the learning focus follows it) */
   changed?: () => void;
@@ -237,11 +248,18 @@ export class PathView {
     const keys = c.keys.map(id => EVENT.get(id)).filter((e): e is HistEvent => !!e);
     const story = this.opening(c);
     const chk = this.progress.scores[`chapter:${c.id}`];
+    const eps = chapterEpisodes(c);
     li.append(h('div', { class: 'pl-body' },
       h('p', { class: 'pl-idea', text: tr(c.idea, L) }),
       // see it first: the chapter opens with its best 3D story
       story ? h('button', { type: 'button', class: 'pl-watch', 'data-act': 'chapter-watch', onclick: () => this.hooks.play(story) },
         h('i', { text: '▶' }), h('span', {}, h('b', { text: t('chWatch') }), h('small', { text: tr(story.title, L) }))) : null,
+      // read first: the chapter's episodes, one question each
+      eps.length ? h('h4', { text: t('pathEpisodes') }) : null,
+      eps.length ? h('div', { class: 'pl-eps' }, ...eps.map((ep, k) => h('button', {
+        type: 'button', class: 'pl-ep', 'data-ep': ep.id, onclick: () => this.hooks.episode(ep),
+      }, h('i', { class: 'pl-kn', 'aria-hidden': 'true', text: String(k + 1) }),
+        h('span', {}, h('b', { text: tr(ep.title, L) }), h('em', { text: tr(ep.question, L) }))))) : null,
       h('h4', { text: t('pathKeys') }),
       h('div', { class: 'pl-keys' }, ...keys.map((e, k) => { const lv = level(this.progress.mastery[e.id]); return h('button', {
         type: 'button', class: 'pl-key', 'data-ev': e.id, 'data-m': lv, title: levelName(lv), onclick: () => this.hooks.event(e),

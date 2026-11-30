@@ -50,3 +50,9 @@ export const beatsOf = (e: Episode) => [
 const BY_EVENT = new Map<string, Episode[]>();
 for (const e of EPISODES) for (const id of e.events) BY_EVENT.set(id, [...(BY_EVENT.get(id) ?? []), e]);
 export const episodesOf = (eventId: string): Episode[] => BY_EVENT.get(eventId) ?? [];
+
+/** The episodes a person appears in (their `people`), in order. */
+export const personEpisodes = (personId: string): Episode[] => EPISODES.filter(e => e.people.some(p => p.person === personId));
+
+/** A theme's episodes across the eras, in order (专题). */
+export const themeEpisodes = (theme: string): Episode[] => EPISODES.filter(e => e.themes.includes(theme));

@@ -185,6 +185,7 @@ export class App {
       classroom: c => { if (c) this.classroom.fromChapter(c); this.classroom.toggle(true); },
       myMap: on => { this.refocus(); if (on) { this.closeCard(); void this.atlas.home(); } },
       course: () => this.learn.toggle(true),
+      episode: ep => this.openEpisode(ep),
       close: () => this.showPath(false),
       changed: () => this.refocus(),
     });
@@ -517,6 +518,7 @@ export class App {
     this.settings.onHelp = () => { this.shell.pop(null); this.help.toggle(true); };
     this.hub.onPlay = j => this.playJourney(j);
     this.hub.onTrail = trl => this.trail.start(trl, 0);
+    this.hub.onEpisode = ep => this.openEpisode(ep);
     this.trail.onStop = (_tl, stop) => {
       if (stop.event && EVENT.has(stop.event)) this.openEvent(EVENT.get(stop.event)!);
       else if (stop.place && PLACE.has(stop.place)) {

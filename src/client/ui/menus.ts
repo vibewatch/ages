@@ -3,6 +3,8 @@ import { SURFACES, type Surface } from '../scene/terrain.ts';
 import { ERAS } from '../../shared/data/eras.ts';
 import { JOURNEYS, eraIdOfDyn, type Journey } from '../../shared/data/corpus.ts';
 import { TRAILS, type Trail } from '../../shared/data/trails.ts';
+import { THEMES, themeEpisodes } from '../../shared/data/episodes/index.ts';
+import type { Episode } from '../../shared/data/types.ts';
 import { tr } from '../../shared/data/i18n.ts';
 import { kindName, lang, t, type Key } from '../lib/i18n.ts';
 import { load, save } from '../lib/storage.ts';
@@ -50,26 +52,29 @@ export class SettingsMenu {
   toggle(on = this.el.hidden): void { this.el.hidden = !on; }
 }
 
-type HubTab = 'journeys' | 'trails';
+type HubTab = 'themes' | 'journeys' | 'trails';
 
 /** Study hall popover, in tabs: 学习 (the course, the quiz), 人物行迹 (the journeys of historical figures), and 专题脉络 (cross-dynasty thematic trails). */
 export class HubMenu {
   readonly el: HTMLElement;
   // Explore holds the free-roaming material; the course and the quiz live on the learning path (Practice & review)
-  private tab: HubTab = load<HubTab>('hubTab', 'journeys', v => v === 'journeys' || v === 'trails');
+  private tab: HubTab = load<HubTab>('hubTab', 'themes', v => v === 'themes' || v === 'journeys' || v === 'trails');
   onPlay: (j: Journey) => void = () => {};
   onTrail: (trail: Trail) => void = () => {};
+  onEpisode: (ep: Episode) => void = () => {};
+  /** the theme opened in the themes tab */
+  private theme: string | null = null;
   constructor() {
     this.el = h('div', { class: 'pop menu hub', hidden: true, role: 'dialog', 'aria-label': t('hub') });
     this.render();
   }
   render(): void {
     this.el.setAttribute('aria-label', t('hub'));
-    const tabs = h('div', { class: 'tabs hub-tabs', role: 'tablist' }, ...(['journeys', 'trails'] as HubTab[]).map(k => h('button', {
-      type: 'button', role: 'tab', class: k === this.tab ? 'on' : '', 'aria-selected': String(k === this.tab), 'data-tab': k, text: t(k),
+    const tabs = h('div', { class: 'tabs hub-tabs', role: 'tablist' }, ...(['themes', 'journeys', 'trails'] as HubTab[]).map(k => h('button', {
+      type: 'button', role: 'tab', class: k === this.tab ? 'on' : '', 'aria-selected': String(k === this.tab), 'data-tab': k, text: k === 'themes' ? t('epThemes') : t(k),
       onclick: () => { this.tab = k; save('hubTab', k); this.render(); },
     })));
-    const body = this.tab === 'journeys'
+    const body = this.tab === 'themes' ? this.themes() : this.tab === 'journeys'
         ? h('div', { class: 'hub-list journeys' }, ...JOURNEYS.map((j, i) => h('button', {
           type: 'button', class: 'jn', 'data-journey': j.id, style: `--c:${j.color}`,
           onclick: () => { this.toggle(false); this.onPlay(j); },
@@ -84,6 +89,22 @@ export class HubMenu {
           h('em', { class: 'tr-cnt', text: t('trailStops', { n: tl.stops.length }) }))));
     this.el.replaceChildren(tabs, body);
   }
+  /** 专题: the six threads, each opening to its episodes across the eras. */
+  private themes(): HTMLElement {
+    return h('div', { class: 'hub-list themes', 'data-testid': 'hub-themes' }, ...THEMES.map((th, i) => {
+      const eps = themeEpisodes(th.id), open = this.theme === th.id;
+      return h('div', { class: 'th-item' + (open ? ' open' : '') },
+        h('button', {
+          type: 'button', class: 'jn', 'data-theme': th.id, 'aria-expanded': String(open),
+          onclick: () => { this.theme = open ? null : th.id; this.render(); },
+        }, h('i', { text: String(i + 1).padStart(2, '0') }), h('b', { text: tr(th.name, lang) }), h('em', { class: 'tr-cnt', text: t('epThemeN', { n: eps.length }) })),
+        open ? h('ol', { class: 'th-eps' }, ...eps.map(ep => h('li', {}, h('button', {
+          type: 'button', class: 'th-ep', 'data-ep': ep.id,
+          onclick: () => { this.toggle(false); this.onEpisode(ep); },
+        }, h('small', { text: this.epEra(ep) }), h('span', { text: tr(ep.title, lang) }))))) : null);
+    }));
+  }
+  private epEra(ep: Episode): string { const e = ERAS.find(x => x.id === ep.era); return e ? tr(e.short, lang) : ''; }
   private era(j: Journey): string {
     const e = ERAS.find(x => x.id === eraIdOfDyn(j.dyn));
     return e ? tr(e.short, lang) + ' · ' : '';

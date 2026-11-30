@@ -41,8 +41,12 @@ marked on the map; a paragraph with a `year` changes the borders after a short p
 clicking it again opens its card. Then: sources, the answer, people, terms, the numbered events (card, ▶ story),
 checks, follows-from / leads-to, textbook and theme tags; previous / next episode at the foot.
 
-Ways in: an era's opening in the annals lists its episodes; an event card names the episode(s) that tell it
-(本篇 / 篇章, `episodesOf`); search finds episodes by title, question or year; `#ep=<id>` links.
+Ways in — every tab leads to the episodes:
+- 编年: an era's opening in the annals lists its episodes;
+- 课本: a chapter lists its episodes first ("篇章：先读懂", `chapterEpisodes`), then its events, lessons and check;
+- 专题: the first tab, 篇章专题, opens each theme to its episodes across the eras (`themeEpisodes`);
+- 人物 / events: a person's or an event's card names the episodes that tell them (`personEpisodes`, `episodesOf`);
+- search finds episodes by title, question or year; `#ep=<id>` links.
 
 ## Writing
 
@@ -62,5 +66,4 @@ documents; a foreign text is our own translation.
 
 ## Next
 
-- the 课本 / 专题 / 人物 tabs as filters over episodes;
 - more episodes where a unit is thin (e.g. 新 within 汉, 近代 society by decade).
