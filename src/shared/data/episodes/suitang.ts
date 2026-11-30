@@ -663,7 +663,6 @@ export const SUITANG: Episode[] = [
         },
       },
       {
-        year: 645,
         text: {
           zh: '都城长安布局整齐，人口众多，各国使节、商人、僧侣和留学生云集。城中有来自西域的胡商，也有外来宗教的寺院，781年立的[[l-tang-58|《大秦景教流行中国碑》]]就是见证。人们喜爱胡服、胡食和西域乐舞，长安成为一座国际性大都市。',
           en: 'The capital Chang’an was laid out in a neat grid and crowded with people: envoys, merchants, monks and students from many lands gathered there. Merchants from the west traded in its markets and foreign religions had their temples, as [[l-tang-58|the Nestorian Stele raised in 781]] still shows. People loved foreign dress, food, music and dance, and Chang’an became a truly international city.',
@@ -678,6 +677,7 @@ export const SUITANG: Episode[] = [
         },
       },
       {
+        year: 645,
         text: {
           zh: '唐朝的人也走了出去。贞观初年，[[xuanzang|玄奘西行]]，历经艰险到达天竺，在那烂陀寺钻研佛学，645年[[l-tang-13|携带大量佛经返回长安]]。他翻译佛经，还口述撰成[[l-tang-14|《大唐西域记》]]，记录了沿途各国的山川物产和风俗。',
           en: 'Tang people went out too. Early in the Zhenguan years [[xuanzang|Xuanzang set out west]] and after great hardships reached India, studying Buddhism at Nalanda; in 645 he [[l-tang-13|returned to Chang’an with a great store of scriptures]]. He translated them and dictated [[l-tang-14|the Record of the Western Regions]], describing the lands, products and customs of the countries he passed.',

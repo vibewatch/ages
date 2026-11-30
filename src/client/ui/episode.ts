@@ -85,6 +85,14 @@ export class EpisodeView {
     this.hooks.change(null);
   }
 
+  /** Back on top (a card opened over it moved the map to its own year): the map returns to the reading's year. */
+  resync(year: Year): void {
+    if (!this.open || this.mapYear == null || year === this.mapYear) return;
+    clearTimeout(this.yearTimer);
+    this.hooks.year(this.mapYear);
+    this.paintMaps();
+  }
+
   relabel(): void {
     if (!this.open) return;
     const top = this.body.scrollTop;

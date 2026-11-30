@@ -5,8 +5,8 @@ import type { HistEvent } from '../types.ts';
 export const ADDED_PRC: HistEvent[] = [
   ev({ id: 'ep-bada', y: 1956, k: 'politics', at: 'beijing', w: 2, c: 'g8b.2 hs1.9',
     t: ['中共八大', 'The Eighth Party Congress'],
-    s: ['1956年9月，中国共产党第八次全国代表大会在北京召开。大会指出，社会主义制度在我国已经基本建立，国内的主要矛盾已不再是阶级矛盾，党和人民的主要任务是集中力量发展社会生产力。',
-      'In September 1956 the Communist Party of China held its Eighth National Congress in Beijing. It judged that the socialist system was basically in place, that the main contradiction at home was no longer between classes, and that the chief task was to concentrate on developing the productive forces.'],
+    s: ['1956年9月，中国共产党第八次全国代表大会在北京召开。大会指出，社会主义制度在我国已经基本建立，国内的主要矛盾已经是人民对于经济文化迅速发展的需要同当前经济文化不能满足人民需要的状况之间的矛盾，党和人民的主要任务是集中力量发展社会生产力。',
+      'In September 1956 the Communist Party of China held its Eighth National Congress in Beijing. It judged that the socialist system was basically in place, that the main contradiction at home was now between the people’s need for rapid economic and cultural growth and the inability of the present economy and culture to meet it, and that the chief task was to concentrate on developing the productive forces.'],
     p: [['1956年9月', 'September 1956'], ['国内主要矛盾的新判断', 'a new view of the main contradiction'], ['集中力量发展社会生产力', 'concentrate on developing production']],
     wiki: ['中国共产党第八次全国代表大会', '8th National Congress of the Chinese Communist Party'] }),
   ev({ id: 'ep-poverty', y: 2021, k: 'economy', at: 'beijing', w: 2, c: 'g8b.3 hs1.10',

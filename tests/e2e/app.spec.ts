@@ -1260,6 +1260,9 @@ test.describe('Ages atlas', () => {
     await page.keyboard.press('Space');
     await expect.poll(() => state(page).then(s => s.focus?.current)).toBe('dujiangyan');
     expect(await page.evaluate(() => (window as any).__atlas.timeline.playing)).toBe(false);
+    // (if the scroll had already marked it, Space opened its card instead; close that)
+    if (await page.locator('.card').isVisible()) await page.keyboard.press('Escape');
+    await expect(page.locator('.card')).toBeHidden();
     // the other language keeps the episode, its address and the marked event
     await page.locator('.b-lang').click();
     await expect(ep.locator('.ep-title')).toHaveText('Qin conquers the six states');

@@ -397,7 +397,7 @@ export const ROC: Episode[] = [
     id: 'northern-exp',
     era: 'roc',
     title: { zh: '国共合作与北伐', en: 'The KMT–CPC alliance and the Northern Expedition' },
-    span: [1924, 1927],
+    span: [1924, 1928],
     question: {
       zh: '国共两党为什么能够合作？轰轰烈烈的国民革命又为什么在1927年失败了？',
       en: 'Why could the Kuomintang and the Communists work together, and why did their great National Revolution fail in 1927?',
@@ -1100,17 +1100,17 @@ export const ROC: Episode[] = [
     ],
     course: [
       {
-        year: 1909,
-        text: {
-          zh: '交通也在改变，轮船、火车逐渐成为人们出行和运货的新方式。1909年[[jingzhang|京张铁路]]建成通车，这是詹天佑主持修建、中国人自行设计和建造的第一条铁路干线。电报、电话也开始使用，消息传递比以前快得多。',
-          en: 'Transport changed as steamships and trains became new ways to travel and move goods. In 1909 [[jingzhang|the Beijing–Zhangjiakou railway]] opened, built under Zhan Tianyou — the first trunk line designed and built by Chinese. The telegraph and telephone came into use, and news travelled far faster than before.',
-        },
-      },
-      {
         year: 1905,
         text: {
           zh: '新式出版和教育兴起。1897年[[commercial_press|商务印书馆]]在上海创办，出版新式教科书；次年[[jingshi_dxt|京师大学堂]]创办，后来改名为北京大学。1905年清政府[[keju_end|废除科举制]]，推广新式学堂，读书人不再只为科举攻读经书。',
           en: 'New publishing and schooling rose. [[commercial_press|The Commercial Press]] was founded in Shanghai in 1897 and published modern textbooks; the next year [[jingshi_dxt|the Imperial University of Peking]] opened, later renamed Peking University. In 1905 the Qing [[keju_end|abolished the civil examinations]] and spread new schools, and scholars no longer studied the classics only for the exams.',
+        },
+      },
+      {
+        year: 1909,
+        text: {
+          zh: '交通也在改变，轮船、火车逐渐成为人们出行和运货的新方式。1909年[[jingzhang|京张铁路]]建成通车，这是詹天佑主持修建、中国人自行设计和建造的第一条铁路干线。电报、电话也开始使用，消息传递比以前快得多。',
+          en: 'Transport changed as steamships and trains became new ways to travel and move goods. In 1909 [[jingzhang|the Beijing–Zhangjiakou railway]] opened, built under Zhan Tianyou — the first trunk line designed and built by Chinese. The telegraph and telephone came into use, and news travelled far faster than before.',
         },
       },
       {
@@ -1135,7 +1135,7 @@ export const ROC: Episode[] = [
         },
       },
     ],
-    events: ['l-qing-34', 'l-qing-36', 'l-qing-37', 'zhang_jian', 'jingzhang', 'commercial_press', 'jingshi_dxt', 'keju_end', 'roc_found', 'xinwenhua'],
+    events: ['l-qing-34', 'l-qing-36', 'l-qing-37', 'zhang_jian', 'commercial_press', 'jingshi_dxt', 'keju_end', 'jingzhang', 'roc_found', 'xinwenhua'],
     people: [
       { name: { zh: '张謇', en: 'Zhang Jian' }, role: { zh: '状元实业家，创办大生纱厂，走“实业救国”道路', en: 'Top-graduate industrialist who founded the Dasheng mill to save the nation through industry' }, person: 'zhangjian' },
       { name: { zh: '詹天佑', en: 'Zhan Tianyou' }, role: { zh: '铁路工程师，主持修建京张铁路', en: 'Railway engineer who built the Beijing–Zhangjiakou line' }, person: 'zhantianyou' },

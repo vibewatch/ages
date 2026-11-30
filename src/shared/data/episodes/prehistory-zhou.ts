@@ -728,7 +728,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
         },
       },
       {
-        year: -841,
+        year: -771,
         text: {
           zh: '西周后期，周厉王独占山林川泽之利，又禁止人们议论，公元前841年爆发[[ep-guoren|国人暴动]]。后来犬戎攻破镐京，西周灭亡，次年[[pingwang|周平王迁都洛邑]]。王室从此衰微，诸侯还会听天子的话吗？',
           en: 'In late Western Zhou, King Li seized the yield of forests and waters and forbade people to criticise him; in 841 BCE [[ep-guoren|the people of the capital rose]] against him. Later the Quanrong sacked Hao and Western Zhou fell; the next year [[pingwang|King Ping moved the capital to Luoyi]]. With the royal house in decline, would the lords still obey the Son of Heaven?',

@@ -252,7 +252,7 @@ export const PRC: Episode[] = [
     id: 'socialist-transform',
     era: 'prc',
     title: { zh: '一五计划与社会主义制度的建立', en: 'The First Five-Year Plan and the socialist system' },
-    span: [1953, 1956],
+    span: [1953, 1957],
     question: {
       zh: '一个落后的农业国怎样开始工业化？社会主义基本制度是怎样建立起来的？',
       en: 'How did a backward farming country begin to industrialise, and how was the basic socialist system set up?',
@@ -876,7 +876,7 @@ export const PRC: Episode[] = [
     id: 'diplomacy',
     era: 'prc',
     title: { zh: '国防与外交', en: 'Defence and diplomacy' },
-    span: [1953, 1979],
+    span: [1950, 1979],
     question: {
       zh: '新中国怎样在冷战格局中打开外交局面，赢得越来越多国家的承认？',
       en: 'How did the new China break through in diplomacy amid the Cold War and win recognition from more and more countries?',

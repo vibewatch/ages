@@ -45,13 +45,14 @@ export const MINGQING: Episode[] = [
         },
       },
       {
-        year: 1382,
+        year: 1380,
         text: {
           zh: '在地方，明太祖[[m-ming-1376|废除行中书省]]，把一省的权力分给布政使司、按察使司和都指挥使司，三司互不统属。在中央，他借胡惟庸案[[ming_autocracy|废除丞相]]，由六部直接对皇帝负责。这样，地方和中央都没有人能独揽大权，一切大事由皇帝决断。',
           en: 'In the provinces the Hongwu Emperor [[m-ming-1376|abolished the branch secretariats]] and split their power among three offices, for administration, justice and the army, none of which commanded the others. At the centre he used the case of Hu Weiyong to [[ming_autocracy|abolish the post of chancellor]], making the Six Ministries answer directly to the emperor. No one, in the capital or the provinces, could now hold power alone; every great decision was the emperor’s.',
         },
       },
       {
+        year: 1382,
         text: {
           zh: '他还[[l-ming-4|设立锦衣卫]]，负责侦察和审讯，监视官员和百姓。科举考试只从“四书”“五经”中出题，要求按朱熹的注释作答，文章格式固定，后来称为“八股文”。读书人想做官，就只能在规定的框架里思考。',
           en: 'He also [[l-ming-4|created the Embroidered Uniform Guard]] to spy, arrest and interrogate, keeping watch on officials and commoners alike. The civil examinations set questions only from the Four Books and Five Classics, demanded answers following Zhu Xi’s commentaries and fixed the form of the essay, later called the “eight-legged essay”. A scholar who wanted office had to think inside the frame he was given.',
@@ -974,8 +975,8 @@ export const MINGQING: Episode[] = [
       {
         year: 1796,
         text: {
-          zh: '闭关锁国在一定程度上防范了西方殖民者，却使中国与世界隔绝，看不到西方工业革命带来的巨变。乾隆后期，[[l-qing-25|和珅]]等官员贪污成风，土地兼并严重，1796年[[m-qing-1796|白莲教起义]]爆发，清朝由盛转衰。',
-          en: 'Closing the country gave some protection against Western colonists, but it cut China off from the world, blind to the great changes of the West’s industrial revolution. In late Qianlong officials such as [[l-qing-25|Heshen]] were corrupt, land was swallowed by the few, and in 1796 the [[m-qing-1796|White Lotus rising]] broke out: the Qing turned from strength to decline.',
+          zh: '闭关锁国在一定程度上防范了西方殖民者，却使中国与世界隔绝，看不到西方工业革命带来的巨变。乾隆后期，和珅等官员贪污成风，土地兼并严重，1796年[[m-qing-1796|白莲教起义]]爆发，清朝由盛转衰。1799年乾隆帝去世，[[l-qing-25|嘉庆帝随即赐死和珅]]。',
+          en: 'Closing the country gave some protection against Western colonists, but it cut China off from the world, blind to the great changes of the West’s industrial revolution. In late Qianlong officials such as Heshen were corrupt, land was swallowed by the few, and in 1796 the [[m-qing-1796|White Lotus rising]] broke out: the Qing turned from strength to decline. When Qianlong died in 1799, [[l-qing-25|the Jiaqing Emperor at once forced Heshen to take his own life]].',
         },
       },
       {
@@ -985,7 +986,7 @@ export const MINGQING: Episode[] = [
         },
       },
     ],
-    events: ['l-qing-12', 'm-qing-1723', 'junjichu', 'l-qing-20', 'l-qing-8', 'canton', 'l-qing-24', 'l-qing-25', 'm-qing-1796'],
+    events: ['l-qing-12', 'm-qing-1723', 'junjichu', 'l-qing-20', 'l-qing-8', 'canton', 'l-qing-24', 'm-qing-1796', 'l-qing-25'],
     people: [
       { name: { zh: '雍正帝', en: 'The Yongzheng Emperor' }, role: { zh: '设立军机处，推行摊丁入亩', en: 'Set up the Grand Council and merged the poll tax into the land tax' }, person: 'yongzheng' },
       { name: { zh: '乾隆帝', en: 'The Qianlong Emperor' }, role: { zh: '在位六十年，拒绝英国通商要求', en: 'Reigned sixty years and refused Britain’s trade requests' }, person: 'qianlong' },

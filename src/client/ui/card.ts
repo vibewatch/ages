@@ -449,6 +449,7 @@ export class Card {
       this.title(null, tr(l.name, L), p ? tr(p.title, L) : null),
       this.stats(p ? this.lifespan(p) : null, era ? [t('dynasty'), this.eraLink(era)] : null),
       tr(desc, L) ? h('p', { class: 'sum', text: tr(desc, L) }) : null,
+      p ? this.episodeChips(personEpisodes(p.id)) : null,
       h('div', { class: 'acts' }, ...(p ? this.journeyBtn(p) : []), this.wikiBtn(l.wiki, tr(l.name, L))),
       evs.length ? this.sec(t(p ? 'events' : 'relEvent'), true, this.evList(evs)) : null,
       others.length ? this.sec(t('sameEra'), true, h('div', { class: 'people' }, ...others.map(x =>

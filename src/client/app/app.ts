@@ -77,6 +77,8 @@ export class App {
   shell!: Shell;
   ready = false;
   episode!: EpisodeView;
+  /** whether the episode was the top view at the last panel change */
+  private epTop = false;
   /** the learning focus the map, timeline, period line and card follow */
   focus: LearnFocus | null = null;
   /** the learner's own map is on */
@@ -220,7 +222,14 @@ export class App {
     }, {
       learn: () => this.showPath(!(this.path.open && this.shell.panel.top === this.path.el)),
       annals: () => { this.shell.pop(null); this.closeCard(); this.episode.stop(); if (this.path.open) this.showPath(false); },
-      panelChanged: () => { this.refocus(); setTimeout(() => this.armBack(), 0); },
+      panelChanged: () => {
+        // the episode back on top (a card over it closed): its map returns to the year being read
+        const epTop = this.shell?.panel.top === this.episode.el;
+        if (epTop && !this.epTop) this.episode.resync(this.timeline.year);
+        this.epTop = epTop;
+        this.refocus();
+        setTimeout(() => this.armBack(), 0);
+      },
     });
     this.wire();
     if (link.compare != null) {
