@@ -767,10 +767,19 @@ test.describe('Ages atlas', () => {
     // event pins are kind badges: hovering one shows its title in the same tooltip (card closed, a year full of events)
     await page.keyboard.press('Escape');
     await expect(card).toBeHidden();
-    await page.evaluate(() => { location.hash = 'y=-260&lang=zh'; });
-    await expect.poll(() => page.evaluate(() => (window as any).__atlas.atlas.year)).toBe(-260);
-    await setMapPose(page, { lon: 113, lat: 35, dist: 26, tilt: 0.6 });
-    await expect.poll(() => page.evaluate(() => (window as any).__atlas.atlas.view.flying)).toBe(false);
+    // (a year whose pins are not all stood in for by their models)
+    const freePins = () => page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.labels .pin[data-id][aria-pressed=false]')].filter(el => {
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 3)?.closest('.pin') === el;
+    }).length);
+    for (const y of [-260, -279, -300, -330, -350]) {
+      await page.evaluate(v => { location.hash = `y=${v}&lang=zh`; }, y);
+      await expect.poll(() => page.evaluate(() => (window as any).__atlas.atlas.year)).toBe(y);
+      await setMapPose(page, { lon: 113, lat: 35, dist: 26, tilt: 0.6 });
+      await expect.poll(() => page.evaluate(() => (window as any).__atlas.atlas.view.flying)).toBe(false);
+      await page.waitForTimeout(600);
+      if (await freePins()) break;
+    }
     await expect.poll(async () => {
       const pinIds = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.labels .pin[data-id][aria-pressed=false]')].filter(el => {
         const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 3;

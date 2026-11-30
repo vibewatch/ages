@@ -142,8 +142,8 @@ export function search(
     if (s) hits.push({ type: 'trail', id: tr.id, label: tr.title, score: s + 0.35 });
   }
   for (const ep of src.episodes ?? []) {
-    // the episode that tells a subject ranks with its best events
-    let s = best(q, ep.title.zh, ep.title.en) * 3.2 || (best(q, ep.question.zh, ep.question.en) > 0 ? 1.2 : 0);
+    // an episode ranks just under a curated event of the same name, above the chronicle
+    let s = best(q, ep.title.zh, ep.title.en) * 2.8 || (best(q, ep.question.zh, ep.question.en) > 0 ? 1.2 : 0);
     if (yr !== null && yr >= ep.span[0] && yr <= ep.span[1]) s = Math.max(s, 6.5);
     if (s) hits.push({ type: 'episode', id: ep.id, label: ep.title, year: ep.span[0], score: s + 0.6 });
   }
