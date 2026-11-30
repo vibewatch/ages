@@ -6,6 +6,7 @@ export interface AppState {
   ready: boolean; year: number; lang: 'zh' | 'en'; event: string | null; era: string | null;
   story: 'idle' | 'playing' | 'paused'; snapshot: string | null; frames: number;
   pose: { lon: number; lat: number; dist: number }; fx: { story: number; event: number; base: number; scenery: number; works: number }; captions: string;
+  focus: { mode: string; chapter: string | null; events: string[]; current: string | null } | null;
 }
 
 /** Collects page errors and console errors so every test can assert a clean run. */
