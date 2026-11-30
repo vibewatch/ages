@@ -568,8 +568,8 @@ export const SONGYUAN: Episode[] = [
       {
         year: 1122,
         text: {
-          zh: '宋军两次进攻燕京，都被残余的辽军打败，最后是金军[[m-beisong-1122|攻下燕京]]。金看清了宋军的虚弱，掳走燕京的人口财物，宋还要[[l-beisong-46|交纳钱物才赎回燕京]]。1125年金[[m-beisong-1125|俘获天祚帝]]，辽亡；辽宗室耶律大石[[l-beisong-47|率部西走]]，后来建立西辽。',
-          en: 'Song armies attacked Yanjing twice and were beaten both times by what was left of Liao; in the end Jin [[m-beisong-1122|took Yanjing]]. Jin had seen how weak Song was: it carried off the city’s people and wealth, and Song still had to [[l-beisong-46|pay to redeem Yanjing]]. In 1125 Jin [[m-beisong-1125|captured Emperor Tianzuo]] and Liao was gone; the Liao prince Yelü Dashi [[l-beisong-47|led his followers west]] and later founded Western Liao.',
+          zh: '宋军两次进攻燕京，都被残余的辽军打败，最后是金军[[m-beisong-1122|攻下燕京]]。金看清了宋军的虚弱，掳走燕京的人口财物，宋还要[[l-beisong-46|交纳钱物才赎回燕京]]。1125年金[[m-beisong-1125|俘获天祚帝]]，辽亡；辽宗室耶律大石此前已[[l-beisong-47|率部西走]]，后来建立西辽。',
+          en: 'Song armies attacked Yanjing twice and were beaten both times by what was left of Liao; in the end Jin [[m-beisong-1122|took Yanjing]]. Jin had seen how weak Song was: it carried off the city’s people and wealth, and Song still had to [[l-beisong-46|pay to redeem Yanjing]]. In 1125 Jin [[m-beisong-1125|captured Emperor Tianzuo]] and Liao was gone; the Liao prince Yelü Dashi had already [[l-beisong-47|led his followers west]] and later founded Western Liao.',
         },
       },
       {
@@ -663,8 +663,8 @@ export const SONGYUAN: Episode[] = [
       en: 'How did Southern Song hold on in the south, and how did the standoff between Song and Jin take shape?',
     },
     answer: {
-      zh: '金军渡江南下，却在江南水乡和各地军民的抗击中受挫，岳飞、韩世忠等人的抗金斗争让南宋稳住了局面。宋高宗和秦桧一心求和，杀害岳飞，1141年与金订立绍兴和议，以淮河至大散关为界，南北对峙的格局由此形成，延续近百年。',
-      en: 'Jin armies crossed the Yangtze but were checked by the southern waterways and by soldiers and people everywhere; the resistance of Yue Fei, Han Shizhong and others steadied Southern Song. Gaozong and Qin Hui wanted peace, had Yue Fei killed and in 1141 made the Shaoxing peace with Jin, with the border on the Huai River and the Dasan Pass — a north–south standoff that lasted nearly a century.',
+      zh: '金军渡江南下，却在江南水乡和各地军民的抗击中受挫，岳飞、韩世忠等人的抗金斗争让南宋稳住了局面。宋高宗和秦桧一心求和，解除了岳飞等大将的兵权，1141年与金订立绍兴和议，以淮河至大散关为界，随即害死岳飞。南北对峙的格局由此确立，延续近百年。',
+      en: 'Jin armies crossed the Yangtze but were checked by the southern waterways and by soldiers and people everywhere; the resistance of Yue Fei, Han Shizhong and others steadied Southern Song. Gaozong and Qin Hui wanted peace: they stripped Yue Fei and the other great generals of command, made the Shaoxing peace with Jin in 1141, with the border on the Huai River and the Dasan Pass, and had Yue Fei put to death — a north–south standoff that lasted nearly a century.',
     },
     maps: [
       { year: 1130, label: { zh: '1130年 · 金军南下', en: '1130 · Jin drives south' } },
@@ -862,7 +862,7 @@ export const SONGYUAN: Episode[] = [
     people: [
       { name: { zh: '宋真宗', en: 'Emperor Zhenzong' }, role: { zh: '推广占城稻，赐名景德镇', en: 'Spread Champa rice and named Jingdezhen' }, person: 'songzhenzong' },
       { name: { zh: '张择端', en: 'Zhang Zeduan' }, role: { zh: '北宋画家，作《清明上河图》', en: 'Northern Song painter of Along the River at Qingming' }, person: 'zhangzeduan' },
-      { name: { zh: '孟元老', en: 'Meng Yuanlao' }, role: { zh: '南宋初年写成《东京梦华录》，追记开封的繁华', en: 'Wrote the Dream of Splendour of the Eastern Capital in early Southern Song, recalling Kaifeng' }, person: 'mengyuanlao' },
+      { name: { zh: '孟元老', en: 'Meng Yuanlao' }, role: { zh: '南宋初年写成《东京梦华录》，追记开封的繁华', en: 'Wrote the Dreams of Splendour of the Eastern Capital in early Southern Song, recalling Kaifeng' }, person: 'mengyuanlao' },
     ],
     terms: [
       { term: { zh: '交子', en: 'Jiaozi' }, def: { zh: '北宋前期出现在四川的纸币，是世界上最早的纸币。', en: 'Paper money that appeared in Sichuan in early Northern Song — the world’s first.' } },

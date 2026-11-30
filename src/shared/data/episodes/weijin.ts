@@ -186,8 +186,8 @@ export const WEIJIN: Episode[] = [
       {
         year: 263,
         text: {
-          zh: '魏国后期，大权逐渐落到司马氏手中，[[m-sanguo-249|司马懿发动高平陵之变]]，掌握了朝政。263年[[m-sanguo-263|魏军伐蜀]]，刘禅出降，蜀汉灭亡。不久[[m-sanguo-265|司马炎代魏称帝]]，建立晋朝。279年，[[l-sanguo-16|王濬率水军从益州顺江东下]]，次年[[m-xijin-280|吴国灭亡]]。',
-          en: 'In Wei’s later years power drifted to the Sima family: [[m-sanguo-249|Sima Yi’s coup at Gaopingling]] gave him the court. In 263 [[m-sanguo-263|Wei armies invaded Shu]]; Liu Shan surrendered and Shu Han was gone. Soon [[m-sanguo-265|Sima Yan took the throne from Wei]] and founded the Jin. In 279 [[l-sanguo-16|Wang Jun’s fleet sailed down the Yangtze from Yi province]], and the next year [[m-xijin-280|Wu fell]].',
+          zh: '魏国后期，大权逐渐落到司马氏手中，[[m-sanguo-249|司马懿发动高平陵之变]]，掌握了朝政。263年[[m-sanguo-263|魏军伐蜀]]，刘禅出降，蜀汉灭亡。不久[[m-sanguo-266|司马炎代魏称帝]]，建立晋朝。279年，[[l-sanguo-16|王濬率水军从益州顺江东下]]，次年[[m-xijin-280|吴国灭亡]]。',
+          en: 'In Wei’s later years power drifted to the Sima family: [[m-sanguo-249|Sima Yi’s coup at Gaopingling]] gave him the court. In 263 [[m-sanguo-263|Wei armies invaded Shu]]; Liu Shan surrendered and Shu Han was gone. Soon [[m-sanguo-266|Sima Yan took the throne from Wei]] and founded the Jin. In 279 [[l-sanguo-16|Wang Jun’s fleet sailed down the Yangtze from Yi province]], and the next year [[m-xijin-280|Wu fell]].',
         },
       },
     ],
@@ -206,7 +206,7 @@ export const WEIJIN: Episode[] = [
         },
       },
     ],
-    events: ['sanguo', 'l-sanguo-2', 'l-sanguo-3', 'l-sanguo-4', 'zhugeliang_beifa', 'l-sanguo-8', 'weiwen_yizhou', 'm-sanguo-249', 'm-sanguo-263', 'm-sanguo-265', 'l-sanguo-16', 'm-xijin-280'],
+    events: ['sanguo', 'l-sanguo-2', 'l-sanguo-3', 'l-sanguo-4', 'zhugeliang_beifa', 'l-sanguo-8', 'weiwen_yizhou', 'm-sanguo-249', 'm-sanguo-263', 'm-sanguo-266', 'l-sanguo-16', 'm-xijin-280'],
     people: [
       { name: { zh: '诸葛亮', en: 'Zhuge Liang' }, role: { zh: '蜀汉丞相，治蜀、南征与北伐', en: 'Chancellor of Shu Han: governed Shu, marched south and north' }, person: 'zhugeliang' },
       { name: { zh: '孙权', en: 'Sun Quan' }, role: { zh: '吴国皇帝，开发江南，派卫温到夷洲', en: 'Emperor of Wu who developed the south and sent Wei Wen to Yizhou' }, person: 'sunquan' },
@@ -931,8 +931,8 @@ export const WEIJIN: Episode[] = [
     background: [
       {
         text: {
-          zh: '这一时期国家分裂，但各族在交往中相互学习，北方人南迁又把中原的文化带到了江南。东汉时传入的佛教这时广泛传播：三国时[[l-sanguo-12|康僧会到建业传播佛法]]，后来[[l-dongjin-9|鸠摩罗什在长安主持翻译佛经]]，大量佛典被译成汉文。',
-          en: 'The country was divided, but peoples learned from one another, and northern migrants carried the culture of the Central Plain south. Buddhism, which had arrived under the Eastern Han, now spread widely: in the Three Kingdoms [[l-sanguo-12|Kang Senghui preached at Jianye]], and later [[l-dongjin-9|Kumarajiva led the translation of scriptures at Chang’an]], turning a great body of Buddhist texts into Chinese.',
+          zh: '这一时期国家分裂，但各族在交往中相互学习，北方人南迁又把中原的文化带到了江南。两汉之际传入的佛教这时广泛传播：三国时[[l-sanguo-12|康僧会到建业传播佛法]]，后来[[l-dongjin-9|鸠摩罗什在长安主持翻译佛经]]，大量佛典被译成汉文。',
+          en: 'The country was divided, but peoples learned from one another, and northern migrants carried the culture of the Central Plain south. Buddhism, which had arrived around the turn of the era, now spread widely: in the Three Kingdoms [[l-sanguo-12|Kang Senghui preached at Jianye]], and later [[l-dongjin-9|Kumarajiva led the translation of scriptures at Chang’an]], turning a great body of Buddhist texts into Chinese.',
         },
       },
       {

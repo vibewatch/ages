@@ -948,8 +948,8 @@ export const PREHISTORY_ZHOU: Episode[] = [
       en: 'Why did the Warring States one after another reform themselves? What did iron tools and the ox-drawn plough have to do with it?',
     },
     answer: {
-      zh: '铁农具和牛耕提高了生产力，个体农户能独立耕种，井田制瓦解，新兴势力要求改变旧制度；兼并战争日益激烈，各国必须富国强兵。于是魏、楚、韩、秦等国先后变法，打破贵族世袭特权，奖励耕战，按功劳和才能用人，变法越彻底的国家越强大。',
-      en: 'Iron tools and ox ploughs raised output, single households could farm alone, the well-field system broke down and new forces demanded change; meanwhile ever fiercer wars forced every state to grow rich and strong. So Wei, Chu, Han and Qin reformed in turn, breaking the nobles’ hereditary privileges, rewarding farming and fighting and employing men by merit; the more thorough the reform, the stronger the state.',
+      zh: '铁农具和牛耕提高了生产力，个体农户能独立耕种，井田制瓦解，新兴势力要求改变旧制度；兼并战争日益激烈，各国必须富国强兵。于是魏、楚、秦、韩等国先后变法，打破贵族世袭特权，奖励耕战，按功劳和才能用人，变法越彻底的国家越强大。',
+      en: 'Iron tools and ox ploughs raised output, single households could farm alone, the well-field system broke down and new forces demanded change; meanwhile ever fiercer wars forced every state to grow rich and strong. So Wei, Chu, Qin and Han reformed in turn, breaking the nobles’ hereditary privileges, rewarding farming and fighting and employing men by merit; the more thorough the reform, the stronger the state.',
     },
     maps: [
       { year: -403, label: { zh: '前403年 · 三家分晋', en: '403 BCE · Jin partitioned' } },
@@ -1090,7 +1090,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
     },
     maps: [
       { year: -500, label: { zh: '前500年 · 春秋晚期', en: '500 BCE · late Spring and Autumn' } },
-      { year: -319, label: { zh: '前319年 · 稷下学宫', en: '319 BCE · the Jixia Academy' } },
+      { year: -319, label: { zh: '前319年 · 稷下学宫兴盛', en: '319 BCE · the Jixia Academy at its height' } },
     ],
     at: [115, 35, 28],
     background: [

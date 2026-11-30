@@ -299,8 +299,8 @@ export const MINGQING: Episode[] = [
     course: [
       {
         text: {
-          zh: '英宗被俘后，兵部侍郎于谦拥立明代宗，调集军队，在[[l-ming-17|北京保卫战]]中击退瓦剌。此后，明朝转向以守为主，在北方[[m-ming-1474|大规模修筑边墙]]。经过多次修建，[[ming_wall|明长城]]西起嘉峪关，东到鸭绿江，今天我们看到的长城大多是这时修的。',
-          en: 'With the emperor a prisoner, the vice-minister of war Yu Qian put the Jingtai Emperor on the throne, gathered troops and drove off the Oirats in the [[l-ming-17|defence of Beijing]]. From then on Ming chose defence: in the north it [[m-ming-1474|built border walls on a vast scale]]. After many rounds of building, the [[ming_wall|Ming Great Wall]] ran from Jiayu Pass in the west to the Yalu River in the east; most of the wall we see today is Ming work.',
+          zh: '英宗被俘后，升任兵部尚书的于谦拥立明代宗，调集军队，在[[l-ming-17|北京保卫战]]中击退瓦剌。此后，明朝转向以守为主，在北方[[m-ming-1474|大规模修筑边墙]]。经过多次修建，[[ming_wall|明长城]]西起嘉峪关，东到鸭绿江，今天我们看到的长城大多是这时修的。',
+          en: 'With the emperor a prisoner, Yu Qian, newly made minister of war, put the Jingtai Emperor on the throne, gathered troops and drove off the Oirats in the [[l-ming-17|defence of Beijing]]. From then on Ming chose defence: in the north it [[m-ming-1474|built border walls on a vast scale]]. After many rounds of building, the [[ming_wall|Ming Great Wall]] ran from Jiayu Pass in the west to the Yalu River in the east; most of the wall we see today is Ming work.',
         },
       },
       {
@@ -334,7 +334,7 @@ export const MINGQING: Episode[] = [
     ],
     events: ['m-ming-1449', 'l-ming-17', 'm-ming-1474', 'ming_wall', 'qijiguang', 'l-ming-28', 'm-ming-1550', 'm-ming-1571'],
     people: [
-      { name: { zh: '于谦', en: 'Yu Qian' }, role: { zh: '兵部侍郎，领导北京保卫战', en: 'Vice-minister of war who led the defence of Beijing' }, person: 'yuqian' },
+      { name: { zh: '于谦', en: 'Yu Qian' }, role: { zh: '兵部尚书，领导北京保卫战', en: 'Minister of war who led the defence of Beijing' }, person: 'yuqian' },
       { name: { zh: '戚继光', en: 'Qi Jiguang' }, role: { zh: '抗倭名将，组建戚家军', en: 'General who raised the Qi family army against the pirates' }, person: 'qijiguang' },
       { name: { zh: '俞大猷', en: 'Yu Dayou' }, role: { zh: '抗倭名将，与戚继光并称', en: 'Fellow general of the anti-pirate wars' }, person: 'yudayou' },
       { name: { zh: '俺答汗', en: 'Altan Khan' }, role: { zh: '蒙古首领，受封顺义王', en: 'Mongol leader made Prince Shunyi' }, person: 'anda' },
@@ -590,8 +590,8 @@ export const MINGQING: Episode[] = [
       },
       {
         text: {
-          zh: '清军入关只是开始。南方还有南明政权和农民军在抵抗，台湾被荷兰殖民者占据，西南还有手握重兵的汉族将领。清朝怎样完成全国的统一？',
-          en: 'Entering the passes was only the start. In the south the Southern Ming courts and the peasant armies fought on, Taiwan was held by the Dutch, and in the southwest Han generals commanded great armies. How would the Qing unify the country?',
+          zh: '清军入关只是开始。南方还有南明政权和农民军在抵抗，台湾被荷兰殖民者占据，后来替清朝南征的汉族将领又在西南、东南拥兵自重。清朝怎样完成全国的统一？',
+          en: 'Entering the passes was only the start. In the south the Southern Ming courts and the peasant armies fought on, Taiwan was held by the Dutch, and the Han generals who later conquered the south for the Qing would hold great armies of their own in the southwest and southeast. How would the Qing unify the country?',
         },
       },
     ],

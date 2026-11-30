@@ -115,7 +115,7 @@ export const MILESTONES_EARLY: Content['milestones'] = [
   m('sanguo', 229, '孙权称帝，迁都建业，三国鼎立正式形成', 'Sun Quan proclaims himself emperor and moves to Jianye; the Three Kingdoms stand complete', JIANYE),
   m('sanguo', 249, '司马懿发动高平陵之变，掌握曹魏大权', 'Sima Yi stages the Gaopingling coup and seizes power in Wei', LUOYANG),
   m('sanguo', 263, '魏将邓艾、钟会伐蜀，刘禅出降，蜀汉灭亡', 'The Wei generals Deng Ai and Zhong Hui invade Shu; Liu Shan surrenders and Shu Han falls', CHENGDU, true),
-  m('sanguo', 265, '司马炎代魏称帝，建立西晋', 'Sima Yan takes the throne from Wei and founds the Jin dynasty', LUOYANG, true),
+  m('sanguo', 266, '司马炎代魏称帝，建立西晋', 'Sima Yan takes the throne from Wei and founds the Jin dynasty', LUOYANG, true),
 
   // 西晋
   m('xijin', 280, '西晋攻灭东吴，孙皓出降，全国重归统一', 'Jin conquers Wu; Sun Hao surrenders and the country is reunited', JIANYE, true),

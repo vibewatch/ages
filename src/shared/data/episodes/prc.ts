@@ -114,7 +114,7 @@ export const PRC: Episode[] = [
         q: { zh: '1949年，政协会议决定新中国定都在哪里？', en: 'Where did the CPPCC decide in 1949 that the capital would be?' },
         options: [{ zh: '南京', en: 'Nanjing' }, { zh: '西安', en: 'Xi’an' }, { zh: '北平（改名北京）', en: 'Beiping, renamed Beijing' }, { zh: '延安', en: 'Yan’an' }],
         answer: 2,
-        why: { zh: '会议决定定都北平，并将北平改名为北京。南京是国民政府的首都，延安是抗战和解放战争时期中共中央所在地。', en: 'It chose Beiping and renamed it Beijing. Nanjing had been the Nationalist capital; Yan’an was the CPC’s wartime base.' },
+        why: { zh: '会议决定定都北平，并将北平改名为北京。南京是国民政府的首都，延安是抗日战争时期和解放战争初期中共中央所在地。', en: 'It chose Beiping and renamed it Beijing. Nanjing had been the Nationalist capital; Yan’an was the CPC’s base in the war against Japan and the first years of the civil war.' },
       },
     ],
   },

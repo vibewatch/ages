@@ -317,8 +317,8 @@ export const LATEQING: Episode[] = [
       {
         year: 1860,
         text: {
-          zh: '1860年，英法联军借口换约再次北上，攻占天津，进入北京，咸丰帝逃往热河。联军闯进皇家园林[[yuanmingyuan|圆明园]]，把无数珍宝抢劫一空，又放火焚烧，这座“万园之园”化为废墟。清政府被迫签订《北京条约》，割九龙司地方一区给英国，增开天津为商埠。',
-          en: 'In 1860, using the exchange of ratifications as a pretext, the allies came north again, took Tianjin and entered Beijing, and the Xianfeng Emperor fled to Rehe. They broke into the imperial gardens of [[yuanmingyuan|the Yuanmingyuan]], looted countless treasures and set the place on fire; the “garden of gardens” became a ruin. The Qing signed the Convention of Peking, ceding part of Kowloon to Britain and opening Tianjin as a trading port.',
+          zh: '1860年，英法联军借口换约再次北上，攻占天津，进逼北京，咸丰帝逃往热河。联军攻入北京，闯进皇家园林[[yuanmingyuan|圆明园]]，把无数珍宝抢劫一空，又放火焚烧，这座“万园之园”化为废墟。清政府被迫签订《北京条约》，割九龙司地方一区给英国，增开天津为商埠。',
+          en: 'In 1860, using the exchange of ratifications as a pretext, the allies came north again, took Tianjin and closed on Beijing, and the Xianfeng Emperor fled to Rehe. Entering Beijing, they broke into the imperial gardens of [[yuanmingyuan|the Yuanmingyuan]], looted countless treasures and set the place on fire; the “garden of gardens” became a ruin. The Qing signed the Convention of Peking, ceding part of Kowloon to Britain and opening Tianjin as a trading port.',
         },
       },
     ],
