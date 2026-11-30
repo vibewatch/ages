@@ -1884,14 +1884,20 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 :root:lang(en) .tl-year { font-size: 22px; }
 @media (max-width: 720px) {
   /* reading an episode: the search, the tabs and the reign / area lines step aside (the episode has its own close),
-     and the half sheet is taller, so the reading gets the room */
-  #app.episode-on .app-col .col-head, #app.episode-on .app-col .col-tabs { display: none; }
-  #app.episode-on .app-col .col-now > :not(.tl-head) { display: none; }
+     and the half sheet is taller, so the reading gets the room; a card over the episode has them back, as any card */
+  #app.episode-on:not(.card-on) .app-col .col-head, #app.episode-on:not(.card-on) .app-col .col-tabs { display: none; }
+  #app.episode-on:not(.card-on) .app-col .col-now > :not(.tl-head) { display: none; }
   #app.episode-on .app-col:not([data-sheet]), #app.episode-on .app-col[data-sheet=half] { height: 62%; }
   .view-head h2.ep-title { font-size: 19px; }
   .ep-head { padding: 8px 12px; }
   .ep-maps { margin-top: 6px; }
   .ep-body { padding: 2px 12px 16px; }
+  /* tap targets a finger can hit: the close, the event rows and their play buttons, the people */
+  .ep-head .ep-x { width: 36px; height: 36px; }
+  .ep-ev { min-height: 40px; align-items: center; }
+  .ep-evs .ep-play { width: 40px; height: 40px; }
+  .ep-ppl li { padding: 0; }
+  .ep-who { padding: 8px 0; }
 }
 
 /* an event card: the episodes that tell it */

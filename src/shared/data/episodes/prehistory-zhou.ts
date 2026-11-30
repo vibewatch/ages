@@ -1061,7 +1061,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
         why: { zh: '战争激烈，各国都想富国强兵，所以都削弱旧贵族特权、奖励耕战。', en: 'With war so fierce, every state sought wealth and strength, cutting noble privilege and rewarding farming and fighting.' },
       },
       {
-        q: { zh: '吴起变法与商鞅变法结果不同，说明了什么？', en: 'Wu Qi’s reform failed while Shang Yang’s succeeded. What does this suggest?' },
+        q: { zh: '吴起在楚国的变法失败了，商鞅在秦国的变法却坚持下来，这说明了什么？', en: 'Wu Qi’s reform in Chu failed, while Shang Yang’s in Qin was kept up. What does this suggest?' },
         options: [
           { zh: '变法不需要国君支持', en: 'Reform needs no ruler’s backing' },
           { zh: '变法能否坚持和是否彻底，决定了国家的强弱', en: 'Whether reform is sustained and thorough decides a state’s strength' },

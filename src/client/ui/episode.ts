@@ -293,7 +293,10 @@ export class EpisodeView {
           this.picked.set(qi, k);
           const next = this.check(c, qi);
           box.replaceWith(next);
-          next.querySelector<HTMLElement>('.ep-why')?.focus({ preventScroll: true });
+          // the verdict comes into view (on a phone it lands below the fold otherwise)
+          const why = next.querySelector<HTMLElement>('.ep-why');
+          why?.focus({ preventScroll: true });
+          why?.scrollIntoView({ block: 'nearest' });
         },
       }, h('i', { text: 'ABCDE'[k] }), h('span', { text: tr(o, L) })))),
       done ? h('p', { class: 'ep-why ' + (picked === c.answer ? 'ok' : 'bad'), tabindex: -1, role: 'status' }, h('b', { text: picked === c.answer ? t('epRight') : t('epWrong') }), ' ', tr(c.why, L)) : null);

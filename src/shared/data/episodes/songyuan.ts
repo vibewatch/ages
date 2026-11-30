@@ -389,7 +389,7 @@ export const SONGYUAN: Episode[] = [
           { zh: '可以直接进攻临安', en: 'It could strike straight at Lin’an' },
         ],
         answer: 0,
-        why: { zh: '河西走廊是陆上丝绸之路的必经之地，控制它让西夏国力大增。', en: 'The corridor was the overland Silk Road’s only way through; holding it made Xia far stronger.' },
+        why: { zh: '河西走廊是陆上丝绸之路的必经之地，控制它让西夏国力大增。', en: 'The overland Silk Road had to pass through the corridor; holding it made Xia far stronger.' },
       },
     ],
   },

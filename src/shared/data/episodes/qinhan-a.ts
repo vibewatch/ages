@@ -260,11 +260,11 @@ export const QINHAN_A: Episode[] = [
         options: [
           { zh: '刘邦的军队一开始就比项羽强大', en: 'Liu Bang’s army was stronger from the start' },
           { zh: '刘邦约法三章争取民心，并善于用人', en: 'Liu Bang won the people with three simple laws and used able men well' },
-          { zh: '刘邦恢复了周朝的分封制', en: 'Liu Bang restored the Zhou system of fiefs' },
+          { zh: '刘邦得到了匈奴骑兵的援助', en: 'Liu Bang had the help of Xiongnu cavalry' },
           { zh: '项羽没有参加反秦战争', en: 'Xiang Yu took no part in the war on Qin' },
         ],
         answer: 1,
-        why: { zh: '项羽一度兵力更强，并在巨鹿打垮秦军；重新分封诸侯的也是项羽而非刘邦。刘邦胜在得民心、用人才。', en: 'Xiang Yu was at first the stronger and broke Qin at Julu, and it was he, not Liu Bang, who brought back the fiefs. Liu Bang won through popular support and able men.' },
+        why: { zh: '项羽一度兵力更强，并在巨鹿打垮秦军，却重新分封、失去人心。刘邦约法三章得民心，又重用萧何、张良、韩信，所以最终获胜；他并没有借助匈奴的力量。', en: 'Xiang Yu was at first the stronger and broke Qin at Julu, but he brought back the fiefs and lost the people. Liu Bang won hearts with his three simple laws and made good use of Xiao He, Zhang Liang and Han Xin, and so won; he had no help from the Xiongnu.' },
       },
     ],
   },
