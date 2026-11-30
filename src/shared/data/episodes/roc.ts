@@ -74,7 +74,7 @@ export const ROC: Episode[] = [
       { name: { zh: '蔡锷', en: 'Cai E' }, role: { zh: '在云南发动护国战争，反对袁世凯称帝', en: 'Launched the National Protection War in Yunnan against Yuan’s monarchy' }, person: 'caie' },
     ],
     terms: [
-      { term: { zh: '《中华民国临时约法》', en: 'Provisional Constitution' }, def: { zh: '1912年颁布，是中国第一部资产阶级共和国性质的宪法文件，规定主权属于国民全体。', en: 'Issued in 1912, China’s first constitution of a bourgeois republic; it placed sovereignty in the whole people.' } },
+      { term: { zh: '《中华民国临时约法》', en: 'Provisional Constitution' }, def: { zh: '1912年颁布，是中国历史上第一部具有资产阶级共和国宪法性质的法典，规定主权属于国民全体。', en: 'Issued in 1912, China’s first law with the character of a bourgeois-republican constitution; it placed sovereignty in the whole people.' } },
       { term: { zh: '北洋军阀', en: 'Beiyang warlords' }, def: { zh: '由袁世凯编练的北洋军发展而来的军事政治集团，袁死后分裂为皖、直、奉等系。', en: 'The military-political group grown from Yuan Shikai’s Beiyang army; after his death it split into the Anhui, Zhili and Fengtian cliques.' } },
       { term: { zh: '护国运动', en: 'National Protection Movement' }, def: { zh: '1915—1916年反对袁世凯复辟帝制、维护共和的斗争。', en: 'The 1915–16 struggle against Yuan Shikai’s restored monarchy, in defence of the republic.' } },
     ],
@@ -478,7 +478,7 @@ export const ROC: Episode[] = [
     ],
     sources: [
       {
-        quote: { zh: '升官发财，请往他处；贪生畏死，勿入斯门。', en: 'Seek promotion and wealth elsewhere; who fears death, enter not this gate.' },
+        quote: { zh: '升官发财，请往他处；贪生畏死，勿入斯门。', en: 'Those who seek promotion and wealth, go elsewhere; those who cling to life and fear death, enter not this gate.' },
         cite: { zh: '黄埔军校大门对联（1924年）', en: 'Couplet at the gate of the Whampoa Military Academy (1924)' },
         gloss: { zh: '对联表明军校要培养的是不图名利、不怕牺牲的革命军人，而不是旧式军阀的部下。', en: 'The school meant to train selfless revolutionary soldiers, not followers of the old warlords.' },
       },
@@ -621,7 +621,7 @@ export const ROC: Episode[] = [
       {
         quote: { zh: '星星之火，可以燎原。', en: 'A single spark can start a prairie fire.' },
         cite: { zh: '毛泽东《星星之火，可以燎原》（1930年）', en: 'Mao Zedong, “A Single Spark Can Start a Prairie Fire” (1930)' },
-        gloss: { zh: '毛泽东用它回答“红旗到底打得多久”的疑问：小小的农村根据地终将发展成燎原之势。', en: 'Mao’s answer to those who doubted the red flag could last: small rural bases would grow into a blaze.' },
+        gloss: { zh: '毛泽东用它回答一些人对革命前途的悲观怀疑：小小的农村根据地终将发展成燎原之势。', en: 'Mao’s answer to those who doubted the revolution’s future: small rural bases would grow into a blaze.' },
       },
     ],
     causes: ['northern-exp'],

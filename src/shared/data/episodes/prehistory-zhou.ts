@@ -756,7 +756,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
       {
         quote: { zh: '防民之口，甚于防川。', en: 'Stopping the mouths of the people is worse than damming a river.' },
         cite: { zh: '《国语·周语上》', en: 'Discourses of the States, Zhou I' },
-        gloss: { zh: '大臣劝周厉王不要禁止百姓议论，厉王不听，不久就被国人赶走，正如堵住的河水终会决口。', en: 'A minister warned King Li not to silence the people; he would not listen and was soon driven out, like a dammed river bursting.' },
+        gloss: { zh: '大臣劝周厉王不要禁止百姓议论，厉王不听，三年后就被国人赶走，正如堵住的河水终会决口。', en: 'A minister warned King Li not to silence the people; he would not listen, and three years later he was driven out, like a dammed river bursting.' },
       },
     ],
     causes: ['shang-culture'],

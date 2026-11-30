@@ -21,7 +21,7 @@ export const THEMES: { id: string; name: I18n }[] = [
   { id: 'exchange', name: { zh: '中外交流', en: 'China and the world' } },
   { id: 'society', name: { zh: '经济与社会', en: 'Economy and society' } },
   { id: 'culture', name: { zh: '思想、科技与文化', en: 'Thought, science and culture' } },
-  { id: 'change', name: { zh: '起义与王朝更替', en: 'Uprisings and the fall of dynasties' } },
+  { id: 'change', name: { zh: '变革与王朝更替', en: 'Reform, revolt and dynastic change' } },
 ];
 export const THEME = new Map(THEMES.map(t => [t.id, t]));
 

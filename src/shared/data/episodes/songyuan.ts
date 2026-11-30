@@ -86,7 +86,7 @@ export const SONGYUAN: Episode[] = [
     ],
     sources: [
       {
-        quote: { zh: '惟稍夺其权，制其钱谷，收其精兵，则天下自安矣。', en: 'Only take away a little of their power, control their money and grain, and gather in their best troops, and the realm will be at peace of itself.' },
+        quote: { zh: '惟稍夺其权，制其钱谷，收其精兵，则天下自安矣。', en: 'Only take away their power step by step, control their money and grain, and gather in their best troops, and the realm will be at peace of itself.' },
         cite: { zh: '赵普语，见李焘《续资治通鉴长编》·建隆二年（961年）', en: 'Zhao Pu, in Li Tao, Long Draft Continuing the Comprehensive Mirror, year 961' },
         gloss: { zh: '赵普的三条建议——夺权、管钱粮、收精兵——正是宋初削弱节度使、加强中央集权的思路。', en: 'Zhao Pu’s three points — power, money and grain, the best troops — are exactly how early Song weakened the governors and strengthened the centre.' },
       },
@@ -97,7 +97,7 @@ export const SONGYUAN: Episode[] = [
       },
     ],
     causes: ['wudai'],
-    leads: ['liao-song', 'song-economy', 'song-culture'],
+    leads: ['liao-song', 'song-economy', 'song-culture', 'song-reform'],
     textbook: [{ book: 'g7b', unit: 2 }, { book: 'hs1', unit: 3 }],
     themes: ['unity'],
     checks: [
@@ -124,7 +124,7 @@ export const SONGYUAN: Episode[] = [
         why: { zh: '集权措施消除了割据，分散了相权，扩大了科举；但也造成冗官冗兵、战斗力下降。', en: 'Centralisation ended warlordism, divided the minister’s power and widened the examinations — but it bred surplus officials and soldiers and a weaker army.' },
       },
       {
-        q: { zh: '赵普建议“稍夺其权，制其钱谷，收其精兵”，这里的“其”指的是谁？', en: 'Zhao Pu advised “take away a little of their power, control their money and grain, gather in their best troops”. Who are “they”?' },
+        q: { zh: '赵普建议“稍夺其权，制其钱谷，收其精兵”，这里的“其”指的是谁？', en: 'Zhao Pu advised “take away their power step by step, control their money and grain, gather in their best troops”. Who are “they”?' },
         options: [
           { zh: '地方的节度使', en: 'The regional military governors' },
           { zh: '朝中的宰相', en: 'The chief ministers at court' },
@@ -229,7 +229,7 @@ export const SONGYUAN: Episode[] = [
       },
     ],
     causes: ['song-founding'],
-    leads: ['xixia', 'song-reform'],
+    leads: ['xixia', 'song-reform', 'jin-rise'],
     textbook: [{ book: 'g7b', unit: 2 }, { book: 'hs1', unit: 3 }],
     themes: ['frontier'],
     checks: [
@@ -482,7 +482,7 @@ export const SONGYUAN: Episode[] = [
         gloss: { zh: '这三句话是反对者对王安石态度的概括：不怕天象示警，不死守祖宗成法，不顾议论，可见变法阻力之大与王安石的决心。', en: 'His opponents’ summary of Wang’s attitude — no fear of omens, no clinging to ancestral law, no heed to critics — shows both the resistance and his resolve.' },
       },
     ],
-    causes: ['liao-song'],
+    causes: ['song-founding', 'liao-song'],
     leads: ['jin-rise'],
     textbook: [{ book: 'g7b', unit: 2 }, { book: 'hs1', unit: 3 }],
     themes: ['unity', 'society'],
@@ -613,7 +613,7 @@ export const SONGYUAN: Episode[] = [
         gloss: { zh: '宋徽宗被掳北去途中写下这首词，一个亡国之君的悲凉，正是靖康之变的见证。', en: 'Written by Huizong as a captive on the road north: a fallen emperor’s grief, bearing witness to the Jingkang disaster.' },
       },
     ],
-    causes: ['song-reform'],
+    causes: ['liao-song', 'song-reform'],
     leads: ['song-jin'],
     textbook: [{ book: 'g7b', unit: 2 }, { book: 'hs1', unit: 3 }],
     themes: ['frontier', 'change'],
@@ -698,7 +698,7 @@ export const SONGYUAN: Episode[] = [
       {
         year: 1141,
         text: {
-          zh: '宋高宗和宰相秦桧却一心求和，一天之内连发十二道金字牌把岳飞召回，又解除了岳飞、韩世忠等大将的兵权。1141年宋金[[m-nansong-1141|订立绍兴和议]]：宋向金称臣，东以淮河、西以大散关为界，每年给金银、绢各二十五万。不久，岳飞[[l-nansong-8|以“莫须有”的罪名被害]]。',
+          zh: '宋高宗和宰相秦桧却一心求和，一天之内连发十二道金字牌把岳飞召回，又解除了岳飞、韩世忠等大将的兵权。1141年宋金[[m-nansong-1141|订立绍兴和议]]：宋向金称臣，东以淮河、西以大散关为界，每年向金交纳银、绢各二十五万两、匹。不久，岳飞[[l-nansong-8|以“莫须有”的罪名被害]]。',
           en: 'Gaozong and his chief minister Qin Hui wanted only peace: twelve gold-lettered tablets in one day called Yue Fei back, and Yue, Han Shizhong and the other great generals lost their commands. In 1141 Song and Jin [[m-nansong-1141|made the Shaoxing peace]]: Song became Jin’s vassal, the border ran along the Huai River in the east and the Dasan Pass in the west, and Song paid 250,000 each of silver taels and bolts of silk a year. Soon afterwards Yue Fei [[l-nansong-8|was put to death on a charge of “perhaps”]].',
         },
       },
@@ -868,7 +868,7 @@ export const SONGYUAN: Episode[] = [
       { term: { zh: '交子', en: 'Jiaozi' }, def: { zh: '北宋前期出现在四川的纸币，是世界上最早的纸币。', en: 'Paper money that appeared in Sichuan in early Northern Song — the world’s first.' } },
       { term: { zh: '瓦子', en: 'Tile market (wazi)' }, def: { zh: '宋代城市中集中表演说书、杂技、戏曲等的娱乐场所。', en: 'An entertainment quarter in Song cities with storytelling, acrobatics and plays.' } },
       { term: { zh: '市舶司', en: 'Maritime trade office' }, def: { zh: '宋元时设在港口、管理海外贸易和征税的机构。', en: 'A Song and Yuan office at the ports that managed and taxed overseas trade.' } },
-      { term: { zh: '经济重心南移', en: 'Shift of the economic centre south' }, def: { zh: '全国经济最发达的地区由北方转到南方的过程，到南宋时完成。', en: 'The move of the country’s richest region from north to south, complete by Southern Song.' } },
+      { term: { zh: '经济重心南移', en: 'Southward shift of the economic centre' }, def: { zh: '全国经济最发达的地区由北方转到南方的过程，到南宋时完成。', en: 'The move of the country’s richest region from north to south, complete by Southern Song.' } },
     ],
     sources: [
       {
@@ -1288,7 +1288,7 @@ export const SONGYUAN: Episode[] = [
         gloss: { zh: '元朝的疆域超过汉唐，如何治理这样辽阔的土地，正是行省等制度要解决的问题。', en: 'Yuan was larger than Han or Tang; governing such a land was the problem the provinces and other offices had to solve.' },
       },
       {
-        quote: { zh: '石人一只眼，挑动黄河天下反。', en: 'A stone man with a single eye: dig him up by the Yellow River and the whole realm will rise.' },
+        quote: { zh: '石人一只眼，挑动黄河天下反。', en: 'A stone man with but one eye: stir up the Yellow River, and the whole realm will rise.' },
         cite: { zh: '元末民谣', en: 'Folk rhyme of the late Yuan' },
         gloss: { zh: '据记载，韩山童、刘福通等人事先埋下独眼石人，又散布这首民谣；它借治河民工对沉重劳役的不满发动起义，红巾军随之而起。', en: 'By the usual account, Han Shantong and Liu Futong buried the one-eyed statue and spread the rhyme themselves, turning the river labourers’ anger at forced labour into revolt — and the Red Turbans rose.' },
       },

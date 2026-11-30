@@ -350,9 +350,9 @@ export const LATEQING: Episode[] = [
     ],
     sources: [
       {
-        quote: { zh: '一天，两个强盗闯进了夏宫（圆明园）。一个抢掠，一个放火。', en: 'One day two bandits broke into the Summer Palace. One plundered, the other burned.' },
+        quote: { zh: '一天，两个强盗闯进了夏宫。一个抢掠，一个放火。', en: 'One day two bandits broke into the Summer Palace. One plundered, the other burned.' },
         cite: { zh: '雨果致巴特勒上尉的信（1861年，据法文原文自译）', en: 'Victor Hugo, letter to Captain Butler (1861; our translation from the French)' },
-        gloss: { zh: '连法国著名作家雨果也谴责这场暴行，称侵略者为“强盗”。', en: 'Even a famous Frenchman condemned the outrage, calling the invaders bandits.' },
+        gloss: { zh: '雨果所说的“夏宫”就是圆明园。连法国著名作家雨果也谴责这场暴行，称侵略者为“强盗”。', en: 'Hugo’s “Summer Palace” is the Yuanmingyuan. Even this famous French writer condemned the outrage, calling the invaders bandits.' },
       },
     ],
     causes: ['opium-war'],
@@ -1119,7 +1119,7 @@ export const LATEQING: Episode[] = [
     terms: [
       { term: { zh: '三民主义', en: 'Three Principles of the People' }, def: { zh: '孙中山提出的民族、民权、民生主义：推翻清朝、建立民国、平均地权。', en: 'Sun Yat-sen’s nationalism, democracy and livelihood: overthrow the Qing, found a republic, equalise land rights.' } },
       { term: { zh: '中国同盟会', en: 'Tongmenghui' }, def: { zh: '1905年在东京成立，是中国第一个全国性的资产阶级革命政党。', en: 'Founded in Tokyo in 1905, China’s first nationwide bourgeois revolutionary party.' } },
-      { term: { zh: '《中华民国临时约法》', en: 'Provisional Constitution' }, def: { zh: '1912年颁布，是中国历史上第一部资产阶级民主宪法性质的法典。', en: 'Issued in 1912, China’s first constitution of a bourgeois democratic kind.' } },
+      { term: { zh: '《中华民国临时约法》', en: 'Provisional Constitution' }, def: { zh: '1912年颁布，是中国历史上第一部具有资产阶级共和国宪法性质的法典。', en: 'Issued in 1912, China’s first law with the character of a bourgeois-republican constitution.' } },
     ],
     sources: [
       {

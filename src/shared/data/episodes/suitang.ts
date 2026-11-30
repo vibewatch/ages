@@ -235,7 +235,7 @@ export const SUITANG: Episode[] = [
         why: { zh: '隋朝并不缺粮，而是工程、出巡和战争同时压在百姓身上，激起了全国起义。运河本身是有益的工程。', en: 'The Sui did not lack grain; building, touring and war all fell on the people at once and set off risings everywhere. The canal itself was a useful work.' },
       },
       {
-        q: { zh: '王薄号召百姓“不要到辽东去白白送死”，反映出隋末起义的直接导火线是？', en: 'Wang Bo urged people “not to die for nothing in Liaodong”. What did this show was the spark of the late-Sui risings?' },
+        q: { zh: '王薄作《无向辽东浪死歌》号召百姓反隋，反映出隋末起义的直接导火线是？', en: 'Wang Bo’s song “Do Not Go to Liaodong to Die in Vain” called people to rise against the Sui. What did this show was the spark of the late-Sui risings?' },
         options: [
           { zh: '征讨高句丽的沉重兵役', en: 'The crushing conscription for the Goguryeo wars' },
           { zh: '科举考试不公平', en: 'Unfair examinations' },
