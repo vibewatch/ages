@@ -78,7 +78,7 @@ export const MILESTONES_EARLY: Content['milestones'] = [
   m('qin', -210, '秦始皇死于沙丘，赵高、李斯矫诏立胡亥', 'The First Emperor dies at Shaqiu; Zhao Gao and Li Si forge his will to enthrone Huhai', site('沙丘（今河北广宗）', 'Shaqiu (modern Guangzong, Hebei)', 115.15, 37.07)),
   m('qin', -209, '陈胜、吴广在大泽乡起兵反秦', 'Chen Sheng and Wu Guang rise against Qin at Dazexiang', site('大泽乡（今安徽宿州）', 'Dazexiang (modern Suzhou, Anhui)', 117.20, 33.50)),
   m('qin', -207, '项羽破釜沉舟，在巨鹿之战大破秦军主力', 'Xiang Yu burns his boats and crushes the main Qin army at Julu', JULU),
-  m('qin', -206, '刘邦进入咸阳，秦王子婴出降，秦朝灭亡', 'Liu Bang enters Xianyang; Ziying, King of Qin, surrenders and the Qin dynasty ends', XIANYANG, true),
+  m('qin', -207, '秦朝灭亡：赵高逼杀秦二世，改立子婴；刘邦进入咸阳，秦王子婴出降', 'Qin falls: Zhao Gao drives the Second Emperor to his death and puts Ziying in his place; Liu Bang enters Xianyang and Ziying, King of Qin, surrenders', XIANYANG, true),
 
   // 西汉（含新莽）
   m('xihan', -202, '刘邦在定陶称帝，建立汉朝', 'Liu Bang proclaims himself emperor at Dingtao, founding the Han dynasty', DINGTAO, true),
@@ -208,7 +208,6 @@ export const LANDMARKS_EARLY: Content['landmarks'] = [
   l('qin', 12, -208, '赵高诬陷李斯谋反，李斯被腰斩于咸阳', 'Zhao Gao falsely accuses Li Si of treason and Li Si is cut in two at Xianyang', XIANYANG),
   l('qin', 13, -208, '项梁拥立楚怀王之孙熊心为楚王', 'Xiang Liang enthrones Xiong Xin, grandson of King Huai, as King of Chu', site('盱眙（今江苏盱眙）', 'Xuyi (modern Xuyi, Jiangsu)', 118.54, 33.00)),
   l('qin', 14, -208, '章邯在定陶击败项梁，项梁战死', 'Zhang Han defeats Xiang Liang at Dingtao and Xiang Liang falls', DINGTAO),
-  l('qin', 15, -207, '赵高逼杀秦二世，改立子婴', 'Zhao Gao forces the Second Emperor to his death and puts Ziying in his place', XIANYANG),
   l('qin', 16, -206, '鸿门宴上项羽放走刘邦', 'At the feast of Hongmen, Xiang Yu lets Liu Bang slip away', site('鸿门（今陕西西安临潼）', 'Hongmen (modern Lintong, Xi’an, Shaanxi)', 109.27, 34.37)),
   l('qin', 17, -206, '项羽分封十八诸侯，自立为西楚霸王，都彭城', 'Xiang Yu parcels the empire among eighteen kings and rules from Pengcheng as Hegemon-King of Western Chu', PENGCHENG),
   l('qin', 18, -205, '彭城之战，项羽以三万骑兵大破刘邦', 'At Pengcheng, Xiang Yu’s 30,000 horsemen rout Liu Bang', PENGCHENG),

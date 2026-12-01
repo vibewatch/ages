@@ -178,8 +178,8 @@ export const QINHAN_A: Episode[] = [
       {
         year: -207,
         text: {
-          zh: '陈胜起义失败后，反秦战争仍在继续。前207年，项羽在[[julu|巨鹿]]破釜沉舟，大败秦军主力。秦朝内部也在瓦解：[[l-qin-12|赵高害死李斯]]，又[[l-qin-15|逼杀秦二世]]。刘邦率军从另一路攻入关中，[[m-qin--206|秦王子婴出降]]，秦朝灭亡。',
-          en: 'Chen Sheng’s rising was crushed, but the war on Qin went on. In 207 BCE Xiang Yu, at [[julu|Julu]], sank his boats and smashed his cooking pots, and routed Qin’s main army. Qin was rotting from within: [[l-qin-12|Zhao Gao had Li Si put to death]] and then [[l-qin-15|drove the Second Emperor to his death]]. Liu Bang entered Guanzhong by another road, [[m-qin--206|Ziying, king of Qin, surrendered]], and the Qin dynasty was over.',
+          zh: '陈胜起义失败后，反秦战争仍在继续。前207年，项羽在[[julu|巨鹿]]破釜沉舟，大败秦军主力。秦朝内部也在瓦解：[[l-qin-12|赵高害死李斯]]，又逼杀秦二世，改立子婴。刘邦率军从另一路攻入关中，[[m-qin--207|秦王子婴出降]]，秦朝灭亡。',
+          en: 'Chen Sheng’s rising was crushed, but the war on Qin went on. In 207 BCE Xiang Yu, at [[julu|Julu]], sank his boats and smashed his cooking pots, and routed Qin’s main army. Qin was rotting from within: [[l-qin-12|Zhao Gao had Li Si put to death]] and then drove the Second Emperor to his death, putting Ziying in his place. Liu Bang entered Guanzhong by another road, [[m-qin--207|Ziying, king of Qin, surrendered]], and the Qin dynasty was over.',
         },
       },
       {
@@ -204,7 +204,7 @@ export const QINHAN_A: Episode[] = [
         },
       },
     ],
-    events: ['m-qin--210', 'dazexiang', 'l-qin-9', 'l-qin-11', 'julu', 'l-qin-12', 'l-qin-15', 'm-qin--206', 'l-qin-16', 'l-qin-17', 'l-qin-19', 'han_found', 'm-xihan--202'],
+    events: ['m-qin--210', 'dazexiang', 'l-qin-9', 'l-qin-11', 'julu', 'l-qin-12', 'm-qin--207', 'l-qin-16', 'l-qin-17', 'l-qin-19', 'han_found', 'm-xihan--202'],
     people: [
       { name: { zh: '陈胜', en: 'Chen Sheng' }, role: { zh: '大泽乡起义的领导者，建立张楚政权', en: 'Leader of the Dazexiang rising, founder of Zhangchu' }, person: 'chensheng' },
       { name: { zh: '项羽', en: 'Xiang Yu' }, role: { zh: '巨鹿之战打垮秦军主力，自立西楚霸王', en: 'Broke the Qin army at Julu; Hegemon-King of Western Chu' }, person: 'xiangyu' },
