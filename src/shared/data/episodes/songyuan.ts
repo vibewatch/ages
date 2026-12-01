@@ -575,8 +575,8 @@ export const SONGYUAN: Episode[] = [
       {
         year: 1127,
         text: {
-          zh: '1125年冬，金军[[l-beisong-48|分两路南下攻宋]]，宋徽宗慌忙传位给儿子宋钦宗。开封军民在李纲等人率领下坚守，朝廷却一心求和。1126年末开封再次被围并被攻破；1127年，金军掳走徽、钦二帝和宗室、大臣等数千人北去，[[jingkang|北宋灭亡]]，史称“靖康之变”。',
-          en: 'In the winter of 1125 Jin [[l-beisong-48|marched south on Song in two columns]], and Huizong hastily handed the throne to his son Qinzong. Kaifeng’s soldiers and people held out under Li Gang and others, but the court wanted only peace. Late in 1126 Kaifeng was besieged again and fell; in 1127 Jin carried Huizong, Qinzong and thousands of princes and ministers off to the north, and [[jingkang|Northern Song was finished]] — the Jingkang disaster.',
+          zh: '1125年冬，金军[[l-beisong-48|分两路南下攻宋]]，宋徽宗慌忙传位给儿子宋钦宗。开封军民在李纲等人率领下坚守，朝廷却一心求和。1126年冬开封再次被围，不久城破；1127年，金军掳走徽、钦二帝和宗室、大臣等数千人北去，[[jingkang|北宋灭亡]]，史称“靖康之变”。',
+          en: 'In the winter of 1125 Jin [[l-beisong-48|marched south on Song in two columns]], and Huizong hastily handed the throne to his son Qinzong. Kaifeng’s soldiers and people held out under Li Gang and others, but the court wanted only peace. In the winter of 1126 Kaifeng was besieged again and soon fell; in 1127 Jin carried Huizong, Qinzong and thousands of princes and ministers off to the north, and [[jingkang|Northern Song was finished]] — the Jingkang disaster.',
         },
       },
     ],
@@ -1398,8 +1398,8 @@ export const SONGYUAN: Episode[] = [
       },
       {
         text: {
-          zh: '元朝的大统一和畅通的交通，让各地区、各民族以及中国与世界的联系空前紧密。大都和大运河的格局被明清继承，北京从此长期成为全国的政治中心。',
-          en: 'Yuan’s great unity and open roads tied regions, peoples, and China and the world together more closely than ever. Ming and Qing inherited the pattern of Dadu and the Grand Canal, and Beijing remained the political centre for centuries to come.',
+          zh: '元朝的大统一和畅通的交通，让各地区、各民族以及中国与世界的联系空前紧密。大都和大运河的格局被明清继承：明朝迁都北京后，北京长期是全国的政治中心。',
+          en: 'Yuan’s great unity and open roads tied regions, peoples, and China and the world together more closely than ever. Ming and Qing inherited the pattern of Dadu and the Grand Canal: once Ming moved its capital there, Beijing stayed the political centre for centuries.',
         },
       },
     ],

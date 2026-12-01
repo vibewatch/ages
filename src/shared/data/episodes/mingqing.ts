@@ -192,7 +192,7 @@ export const MINGQING: Episode[] = [
     impact: [
       {
         text: {
-          zh: '迁都北京后，北京成为全国的政治中心，明朝加强了对北方和东北的控制。郑和下西洋比欧洲人的远洋航行早了大半个世纪，促进了中国与亚非各国的友好往来和经济文化交流，是世界航海史上的壮举。',
+          zh: '迁都北京后，北京成为全国的政治中心，明朝加强了对北方和东北的控制。郑和下西洋比欧洲人的远洋航行早了半个多世纪，促进了中国与亚非各国的友好往来和经济文化交流，是世界航海史上的壮举。',
           en: 'With the capital at Beijing, the city became the political centre of the realm and Ming held the north and northeast more firmly. Zheng He sailed more than half a century before the great European voyages; his fleets furthered friendship, trade and cultural exchange with Asia and Africa, a landmark in world seafaring.',
         },
       },
@@ -286,8 +286,8 @@ export const MINGQING: Episode[] = [
       {
         year: 1449,
         text: {
-          zh: '明成祖以后，蒙古分为鞑靼、瓦剌等部，时常南下。1449年，瓦剌首领也先进攻明朝，明英宗听信宦官王振，仓促亲征，在土木堡兵败被俘，史称[[m-ming-1449|土木之变]]。明朝北方的防御一下子暴露出巨大的漏洞。',
-          en: 'After Yongle the Mongols split into the Tatars, the Oirats and others, and often raided south. In 1449 the Oirat leader Esen attacked; the Zhengtong Emperor, swayed by the eunuch Wang Zhen, hurried out to fight in person and was defeated and captured at Tumu Fortress: the [[m-ming-1449|Tumu crisis]]. It laid bare how weak the northern defences had become.',
+          zh: '明朝初年，退回草原的蒙古已分裂为鞑靼、瓦剌等部；明成祖以后，它们时常南下。1449年，瓦剌首领也先进攻明朝，明英宗听信宦官王振，仓促亲征，在土木堡兵败被俘，史称[[m-ming-1449|土木之变]]。明朝北方的防御一下子暴露出巨大的漏洞。',
+          en: 'Back on the steppe the Mongols had split early in the Ming into the Tatars, the Oirats and others; after Yongle they often raided south. In 1449 the Oirat leader Esen attacked; the Zhengtong Emperor, swayed by the eunuch Wang Zhen, hurried out to fight in person and was defeated and captured at Tumu Fortress: the [[m-ming-1449|Tumu crisis]]. It laid bare how weak the northern defences had become.',
         },
       },
       {
@@ -679,8 +679,8 @@ export const MINGQING: Episode[] = [
       {
         year: 1645,
         text: {
-          zh: '清朝迁都北京后，明朝宗室在南方建立南明政权，李自成、张献忠的农民军也继续抗清。1645年清军[[m-qing-1645|攻破南京]]，弘光政权覆亡；清廷强令汉族男子剃发，激起[[l-qing-3|江阴等地军民的激烈反抗]]。',
-          en: 'Once the Qing had moved to Beijing, Ming princes set up the Southern Ming courts in the south, and the peasant armies of Li Zicheng and Zhang Xianzhong fought on. In 1645 Qing troops [[m-qing-1645|took Nanjing]] and the Hongguang court collapsed; the order that Han men shave their heads in the Manchu style provoked [[l-qing-3|fierce resistance at Jiangyin and elsewhere]].',
+          zh: '明朝灭亡后，明朝宗室在南方先后建立南明政权，李自成、张献忠的农民军也继续抗清。1645年清军[[m-qing-1645|攻破南京]]，弘光政权覆亡；清廷强令汉族男子剃发，激起[[l-qing-3|江阴等地军民的激烈反抗]]。',
+          en: 'After the fall of Ming, Ming princes set up the Southern Ming courts one after another in the south, and the peasant armies of Li Zicheng and Zhang Xianzhong fought on. In 1645 Qing troops [[m-qing-1645|took Nanjing]] and the Hongguang court collapsed; the order that Han men shave their heads in the Manchu style provoked [[l-qing-3|fierce resistance at Jiangyin and elsewhere]].',
         },
       },
       {

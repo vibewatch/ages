@@ -227,7 +227,7 @@ export const WEIJIN: Episode[] = [
       {
         quote: { zh: '今南方已定，兵甲已足，当奖率三军，北定中原。', en: 'Now the south is settled and our arms are sufficient; we should lead the three armies north and recover the Central Plain.' },
         cite: { zh: '诸葛亮《出师表》（227年）', en: 'Zhuge Liang, Memorial on Sending Out the Army (227 CE)' },
-        gloss: { zh: '诸葛亮先安定南中、稳住后方，才出兵北伐，说明西南的开发是蜀汉立国的基础。', en: 'Zhuge Liang settled Nanzhong and secured his rear before going north: the southwest was the foundation Shu Han stood on.' },
+        gloss: { zh: '诸葛亮先安定南中、稳住后方，才出兵北伐，说明安定西南是蜀汉北伐的前提。', en: 'Zhuge Liang settled Nanzhong and secured his rear before going north: a settled southwest came first, then the march north.' },
       },
     ],
     causes: ['sanguo-rise'],
@@ -549,8 +549,8 @@ export const WEIJIN: Episode[] = [
       {
         year: 351,
         text: {
-          zh: '西晋灭亡后，北方各族先后建立许多政权，你争我夺，史称“十六国”。羯族建立的后赵曾[[m-dongjin-329|统一北方大部]]，350年[[m-dongjin-350|政权被冉闵夺取]]，北方再陷混乱。351年，氐族[[m-dongjin-351|苻健在长安建立前秦]]。',
-          en: 'After the Western Jin fell, different peoples founded one state after another in the north and fought over it: the age of the “Sixteen Kingdoms”. The Jie-founded Later Zhao [[m-dongjin-329|united most of it]], but in 350 [[m-dongjin-350|Ran Min seized its throne]] and the north fell into chaos again. In 351 [[m-dongjin-351|Fu Jiàn, a Di chieftain and uncle of the later ruler Fu Jiān, founded Former Qin at Chang’an]].',
+          zh: '西晋末年以来，北方各族先后建立许多政权，你争我夺，史称“十六国”。羯族建立的后赵曾[[m-dongjin-329|统一北方大部]]，350年[[m-dongjin-350|政权被冉闵夺取]]，北方再陷混乱。351年，氐族[[m-dongjin-351|苻健在长安建立前秦]]。',
+          en: 'From the last years of the Western Jin, different peoples founded one state after another in the north and fought over it: the age of the “Sixteen Kingdoms”. The Jie-founded Later Zhao [[m-dongjin-329|united most of it]], but in 350 [[m-dongjin-350|Ran Min seized its throne]] and the north fell into chaos again. In 351 [[m-dongjin-351|Fu Jiàn, a Di chieftain and uncle of the later ruler Fu Jiān, founded Former Qin at Chang’an]].',
         },
       },
       {
@@ -600,7 +600,7 @@ export const WEIJIN: Episode[] = [
       { name: { zh: '谢玄', en: 'Xie Xuan' }, role: { zh: '东晋将领，率北府兵取得淝水之战胜利', en: 'Jin general whose Beifu army won at the Fei River' }, person: 'xiexuan' },
     ],
     terms: [
-      { term: { zh: '十六国', en: 'Sixteen Kingdoms' }, def: { zh: '西晋灭亡后至北魏统一北方前，北方各族先后建立的一系列政权的总称。', en: 'The name for the many states founded by different peoples in the north between the fall of the Western Jin and the Northern Wei’s reunification.' } },
+      { term: { zh: '十六国', en: 'Sixteen Kingdoms' }, def: { zh: '从西晋末年到北魏统一北方（439年）前，北方各族先后建立的一系列政权的总称。', en: 'The name for the many states founded by different peoples in the north from the last years of the Western Jin to the Northern Wei’s reunification in 439.' } },
       { term: { zh: '北府兵', en: 'Beifu army' }, def: { zh: '东晋在京口一带以南迁北方人为主组建的精锐军队。', en: 'The Eastern Jin’s elite army, raised around Jingkou largely from northern migrants.' } },
       { term: { zh: '以少胜多', en: 'The few defeating the many' }, def: { zh: '兵力较少的一方抓住对手弱点取胜，淝水之战是著名战例。', en: 'A smaller army winning by striking at its enemy’s weak point; the Fei River is a famous example.' } },
     ],
@@ -995,7 +995,7 @@ export const WEIJIN: Episode[] = [
     ],
     sources: [
       {
-        quote: { zh: '采捃经传，爰及歌谣，询之老成，验之行事。', en: 'I gathered from the classics and their commentaries, and from folk sayings and songs; I asked experienced old farmers, and tested it all in practice.' },
+        quote: { zh: '采捃经传，爰及歌谣，询之老成，验之行事。', en: 'I gathered from the classics and their commentaries, and from folk sayings and songs; I asked experienced elders, and tested it all in practice.' },
         cite: { zh: '贾思勰《齐民要术·序》', en: 'Jia Sixie, Essential Arts for the People, preface' },
         gloss: { zh: '贾思勰既读书，又向老农请教，还亲自验证，这正是这一时期科技成就的来源之一。', en: 'Jia Sixie read books, asked old farmers and tested what he learned himself: one source of the age’s scientific achievement.' },
       },
@@ -1030,7 +1030,7 @@ export const WEIJIN: Episode[] = [
           { zh: '西晋的统一', en: 'The Western Jin unification' },
         ],
         answer: 1,
-        why: { zh: '两处石窟都由北魏开凿，佛像风格既有外来影响，又逐渐中国化。', en: 'Both were cut under the Northern Wei; their statues show foreign influence becoming steadily Chinese.' },
+        why: { zh: '两处石窟都始凿于北魏，佛像风格既有外来影响，又逐渐中国化。', en: 'Both were begun under the Northern Wei; their statues show foreign influence becoming steadily Chinese.' },
       },
       {
         q: { zh: '魏晋南北朝战乱频繁，文化却很繁荣，下列解释最合理的是', en: 'The age was full of war yet culture flourished. Which explanation is best?' },

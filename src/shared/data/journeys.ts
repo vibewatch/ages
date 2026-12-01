@@ -24,7 +24,7 @@ const pp = (id: string, name: T, title: T, dyn: string, span: [Year, Year], alia
 
 /** People who only appear through these journeys (the imported list starts in the Warring States). */
 export const EXTRA_PEOPLE: Person[] = [
-  pp('pekingman', ['北京人', 'Peking Man'], ['直立人 · 周口店用火者', 'Homo erectus · fire-users of Zhoukoudian'], 'paleo', [-1_700_000, -30_000], ['北京猿人', '中国猿人'],
+  pp('pekingman', ['北京人', 'Peking Man'], ['直立人 · 周口店用火者', 'Homo erectus · fire-users of Zhoukoudian'], 'paleo', [-700_000, -200_000], ['北京猿人', '中国猿人'],
     ['距今约70万—20万年前生活在周口店龙骨山洞穴的直立人，会制造打制石器，掌握天然火的使用与保存，是东亚古人类演化的重要实证。', 'Homo erectus communities who lived in the caves of Dragon Bone Hill at Zhoukoudian 700,000–200,000 years ago, making chipped stone tools and keeping fire across generations.']),
   pp('huangdi', ['黄帝', 'Yellow Emperor'], ['华夏人文初祖', 'Legendary ancestor of the Huaxia'], 'neo', [-2717, -2599], ['轩辕', '轩辕氏', '有熊氏'],
     ['古史传说中的中原部落联盟首领，与炎帝战于阪泉、合流结盟，又于涿鹿击败蚩尤，被尊为中华“人文初祖”。', 'Legendary chieftain of the Yellow River tribal confederation who united with the Yan Emperor after Banquan and defeated Chiyou at Zhuolu, revered as the cultural ancestor of the Chinese people.']),

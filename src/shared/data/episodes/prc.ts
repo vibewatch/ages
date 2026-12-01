@@ -312,8 +312,8 @@ export const PRC: Episode[] = [
       },
       {
         text: {
-          zh: '但改造后期也出现了要求过急、工作过粗、形式过于简单划一等问题。制度建立起来之后，怎样建设社会主义，没有现成的经验，只能在实践中探索。',
-          en: 'In its later stages, though, the transformation was pushed too fast, done too roughly and made too uniform. With the system in place, there was no ready model for how to build socialism; it had to be worked out in practice.',
+          zh: '但改造后期也出现了要求过急、工作过粗、改变过快、形式过于简单划一等问题。制度建立起来之后，怎样建设社会主义，没有现成的经验，只能在实践中探索。',
+          en: 'In its later stages, though, the transformation was pushed too hard, done too roughly, changed things too fast and made them too uniform. With the system in place, there was no ready model for how to build socialism; it had to be worked out in practice.',
         },
       },
     ],
@@ -697,7 +697,7 @@ export const PRC: Episode[] = [
       { name: { zh: '邓小平', en: 'Deng Xiaoping' }, role: { zh: '1992年视察南方并发表重要谈话', en: 'Toured the south and spoke in 1992' }, person: 'dengxiaoping' },
     ],
     terms: [
-      { term: { zh: '社会主义市场经济体制', en: 'Socialist market economy' }, def: { zh: '在社会主义国家宏观调控下，使市场在资源配置中起重要作用的经济体制，1992年十四大确立为改革目标。', en: 'An economy where, under state guidance, the market plays a major role in allocating resources; made the goal of reform by the 14th Congress in 1992.' } },
+      { term: { zh: '社会主义市场经济体制', en: 'Socialist market economy' }, def: { zh: '在社会主义国家宏观调控下，使市场对资源配置起基础性作用的经济体制，1992年十四大确立为改革目标。', en: 'An economy where, under state macro-control, the market plays the basic role in allocating resources; made the goal of reform by the 14th Congress in 1992.' } },
       { term: { zh: '世界贸易组织', en: 'World Trade Organization (WTO)' }, def: { zh: '协调各成员间贸易规则的国际组织，中国于2001年正式加入。', en: 'The international body that sets trade rules among its members; China joined in 2001.' } },
       { term: { zh: '小康社会', en: 'Moderately prosperous society (xiaokang)' }, def: { zh: '人民生活比温饱更宽裕的发展阶段，2021年我国宣告全面建成小康社会。', en: 'A stage where life is more comfortable than mere sufficiency; China declared it achieved in 2021.' } },
     ],

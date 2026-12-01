@@ -8,7 +8,7 @@ export const QIN_UNIFY: Episode = {
   span: [-230, -221],
   question: {
     zh: '战国七雄并立两百多年，为什么最后是偏居西方的秦统一了天下？',
-    en: 'Seven great states stood side by side for two centuries. Why was it Qin, out on the western edge, that united them?',
+    en: 'Seven great states stood side by side for more than two centuries. Why was it Qin, out on the western edge, that united them?',
   },
   answer: {
     zh: '变法让秦把每一户的耕作和兵役都组织进国家；水利让关中和成都平原成了粮仓；不问出身地任用各国人才。几代人积累的国力，使秦能在十年里把六国各个击破。',

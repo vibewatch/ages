@@ -226,6 +226,7 @@ export class App {
         // the episode back on top (a card over it closed): its map returns to the year being read
         const epTop = this.shell?.panel.top === this.episode.el;
         if (epTop && !this.epTop) this.episode.resync(this.timeline.year);
+        else if (!epTop && this.epTop) this.episode.hold();
         this.epTop = epTop;
         this.refocus();
         setTimeout(() => this.armBack(), 0);

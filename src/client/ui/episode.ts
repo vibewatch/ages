@@ -88,6 +88,9 @@ export class EpisodeView {
     this.hooks.change(null);
   }
 
+  /** Covered (a card opened over it): a year change still waiting from the reader's scroll does not move the card's map. */
+  hold(): void { clearTimeout(this.yearTimer); }
+
   /** Back on top (a card opened over it moved the map to its own year): the map returns to the reading's year. */
   resync(year: Year): void {
     if (!this.open || this.mapYear == null || year === this.mapYear) return;

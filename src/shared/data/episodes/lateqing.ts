@@ -1156,7 +1156,7 @@ export const LATEQING: Episode[] = [
         why: { zh: '它推翻了帝制、建立共和；但社会性质没有改变，不平等条约也依然存在。', en: 'It ended the monarchy and founded a republic, but China’s social nature and the unequal treaties remained.' },
       },
       {
-        q: { zh: '《中华民国临时约法》规定“中华民国之主权，属于国民全体”，这体现了什么原则？', en: 'The Provisional Constitution declares that “the sovereignty of the Republic of China belongs to all its citizens”. What principle does this express?' },
+        q: { zh: '《中华民国临时约法》规定“中华民国之主权，属于国民全体”，这体现了什么原则？', en: 'The Provisional Constitution declares that “the sovereignty of the Republic of China belongs to the whole people”. What principle does this express?' },
         options: [
           { zh: '君权神授', en: 'The divine right of kings' },
           { zh: '主权在民', en: 'Sovereignty of the people' },

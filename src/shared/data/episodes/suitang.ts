@@ -168,7 +168,7 @@ export const SUITANG: Episode[] = [
       {
         year: 612,
         text: {
-          zh: '最沉重的负担是战争。612年起，隋炀帝三次征讨高句丽，第一次就[[m-sui-612|大败于萨水]]。为了运送兵员和粮草，山东、河北一带的百姓被大批征发，死者无数。早在611年，[[m-sui-611|王薄就在长白山起兵]]，号召百姓不要到辽东去白白送死，各地农民纷纷响应。',
+          zh: '最沉重的负担是战争。612年起，隋炀帝三次征讨高句丽，第一次就[[m-sui-612|大败于萨水]]。为了运送兵员和粮草，山东、河北一带的百姓被大批征发，死者无数。早在611年，[[m-sui-611|王薄就在长白山（今山东境内）起兵]]，号召百姓不要到辽东去白白送死，各地农民纷纷响应。',
           en: 'The heaviest burden was war. From 612 Emperor Yang attacked Goguryeo three times, and the first time [[m-sui-612|his army was crushed at the Salsu River]]. To move soldiers and supplies, the people of Shandong and Hebei were conscripted in vast numbers and died beyond counting. Already in 611 [[m-sui-611|Wang Bo had raised a revolt at Mount Changbai]] in Shandong, urging people not to go and die for nothing in Liaodong, and peasants across the land joined in.',
         },
       },

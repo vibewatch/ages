@@ -61,8 +61,8 @@ export const ROC: Episode[] = [
       },
       {
         text: {
-          zh: '两次复辟接连发生，让一些先进的知识分子认识到：只换掉政治制度还不够，人们头脑里的旧思想、旧道德不清除，民主共和就扎不下根。一场思想文化领域的运动正在酝酿。',
-          en: 'Two restorations in a row convinced some forward-looking intellectuals that changing the political system was not enough: unless the old ideas and old morality in people’s heads were swept away, a republic could never take root. A movement in thought and culture was gathering.',
+          zh: '袁世凯为称帝大搞尊孔复古，后来张勋又拥溥仪复辟，一些先进的知识分子由此认识到：只换掉政治制度还不够，人们头脑里的旧思想、旧道德不清除，民主共和就扎不下根。从1915年起，他们在思想文化领域掀起了一场新的运动。',
+          en: 'Yuan’s Confucian revival on his way to the throne, and later Zhang Xun’s restoration of Puyi, convinced some forward-looking intellectuals that changing the political system was not enough: unless the old ideas and old morality in people’s heads were swept away, a republic could never take root. From 1915 they launched a new movement in thought and culture.',
         },
       },
     ],
@@ -137,8 +137,8 @@ export const ROC: Episode[] = [
       en: 'Why did intellectuals of the early Republic launch a revolution in ideas, and how did it lead to the May Fourth Movement?',
     },
     answer: {
-      zh: '帝制两次复辟，说明专制思想仍然禁锢着人心。陈独秀等以《新青年》为阵地，提倡民主与科学，批判旧礼教；十月革命后马克思主义开始传播。1919年巴黎和会外交失败，激起以青年学生为先锋、工人阶级参加的五四运动，中国新民主主义革命由此开始。',
-      en: 'Two restorations of the monarchy showed that autocratic ideas still held people’s minds. Chen Duxiu and others used New Youth to champion democracy and science and attack the old ritual code; after the October Revolution Marxism began to spread. In 1919 the diplomatic failure at Paris set off the May Fourth Movement, led by students and joined by workers, which began China’s New Democratic Revolution.',
+      zh: '袁世凯尊孔复古、复辟帝制，说明专制思想仍然禁锢着人心。陈独秀等以《新青年》为阵地，提倡民主与科学，批判旧礼教；十月革命后马克思主义开始传播。1919年巴黎和会外交失败，激起以青年学生为先锋、工人阶级参加的五四运动，中国新民主主义革命由此开始。',
+      en: 'Yuan Shikai’s Confucian revival and restored monarchy showed that autocratic ideas still held people’s minds. Chen Duxiu and others used New Youth to champion democracy and science and attack the old ritual code; after the October Revolution Marxism began to spread. In 1919 the diplomatic failure at Paris set off the May Fourth Movement, led by students and joined by workers, which began China’s New Democratic Revolution.',
     },
     maps: [
       { year: 1915, label: { zh: '1915年 · 新文化运动兴起', en: '1915 · New Culture begins' } },
@@ -808,8 +808,8 @@ export const ROC: Episode[] = [
       en: 'Facing a powerful Japanese invader, how could China hold out through eight years of all-out war and finally win?',
     },
     answer: {
-      zh: '国共合作形成抗日民族统一战线，国民党领导的正面战场和共产党领导的敌后战场相互配合，粉碎了日本速战速决的企图，使战争转入相持；全民族团结、持久作战，又得到世界反法西斯力量的支持，中国终于在1945年取得完全胜利，收复了台湾。',
-      en: 'The KMT–CPC alliance formed a national united front. The Nationalist-led front lines and the Communist-led fronts behind enemy lines worked together, wrecked Japan’s hope of a quick war and forced a stalemate. United and fighting a long war, with support from the world’s anti-fascist forces, China won complete victory in 1945 and recovered Taiwan.',
+      zh: '国共合作形成抗日民族统一战线，国民党领导的正面战场和共产党领导的敌后战场相互配合，粉碎了日本速战速决的企图，使战争转入相持；中国共产党坚持全面抗战路线，成为全民族抗战的中流砥柱；全民族团结、持久作战，又得到世界反法西斯力量的支持，中国终于在1945年取得完全胜利，收复了台湾。',
+      en: 'The KMT–CPC alliance formed a national united front. The Nationalist-led front lines and the Communist-led fronts behind enemy lines worked together, wrecked Japan’s hope of a quick war and forced a stalemate; the Communist Party, holding to a war waged by the whole people, became the mainstay of the national resistance. United and fighting a long war, with support from the world’s anti-fascist forces, China won complete victory in 1945 and recovered Taiwan.',
     },
     maps: [
       { year: 1937, label: { zh: '1937年 · 全面抗战爆发', en: '1937 · all-out war' } },
@@ -914,7 +914,7 @@ export const ROC: Episode[] = [
           { zh: '国民政府单独作战', en: 'The Nationalist government fought alone' },
         ],
         answer: 2,
-        why: { zh: '正面战场和敌后战场相互配合，全民族团结持久作战，是胜利的根本；国际援助也起了重要作用。', en: 'Both theatres working together and a whole nation fighting a long war were the root of victory; foreign aid also mattered.' },
+        why: { zh: '中国共产党发挥了中流砥柱作用，正面战场和敌后战场相互配合，全民族团结持久作战，是胜利的根本；国际援助也起了重要作用。', en: 'With the Communist Party as the mainstay, both theatres working together and a whole nation fighting a long war were the root of victory; foreign aid also mattered.' },
       },
       {
         q: { zh: '关于抗日战争胜利的意义，下列说法错误的是哪一项？', en: 'Which statement about the significance of victory is WRONG?' },
