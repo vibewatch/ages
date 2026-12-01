@@ -40,8 +40,8 @@ export const PREHISTORY_ZHOU: Episode[] = [
       {
         year: -700_000,
         text: {
-          zh: '北京周口店龙骨山的洞穴里，生活过距今约70万—20万年的[[peking_man|北京人]]。他们还保留着前额低平、眉骨粗大等猿的特征，但已能直立行走。他们用石块打制出砍砸器、刮削器，靠采集和狩猎为生，过着群居生活，因为一个人很难单独活下来。1929年，考古学家裴文中在这里发掘出第一个完整的北京人头盖骨。',
-          en: 'In the caves of Dragon Bone Hill at Zhoukoudian near Beijing lived [[peking_man|Peking Man]], 700,000 to 200,000 years ago. They still had ape-like low foreheads and heavy brows, but walked upright. They chipped stones into choppers and scrapers, lived by gathering and hunting, and lived in groups, because no one could survive alone. In 1929 the archaeologist Pei Wenzhong dug up the first complete Peking Man skullcap here.',
+          zh: '北京周口店龙骨山的洞穴里，生活过距今约70万—20万年的[[peking_man|北京人]]。他们还保留着前额低平、眉骨粗大等猿的特征，但已能直立行走。他们用石块打制出砍砸器、刮削器，靠采集和狩猎为生，过着群居生活，因为一个人很难单独活下来。1929年，考古学家裴文中在这里发掘出第一个比较完整的北京人头盖骨。',
+          en: 'In the caves of Dragon Bone Hill at Zhoukoudian near Beijing lived [[peking_man|Peking Man]], 700,000 to 200,000 years ago. They still had ape-like low foreheads and heavy brows, but walked upright. They chipped stones into choppers and scrapers, lived by gathering and hunting, and lived in groups, because no one could survive alone. In 1929 the archaeologist Pei Wenzhong dug up the first fairly complete Peking Man skullcap here.',
         },
       },
       {
@@ -307,7 +307,6 @@ export const PREHISTORY_ZHOU: Episode[] = [
         },
       },
       {
-        year: -2700,
         text: {
           zh: '这一时期也留下了许多传说，它们不是文字记录，却反映了部落联盟的形成。传说[[huangdi|炎帝和黄帝]]的部落联合起来，在涿鹿打败蚩尤，逐渐形成华夏族。后来的[[shanrang|尧、舜、禹]]通过“禅让”推选贤能的人做首领，禹因治水有功而被推举。',
           en: 'This age also left many legends: not written records, but reflections of growing tribal alliances. The tribes of the [[huangdi|Yan and Yellow Emperors]] are said to have joined, defeated Chiyou at Zhuolu and grown into the Huaxia people. Later [[shanrang|Yao, Shun and Yu]] are said to have passed leadership to the worthiest by “abdication”, Yu being chosen for taming the floods.',
@@ -588,8 +587,8 @@ export const PREHISTORY_ZHOU: Episode[] = [
     impact: [
       {
         text: {
-          zh: '甲骨文让我们第一次读到商朝人自己写下的记录，书中记载的商王世系也被甲骨文证实。从此，中国历史从传说进入了有文字可考的时代。青铜礼器和频繁的祭祀则说明，商王靠神权和等级来巩固王权。',
-          en: 'Oracle bones let us read, for the first time, what the Shang wrote themselves, and they confirm the line of Shang kings given in later books. From here Chinese history moves from legend into a time we can check against writing. The ritual bronzes and endless sacrifices show Shang kings using the spirits and rank to shore up royal power.',
+          zh: '甲骨文让我们第一次读到商朝人自己写下的记录，《史记》中记载的商王世系也被甲骨文证实。从此，中国历史从传说进入了有文字可考的时代。青铜礼器和频繁的祭祀则说明，商王靠神权和等级来巩固王权。',
+          en: 'Oracle bones let us read, for the first time, what the Shang wrote themselves, and they confirm the line of Shang kings given in the Records of the Grand Historian. From here Chinese history moves from legend into a time we can check against writing. The ritual bronzes and endless sacrifices show Shang kings using the spirits and rank to shore up royal power.',
         },
       },
       {
@@ -730,8 +729,8 @@ export const PREHISTORY_ZHOU: Episode[] = [
       {
         year: -771,
         text: {
-          zh: '西周后期，周厉王独占山林川泽之利，又禁止人们议论，公元前841年爆发[[ep-guoren|国人暴动]]。后来犬戎攻破镐京，西周灭亡，次年[[pingwang|周平王迁都洛邑]]。王室从此衰微，诸侯还会听天子的话吗？',
-          en: 'In late Western Zhou, King Li seized the yield of forests and waters and forbade people to criticise him; in 841 BCE [[ep-guoren|the people of the capital rose]] against him. Later the Quanrong sacked Hao and Western Zhou fell; the next year [[pingwang|King Ping moved the capital to Luoyi]]. With the royal house in decline, would the lords still obey the Son of Heaven?',
+          zh: '西周后期，周厉王独占山林川泽之利，又禁止人们议论，公元前841年爆发[[ep-guoren|国人暴动]]。公元前771年，犬戎攻破镐京，西周灭亡，次年[[pingwang|周平王迁都洛邑]]。王室从此衰微，诸侯还会听天子的话吗？',
+          en: 'In late Western Zhou, King Li seized the yield of forests and waters and forbade people to criticise him; in 841 BCE [[ep-guoren|the people of the capital rose]] against him. In 771 BCE the Quanrong sacked Hao and Western Zhou fell; the next year [[pingwang|King Ping moved the capital to Luoyi]]. With the royal house in decline, would the lords still obey the Son of Heaven?',
         },
       },
     ],

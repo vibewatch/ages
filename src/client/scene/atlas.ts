@@ -1103,8 +1103,9 @@ export class Atlas {
       if (n != null) el.dataset.n = f!.plain ? (m === 'mastered' ? '✓' : m === 'due' || m === 'weak' ? '!' : '') : String(n); else delete el.dataset.n;
       const e = EVENT.get(id);
       const base = e ? 50 - e.weight * 8 - (e.source ? 4 : 0) : 30;
-      // numbered pins win collisions and show at every zoom
-      target.label.prio = n != null ? 95 - n * 0.1 : base;
+      // numbered pins win collisions and show at every zoom; the one being read wins over its numbered neighbours
+      // (三元里 beside 虎门 would otherwise hide under the lower number while the reader is on it)
+      target.label.prio = n != null ? (f!.current === id ? 99 : 95 - n * 0.1) : base;
       target.label.maxD = n != null ? Infinity : e ? (e.weight === 1 ? Infinity : e.weight === 2 ? 75 : 38) : Infinity;
     }
   }

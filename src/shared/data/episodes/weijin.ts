@@ -572,7 +572,7 @@ export const WEIJIN: Episode[] = [
       {
         year: 383,
         text: {
-          zh: '383年，苻坚不听劝阻，率大军南下，想一举灭晋。东晋由谢安主持，谢玄率北府兵迎战。在[[feishui|淝水之战]]中，秦军后撤准备诱晋军渡河，阵势一乱便无法控制，晋军乘势猛攻，秦军大败而逃。东晋以少胜多，取得了淝水之战的胜利。',
+          zh: '383年，苻坚不听劝阻，率大军南下，想一举灭晋。东晋由谢安主持，谢玄率北府兵迎战。在[[feishui|淝水之战]]中，秦军后撤准备诱晋军渡河，阵势一乱便无法控制，晋军乘势猛攻，秦军大败而逃。东晋以少胜多。',
           en: 'In 383 Fu Jian ignored the warnings and led a great army south to finish the Jin at a stroke. Xie An directed the Jin defence and Xie Xuan led the Beifu army into battle. At [[feishui|the Fei River]] the Qin army drew back to lure the Jin across the river, but once its ranks fell into disorder there was no stopping the retreat; the Jin charged and the Qin army fled in rout. The smaller Jin army had beaten the larger.',
         },
       },
@@ -717,8 +717,8 @@ export const WEIJIN: Episode[] = [
       {
         year: 534,
         text: {
-          zh: '迁都后，留守北方边镇的鲜卑军民地位下降，523年[[m-nanbei-523|六镇起兵反魏]]，534年[[m-nanbei-534|北魏分裂]]为东魏、西魏，后来演变为北齐、北周。[[m-nanbei-577|北周灭北齐]]后，[[m-sui-581|杨坚建立隋朝]]，统一南北的条件逐渐成熟。',
-          en: 'After the move the Xianbei soldiers left in the northern garrisons lost status; in 523 [[m-nanbei-523|the Six Garrisons rose against the Wei]], and in 534 [[m-nanbei-534|the Wei split]] into Eastern and Western Wei, later Northern Qi and Northern Zhou. After [[m-nanbei-577|Zhou conquered Qi]], [[m-sui-581|Yang Jian founded the Sui]], and the time for uniting north and south drew near.',
+          zh: '但迁都也带来了新的问题：留守北方边镇的鲜卑军民地位下降，523年[[m-nanbei-523|六镇起兵反魏]]，534年[[m-nanbei-534|北魏分裂]]为东魏、西魏，后来演变为北齐、北周。[[m-nanbei-577|北周灭北齐]]后，[[m-sui-581|杨坚建立隋朝]]，统一南北的条件逐渐成熟。',
+          en: 'But the move brought new trouble: the Xianbei soldiers left in the northern garrisons lost status; in 523 [[m-nanbei-523|the Six Garrisons rose against the Wei]], and in 534 [[m-nanbei-534|the Wei split]] into Eastern and Western Wei, later Northern Qi and Northern Zhou. After [[m-nanbei-577|Zhou conquered Qi]], [[m-sui-581|Yang Jian founded the Sui]], and the time for uniting north and south drew near.',
         },
       },
     ],
@@ -970,7 +970,7 @@ export const WEIJIN: Episode[] = [
       {
         text: {
           zh: '文学和思想也很活跃。东晋[[l-dongjin-11|陶渊明辞官归隐]]，写下许多田园诗；南朝[[l-nanbei-9|刘勰著《文心雕龙》]]，系统地评论文学创作。范缜作《神灭论》，反对佛教宣扬的灵魂不灭的说法。',
-          en: 'Literature and thought were lively too. [[l-dongjin-11|Tao Yuanming gave up office and retired to the country]], writing his poems of field and garden; in the south [[l-nanbei-9|Liu Xie wrote The Literary Mind and the Carving of Dragons]], a systematic study of writing. Fan Zhen wrote On the Extinction of the Spirit, arguing against the Buddhist teaching that the soul never dies.',
+          en: 'Literature and thought were lively too. In the Eastern Jin [[l-dongjin-11|Tao Yuanming gave up office and retired to the country]], writing his poems of field and garden; in the south [[l-nanbei-9|Liu Xie wrote The Literary Mind and the Carving of Dragons]], a systematic study of writing. Fan Zhen wrote On the Extinction of the Spirit, arguing against the Buddhist teaching that the soul never dies.',
         },
       },
       {

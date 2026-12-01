@@ -826,7 +826,7 @@ export const SONGYUAN: Episode[] = [
         year: 1023,
         text: {
           zh: '商业空前繁荣。四川通行铁钱，又重又不便携带，北宋前期当地商人发行[[jiaozi|交子]]，后来由官府接管发行，这是世界上最早的纸币。东京开封打破了坊与市的界限，店铺可以临街开设，夜市通宵营业，“瓦子”里说书、杂技天天上演。南宋初年，孟元老在《东京梦华录》中追忆了开封的这番繁华。',
-          en: 'Trade boomed as never before. Sichuan used iron coins, heavy and awkward to carry, so in early Northern Song local merchants issued [[jiaozi|jiaozi]] notes, later taken over by the state — the world’s first paper money. In Kaifeng the walls between residential wards and markets came down: shops opened onto the streets, night markets ran until dawn, and storytellers and acrobats played every day in the “tile markets”. In early Southern Song, Meng Yuanlao looked back on this splendour in his Dream of Splendour of the Eastern Capital.',
+          en: 'Trade boomed as never before. Sichuan used iron coins, heavy and awkward to carry, so in early Northern Song local merchants issued [[jiaozi|jiaozi]] notes, later taken over by the state — the world’s first paper money. In Kaifeng the walls between residential wards and markets came down: shops opened onto the streets, night markets ran until dawn, and storytellers and acrobats played every day in the “tile markets”. In early Southern Song, Meng Yuanlao looked back on this splendour in his Dreams of Splendour of the Eastern Capital.',
         },
       },
       {
@@ -1206,7 +1206,7 @@ export const SONGYUAN: Episode[] = [
     },
     answer: {
       zh: '元朝在中央设中书省，地方实行行省制度，又设宣政院管辖西藏、设澎湖巡检司管辖澎湖和台湾，加强了对边疆的管理；各族杂居交往，促进了民族交融，回族逐渐形成。元朝后期政治腐败、赋役沉重，黄河泛滥加重了灾难，1351年红巾军起义爆发，1368年明军攻入大都，元朝在全国的统治结束。',
-      en: 'Yuan set up the Central Secretariat at court and branch secretariats — provinces — across the land, governed Tibet through the Bureau of Buddhist and Tibetan Affairs and Penghu and Taiwan through the Penghu Inspectorate, tightening its hold on the frontiers; peoples living side by side blended, and the Hui people took shape. Late Yuan was corrupt and its taxes and labour heavy, Yellow River floods made things worse, the Red Turbans rose in 1351, and in 1368 Ming troops entered Dadu and Yuan rule over China ended.',
+      en: 'Yuan set up the Central Secretariat at court and branch secretariats — provinces — across the land, governed Tibet through the Xuanzheng Yuan and Penghu and Taiwan through the Penghu Inspectorate, tightening its hold on the frontiers; peoples living side by side blended, and the Hui people took shape. Late Yuan was corrupt and its taxes and labour heavy, Yellow River floods made things worse, the Red Turbans rose in 1351, and in 1368 Ming troops entered Dadu and Yuan rule over China ended.',
     },
     maps: [
       { year: 1280, label: { zh: '1280年 · 元朝疆域', en: '1280 · the Yuan realm' } },

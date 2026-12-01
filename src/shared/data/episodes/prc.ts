@@ -46,7 +46,7 @@ export const PRC: Episode[] = [
       {
         text: {
           zh: '1949年10月1日下午，北京天安门广场举行[[founding|开国大典]]。毛泽东在城楼上宣告中华人民共和国中央人民政府成立，并按动电钮升起第一面五星红旗，随后朱德总司令检阅了受阅部队。当天，周恩来被任命为政务院总理兼外交部长。新中国成立后，解放军继续进军，到1950年，除西藏等地外，大陆基本获得解放。',
-          en: 'On the afternoon of 1 October 1949 the [[founding|founding ceremony]] was held in Tian’anmen Square. From the gate tower Mao Zedong proclaimed the Central People’s Government of the People’s Republic of China, pressed the button that raised the first five-star red flag; then the commander-in-chief Zhu De reviewed the parade. That day Zhou Enlai was appointed premier of the Government Administration Council and foreign minister. The PLA kept advancing, and by 1950 the mainland, apart from Tibet and a few other areas, had been liberated.',
+          en: 'On the afternoon of 1 October 1949 the [[founding|founding ceremony]] was held in Tian’anmen Square. From the gate tower Mao Zedong proclaimed the founding of the Central People’s Government of the People’s Republic of China and pressed the button that raised the first five-star red flag; then the commander-in-chief Zhu De reviewed the parade. That day Zhou Enlai was appointed premier of the Government Administration Council and foreign minister. The PLA kept advancing, and by 1950 the mainland, apart from Tibet and a few other areas, had been liberated.',
         },
       },
     ],
@@ -320,7 +320,7 @@ export const PRC: Episode[] = [
     events: ['five_year', 'l-prc-4', 'l-prc-5', 'constitution54', 'sanda_gaizao'],
     people: [
       { name: { zh: '毛泽东', en: 'Mao Zedong' }, role: { zh: '中央人民政府主席，主持制定1954年宪法', en: 'Chairman; led the drafting of the 1954 Constitution' }, person: 'maozedong' },
-      { name: { zh: '周恩来', en: 'Zhou Enlai' }, role: { zh: '国务院总理，主持“一五”计划的编制和实施', en: 'Premier; oversaw drafting and carrying out the First Five-Year Plan' }, person: 'zhouenlai' },
+      { name: { zh: '周恩来', en: 'Zhou Enlai' }, role: { zh: '政务院（后为国务院）总理，主持“一五”计划的编制和实施', en: 'Premier (of the Government Administration Council, later the State Council); oversaw drafting and carrying out the First Five-Year Plan' }, person: 'zhouenlai' },
     ],
     terms: [
       { term: { zh: '第一个五年计划', en: 'First Five-Year Plan' }, def: { zh: '1953—1957年的国民经济计划，基本任务是集中力量发展重工业，建立工业化的初步基础。', en: 'The economic plan for 1953–57, chiefly to concentrate on heavy industry and lay the first base for industrialisation.' } },
@@ -883,7 +883,7 @@ export const PRC: Episode[] = [
     },
     answer: {
       zh: '新中国坚持独立自主的和平外交政策：抗美援朝维护了国家安全；周恩来提出和平共处五项原则，在万隆会议上“求同存异”，团结了亚非国家；1971年恢复在联合国的合法席位，此后中美关系正常化，1979年中美建交，新中国在世界上的地位大大提高。',
-      en: 'The new China kept to an independent foreign policy of peace: the Korean War secured the country; Zhou Enlai put forward the Five Principles of Peaceful Coexistence and at Bandung sought common ground with Asian and African states; in 1971 the PRC regained its lawful seat at the UN, relations with the US were normalised, and in 1979 the two established diplomatic ties; the new China’s standing in the world rose greatly.',
+      en: 'The new China kept to an independent foreign policy of peace: the War to Resist US Aggression and Aid Korea secured the country; Zhou Enlai put forward the Five Principles of Peaceful Coexistence and at Bandung sought common ground with Asian and African states; in 1971 the PRC regained its lawful seat at the UN, relations with the US were normalised, and in 1979 the two established diplomatic ties; the new China’s standing in the world rose greatly.',
     },
     maps: [
       { year: 1955, label: { zh: '1955年 · 万隆会议', en: '1955 · Bandung' } },
@@ -901,7 +901,7 @@ export const PRC: Episode[] = [
       {
         text: {
           zh: '国家的安全也要靠国防来保障。[[kangmei|抗美援朝]]把战争挡在了国门之外，也让世界看到新中国不可欺侮。人民解放军建立起海军、空军等军种，逐步走向现代化。',
-          en: 'Security also rested on defence. [[kangmei|The Korean War]] kept fighting out of China and showed the world the new state would not be bullied. The PLA built a navy, an air force and other services and began to modernise.',
+          en: 'Security also rested on defence. [[kangmei|The War to Resist US Aggression and Aid Korea]] kept fighting out of China and showed the world the new state would not be bullied. The PLA built a navy, an air force and other services and began to modernise.',
         },
       },
     ],

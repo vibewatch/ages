@@ -663,8 +663,8 @@ export const MINGQING: Episode[] = [
     title: { zh: '清朝的统一', en: 'Qing unifies the country' },
     span: [1644, 1684],
     question: {
-      zh: '清军入关后，南方的抵抗、台湾的荷兰殖民者和西南的三藩接连成为难题。清朝是怎样一步步完成统一的？',
-      en: 'After the Qing entered the passes, resistance in the south, the Dutch on Taiwan and the Three Feudatories in the southwest each stood in the way. How did the Qing complete unification step by step?',
+      zh: '清军入关后，南方的抵抗、台湾的荷兰殖民者和西南、东南的三藩接连成为难题。清朝是怎样一步步完成统一的？',
+      en: 'After the Qing entered the passes, resistance in the south, the Dutch on Taiwan and the Three Feudatories in the southwest and southeast each stood in the way. How did the Qing complete unification step by step?',
     },
     answer: {
       zh: '清军先后消灭了南明政权和农民军；郑成功从荷兰殖民者手中收复台湾；康熙帝平定三藩之乱，又派施琅统一台湾，设台湾府。到1684年，清朝基本完成了全国统一，结束了明末以来几十年的战乱。',

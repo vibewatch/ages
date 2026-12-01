@@ -415,8 +415,8 @@ export const ROC: Episode[] = [
       {
         year: 1924,
         text: {
-          zh: '护法运动失败后，孙中山认识到依靠一派军阀去反对另一派军阀走不通；中国共产党也认识到，要完成二大提出的任务，必须联合一切革命力量。在共产国际的帮助下，两党商定合作，共产党员以个人身份加入国民党。',
-          en: 'After the Constitution Protection Movement failed, Sun Yat-sen saw that using one warlord against another led nowhere; the Communists saw that to carry out the Second Congress’s task they had to unite all revolutionary forces. With the Comintern’s help the two parties agreed to cooperate, Communists joining the Kuomintang as individuals.',
+          zh: '护法运动失败后，孙中山认识到依靠一派军阀去反对另一派军阀走不通，决心联俄、联共、扶助农工；中国共产党也认识到，要完成二大提出的任务，必须联合一切革命力量。在共产国际的帮助下，两党商定合作，共产党员以个人身份加入国民党。',
+          en: 'After the Constitution Protection Movement failed, Sun Yat-sen saw that using one warlord against another led nowhere and resolved to ally with Soviet Russia and the Communists and help the workers and peasants; the Communists saw that to carry out the Second Congress’s task they had to unite all revolutionary forces. With the Comintern’s help the two parties agreed to cooperate, Communists joining the Kuomintang as individuals.',
         },
       },
       {

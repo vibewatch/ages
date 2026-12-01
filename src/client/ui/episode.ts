@@ -44,6 +44,8 @@ export class EpisodeView {
   private picked = new Map<number, number>();
   /** the paragraph last marked as read (-1: none yet) */
   private lastP = -1;
+  /** until this time a paragraph change does not mark its first event (the scroll a re-render causes settles) */
+  private holdMark = 0;
 
   constructor(private hooks: EpisodeHooks) {
     this.head = h('header', { class: 'view-head ep-head' });
@@ -65,6 +67,7 @@ export class EpisodeView {
     this.picked.clear();
     this.current = null;
     this.lastP = -1;
+    this.holdMark = 0;
     this.mapYear = null;
     this.render();
     this.el.hidden = false;
@@ -111,6 +114,9 @@ export class EpisodeView {
     }
     this.track(false);
     if (marked) this.mark(marked);
+    // (setting scrollTop fires a scroll a frame later, and the new language's text may still reflow: that is the
+    // reader's place settling, not reading on, so it keeps the marked event)
+    this.holdMark = performance.now() + 500;
     if (ev) this.el.querySelector<HTMLElement>(`[data-ev="${ev}"]`)?.focus({ preventScroll: true });
     else if (sel != null) this.head.querySelector<HTMLElement>(`.ep-map[data-i="${sel}"]`)?.focus({ preventScroll: true });
   }
@@ -153,7 +159,7 @@ export class EpisodeView {
       was?.classList.remove('cur');
       ps[at].classList.add('cur');
       // (a new paragraph marks its first event; the same one, re-rendered, keeps the event the reader marked)
-      const first = at === this.lastP || !mark ? null : refsOf(tr(beatsOf(this.ep)[at].text, lang))[0]?.id ?? null;
+      const first = at === this.lastP || !mark || performance.now() < this.holdMark ? null : refsOf(tr(beatsOf(this.ep)[at].text, lang))[0]?.id ?? null;
       this.lastP = at;
       if (first) this.mark(first);
     }

@@ -1880,7 +1880,8 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 /* the "now" in English: the era's longer name and the year share the row with the controls */
 .tl-now { flex-wrap: wrap; row-gap: 0; }
 .tl-year { white-space: nowrap; }
-:root:lang(en) .tl-era { font-size: 18px; }
+/* a long English era name (Eastern Jin & Sixteen Kingdoms) wraps instead of running under the play controls */
+:root:lang(en) .tl-era { font-size: 18px; white-space: normal; text-align: left; }
 :root:lang(en) .tl-year { font-size: 22px; }
 @media (max-width: 720px) {
   /* reading an episode: the search, the tabs and the reign / area lines step aside (the episode has its own close),

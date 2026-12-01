@@ -284,7 +284,7 @@ export const LATEQING: Episode[] = [
     },
     answer: {
       zh: '列强不满足于已得的权益，想进一步打开中国市场，便借口挑起第二次鸦片战争。英法联军攻入北京、焚毁圆明园，逼清政府签订《天津条约》《北京条约》；沙俄趁火打劫，割占了一百五十多万平方千米领土。列强势力从沿海深入内地，中国半殖民地化程度大大加深。',
-      en: 'The powers wanted more than they had won and sought to open China’s market further, so they found pretexts for a second war. Anglo-French forces entered Beijing and burned the Old Summer Palace, forcing the treaties of Tianjin and Beijing on the Qing; Russia seized more than 1.5 million square kilometres. Foreign power reached from the coast deep inland, and China sank much further towards semi-colonial status.',
+      en: 'The powers wanted more than they had won and sought to open China’s market further, so they found pretexts for a second war. Anglo-French forces entered Beijing and burned the Yuanmingyuan (Old Summer Palace), forcing the treaties of Tianjin and Beijing on the Qing; Russia seized more than 1.5 million square kilometres. Foreign power reached from the coast deep inland, and China sank much further towards semi-colonial status.',
     },
     maps: [
       { year: 1856, label: { zh: '1856年 · 战争爆发', en: '1856 · war begins' } },
@@ -372,7 +372,7 @@ export const LATEQING: Episode[] = [
         why: { zh: '两次战争的目的一致；第二次还有法国参与，战火一直烧到北京。', en: 'The aims were the same; the second war also involved France and reached Beijing.' },
       },
       {
-        q: { zh: '第二次鸦片战争期间，割占中国领土最多的国家是？', en: 'Which country seized the most Chinese territory during and after the Second Opium War?' },
+        q: { zh: '第二次鸦片战争期间及战后不久，割占中国领土最多的国家是？', en: 'Which country seized the most Chinese territory during and after the Second Opium War?' },
         options: [{ zh: '英国', en: 'Britain' }, { zh: '法国', en: 'France' }, { zh: '沙俄', en: 'Russia' }, { zh: '美国', en: 'The United States' }],
         answer: 2,
         why: { zh: '沙俄通过一系列条约割占东北和西北一百五十多万平方千米；英国割占的是九龙司地方一区。', en: 'Russia took over 1.5 million km² in the north-east and north-west by a series of treaties; Britain took part of Kowloon.' },
@@ -1047,7 +1047,7 @@ export const LATEQING: Episode[] = [
     },
     answer: {
       zh: '孙中山建立革命团体、成立同盟会、提出三民主义，革命党人多次起义；1911年武昌起义成功，各省纷纷独立，1912年中华民国成立，清帝退位。它推翻了统治中国两千多年的君主专制制度，使民主共和观念深入人心；但没有改变半殖民地半封建社会的性质，果实很快被袁世凯窃取。',
-      en: 'Sun Yat-sen founded revolutionary societies and then the Tongmenghui and put forward the Three Principles of the People; revolutionaries rose again and again; in 1911 the Wuchang rising succeeded, province after province broke away, the Republic of China was founded in 1912 and the Qing emperor abdicated. The revolution ended two thousand years of monarchy and planted the idea of a democratic republic, but it did not change China’s semi-colonial, semi-feudal nature, and Yuan Shikai soon seized its fruits.',
+      en: 'Sun Yat-sen founded revolutionary societies and then the Tongmenghui and put forward the Three Principles of the People; revolutionaries rose again and again; in 1911 the Wuchang rising succeeded, province after province broke away, the Republic of China was founded in 1912 and the Qing emperor abdicated. The revolution ended more than two thousand years of monarchy and planted the idea of a democratic republic, but it did not change China’s semi-colonial, semi-feudal nature, and Yuan Shikai soon seized its fruits.',
     },
     maps: [
       { year: 1905, label: { zh: '1905年 · 同盟会成立', en: '1905 · the Tongmenghui founded' } },
@@ -1089,8 +1089,8 @@ export const LATEQING: Episode[] = [
       {
         year: 1912,
         text: {
-          zh: '1912年1月1日，孙中山在南京就任临时大总统，[[roc_found|中华民国成立]]。2月，[[l-roc-1|清帝溥仪退位]]，清朝统治结束。3月，南京临时政府颁布《中华民国临时约法》，以法律形式肯定了民主共和制度。',
-          en: 'On 1 January 1912 Sun Yat-sen took office in Nanjing as provisional president and [[roc_found|the Republic of China was founded]]. In February [[l-roc-1|the last emperor, Puyi, abdicated]], ending Qing rule. In March the Nanjing provisional government issued the Provisional Constitution, writing the democratic republic into law.',
+          zh: '1912年1月1日，孙中山在南京就任临时大总统，[[roc_found|中华民国成立]]。2月，[[l-roc-1|清帝溥仪退位]]，清朝统治结束。3月，南京临时政府颁布《中华民国临时约法》，规定“中华民国之主权，属于国民全体”，以法律形式肯定了民主共和制度。',
+          en: 'On 1 January 1912 Sun Yat-sen took office in Nanjing as provisional president and [[roc_found|the Republic of China was founded]]. In February [[l-roc-1|the last emperor, Puyi, abdicated]], ending Qing rule. In March the Nanjing provisional government issued the Provisional Constitution, which declared that “the sovereignty of the Republic of China belongs to the whole people” and wrote the democratic republic into law.',
         },
       },
     ],
@@ -1099,7 +1099,7 @@ export const LATEQING: Episode[] = [
         year: 1912,
         text: {
           zh: '辛亥革命推翻了清朝的统治，结束了统治中国两千多年的君主专制制度，建立了资产阶级共和国，使民主共和观念深入人心，也为民族资本主义的发展创造了条件。',
-          en: 'The 1911 Revolution overthrew the Qing, ended two thousand years of monarchy, set up a bourgeois republic, planted the idea of democracy and the republic deep in people’s minds, and opened the way for Chinese-owned capitalism to grow.',
+          en: 'The 1911 Revolution overthrew the Qing, ended more than two thousand years of monarchy, set up a bourgeois republic, planted the idea of democracy and the republic deep in people’s minds, and opened the way for Chinese-owned capitalism to grow.',
         },
       },
       {
@@ -1148,7 +1148,7 @@ export const LATEQING: Episode[] = [
         q: { zh: '辛亥革命最重要的历史功绩是什么？', en: 'What was the 1911 Revolution’s greatest achievement?' },
         options: [
           { zh: '彻底改变了中国半殖民地半封建社会的性质', en: 'It wholly changed China’s semi-colonial, semi-feudal nature' },
-          { zh: '结束了两千多年的君主专制制度', en: 'It ended two thousand years of monarchy' },
+          { zh: '结束了两千多年的君主专制制度', en: 'It ended more than two thousand years of monarchy' },
           { zh: '废除了所有不平等条约', en: 'It abolished all unequal treaties' },
           { zh: '使孙中山长期执掌全国政权', en: 'It kept Sun Yat-sen in power for many years' },
         ],
