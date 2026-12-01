@@ -238,7 +238,7 @@ export const PRC: Episode[] = [
         options: [
           { zh: '祖国大陆实现了统一', en: 'It completed the unification of the mainland' },
           { zh: '西藏自治区随即成立', en: 'The Tibet Autonomous Region was founded at once' },
-          { zh: '结束了抗美援朝战争', en: 'It ended the Korean War' },
+          { zh: '结束了抗美援朝战争', en: 'It ended the War to Resist US Aggression and Aid Korea' },
           { zh: '实现了海峡两岸的统一', en: 'It united the two sides of the Taiwan Strait' },
         ],
         answer: 0,
@@ -975,7 +975,7 @@ export const PRC: Episode[] = [
           { zh: '使中国恢复了在联合国的合法席位', en: 'Restored China’s UN seat' },
           { zh: '促进了会议的成功，加强了中国与亚非国家的团结', en: 'Helped the conference succeed and drew China closer to Asian and African states' },
           { zh: '使中美正式建交', en: 'Established China–US relations' },
-          { zh: '结束了抗美援朝战争', en: 'Ended the Korean War' },
+          { zh: '结束了抗美援朝战争', en: 'Ended the War to Resist US Aggression and Aid Korea' },
         ],
         answer: 1,
         why: { zh: '“求同存异”化解了与会国家的分歧；恢复联合国席位在1971年，中美建交在1979年。', en: 'It eased disputes at the conference; the UN seat came in 1971 and US ties in 1979.' },

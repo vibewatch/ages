@@ -61,8 +61,8 @@ export const ROC: Episode[] = [
       },
       {
         text: {
-          zh: '袁世凯为称帝大搞尊孔复古，后来张勋又拥溥仪复辟，一些先进的知识分子由此认识到：只换掉政治制度还不够，人们头脑里的旧思想、旧道德不清除，民主共和就扎不下根。从1915年起，他们在思想文化领域掀起了一场新的运动。',
-          en: 'Yuan’s Confucian revival on his way to the throne, and later Zhang Xun’s restoration of Puyi, convinced some forward-looking intellectuals that changing the political system was not enough: unless the old ideas and old morality in people’s heads were swept away, a republic could never take root. From 1915 they launched a new movement in thought and culture.',
+          zh: '袁世凯为称帝大搞尊孔复古，一些先进的知识分子由此认识到：只换掉政治制度还不够，人们头脑里的旧思想、旧道德不清除，民主共和就扎不下根。从1915年起，他们在思想文化领域掀起了一场新的运动；后来张勋拥溥仪复辟，更让他们看清了这一点。',
+          en: 'Yuan’s Confucian revival on his way to the throne convinced some forward-looking intellectuals that changing the political system was not enough: unless the old ideas and old morality in people’s heads were swept away, a republic could never take root. From 1915 they launched a new movement in thought and culture; Zhang Xun’s later restoration of Puyi only proved their point.',
         },
       },
     ],
