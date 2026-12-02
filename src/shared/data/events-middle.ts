@@ -150,7 +150,7 @@ export const EVENTS_MIDDLE: HistEvent[] = [
       'Bi Sheng invented clay movable type, recorded by Shen Kuo in Dream Pool Essays. The compass guided ships and gunpowder weapons spread.'],
     p: [['活字印刷术', 'movable type'], ['《梦溪笔谈》', 'Dream Pool Essays'], ['指南针用于航海', 'compass for navigation']],
     wiki: ['毕昇', 'Bi Sheng'] }),
-  ev({ id: 'wanganshi', y: 1069, k: 'reform', at: 'kaifeng', w: 2, m: 'scroll', c: 'hs1.3', who: [['王安石', 'Wang Anshi']],
+  ev({ id: 'wanganshi', y: 1069, k: 'reform', at: 'kaifeng', w: 2, m: 'scroll', c: 'g7b.2 hs1.3', who: [['王安石', 'Wang Anshi']],
     t: ['王安石变法', 'Wang Anshi’s reforms'],
     s: ['北宋中期出现“冗官、冗兵、冗费”问题。1069年起王安石推行青苗法、募役法、保甲法等新法，以求富国强兵。',
       'To cure bloated officialdom, armies and spending, Wang Anshi launched the New Policies in 1069 (green-sprout loans, hired service, baojia).'],

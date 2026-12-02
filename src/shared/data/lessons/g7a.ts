@@ -22,6 +22,7 @@ export const G7A: Lesson[] = [
       { ev: 'banpo' },
       { ev: 'hongshan' },
       { ev: 'liangzhu' },
+      { ev: 'ep-dawenkou' },
       { ev: 'huangdi' },
       { ev: 'taosi' },
       { ev: 'shanrang' },
@@ -86,6 +87,7 @@ export const G7A: Lesson[] = [
         ev: 'baijia',
         body: { zh: '春秋末年孔子创立儒家学派，主张“仁”，提出“有教无类”。战国时期儒家、道家、墨家、法家等学派相互辩论，形成“百家争鸣”的局面。', en: 'Late in the Spring and Autumn period Confucius founded the Confucian school, teaching benevolence and education for all. In the Warring States period Confucians, Daoists, Mohists, Legalists and others debated: the Hundred Schools of Thought.' },
       },
+      { ev: 'dujiangyan' },
     ],
     checks: [
       {
@@ -118,7 +120,7 @@ export const G7A: Lesson[] = [
   {
     id: 'g7a-3', book: 'g7a', unit: 3, minutes: 12,
     title: { zh: '秦汉：统一多民族封建国家的建立和巩固', en: 'Qin and Han: founding and consolidating a unified multi-ethnic feudal state' },
-    blurb: { zh: '秦统一六国，汉朝巩固大一统，张骞打通西域。', en: 'Qin unites the Warring States, Han secures the empire and Zhang Qian opens the Western Regions.' },
+    blurb: { zh: '秦统一六国，秦末农民起义后西汉建立；汉武帝巩固大一统，张骞打通西域；东汉由兴而衰。', en: 'Qin unites the Warring States and falls to peasant risings; the Western Han follows, Emperor Wu secures the empire and Zhang Qian opens the Western Regions; the Eastern Han rises and declines.' },
     steps: [
       {
         year: -230, at: [110, 34, 60],
@@ -134,6 +136,8 @@ export const G7A: Lesson[] = [
         body: { zh: '秦始皇统一文字、货币和度量衡，推行郡县制；北击匈奴，修筑西起临洮、东至辽东的万里长城。', en: 'The First Emperor standardised writing, coins, weights and measures and ruled through commanderies and counties; he drove back the Xiongnu and built the Great Wall from Lintao to Liaodong.' },
       },
       { ev: 'dazexiang' },
+      { ev: 'han_found', polity: 'whan' },
+      { ev: 'wendi_jing' },
       {
         ev: 'hanwudi', polity: 'whan',
         body: { zh: '汉武帝推行“推恩令”削弱诸侯王，“罢黜百家，独尊儒术”，把盐铁收归中央经营，大一统局面得到巩固。', en: 'Emperor Wu of Han weakened the vassal kings, made Confucianism the state teaching and put salt and iron under the court, securing the unified empire.' },
@@ -141,6 +145,7 @@ export const G7A: Lesson[] = [
       { ev: 'zhangqian' },
       { ev: 'xiyu_duhu' },
       { ev: 'zhaojun' },
+      { ev: 'guangwu', polity: 'ehan' },
       { ev: 'cailun' },
       { ev: 'huangjin' },
     ],
@@ -190,6 +195,7 @@ export const G7A: Lesson[] = [
         ev: 'xiaowendi', polity: 'beiwei',
         body: { zh: '439年北魏统一黄河流域。孝文帝把都城从平城迁到洛阳，推行汉化：穿汉服、说汉语、改汉姓、与汉族通婚、采用汉族官制律法，促进了北方的民族交融。', en: 'The Northern Wei united the Yellow River basin in 439. Emperor Xiaowen moved the capital from Pingcheng to Luoyang and adopted Han ways: Han dress, language and surnames, intermarriage and Han offices and laws, bringing the northern peoples together.' },
       },
+      { ev: 'zuchongzhi' },
       { ev: 'qimin' },
     ],
     checks: [

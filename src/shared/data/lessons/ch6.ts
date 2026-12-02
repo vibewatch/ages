@@ -90,7 +90,7 @@ export const CH6: Lesson[] = [
       {
         ev: 'wanganshi',
         body: { zh: '北宋中期“冗官、冗兵、冗费”问题严重，国家积贫积弱。1069年起王安石推行青苗法、募役法、保甲法等新法，以求富国强兵。', en: 'By the mid Northern Song, too many officials, soldiers and expenses had left the state poor and weak. From 1069 Wang Anshi brought in new laws, among them the green-sprout loans, hired labour service and the baojia militia, to enrich the state and strengthen its army.' },
-        src: { zh: '统编版《中外历史纲要（上）》第三单元 · 《宋史·王安石传》', en: 'PEP textbook, Outline of Chinese and World History I, unit 3 · Songshi, Biography of Wang Anshi' },
+        src: { zh: '统编版七年级下册第二单元 · 《宋史·王安石传》', en: 'PEP textbook, Grade 7 vol. 2, unit 2 · Songshi, Biography of Wang Anshi' },
       },
       {
         ev: 'songci',

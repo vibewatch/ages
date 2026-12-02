@@ -28,12 +28,14 @@ export const G7B: Lesson[] = [
         ev: 'zhenguan', polity: 'tang',
         body: { zh: '隋炀帝暴政引发农民起义，618年隋朝灭亡，李渊建立唐朝。唐太宗吸取隋亡教训，虚心纳谏、轻徭薄赋、完善科举制，史称“贞观之治”。', en: 'Emperor Yang’s tyranny sparked peasant risings; the Sui fell in 618 and Li Yuan founded the Tang. Learning from the Sui’s fall, Emperor Taizong heeded advice, lightened taxes and labour and improved the examinations: the Reign of Zhenguan.' },
       },
+      { ev: 'xuanzang' },
       { ev: 'wencheng', polity: 'tubo' },
       { ev: 'wuzetian' },
       {
         ev: 'kaiyuan', polity: 'tang',
         body: { zh: '唐玄宗前期励精图治，唐朝进入全盛时期，史称“开元盛世”。长安成为国际性大都市，日本多次派遣唐使来华学习，高僧鉴真东渡日本传播唐文化。', en: 'In his early reign Emperor Xuanzong ruled diligently and the Tang reached its height, the Kaiyuan golden age. Chang’an became a cosmopolitan city; Japan sent envoys to learn from the Tang, and the monk Jianzhen sailed to Japan to spread Tang culture.' },
       },
+      { ev: 'tang_poetry' },
       {
         ev: 'anshi',
         body: { zh: '755年安禄山、史思明发动叛乱，攻占洛阳、长安，763年才被平定。安史之乱是唐朝由盛转衰的转折点，此后藩镇割据，907年唐朝灭亡。', en: 'In 755 An Lushan and Shi Siming rebelled and took Luoyang and Chang’an; the revolt was put down only in 763. It was the turning point from prosperity to decline: regional governors became warlords, and the Tang fell in 907.' },
@@ -65,7 +67,7 @@ export const G7B: Lesson[] = [
   {
     id: 'g7b-2', book: 'g7b', unit: 2, minutes: 12,
     title: { zh: '辽宋夏金元：民族关系发展和社会变化', en: 'Liao, Song, Xia, Jin and Yuan: ethnic relations and social change' },
-    blurb: { zh: '北宋与辽、西夏并立，南宋与金对峙，经济重心南移；蒙古兴起，元朝统一全国并实行行省制度。', en: 'The Song stands beside the Liao and Xia and then faces the Jin, the economy shifts south, and the Mongol Yuan reunites China under its provinces.' },
+    blurb: { zh: '北宋与辽、西夏并立，王安石变法；南宋与金对峙，经济重心南移；蒙古兴起，元朝统一全国并实行行省制度。', en: 'The Song stands beside the Liao and Xia and tries Wang Anshi’s reforms, then faces the Jin; the economy shifts south, and the Mongol Yuan reunites China under its provinces.' },
     steps: [
       {
         year: 907, at: [113, 38, 60],
@@ -74,7 +76,12 @@ export const G7B: Lesson[] = [
       },
       { ev: 'song_found' },
       { ev: 'chanyuan', polity: 'liao' },
+      { ev: 'xixia_found', polity: 'xixia' },
       { ev: 'song_tech' },
+      {
+        ev: 'wanganshi', polity: 'bsong',
+        body: { zh: '北宋中期，官员和军队数量庞大，财政开支剧增，军队战斗力却不强。1069年宋神宗任用王安石主持变法，推行青苗法、募役法、保甲法等新法，以求富国强兵。变法增加了政府的财政收入，但一些措施加重了百姓负担，又遭到大官僚、大地主反对；宋神宗死后，新法几乎全被废除。', en: 'By the mid Northern Song the state carried huge numbers of officials and soldiers, its spending soared and its armies were still weak. In 1069 Emperor Shenzong put Wang Anshi in charge of reform: green-sprout loans, hired labour service, the baojia militia and other new laws, to enrich the state and strengthen its army. Revenue rose, but some measures burdened ordinary people and the great officials and landlords opposed them; after Shenzong died nearly all the new laws were dropped.' },
+      },
       { ev: 'songci' },
       {
         ev: 'jingkang',
@@ -88,6 +95,10 @@ export const G7B: Lesson[] = [
       {
         ev: 'yuan_found', polity: 'yuan',
         body: { zh: '1206年铁木真统一蒙古，被尊为“成吉思汗”。1271年忽必烈定国号为元，次年定都大都；1276年元军攻占临安，1279年南宋灭亡，元朝统一全国。', en: 'Temüjin united the Mongols in 1206 and was hailed as Genghis Khan. In 1271 Kublai named his dynasty Yuan and next year made Dadu his capital; the Yuan took Lin’an in 1276 and ended the Southern Song in 1279, reuniting China.' },
+      },
+      {
+        ev: 'marco_polo',
+        body: { zh: '宋元时期海外贸易兴盛，政府在广州、泉州等港口设市舶司管理对外贸易，泉州成为当时世界著名的大港。元朝时意大利人马可·波罗来到中国，他的游记激发了欧洲人对东方的向往。', en: 'Overseas trade flourished under the Song and Yuan; the government ran it through maritime trade offices at ports such as Guangzhou and Quanzhou, and Quanzhou became one of the great ports of the world. Under the Yuan the Italian Marco Polo came to China, and his book stirred Europe’s longing for the East.' },
       },
       {
         ev: 'xingsheng',
@@ -112,7 +123,7 @@ export const G7B: Lesson[] = [
       { where: 'chanyuan', tol: 300 },
     ],
     keys: [
-      { zh: '960年赵匡胤建立北宋；1005年宋辽订立澶渊之盟，此后双方长期保持和平。', en: 'Zhao Kuangyin founded the Northern Song in 960; the Chanyuan treaty of 1005 brought the Song and Liao a long peace.' },
+      { zh: '960年赵匡胤建立北宋；1005年宋辽订立澶渊之盟，此后双方长期保持和平；1069年宋神宗任用王安石变法。', en: 'Zhao Kuangyin founded the Northern Song in 960; the Chanyuan treaty of 1005 brought the Song and Liao a long peace; in 1069 Emperor Shenzong began Wang Anshi’s reforms.' },
       { zh: '1127年靖康之变，北宋灭亡、南宋建立；岳飞抗金；南宋时我国经济重心南移完成。', en: 'The Northern Song fell in 1127 and the Southern Song began; Yue Fei fought the Jin; by the Southern Song the economic centre had moved south.' },
       { zh: '1206年成吉思汗统一蒙古，1271年忽必烈建立元朝；元朝实行行省制度，设宣政院管辖西藏。', en: 'Genghis Khan united the Mongols in 1206 and Kublai founded the Yuan in 1271; the Yuan created provinces and governed Tibet through the Xuanzheng Yuan.' },
     ],
@@ -129,8 +140,10 @@ export const G7B: Lesson[] = [
       },
       { ev: 'ming_autocracy' },
       { ev: 'zhenghe' },
+      { ev: 'ep-ming-shangbang' },
       { ev: 'macao_pt' },
       { ev: 'qijiguang' },
+      { ev: 'ming_science' },
       { ev: 'ming_novels' },
       { ev: 'later_jin' },
       { ev: 'li_zicheng' },

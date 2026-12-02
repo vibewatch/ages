@@ -32,9 +32,7 @@ const OUT_OF_RANGE: Record<string, string> = {
 const THIN = new Set(['g8b.6', 'g8b.7']);
 
 /** Path-lesson steps on an event the event's tags do not put in the lesson's unit. */
-const STEP_ELSEWHERE: Record<string, string> = {
-  'ch6-2 wanganshi': 'the path goes beyond 七下: Wang Anshi’s reforms are taught in 纲要上 unit 3 (the step cites it)',
-};
+const STEP_ELSEWHERE: Record<string, string> = {};
 
 const CN_NUM = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
 const CITED: [RegExp, (m: RegExpMatchArray) => CurriculumRef][] = [

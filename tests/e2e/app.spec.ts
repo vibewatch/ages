@@ -1237,9 +1237,9 @@ test.describe('Ages atlas', () => {
     expect(lb.y).toBeGreaterThanOrEqual(tabs.y + tabs.height - 1);
     expect(lb.y + lb.height).toBeLessThanOrEqual(col.y + col.height + 1);
     await expect(page).toHaveURL(/#lesson=g7a-3/);
-    await expect(ls.locator('.ls-n')).toHaveText('1 / 10');
+    await expect(ls.locator('.ls-n')).toHaveText('1 / 13');
     await page.keyboard.press('ArrowRight');
-    await expect(ls.locator('.ls-n')).toHaveText('2 / 10');
+    await expect(ls.locator('.ls-n')).toHaveText('2 / 13');
     await shot(page, 'desktop-lesson');
     // through the steps (a quick recall every three steps is skipped) to the check
     while (await ls.locator('.ls-h, [data-testid=lesson-recall]').count()) await ls.locator('[data-act=next]').click();
@@ -1552,7 +1552,7 @@ test.describe('Ages atlas', () => {
     await expect(ls).toBeVisible();
     await ls.locator('[data-act=next]').click();
     await ls.locator('[data-act=next]').click();
-    await expect(ls.locator('.ls-n')).toHaveText('3 / 10');
+    await expect(ls.locator('.ls-n')).toHaveText('3 / 13');
     await page.keyboard.press('Escape');
 
     // Re-open course picker: Resume button restores step 3
@@ -1561,7 +1561,7 @@ test.describe('Ages atlas', () => {
     await expect(resumeBtn).toBeVisible();
     await expect(resumeBtn).toContainText('3');
     await resumeBtn.click();
-    await expect(ls.locator('.ls-n')).toHaveText('3 / 10');
+    await expect(ls.locator('.ls-n')).toHaveText('3 / 13');
     await page.keyboard.press('Escape');
 
     // Progress backup export / reset / undo-reset / import (including typed mistakes)
