@@ -11,7 +11,7 @@ import type { Era, HistEvent, I18n, ModelRecipe, Place } from './types.ts';
  * One model standing on the map for a dynasty: a curated piece of its life (person, building, custom, food — see
  * life.ts), a landmark of one of its events, or one of its people.
  */
-export interface SceneryItem {
+interface SceneryItem {
   /** the event it belongs to ('' for curated life items) */
   event: string;
   kind: 'landmark' | LifeKind;

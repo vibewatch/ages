@@ -18,7 +18,7 @@ const itemSub = (x: PlayItem): string => {
 };
 
 /** The shareable address of a playlist. */
-export function playlistUrl(p: Playlist): string {
+function playlistUrl(p: Playlist): string {
   const u = new URL(location.href);
   u.searchParams.delete('lowfx');
   const q = new URLSearchParams({ show: encodePlaylist(p.items) });
@@ -124,7 +124,7 @@ export class ClassroomView {
   }
 }
 
-export interface PresenterHooks {
+interface PresenterHooks {
   /** shows an event on the map (year, camera, its model), without the card */
   event: (e: HistEvent) => void;
   play: (e: HistEvent) => void;

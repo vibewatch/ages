@@ -98,14 +98,6 @@ export const ERAS: Era[] = [
     wiki: { zh: '中华人民共和国', en: 'China' } },
 ];
 
-/** The four textbook periods, used as headers above the timeline. */
-export const AGES = [
-  { id: 'prehistory', name: { zh: '史前', en: 'Prehistory' }, start: -1_700_000, end: -2070 },
-  { id: 'ancient', name: { zh: '古代史', en: 'Ancient' }, start: -2070, end: 1840 },
-  { id: 'modern', name: { zh: '近代史', en: 'Modern' }, start: 1840, end: 1949 },
-  { id: 'contemporary', name: { zh: '现代史', en: 'Contemporary' }, start: 1949, end: 2025 },
-] as const;
-
 /** Notable rulers and governments, for the era readout beside the timeline. */
 export const RULERS: Ruler[] = [
   { era: 'xia', name: { zh: '禹', en: 'Yu the Great' }, start: -2070, end: -2030 },

@@ -11,7 +11,7 @@ import type { Period } from '../ui/period.ts';
 import type { SearchBox } from '../ui/searchbox.ts';
 import type { TrailBar } from '../ui/trail.ts';
 
-export type Popover = 'details' | 'hub' | 'settings';
+type Popover = 'details' | 'hub' | 'settings';
 
 /** A pointer moving less than this (px) on the sheet's grip is a tap, not a swipe. */
 const TAP_SLOP = 8;
@@ -20,7 +20,7 @@ const MAX_BOTTOM_INSET = 0.7;
 /** The language the 中/EN button switches to (its own text is in that language). */
 const otherLang = () => (lang === 'zh' ? 'en' : 'zh-CN');
 
-export interface ShellParts {
+interface ShellParts {
   atlas: Atlas;
   timeline: Annals;
   period: Period;
@@ -37,7 +37,7 @@ export interface ShellParts {
   lowfx: boolean;
 }
 
-export interface ShellActions {
+interface ShellActions {
   /** the 课本 tab: show the learning path on top, or close it */
   learn: () => void;
   /** the 编年 tab: back to the chronicle (closes the card, the path and any page) */

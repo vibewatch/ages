@@ -12,7 +12,7 @@ import type { Progress } from '../lib/storage.ts';
 import type { Atlas } from '../scene/atlas.ts';
 import { fill, h, iconBtn } from './dom.ts';
 
-export interface LessonHooks {
+interface LessonHooks {
   /** moves the timeline and the map to a year */
   year: (y: Year) => void;
   /** plays an event's story */

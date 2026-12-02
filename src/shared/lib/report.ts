@@ -37,7 +37,7 @@ const dayBefore = (now: number, k: number): number => {
   return d.getTime();
 };
 
-export interface ReportInput {
+interface ReportInput {
   mastery: Record<string, MasteryRec>;
   days: Record<string, number>;
   scores: Record<string, [number, number]>;

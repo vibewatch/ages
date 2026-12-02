@@ -1,14 +1,14 @@
 import { ownCites } from './own.ts';
 import type { HistEvent, I18n, Snapshot } from './types.ts';
 
-export interface EventSourceInfo {
+interface EventSourceInfo {
   kind: 'curated' | 'imported';
   provenance: I18n;
   classics: I18n[];
   uncertainty: I18n | null;
 }
 
-export interface SnapshotSourceInfo {
+interface SnapshotSourceInfo {
   kind: 'curated' | 'imported' | 'schematic' | 'own';
   badge: I18n;
   source: I18n;

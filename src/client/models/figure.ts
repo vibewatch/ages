@@ -17,13 +17,13 @@ const tone = (c: string, d: number) => shade(c, 1 + d);
  * Chinese period dress: `roundrobe` 圆领袍 (Tang–Ming officials), `changshan` 长衫/长袍 with a stand collar, `magua`
  * a Qing robe under a short dark jacket (马褂), `zhongshan` 中山装, `deel` the Mongol robe closing on the right.
  */
-export type Outfit = 'robe' | 'dress' | 'coat' | 'suit' | 'tunic' | 'roundrobe' | 'changshan' | 'magua' | 'zhongshan' | 'deel';
-export type GarmentPattern =
+type Outfit = 'robe' | 'dress' | 'coat' | 'suit' | 'tunic' | 'roundrobe' | 'changshan' | 'magua' | 'zhongshan' | 'deel';
+type GarmentPattern =
   | 'mianfu' | 'weijin' | 'tangrobe' | 'tangdress' | 'songrobe' | 'songdress'
   | 'yuan' | 'mingrobe' | 'mamian' | 'qingdragon' | 'qingmagua' | 'qizhuang' | 'zhongshan';
-export type ArmorStyle = 'bronze' | 'qinhan' | 'mingguang' | 'song' | 'yuan' | 'ming' | 'brigandine';
-export type HairStyle = 'short' | 'long' | 'bun' | 'topknot' | 'bald' | 'curly' | 'wig' | 'bob' | 'braid' | 'wild' | 'queue' | 'highbun';
-export type Beard = 'none' | 'short' | 'long' | 'goatee' | 'moustache' | 'full';
+type ArmorStyle = 'bronze' | 'qinhan' | 'mingguang' | 'song' | 'yuan' | 'ming' | 'brigandine';
+type HairStyle = 'short' | 'long' | 'bun' | 'topknot' | 'bald' | 'curly' | 'wig' | 'bob' | 'braid' | 'wild' | 'queue' | 'highbun';
+type Beard = 'none' | 'short' | 'long' | 'goatee' | 'moustache' | 'full';
 /**
  * Chinese headwear by period: 冕冠 `mianguan` (emperors, tasselled board), 通天冠 `tongtian` (Wei-Jin/Six Dynasties),
  * 进贤冠 `jinxian` (Han officials), 软脚幞头 `ruanjiao` (Tang), 展脚幞头 `zhanjiao` (Song, long straight wings),
@@ -37,7 +37,7 @@ export type Hat = 'none' | 'scholar' | 'futou' | 'tophat' | 'beret' | 'cap' | 'c
   | 'douli' | 'guanjin' | 'dongpo' | 'fujin' | 'pheasant' | 'straw' | 'khitan' | 'taiping';
 
 /** Leg stances: feet targets solved with IK so knees always bend forward and bones keep their length. */
-export type Stance = 'stand' | 'relax' | 'walk' | 'run' | 'kick' | 'kneel' | 'wide';
+type Stance = 'stand' | 'relax' | 'walk' | 'run' | 'kick' | 'kneel' | 'wide';
 
 export interface FigureOpts {
   /** total height incl. hair/hat, default 0.62 */
@@ -135,7 +135,7 @@ const SKIN = '#d9a882';
 const Y = (y: number) => (y <= 0.5 ? y : y <= 0.735 ? 0.5 + (y - 0.5) * 1.234 : 0.79 + (y - 0.735) * 0.9);
 
 /** Shoulder, elbow and wrist of a figure's arm in body space (same maths the figure uses, for overlays). */
-export function armJoints(o: Pick<FigureOpts, 'h' | 'w' | 'armL' | 'armR'>, sgn: -1 | 1): { sh: V3; el: V3; wr: V3; dir: V3 } {
+function armJoints(o: Pick<FigureOpts, 'h' | 'w' | 'armL' | 'armR'>, sgn: -1 | 1): { sh: V3; el: V3; wr: V3; dir: V3 } {
   const u = o.h ?? 0.62, bw = o.w ?? 1, sh: V3 = [sgn * 0.13 * u * bw, Y(0.735) * u, 0];
   const { elbow, wrist, dir } = armFK(sgn, (sgn < 0 ? o.armL : o.armR) ?? {}, sh, 0.17 * u, 0.155 * u);
   return { sh, el: elbow, wr: wrist, dir };

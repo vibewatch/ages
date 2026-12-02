@@ -18,16 +18,16 @@ const LEVEL_KEY: Record<Level, 'mNew' | 'mSeen' | 'mPractised' | 'mMastered' | '
   new: 'mNew', seen: 'mSeen', practised: 'mPractised', mastered: 'mMastered', due: 'mDue', weak: 'mWeak',
 };
 /** A chapter's episodes: those of its eras (an era split between chapters, as the Qing at 1840, by the episode's middle year). */
-export const chapterEpisodes = (c: Chapter): Episode[] => EPISODES.filter(ep => {
+const chapterEpisodes = (c: Chapter): Episode[] => EPISODES.filter(ep => {
   const home = CHAPTERS.filter(x => x.eras.includes(ep.era));
   if (home.length < 2) return home[0] === c;
   const mid = (ep.span[0] + ep.span[1]) / 2;
   return (home.find(x => mid >= x.span[0] && mid < x.span[1]) ?? home[0]) === c;
 });
 
-export const levelName = (lv: Level): string => t(LEVEL_KEY[lv]);
+const levelName = (lv: Level): string => t(LEVEL_KEY[lv]);
 
-export interface PathHooks {
+interface PathHooks {
   lesson: (l: Lesson, resume?: boolean) => void;
   event: (e: HistEvent) => void;
   /** previews a chapter on the map: its time and its events to know */

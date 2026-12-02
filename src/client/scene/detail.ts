@@ -4,7 +4,7 @@ import type { View } from './view.ts';
 import type { DetailJob, DetailResult } from './detail.worker.ts';
 
 /** Closer than this camera distance the terrain shader blends in streamed close-up relief. */
-export const DETAIL_DIST = 26;
+const DETAIL_DIST = 26;
 const SIZE = 1024;
 /** relief exaggeration of the base heightmap (see buildTerrain's uRelief) */
 const BASE_EXAG = 18 * 1.4;

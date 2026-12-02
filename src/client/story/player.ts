@@ -4,7 +4,7 @@ import { FORMATION_NAME, defaultFormation } from '../../shared/data/era.ts';
 import { storyOf } from '../../shared/data/events.ts';
 import type { Atlas } from '../scene/atlas.ts';
 
-export interface PlayerHooks {
+interface PlayerHooks {
   onCaption(text: string, i: number, n: number): void;
   onYear(y: Year): void;
   onState(s: 'playing' | 'paused' | 'idle'): void;

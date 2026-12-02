@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {
-  type Paint, add, mat, cyl, cone, paintFaces, shade, mix, fbm, vnoise, hash3,
+  type Paint, add, mat, cyl, cone, paintFaces, shade, fbm, vnoise, hash3,
 } from './prims.ts';
 
 /**
@@ -61,8 +61,6 @@ export function island(gp: THREE.Object3D, R: number, h: HFn, base: string, pain
   add(gp, paintFaces(sg, '#5b4636', (x, y, z) => side(y, x, z)), mat('#ffffff', { flat: true, vc: true, rough: 0.9 }), 0, 0, 0, 1, 1, 1);
 }
 
-export const WATER = '#2d7fb5';
-export const ripple = (c: string): Paint => (x, _y, z) => (Math.sin(x * 90 + Math.sin(z * 40) * 2) > 0.93 ? mix(c, '#d6f0ff', 0.45) : hash3(Math.floor(x * 60), 0, Math.floor(z * 60)) > 0.9 ? shade(c, 1.12) : c);
 export const strataSide = (pal: string[], scale = 26): IslandOpts['side'] => (y, x, z) => pal[Math.abs(Math.floor(y * scale + fbm(x * 9, y * 3, z * 9) * 1.4)) % pal.length];
 export const EARTH = ['#6b4f3a', '#5a4130', '#7a5a40', '#4f3a2b'];
 

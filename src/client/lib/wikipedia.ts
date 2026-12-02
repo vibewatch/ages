@@ -5,7 +5,7 @@
  */
 import type { Lang, Wiki } from '../../shared/data/types.ts';
 
-export interface WikiSection { title: string; level: number; paras: string[] }
+interface WikiSection { title: string; level: number; paras: string[] }
 export interface WikiArticle {
   lang: Lang;
   title: string;
@@ -25,7 +25,7 @@ const SKIP = new Set([
 ]);
 
 /** Article titles use the straight apostrophe; the data's prose style writes curly ones (Xi’an Incident). */
-export const wikiTitle = (t: string): string => t.replace(/[’‘]/g, "'");
+const wikiTitle = (t: string): string => t.replace(/[’‘]/g, "'");
 
 export function articleUrl(l: Lang, title: string): string {
   return `https://${HOST[l]}/wiki/${encodeURIComponent(wikiTitle(title).replace(/ /g, '_'))}${l === 'zh' ? '?variant=zh-cn' : ''}`;

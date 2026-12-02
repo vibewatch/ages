@@ -2,7 +2,7 @@ import type { Era } from '../../shared/data/era.ts';
 import type { PersonRole } from '../../shared/data/heroes.ts';
 import type { FigureOpts } from './figure.ts';
 
-export type Look = Omit<FigureOpts, 'top'> & { top: string };
+type Look = Omit<FigureOpts, 'top'> & { top: string };
 
 const GOLD = '#d6b25e', INK = '#1c1917', STAR = '#e11d48';
 

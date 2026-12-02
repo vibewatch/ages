@@ -7,10 +7,10 @@ export const MODEL_KINDS = [
   'junk', 'boat', 'fireship', 'warship', 'weir', 'bridge', 'scroll', 'army', 'rider', 'cannon', 'flag', 'train', 'factory', 'rocket',
   'monument', 'redboat', 'statue', 'temple', 'seismoscope', 'stadium', 'skyline', 'printing', 'compass', 'tent', 'yurt', 'dam', 'trebuchet',
 ] as const;
-export type ModelKind = typeof MODEL_KINDS[number];
+type ModelKind = typeof MODEL_KINDS[number];
 
 type Pair = [zh: string, en: string];
-export interface EvIn {
+interface EvIn {
   id: string;
   y: Year;
   end?: Year;
@@ -31,7 +31,7 @@ export interface EvIn {
 
 const i18 = ([zh, en]: Pair) => ({ zh, en });
 
-export function parseCurriculum(c: string): CurriculumRef[] {
+function parseCurriculum(c: string): CurriculumRef[] {
   return c.split(/\s+/).filter(Boolean).map(tag => {
     const [book, unit] = tag.split('.');
     return { book: book as Book, unit: Number(unit) };

@@ -60,7 +60,7 @@ export function banner(p: THREE.Object3D, x: number, y: number, z: number, h: nu
 }
 
 /** A foot soldier (lamellar coat in the side's colour) with spear or halberd and a shield; returns nothing. */
-export function soldier(p: THREE.Object3D, x: number, z: number, h: number, color: string, o: { ry?: number; pose?: HumanPose; phase?: number; arm?: 'spear' | 'ji' | 'bow' | 'none'; shield?: boolean; detail?: HumanOpts['detail'] } = {}): void {
+function soldier(p: THREE.Object3D, x: number, z: number, h: number, color: string, o: { ry?: number; pose?: HumanPose; phase?: number; arm?: 'spear' | 'ji' | 'bow' | 'none'; shield?: boolean; detail?: HumanOpts['detail'] } = {}): void {
   const r = human(p, x, 0, z, {
     h, ry: o.ry ?? 0, pose: o.pose ?? 'stand', phase: o.phase ?? 0, top: color, bottom: '#3a3128', skin: '#d9a77c', hair: '#1c1714',
     hat: P.iron, hatStyle: 'helmet', shoes: '#2a2018', detail: o.detail ?? 'lo', build: 1.05,
@@ -84,7 +84,7 @@ export function soldier(p: THREE.Object3D, x: number, z: number, h: number, colo
 }
 
 /** Horse and armoured rider. Built in a child group (faces +z) at (x, z) turned by ry. Returns the group. */
-export function cavalry(p: THREE.Object3D, x: number, z: number, ry: number, coat: string, robe: string, o: { s?: number; lance?: boolean; flag?: string; hat?: HumanOpts['hatStyle'] } = {}): THREE.Group {
+function cavalry(p: THREE.Object3D, x: number, z: number, ry: number, coat: string, robe: string, o: { s?: number; lance?: boolean; flag?: string; hat?: HumanOpts['hatStyle'] } = {}): THREE.Group {
   const G = grp(p, x, z, ry);
   const s = o.s ?? 1;
   G.scale.setScalar(s);

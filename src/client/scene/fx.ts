@@ -10,12 +10,12 @@ import type { Label, Labels } from './labels.ts';
 import type { View } from './view.ts';
 import { INK, ink } from './ink.ts';
 
-export type FxKind = 'battle' | 'fire' | 'glow' | 'flag' | 'smoke' | 'firework';
+type FxKind = 'battle' | 'fire' | 'glow' | 'flag' | 'smoke' | 'firework';
 /** story: the playing animation · event: the selected event's model · base: the capital · scenery: the dynasty's landmarks and people · works */
-export type Layer = 'story' | 'event' | 'base' | 'scenery' | 'works';
-export interface ArmyOpts { trail?: boolean; from?: LonLat; to?: LonLat; pts?: LonLat[]; color: string; dur: number; count?: number; unit?: Troops; formation?: Formation; label?: string; follow?: boolean; keep?: boolean; retreat?: boolean }
-export interface ClashOpts { lon: number; lat: number; a: string; b: string; winner?: 'a' | 'b'; angle?: number; dur?: number; count?: number; labels?: [string?, string?]; units?: [Troops?, Troops?]; formations?: [Formation?, Formation?]; siege?: boolean; cam?: boolean }
-export interface FleetOpts { pts: LonLat[]; dur: number; color?: string; count?: number; model?: 'junk' | 'warship' | 'fireship' | 'boat' | 'redboat'; label?: string; follow?: boolean; keep?: boolean }
+type Layer = 'story' | 'event' | 'base' | 'scenery' | 'works';
+interface ArmyOpts { trail?: boolean; from?: LonLat; to?: LonLat; pts?: LonLat[]; color: string; dur: number; count?: number; unit?: Troops; formation?: Formation; label?: string; follow?: boolean; keep?: boolean; retreat?: boolean }
+interface ClashOpts { lon: number; lat: number; a: string; b: string; winner?: 'a' | 'b'; angle?: number; dur?: number; count?: number; labels?: [string?, string?]; units?: [Troops?, Troops?]; formations?: [Formation?, Formation?]; siege?: boolean; cam?: boolean }
+interface FleetOpts { pts: LonLat[]; dur: number; color?: string; count?: number; model?: 'junk' | 'warship' | 'fireship' | 'boat' | 'redboat'; label?: string; follow?: boolean; keep?: boolean }
 
 /** A gently bowed route between two points (opposing arrows don't overlap). */
 function bow(a: LonLat, b: LonLat): LonLat[] {

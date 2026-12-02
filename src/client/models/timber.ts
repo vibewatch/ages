@@ -61,7 +61,7 @@ function blendHex(a: string, b: string, t: number): string {
   return '#' + _cA.getHexString();
 }
 
-export function stylePlaceHallColors(wall: string, col: string, roof: string, beam = '#2e7666', gold = '#d8a634'): [string, string, string, string, string] {
+function stylePlaceHallColors(wall: string, col: string, roof: string, beam = '#2e7666', gold = '#d8a634'): [string, string, string, string, string] {
   const es = activePlaceEra ? ERA_TIMBER[activePlaceEra] : undefined;
   if (!es) return [wall, col, roof, beam, gold];
   return [
@@ -112,7 +112,7 @@ export function minipine(p: THREE.Object3D, x: number, y: number, z: number, s: 
   tree(p, x, y - s * 0.05, z, s * 0.9, c, true);
 }
 // ---- East-Asian timber kit ------------------------------------------------------------------------------
-export interface PRoof { n: number; R0: number; R1: number; h: number; lift?: number; k?: number; rot?: number; sub?: number; tile: string; rib?: string; under?: string; sx?: number; sz?: number }
+interface PRoof { n: number; R0: number; R1: number; h: number; lift?: number; k?: number; rot?: number; sub?: number; tile: string; rib?: string; under?: string; sx?: number; sz?: number }
 /**
  * Polygonal pagoda roof (square, hexagonal, octagonal…) with concave slope and upturned corner tips.
  * R0 = eave corner radius, R1 = top radius; optional (sx, sz) stretches it into a rectangle.

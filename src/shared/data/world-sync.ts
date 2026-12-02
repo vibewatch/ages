@@ -1,6 +1,6 @@
 import type { I18n, Wiki, Year } from './types.ts';
 
-export interface WorldMilestone {
+interface WorldMilestone {
   id: string;
   year: Year;
   end?: Year;
@@ -10,7 +10,7 @@ export interface WorldMilestone {
   wiki?: Wiki;
 }
 
-export interface EventWorldLink {
+interface EventWorldLink {
   year: Year;
   title: I18n;
   note: I18n;

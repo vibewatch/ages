@@ -18,7 +18,7 @@
   --font-ui: "Geist", var(--cjk), system-ui, -apple-system, sans-serif;
 
   /* one type scale for the interface */
-  --t-2xs: 11px; --t-xs: 12px; --t-s: 13px; --t-m: 14px; --t-l: 16px; --t-xl: 20px; --t-2xl: 28px; --t-3xl: 40px;
+  --t-2xs: 11px; --t-xs: 12px; --t-s: 13px; --t-m: 14px; --t-l: 16px; --t-xl: 20px; --t-2xl: 28px;
 
   --panel: rgba(253, 251, 247, 0.8);
   --panel-solid: #ffffff;
@@ -45,9 +45,7 @@
   --cut: 12px;
   --pp-clip: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
   --ease-out: cubic-bezier(.2, .8, .2, 1);
-  --gap: 12px;
   --lw: 304px;
-  --bar-h: 66px; /* the toolbar row and its margins: the period figures start below it */
   --scrim: rgba(246, 241, 231, 0.34);
   --k-prehistory: #8a6f52; --k-politics: #c08a1e; --k-war: #c8372d; --k-reform: #2f8a57; --k-culture: #2f6fb0;
   --k-science: #1c8c7c; --k-economy: #c06a24; --k-diplomacy: #7b55a8; --k-revolution: #d23f2f;
@@ -524,7 +522,7 @@ b.w { font-family: 'Linux Libertine', 'Times New Roman', serif; font-weight: 700
 
 /* 时期详情 — a popover like the study hall and settings; by priority: overview → events (fill the rest, scroll inside)
    → folded polities */
-.menu.pv { display: flex; flex-direction: column; height: calc(var(--bc-t, 760px) - 76px); padding: 4px 0 0; overflow: hidden; }
+.menu.pv { display: flex; flex-direction: column; height: 684px; padding: 4px 0 0; overflow: hidden; }
 .pv .view-body { display: flex; flex-direction: column; }
 .pv-sec { flex: none; padding: 10px 0; }
 .pv-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin-bottom: 8px; }
@@ -728,8 +726,8 @@ details.sec > :last-child { margin-bottom: 8px; }
 .tr-cnt { font-style: normal; font-size: var(--t-2xs); color: var(--ink-3); flex: none; }
 .trail-bar {
   pointer-events: auto; width: min(640px, 100%); margin: 0 auto 4px; padding: 7px 10px;
-  background: var(--panel); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
-  box-shadow: var(--shadow); border-left: 3px solid var(--c, var(--zhu));
+  background: var(--panel);
+  border-left: 3px solid var(--c, var(--zhu));
   display: flex; flex-direction: column; gap: 4px; font-size: var(--t-xs);
 }
 .trail-bar[hidden] { display: none !important; }

@@ -1,7 +1,7 @@
 import { h } from './dom.ts';
 
 /** A view of the side panel and how to close it. */
-export interface PanelView { el: HTMLElement; close: () => void }
+interface PanelView { el: HTMLElement; close: () => void }
 
 /**
  * The side panel: a stack of views floating between the headline and the line key — the learning path at the root,

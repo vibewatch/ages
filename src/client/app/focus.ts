@@ -14,7 +14,7 @@ import type { Lesson } from '../../shared/data/types.ts';
  *   map is quiet (docs/design/episodes.md).
  * - `check`: a lesson's check or a chapter check. The map is quiet and nothing is numbered (it would give answers away).
  */
-export type FocusMode = 'chapter' | 'lesson' | 'check' | 'episode';
+type FocusMode = 'chapter' | 'lesson' | 'check' | 'episode';
 
 export interface LearnFocus {
   mode: FocusMode;
@@ -26,7 +26,7 @@ export interface LearnFocus {
   current: string | null;
 }
 
-export interface FocusInput {
+interface FocusInput {
   /** the learning path is shown (anywhere in the panel stack) with this chapter open */
   path: { open: boolean; chapter: string | null };
   /** the running lesson, or a unit test (`test:<book>-<unit>`, always a check) */

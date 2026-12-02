@@ -6,7 +6,6 @@ import type { ModelRecipe } from '../../shared/data/types.ts';
 
 export type V3 = [number, number, number];
 export type Builder = (gp: THREE.Group, r: ModelRecipe) => void;
-export const num = (v: unknown, d: number) => (typeof v === 'number' ? v : d);
 
 export interface MatOpts { emissive?: string; transparent?: number; metal?: number; flat?: boolean; rough?: number; vc?: boolean }
 const mats = new Map<string, THREE.MeshStandardMaterial>();
@@ -136,7 +135,7 @@ export function paintFaces(geo: THREE.BufferGeometry, base: string, paint?: Pain
 
 /** A sweep station: centre point, half-width (side axis) and half-height (up axis). */
 export interface Station { p: V3; w: number; h?: number }
-export interface SweepOpts { radial?: number; sub?: number; paint?: Paint; flat?: boolean; up?: V3; caps?: boolean; squash?: number }
+interface SweepOpts { radial?: number; sub?: number; paint?: Paint; flat?: boolean; up?: V3; caps?: boolean; squash?: number }
 
 /**
  * Organic loft: elliptical cross-sections swept along a Catmull-Rom spine through the stations.
@@ -249,13 +248,6 @@ export function rbox(p: THREE.Object3D, c: string, x: number, y: number, z: numb
   return add(p, geo, mat(c), x, y + sy / 2, z, 1, 1, 1, ry);
 }
 
-/** Cartoon eye: glossy sclera, iris/pupil and a tiny catch-light, looking along +z (or `dir`). */
-export function eye(p: THREE.Object3D, x: number, y: number, z: number, r: number, iris = '#1f2937', sclera = '#f8fafc', dirX = 0): void {
-  ellip(p, sclera, x, y, z, r, r, r * 0.8);
-  ellip(p, iris, x + dirX * r * 0.35, y, z + r * 0.52, r * 0.62, r * 0.66, r * 0.4);
-  ellip(p, '#ffffff', x + r * 0.22 + dirX * r * 0.3, y + r * 0.28, z + r * 0.78, r * 0.18).material = mat('#ffffff', { emissive: '#ffffff' });
-}
-
 // ---- Architectural CAD Primitives ----
 
 /** Tapered / leaning 6-face frustum box: bottom w0×d0 at y, top w1×d1 shifted by (ox,oz) at y+h. */
@@ -323,30 +315,6 @@ export function panel(
   for (const hole of holes) shape.holes.push(hole);
   const geo = new THREE.ExtrudeGeometry(shape, { depth: d, bevelEnabled: false, curveSegments: 8 });
   geo.translate(0, 0, -d / 2);
-  geo.computeVertexNormals();
-  return add(p, geo, mat(c), x, y, z, 1, 1, 1, ry);
-}
-
-/** Lofted surface through an array of 3D point rings (all rings have the same vertex count). */
-export function loft(p: THREE.Object3D, rings: [number, number, number][][], c: string, caps = true, x = 0, y = 0, z = 0, ry = 0): THREE.Mesh {
-  const m = rings.length, n = rings[0].length;
-  const pos: number[] = [];
-  for (let j = 0; j < m - 1; j++) {
-    const r0 = rings[j], r1 = rings[j + 1];
-    for (let i = 0; i < n; i++) {
-      const ni = (i + 1) % n;
-      pos.push(...r0[i], ...r0[ni], ...r1[ni], ...r0[i], ...r1[ni], ...r1[i]);
-    }
-  }
-  if (caps) {
-    const [b, t] = [rings[0], rings[m - 1]];
-    for (let i = 1; i < n - 1; i++) {
-      pos.push(...b[0], ...b[i + 1], ...b[i]);
-      pos.push(...t[0], ...t[i], ...t[i + 1]);
-    }
-  }
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   geo.computeVertexNormals();
   return add(p, geo, mat(c), x, y, z, 1, 1, 1, ry);
 }
@@ -466,7 +434,7 @@ export function tree(p: THREE.Object3D, x: number, y: number, z: number, s = 0.0
   }
 }
 
-export interface SkinOpts { paint?: Paint; flat?: boolean; closed?: boolean; caps?: boolean; metal?: number; rough?: number; inward?: boolean }
+interface SkinOpts { paint?: Paint; flat?: boolean; closed?: boolean; caps?: boolean; metal?: number; rough?: number; inward?: boolean }
 
 /**
  * Indexed surface through rings of 3D points (hulls, fuselages, car bodies, robes). Rings may be open profiles

@@ -94,7 +94,7 @@ export function previousSnap(s: Snapshot | null, list: Snapshot[] = SNAPSHOTS): 
 }
 
 /** Years worth stopping at with ‹ › : chronicle entries and the start of every territorial phase. */
-export const STOPS: Year[] = [...new Set([...CHRONICLE.filter(e => e.year >= -2070).map(e => e.year), ...SNAPSHOTS.map(s => s.year)])].sort((a, b) => a - b);
+const STOPS: Year[] = [...new Set([...CHRONICLE.filter(e => e.year >= -2070).map(e => e.year), ...SNAPSHOTS.map(s => s.year)])].sort((a, b) => a - b);
 
 /** The next stop after `y` (dir 1) or before it (dir -1); stays put at the ends. */
 export function stepStop(y: Year, dir: 1 | -1, stops: Year[] = STOPS): Year {

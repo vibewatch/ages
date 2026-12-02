@@ -20,7 +20,7 @@ export const LESSONS: Lesson[] = [...G7A, ...G7B, ...G8A, ...G8B, ...HS1];
  */
 export const PATH_LESSONS: Lesson[] = [...CH2, ...CH3, ...CH4, ...CH5, ...CH6, ...CH7];
 /** every lesson, textbook and path */
-export const ALL_LESSONS: Lesson[] = [...LESSONS, ...PATH_LESSONS];
+const ALL_LESSONS: Lesson[] = [...LESSONS, ...PATH_LESSONS];
 export const LESSON = new Map(ALL_LESSONS.map(l => [l.id, l]));
 /** the lessons of a unit, in order */
 export const unitLessons = (book: Book, unit: number): Lesson[] => LESSONS.filter(l => l.book === book && l.unit === unit);

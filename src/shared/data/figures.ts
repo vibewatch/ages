@@ -9,7 +9,7 @@ import type { Year } from './types.ts';
  */
 type T = readonly [string, string];
 type Role = 'ruler' | 'general' | 'monk' | 'woman' | 'scholar';
-export interface FigureLook { role: Role; year?: number; prop?: string; female?: boolean; eth?: string }
+interface FigureLook { role: Role; year?: number; prop?: string; female?: boolean; eth?: string }
 interface Opt { role: Role; year?: number; prop?: string; female?: boolean; eth?: string; fl?: boolean; alive?: boolean; bio?: T }
 
 const LOOK: Record<string, FigureLook> = {};

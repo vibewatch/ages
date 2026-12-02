@@ -6,7 +6,7 @@ import type { Stage } from '../../shared/data/stage.ts';
  * The heightfield comes from the stage PNG (see scripts/fetch-terrain.ts): elevation = R·256 + G − 11000 m,
  * B = 255 for ocean, 1–254 for river strength.
  */
-export const EXAG = 18; // vertical exaggeration
+const EXAG = 18; // vertical exaggeration
 const M_PER_UNIT = 111_000;
 
 export class Geo {

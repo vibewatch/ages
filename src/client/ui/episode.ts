@@ -8,7 +8,7 @@ import { lang, t, type Key } from '../lib/i18n.ts';
 import { fill, h, iconBtn } from './dom.ts';
 import { bookShort } from './lesson.ts';
 
-export interface EpisodeHooks {
+interface EpisodeHooks {
   /** the map's year (borders only: the camera stays) */
   year: (y: Year) => void;
   /** frames the episode once on opening */

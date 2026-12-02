@@ -6,8 +6,6 @@ import type { Formation, I18n, Troops, Year } from './types.ts';
  */
 export type Era = 'xianqin' | 'qinhan' | 'weijin' | 'suitang' | 'song' | 'yuan' | 'ming' | 'qing' | 'minguo' | 'modern';
 
-export const ERAS: Era[] = ['xianqin', 'qinhan', 'weijin', 'suitang', 'song', 'yuan', 'ming', 'qing', 'minguo', 'modern'];
-
 export function eraOf(y: Year): Era {
   if (y < -221) return 'xianqin';
   if (y < 220) return 'qinhan';

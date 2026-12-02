@@ -26,7 +26,7 @@ import { eventSources } from '../../shared/data/sources.ts';
 import { eventWorldLink, worldForRange } from '../../shared/data/world-sync.ts';
 import { placeWiki } from '../../shared/data/wiki-titles.ts';
 
-export interface CardHooks {
+interface CardHooks {
   play(e: HistEvent): void;
   read(wiki: Wiki, title: string): void;
   open(e: HistEvent): void;

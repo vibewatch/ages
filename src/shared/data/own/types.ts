@@ -21,7 +21,7 @@ export interface Seat {
 /** From `year` on the seat is `polity`'s (null: nobody's / not mapped), per source `src` (a key of the era's sources). */
 export type Hold = [year: Year, polity: string | null, src?: string];
 
-export interface Phase {
+interface Phase {
   id: string;
   /** the years the map stands for */
   from: Year; to: Year;

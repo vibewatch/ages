@@ -19,7 +19,7 @@ export interface Grid {
 
 export const cellLon = (g: Grid, x: number) => g.west + (x + 0.5) * g.step;
 export const cellLat = (g: Grid, y: number) => g.north - (y + 0.5) * g.step;
-export const cellAt = (g: Grid, lon: number, lat: number): number => {
+const cellAt = (g: Grid, lon: number, lat: number): number => {
   const x = Math.floor((lon - g.west) / g.step), y = Math.floor((g.north - lat) / g.step);
   return x < 0 || y < 0 || x >= g.w || y >= g.h ? -1 : y * g.w + x;
 };
@@ -35,7 +35,7 @@ export interface Source {
 }
 
 /** Cost weights; tuned so borders follow the Qinling, the Taihang, the Huai and the Yangtze where history says they did. */
-export const COST = {
+const COST = {
   /** per 100 m of climb or descent between neighbouring cells, in km */
   slope: 1.6,
   /** extra per km over high ground above 1 500 m (plateaus are hard to hold) */

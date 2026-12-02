@@ -46,9 +46,6 @@ export const eraEpisodes = (era: string): Episode[] => EPISODES.filter(e => e.er
 export const refsOf = (text: string): { id: string; words: string }[] =>
   [...text.matchAll(/\[\[([^|\]]+)\|([^\]]+)\]\]/g)].map(m => ({ id: m[1], words: m[2] }));
 
-/** A text with its references reduced to their words (for search, speech and summaries). */
-export const plainText = (text: string): string => text.replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, '$1');
-
 /** Every paragraph of an episode, in reading order, with its section. */
 export const beatsOf = (e: Episode) => [
   ...e.background.map(b => ({ part: 'background' as const, ...b })),

@@ -11,7 +11,7 @@ export type LonLat = [number, number];
  * Content scope. Phase 1 ships `china`; Phase 2 adds `world` (and possibly regional scopes). The scene filters by
  * the active scope, and the timeline shows the eras of that scope.
  */
-export type Scope = 'china' | 'world';
+type Scope = 'china' | 'world';
 
 export interface Wiki { zh?: string; en?: string }
 
@@ -257,7 +257,7 @@ export interface EpisodeBeat { text: I18n; year?: Year }
 
 /** A primary source quoted in an episode: the original words (classical Chinese; `en` a translation), where they come
  * from, and what they say in plain words. */
-export interface EpisodeSource { quote: I18n; cite: I18n; gloss: I18n }
+interface EpisodeSource { quote: I18n; cite: I18n; gloss: I18n }
 
 /**
  * An episode (篇章) — the learning unit of the history (docs/design/episodes.md): one stretch of time with one question,

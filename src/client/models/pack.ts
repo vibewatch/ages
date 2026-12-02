@@ -6,10 +6,10 @@ import { PBR_ATTR, vertexPbrOf } from './pbr.ts';
  * Supports the subset the model builders use: Group/Object3D/Mesh trees with plain BufferGeometry and untextured
  * MeshStandard/MeshBasic materials. Anything else throws, and callers fall back to building on the main thread.
  */
-export interface PackedAttr { name: string; array: Float32Array | Uint16Array | Uint32Array | Uint8Array | Int16Array | Int8Array; itemSize: number; normalized: boolean }
-export interface PackedGeo { id: string; attrs?: PackedAttr[]; index?: Uint16Array | Uint32Array; groups?: { start: number; count: number; materialIndex?: number }[]; dr?: [number, number]; ud?: Record<string, unknown>; u?: 1 }
-export interface PackedMat { type: 'MeshStandardMaterial' | 'MeshBasicMaterial'; p: Record<string, unknown> }
-export interface PackedNode {
+interface PackedAttr { name: string; array: Float32Array | Uint16Array | Uint32Array | Uint8Array | Int16Array | Int8Array; itemSize: number; normalized: boolean }
+interface PackedGeo { id: string; attrs?: PackedAttr[]; index?: Uint16Array | Uint32Array; groups?: { start: number; count: number; materialIndex?: number }[]; dr?: [number, number]; ud?: Record<string, unknown>; u?: 1 }
+interface PackedMat { type: 'MeshStandardMaterial' | 'MeshBasicMaterial'; p: Record<string, unknown> }
+interface PackedNode {
   k: 0 | 1 | 2; // 0 Object3D, 1 Group, 2 Mesh
   n?: string;
   m?: number[]; // local matrix (omitted when identity)

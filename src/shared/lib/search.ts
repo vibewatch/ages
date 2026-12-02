@@ -12,12 +12,12 @@ export type Hit =
   | { type: 'trail'; id: string; label: I18n; score: number; sub?: I18n }
   | { type: 'episode'; id: string; label: I18n; year: number; score: number };
 
-export interface SearchPerson { id: string; name: I18n; title: I18n; aliases: string[] }
-export interface SearchJourney { id: string; title: I18n; short: I18n }
-export interface SearchLife { id: string; name: I18n; desc: I18n }
-export interface SearchLesson { id: string; title: I18n; blurb: I18n; sub?: I18n }
-export interface SearchTrail { id: string; title: I18n; subtitle: I18n }
-export interface SearchEpisode { id: string; title: I18n; question: I18n; span: [number, number]; terms?: { term: I18n }[] }
+interface SearchPerson { id: string; name: I18n; title: I18n; aliases: string[] }
+interface SearchJourney { id: string; title: I18n; short: I18n }
+interface SearchLife { id: string; name: I18n; desc: I18n }
+interface SearchLesson { id: string; title: I18n; blurb: I18n; sub?: I18n }
+interface SearchTrail { id: string; title: I18n; subtitle: I18n }
+interface SearchEpisode { id: string; title: I18n; question: I18n; span: [number, number]; terms?: { term: I18n }[] }
 
 /**
  * Traditional → simplified for the characters a learner is likely to type in a history query (漢朝, 鴉片戰爭, 長安,

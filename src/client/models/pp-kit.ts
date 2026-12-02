@@ -1,9 +1,5 @@
 import * as THREE from 'three';
-import { mat } from './prims.ts';
 import { PBR_ATTR, inferPbr, useVertexPbr } from './pbr.ts';
-
-export { mat };
-
 
 // Shared vertex-colored materials for baked static meshes: smooth or flat; roughness / metalness ride per vertex.
 const bakedMats = new Map<string, THREE.MeshStandardMaterial>();
@@ -213,7 +209,7 @@ function clusterLod(b: Bucket, R: number, withColor: boolean): Bucket {
 }
 
 /** Parts smaller than this fraction of the model's radius are "detail": dropped at the far level of detail. */
-export const LOD_DETAIL = 0.045;
+const LOD_DETAIL = 0.045;
 const KEEP = new Set(['spin', 'flap', 'sway', 'bob', 'flicker', 'smoke']);
 
 /**

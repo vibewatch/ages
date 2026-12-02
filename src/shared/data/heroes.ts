@@ -24,7 +24,7 @@ const TITLE_HERO: [RegExp, string][] = [
 ];
 
 /** Explicit 1-to-1 landmark model per place ID (zero duplicates across all named & imported places). */
-export const PLACE_ID_HERO: Record<string, ModelRecipe> = {
+const PLACE_ID_HERO: Record<string, ModelRecipe> = {
   // Prehistoric & Archaeological Sites
   yuanmou: { kind: 'cave', hero: 'places-sites/pl_yuanmou' },
   zhoukoudian: { kind: 'cave', hero: 'places-sites/pl_zhoukoudian' },
@@ -318,7 +318,7 @@ const PLACE_ERA_HERO: Record<string, Partial<Record<string, ModelRecipe>>> = {
 };
 
 /** Resolves the dynasty/era ID for a place at a given year, respecting simultaneous regimes (Liao/Xixia/Jin vs Song). */
-export function placeEraId(p: Place, year: number): string {
+function placeEraId(p: Place, year: number): string {
   if (year >= 907 && year <= 1270) {
     const activeText = [
       p.id,
@@ -643,7 +643,7 @@ const PERSON_OVERRIDE: Record<string, { role?: PersonRole; year?: number; prop?:
 };
 
 /** Rough role from a person's honorific line (帝/王 → ruler, 将/侯/都督 → general, 法师/僧 → monk …). */
-export function personRole(title: string): PersonRole {
+function personRole(title: string): PersonRole {
   if (/法师|禅师|僧|大师|和尚/.test(title)) return 'monk';
   if (/皇后|太后|公主|女皇|女|夫人|妃/.test(title)) return 'woman';
   if (/帝|皇|(?<!勤|郡|霸|闯|楚|延平|中山|蕲)王(?!右军|守仁|安石|羲之)|汗|天子|始皇|[高世圣太]祖|[太世庄]宗|后主/.test(title)) return 'ruler';

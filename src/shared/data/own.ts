@@ -17,7 +17,7 @@ interface Raw {
 const J = RAW as unknown as Raw;
 
 /** A holding that changed since the previous phase: a seat passing from one polity to another, with the source. */
-export interface Change { year: Year; seat: I18n; from: string | null; to: string | null; src?: I18n }
+interface Change { year: Year; seat: I18n; from: string | null; to: string | null; src?: I18n }
 
 /** public/data/atlas/own-changes.json: every phase's changes (loaded when someone unfolds them) and the seats' names. */
 export interface ChangeFile {

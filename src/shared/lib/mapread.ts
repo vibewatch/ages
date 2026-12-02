@@ -16,7 +16,7 @@ import { eraAt, formatYear } from './timeline.ts';
  *   src/shared/lib/draw.ts); it has no options.
  * Every question is generated from the territory snapshots, so it is always true to the map shown.
  */
-export type MapKind = 'period' | 'polity' | 'first' | 'change' | 'draw';
+type MapKind = 'period' | 'polity' | 'first' | 'change' | 'draw';
 export interface MapQuestion {
   type: 'map';
   kind: MapKind;

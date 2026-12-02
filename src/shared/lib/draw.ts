@@ -49,7 +49,7 @@ const boxOf = (rings: LonLat[][]): Box => {
   return b;
 };
 
-export interface Overlap {
+interface Overlap {
   /** intersection over union, 0–1 */
   iou: number;
   /** share of the real territory the outline covers */
@@ -83,6 +83,6 @@ export function overlap(outline: LonLat[], regions: DrawRegion[], polity: string
   return union > 0 ? { iou: both / union, cover: p ? both / p : 0, precise: u ? both / u : 0 } : none;
 }
 
-export type DrawGrade = 'correct' | 'close' | 'wrong';
+type DrawGrade = 'correct' | 'close' | 'wrong';
 /** Drawn from memory on a bare relief map, half the area right is good. */
 export const gradeDraw = (iou: number): DrawGrade => (iou >= 0.5 ? 'correct' : iou >= 0.3 ? 'close' : 'wrong');

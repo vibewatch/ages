@@ -43,7 +43,7 @@ export interface Journey { id: string; dyn: string; color: string; short: I18n; 
 export interface Work { id: string; kind: 'wall' | 'canal' | 'road' | 'route' | 'sea' | string; name: I18n; span: [Year, Year]; summary: I18n; label: LonLat | null; lines: LonLat[][] }
 /** A historical figure; `fl` marks a span that is only their active period, `alive` a living person (span ends today). */
 export interface Person { id: string; name: I18n; title: I18n; dyn: string; span: [Year, Year]; aliases: string[]; tokens: string[]; fl?: boolean; alive?: boolean; bio?: I18n }
-export interface Dynasty { id: string; name: I18n; short: I18n; start: Year; end: Year; color: string; seat: I18n; summary: I18n }
+interface Dynasty { id: string; name: I18n; short: I18n; start: Year; end: Year; color: string; seat: I18n; summary: I18n }
 
 export const DYNASTIES: Dynasty[] = J.dynasties;
 /** Imported dynasty ids that differ from the app's era ids. */
@@ -60,7 +60,6 @@ export const PEOPLE: Person[] = [...J.people.map(p => p.id === 'wangmang' ? { ..
 export interface RiverLabel { name: I18n; lon: number; lat: number; kind: string; from?: Year; to?: Year }
 export const RIVER_LABELS: RiverLabel[] = J.rivers;
 export const MUSIC = J.music;
-export const GAZETTEER = J.gazetteer;
 export const PERSON = new Map(PEOPLE.map(p => [p.id, p]));
 /**
  * Wikipedia titles for people whose bare name is a disambiguation page (or no page) there; null: no article in that
@@ -132,7 +131,7 @@ function cnNum(n: number): string {
   if (n < 100) return CN[Math.floor(n / 10)] + '十' + (n % 10 ? CN[n % 10] : '');
   return String(n);
 }
-export interface Reign { era: string; eraEn: string; year: number; ruler: I18n; label: I18n }
+interface Reign { era: string; eraEn: string; year: number; ruler: I18n; label: I18n }
 const mkReign = (s: Raw['reigns'][number], y: Year): Reign => {
   const n = s[2] + (y - s[0]) - (s[0] < 0 && y > 0 ? 1 : 0);
   const era = s[1];
@@ -166,7 +165,7 @@ export function regionalReignsAt(y: Year): { regime: I18n; reign: Reign }[] {
 const near = (a: { lon: number; lat: number }, b: { lon: number; lat: number }, d: number) => Math.abs(a.lon - b.lon) < d && Math.abs(a.lat - b.lat) < d;
 
 /** Classifies a chronicle headline. */
-export function kindOf(zh: string, year: Year): EventKind {
+function kindOf(zh: string, year: Year): EventKind {
   if (year >= 1840 && /革命|起义|运动|共产党|红军|长征|解放|武装/.test(zh)) return 'revolution';
   if (/之战|战役|之役|大战|会战|攻|伐|破|围|灭|征|叛|起兵|兵变|兵败|陷落|屠城|击败|入侵|反击|北伐|南征|西征|东征|平定|讨/.test(zh)) return 'war';
   if (/变法|改革|新政|改制|均田|两税|一条鞭|摊丁|科举|废除|推行|颁布|颁行|律|制度|改土归流|设.{0,4}(都护|行省|郡县)/.test(zh)) return 'reform';
