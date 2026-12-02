@@ -27,7 +27,11 @@ export class TerrainDetail {
   private last = { lon: 0, lat: 0, dist: 0 };
   private baseKm: number;
 
-  constructor(private view: View, geo: Geo, private u: Record<string, THREE.IUniform>) {
+  private view: View;
+  private u: Record<string, THREE.IUniform>;
+  constructor(view: View, geo: Geo, u: Record<string, THREE.IUniform>) {
+    this.view = view;
+    this.u = u;
     const t = this.tex;
     t.magFilter = t.minFilter = THREE.LinearFilter;
     t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;

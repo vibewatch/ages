@@ -35,7 +35,13 @@ export class View {
   private cssW = 1;
   private cssH = 1;
 
-  constructor(readonly canvas: HTMLCanvasElement, readonly geo: Geo, readonly lowfx: boolean) {
+  readonly canvas: HTMLCanvasElement;
+  readonly geo: Geo;
+  readonly lowfx: boolean;
+  constructor(canvas: HTMLCanvasElement, geo: Geo, lowfx: boolean) {
+    this.canvas = canvas;
+    this.geo = geo;
+    this.lowfx = lowfx;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: !lowfx, alpha: true, powerPreference: lowfx ? 'low-power' : 'high-performance', preserveDrawingBuffer: false });
     this.maxRatio = Math.min(window.devicePixelRatio || 1, lowfx ? 1 : 2);
     this.ratio = this.maxRatio;

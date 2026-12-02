@@ -140,7 +140,13 @@ export class Fx {
   /** the journey traveller currently on the map (one per journey, handed from leg to leg) */
   private traveller: THREE.Object3D | null = null;
 
-  constructor(private view: View, private geo: Geo, private labels: Labels) {
+  private view: View;
+  private geo: Geo;
+  private labels: Labels;
+  constructor(view: View, geo: Geo, labels: Labels) {
+    this.view = view;
+    this.geo = geo;
+    this.labels = labels;
     this.root.name = 'fx';
     this.root.matrixAutoUpdate = false;
     view.scene.add(this.root);
@@ -1575,7 +1581,9 @@ class Pool {
   private dirty = false;
   private mat: THREE.ShaderMaterial;
 
-  constructor(private n: number, additive: boolean) {
+  private n: number;
+  constructor(n: number, additive: boolean) {
+    this.n = n;
     this.pos = new Float32Array(n * 3);
     this.vel = new Float32Array(n * 3);
     this.col = new Float32Array(n * 4);

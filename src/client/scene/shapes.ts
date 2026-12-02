@@ -36,7 +36,10 @@ export class ShapeStore {
   private parts = new Map<string, Promise<void>>();
   /** a chapter's maps arrived: the atlas repaints if it was waiting for them */
   onPart: () => void = () => {};
-  private constructor(private raw: RawShapes) {}
+  private raw: RawShapes;
+  private constructor(raw: RawShapes) {
+    this.raw = raw;
+  }
 
   private static async json<T>(url: string, quiet = false): Promise<T | null> {
     try {

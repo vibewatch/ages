@@ -54,7 +54,9 @@ export class Labels {
   dirtySize = true;
   dirty = true;
 
-  constructor(private view: View, host: HTMLElement) {
+  private view: View;
+  constructor(view: View, host: HTMLElement) {
+    this.view = view;
     this.root = document.createElement('div');
     this.root.className = 'labels';
     host.append(this.root);

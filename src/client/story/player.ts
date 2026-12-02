@@ -22,7 +22,12 @@ export class StoryPlayer {
   event: HistEvent | null = null;
   narrate = false;
 
-  constructor(private atlas: Atlas, private hooks: PlayerHooks) {}
+  private atlas: Atlas;
+  private hooks: PlayerHooks;
+  constructor(atlas: Atlas, hooks: PlayerHooks) {
+    this.atlas = atlas;
+    this.hooks = hooks;
+  }
 
   get speed(): number { return this.atlas.fx.speed; }
   set speed(v: number) { this.atlas.fx.speed = v; }

@@ -36,7 +36,9 @@ export class TerritoryPainter {
   private bbox = new WeakMap<LonLat[], [number, number, number, number]>();
   private paths = new WeakMap<LonLat[][], Path2D>();
 
-  constructor(private geo: Geo, size = 3072) {
+  private geo: Geo;
+  constructor(geo: Geo, size = 3072) {
+    this.geo = geo;
     this.W = size;
     this.H = Math.round(this.W * ((geo.stage.bounds.north - geo.stage.bounds.south) / (geo.stage.bounds.east - geo.stage.bounds.west)));
     this.k = (size / 1600) * (80 / (geo.stage.bounds.east - geo.stage.bounds.west));

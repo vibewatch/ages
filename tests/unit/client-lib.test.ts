@@ -362,7 +362,7 @@ describe('narration', () => {
     const synth = { paused: false, cancel: vi.fn(), speak: vi.fn(), getVoices: () => [{ lang: 'zh_CN' }, { lang: 'zh-HK' }] };
     vi.stubGlobal('window', { speechSynthesis: synth });
     vi.stubGlobal('speechSynthesis', synth);
-    vi.stubGlobal('SpeechSynthesisUtterance', class { lang = ''; voice: unknown = null; rate = 1; onend: unknown; onerror: unknown; constructor(public text: string) {} });
+    vi.stubGlobal('SpeechSynthesisUtterance', class { lang = ''; voice: unknown = null; rate = 1; onend: unknown; onerror: unknown; text: string; constructor(text: string) { this.text = text; } });
     return synth;
   };
 

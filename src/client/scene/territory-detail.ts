@@ -21,7 +21,13 @@ export class TerritoryDetail {
   private still = 0;
   private last = { lon: 0, lat: 0, dist: 0 };
 
-  constructor(private view: View, private painter: TerritoryPainter, private u: Record<string, THREE.IUniform>) {
+  private view: View;
+  private painter: TerritoryPainter;
+  private u: Record<string, THREE.IUniform>;
+  constructor(view: View, painter: TerritoryPainter, u: Record<string, THREE.IUniform>) {
+    this.view = view;
+    this.painter = painter;
+    this.u = u;
     view.onFrame(dt => this.tick(dt));
   }
 

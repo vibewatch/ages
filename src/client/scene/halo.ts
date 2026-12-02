@@ -15,7 +15,9 @@ export class Halo {
   /** fade target: 1 shown, 0 hidden */
   on = false;
 
-  constructor(private geo: Geo, color: string, disc = 0.06) {
+  private geo: Geo;
+  constructor(geo: Geo, color: string, disc = 0.06) {
+    this.geo = geo;
     this.add(0, 0.96, color, disc);
     this.add(0.96, 1, color, 0.95);
     this.obj.visible = false;
@@ -73,7 +75,9 @@ export class Beam {
   private k = 0;
   on = false;
 
-  constructor(private geo: Geo, color: string) {
+  private geo: Geo;
+  constructor(geo: Geo, color: string) {
+    this.geo = geo;
     const g = new THREE.CylinderGeometry(1, 1, 1, 20, 1, true).translate(0, 0.5, 0);
     this.mat = ink(new THREE.ShaderMaterial({
       uniforms: { uColor: { value: new THREE.Color(color) }, uAlpha: { value: 0 } },

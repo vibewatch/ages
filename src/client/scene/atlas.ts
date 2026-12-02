@@ -179,7 +179,11 @@ export class Atlas {
   private blind = false;
   private drawing = false;
 
-  constructor(readonly host: HTMLElement, readonly lowfx: boolean, stage: StageId = 'china') {
+  readonly host: HTMLElement;
+  readonly lowfx: boolean;
+  constructor(host: HTMLElement, lowfx: boolean, stage: StageId = 'china') {
+    this.host = host;
+    this.lowfx = lowfx;
     this.geo = new Geo(STAGES[stage]);
   }
 
