@@ -3,7 +3,8 @@ import type { Content } from './types.ts';
 
 /**
  * Our own great works, river labels, dynasty records and guqin tracks (see docs/data/content.md). Every line is drawn
- * here through the towns, passes and river courses the work followed (modern sites, set by us).
+ * here through the towns, passes and river courses the work followed (modern sites, set by us). Sea lanes (海上丝绸之路,
+ * 郑和航线) are not works: no line is drawn across the sea; ports and voyages are told as points and stories.
  */
 
 // ------------------------------------------------------------------ shared courses
@@ -339,45 +340,6 @@ export const WORKS: Content['works'] = [
       [115.85, 36.6], [115.98, 36.45], [116.05, 36.15], [116.25, 35.95], [116.45, 35.65], [116.5, 35.55], [116.59, 35.41],
       [116.75, 35.15], [116.95, 34.85], [117.1, 34.55], [117.18, 34.27], [117.6, 34.25], [117.95, 34.35], [118.3, 33.95],
       [118.7, 33.7], ...HANGOU, ...JIANGNAN,
-    ]],
-  },
-  {
-    id: 'sea_silk', kind: 'sea', span: [618, 1433],
-    name: { zh: '海上丝绸之路', en: 'Maritime Silk Road' },
-    summary: {
-      zh: '唐宋以后，海船从广州、泉州出发，经南海、过马六甲海峡，横越孟加拉湾到锡兰和印度西南海岸，再转往波斯湾；明州的船则东渡日本、高丽。丝绸、瓷器和茶叶从这里运出，香料、象牙和宝石从这里运进。',
-      en: 'From Tang and Song times ships left Guangzhou and Quanzhou across the South China Sea, through the Strait of Malacca and over the Bay of Bengal to Sri Lanka and the Malabar coast, then on to the Persian Gulf, while ships from Mingzhou sailed east to Japan and Korea. Silk, porcelain and tea went out; spices, ivory and gems came in.',
-    },
-    label: [111.8, 17.2],
-    lines: [
-      [
-        [113.26, 23.13], [113.55, 22.7], [113.8, 22.2], [113.2, 21.6], [112.0, 20.6], [111.6, 19.8], [111.2, 18.6],
-        [110.6, 17.4], [109.8, 15.8], [109.5, 14.2], [109.1, 12.6], [108.2, 11.0], [107.0, 9.5], [105.8, 8.3],
-        [104.8, 6.8], [104.4, 4.5], [104.2, 2.6], [104.0, 1.3], [103.4, 1.4], [102.6, 1.9], [102.25, 2.2], [101.3, 2.9],
-        [100.4, 3.8], [99.3, 4.6], [98.3, 5.3], [97.2, 5.5], [96.0, 5.8], [94.0, 6.1], [91.5, 6.4], [88.5, 6.6],
-        [85.0, 6.5], [82.0, 6.2], [80.2, 5.85], [78.8, 7.2], [77.55, 7.9], [76.9, 8.5], [76.5, 9.2], [76.2, 10.0],
-        [75.9, 10.7], [75.7, 11.25],
-      ],
-      [[118.6, 24.9], [118.2, 24.2], [117.3, 23.5], [116.3, 22.8], [115.0, 22.3], [114.0, 22.0], [113.2, 21.6]],
-      [[121.55, 29.87], [122.3, 30.0], [123.5, 30.6], [125.0, 31.3], [126.5, 32.0], [128.0, 32.8], [129.3, 33.3], [130.35, 33.6]],
-    ],
-  },
-  {
-    id: 'zhenghe', kind: 'sea', span: [1405, 1433],
-    name: { zh: '郑和下西洋航线', en: "Zheng He's Voyages" },
-    summary: {
-      zh: '1405至1433年间，郑和率领的宝船船队七次从南京出发，由长江口南下，在福建长乐候风，经占城、满剌加、苏门答剌、锡兰抵达古里。船队还从古里远航至忽鲁谟斯、阿拉伯半岛和东非海岸，这里只画出到印度西南海岸为止的主航线。',
-      en: "Between 1405 and 1433 Zheng He's treasure fleet sailed seven times from Nanjing, down the Yangtze and along the coast to Changle in Fujian to wait for the monsoon, then by Champa, Malacca, Samudra and Ceylon to Calicut. Squadrons went on to Hormuz, Arabia and East Africa; the line here shows the main route as far as the Malabar coast.",
-    },
-    label: [123.0, 28.0],
-    lines: [[
-      [118.78, 32.07], [119.45, 32.2], [120.3, 31.95], [120.9, 31.75], [121.15, 31.6], [122.2, 31.0], [122.6, 30.2],
-      [122.4, 29.2], [121.9, 28.2], [121.2, 27.2], [120.4, 26.4], [119.7, 25.95], [119.2, 25.2], [118.4, 24.4],
-      [117.4, 23.5], [116.2, 22.7], [114.8, 22.0], [113.2, 21.0], [111.8, 19.6], [110.9, 17.8], [110.0, 16.0],
-      [109.35, 13.8], [109.0, 12.0], [107.8, 10.2], [106.4, 8.4], [105.2, 6.6], [104.4, 4.2], [104.1, 2.0], [103.6, 1.4],
-      [102.25, 2.2], [101.2, 3.1], [100.2, 4.0], [99.0, 4.9], [97.7, 5.4], [97.15, 5.3], [95.6, 6.0], [93.0, 6.6],
-      [90.0, 6.9], [86.5, 6.8], [83.0, 6.4], [80.3, 5.85], [79.75, 6.9], [78.6, 7.6], [77.55, 7.9], [76.8, 8.6],
-      [76.3, 9.6], [75.9, 10.6], [75.7, 11.25],
     ]],
   },
 ];

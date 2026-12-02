@@ -216,17 +216,22 @@ export type Formation = 'line' | 'column' | 'wedge' | 'wings' | 'square' | 'circ
 /** Camera shots: establishing wide, low angle, close-up, overhead, from the flank, and a shake. */
 export type Shot = 'wide' | 'low' | 'close' | 'top' | 'side' | 'shake';
 
-/** Story DSL: steps run in order; `par: true` starts the step and moves on without waiting for it to finish. */
+/**
+ * Story DSL: steps run in order; `par: true` starts the step and moves on without waiting for it to finish.
+ * No line is ever drawn across the sea (owner's rule for every map, not only the territory maps): a `route` or `army`
+ * leg over water carries `sea: true` (the traveller, ship or troops still move along `pts` and the camera follows, but no
+ * stroke is painted), and a `fleet` draws its stroke only on a river (`river: true`). Ports and landings stay as points.
+ */
 export type StoryStep =
   | { do: 'fly'; lon: number; lat: number; dist?: number; tilt?: number; dur?: number; par?: boolean }
   | { do: 'year'; year: Year; par?: boolean }
   | { do: 'caption'; text: I18n; dur?: number; par?: boolean }
-  | { do: 'route'; pts: LonLat[]; dur: number; color?: string; model?: ModelRecipe; label?: I18n; dashed?: boolean; keep?: boolean; par?: boolean; trail?: boolean }
+  | { do: 'route'; pts: LonLat[]; dur: number; color?: string; model?: ModelRecipe; label?: I18n; dashed?: boolean; keep?: boolean; par?: boolean; trail?: boolean; sea?: boolean }
   | { do: 'build'; pts: LonLat[]; dur: number; kind: 'wall' | 'canal' | 'rail'; color?: string; par?: boolean }
   | { do: 'spawn'; lon: number; lat: number; model: ModelRecipe; scale?: number; label?: I18n; par?: boolean }
   | { do: 'fx'; lon: number; lat: number; fx: 'battle' | 'fire' | 'glow' | 'flag' | 'smoke' | 'firework'; color?: string; dur?: number; par?: boolean }
   /** a marching army along `pts` (or a bowed arrow from → to); foot, horse or mixed; `follow` lets the camera ride along */
-  | { do: 'army'; trail?: boolean; from?: LonLat; to?: LonLat; pts?: LonLat[]; color: string; dur: number; count?: number; unit?: Troops; formation?: Formation; label?: I18n; follow?: boolean; keep?: boolean; retreat?: boolean; par?: boolean }
+  | { do: 'army'; trail?: boolean; from?: LonLat; to?: LonLat; pts?: LonLat[]; color: string; dur: number; count?: number; unit?: Troops; formation?: Formation; label?: I18n; follow?: boolean; keep?: boolean; retreat?: boolean; par?: boolean; sea?: boolean }
   /**
    * a pitched battle on a battlefield with camps: A charges from `angle` (degrees clockwise from west), B from the
    * opposite side, each in its formation; archers loose volleys, siege engines bombard the gate; the loser routs. The
@@ -235,8 +240,8 @@ export type StoryStep =
   | { do: 'clash'; lon: number; lat: number; a: string; b: string; winner?: 'a' | 'b'; angle?: number; dur?: number; count?: number; labels?: [I18n, I18n]; units?: [Troops, Troops]; formations?: [Formation, Formation]; siege?: boolean; cam?: boolean; par?: boolean }
   /** a camera shot around lon/lat (default: the current target); `heading` in degrees, 0 = looking north */
   | { do: 'shot'; shot: Shot; lon?: number; lat?: number; heading?: number; dur?: number; par?: boolean }
-  /** ships in V formation along a sea route, with wakes */
-  | { do: 'fleet'; pts: LonLat[]; dur: number; color?: string; count?: number; model?: 'junk' | 'warship' | 'fireship' | 'boat' | 'redboat'; label?: I18n; follow?: boolean; keep?: boolean; par?: boolean }
+  /** ships in V formation along `pts`, with wakes; at sea no line is drawn, on a river (`river: true`) the route stroke too */
+  | { do: 'fleet'; pts: LonLat[]; dur: number; color?: string; count?: number; model?: 'junk' | 'warship' | 'fireship' | 'boat' | 'redboat'; label?: I18n; follow?: boolean; keep?: boolean; par?: boolean; river?: boolean }
   /** the map of `year` spreads outwards from lon/lat (conquest, unification, revolution) */
   | { do: 'wipe'; year: Year; lon: number; lat: number; dur?: number; color?: string; par?: boolean }
   /** a cinematic title card (event name, year) */

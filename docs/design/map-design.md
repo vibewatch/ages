@@ -31,7 +31,7 @@ From the ground up (`scene/ink.ts` `INK` orders, then depth-tested models, then 
 |---|---|---|---|
 | 1 | Terrain | relief, water, finer relief streamed in close up | `terrain.ts`, `detail.ts` |
 | 2 | Territory | polity fills lit by the relief beneath, borders with a pale rim under the line, the previous phase dashed | crossfades between phases |
-| 3 | Works | walls (3D), canals, roads, sea routes | one style table, `WORK` in `fx.ts` |
+| 3 | Works | walls (3D), canals, roads (no sea lanes) | one style table, `WORK` in `fx.ts` |
 | 4 | Map ink | route strokes, arrowheads, base rings, selection ring, battlefields | painted flat on the map: no depth test, so hills never cut them |
 | 5 | Models | capital, dynasty scenery, event models, story actors | depth-tested and stand on top of the ink |
 | 6 | Labels | polities, places, rivers, admin areas, works, pins | HTML, decluttered by priority |
@@ -122,7 +122,9 @@ Variants change one property only:
 | dashed | planned, return or uncertain routes | the body is broken into even dashes |
 | fleet | ships in V formation | weight 1, wakes behind the ships |
 
-**Works are not routes.** Walls, canals, roads and sea lanes are infrastructure. They are drawn as static lines, not arrows, using one style per kind (`WORK`). The `build` animation draws a work with exactly the style the permanent works layer uses, so the line a story builds looks the same as the line already on the map.
+**No line across the sea.** Nothing is drawn over water on any map — not territory borders, not works, not the legs of stories and journeys. A sea leg is flagged in the data (`sea` on a `route`/`army` step or a journey stop; a `fleet` strokes its route only on a river): the ship or traveller still sails it and the camera follows, ports and landings stay as points. `tests/unit/no-sea-lines.test.ts` checks drawn lines against open-sea boxes.
+
+**Works are not routes.** Walls, canals and roads are infrastructure. They are drawn as static lines, not arrows, using one style per kind (`WORK`). The `build` animation draws a work with exactly the style the permanent works layer uses, so the line a story builds looks the same as the line already on the map.
 
 ## 5. Animation standard
 

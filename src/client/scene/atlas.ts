@@ -67,7 +67,7 @@ export interface Layers {
   admin: boolean;
   /** modern provincial boundaries for reference */
   modern: boolean;
-  /** walls, canals, roads and sea routes */
+  /** walls, canals and roads (no sea lanes: no line is drawn across the sea) */
   works: boolean;
   /** the previous phase's borders as a dashed outline */
   ghost: boolean;
@@ -1019,7 +1019,7 @@ export class Atlas {
     this.labels.setGroupVisible('admin', this.layers.admin);
   }
 
-  /** Walls, canals, roads and sea routes in use in the current year. */
+  /** Walls, canals and roads in use in the current year. */
   private updateWorks(): void {
     const on = WORKS.filter(w => this.layers.works && this.year >= w.span[0] && this.year <= w.span[1]);
     const key = on.map(w => w.id).join() + this.lang;

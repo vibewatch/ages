@@ -159,7 +159,7 @@ h2, h3 { font-weight: 700; }
 .admin { font-size: calc(var(--fs-3) * var(--lz)); font-weight: 500; color: var(--c-admin); letter-spacing: 0.12em; opacity: 0.9; }
 .admin.l1 { font-size: calc(var(--fs-2) * var(--lz)); font-weight: 600; color: var(--c-admin-1); }
 
-/* walls, canals, roads, sea routes: italic lettering in the work's colour between two ticks of its line style */
+/* walls, canals, roads: italic lettering in the work's colour between two ticks of its line style */
 .work {
   --c: #e2c48f; font-size: calc(var(--fs-3) * var(--lz)); font-style: italic; font-weight: 600; letter-spacing: 0.22em; color: var(--c);
   display: flex; align-items: center; gap: 6px;
@@ -167,12 +167,9 @@ h2, h3 { font-weight: 700; }
 .work::before, .work::after { content: ''; width: 10px; height: 1.5px; border-radius: 1px; background: currentColor; opacity: 0.7; }
 .work.k-wall::before, .work.k-wall::after { height: 3px; background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 3.5px); }
 .work.k-canal { --c: #8fcdf5; }
-.work.k-sea { --c: #7fb6dc; }
-.work.k-sea::before, .work.k-sea::after { background: repeating-linear-gradient(90deg, currentColor 0 3px, transparent 3px 5px); }
 .work.k-road { --c: #e0b47c; }
 :root:not([data-map=ink]) .work { --c: #7a5428; }
 :root:not([data-map=ink]) .work.k-canal { --c: #1d6aa8; }
-:root:not([data-map=ink]) .work.k-sea { --c: #1f557e; }
 :root:not([data-map=ink]) .work.k-road { --c: #8a5a2b; }
 :lang(en) .work { letter-spacing: 0.05em; }
 
@@ -411,7 +408,6 @@ b.w { font-family: 'Linux Libertine', 'Times New Roman', serif; font-weight: 700
 .mk-ghost i { border-top: 2px dashed var(--zhu); }
 .mk-cap i { width: 9px; height: 9px; border: 2px solid var(--zhu); border-radius: 50%; background: var(--panel-solid); }
 .mk-line.k-wall i { border-top-width: 4px; }
-.mk-line.k-sea i { border-top-style: dotted; }
 .hud-bc { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .amb {
   max-width: 100%; border: 0; background: none; padding: 0 4px; font-size: var(--t-m); font-weight: 600; color: var(--ink);

@@ -33,14 +33,18 @@ interface Raw {
 // every list is our own now; the imported territorial phases and their polities are gone
 const J: Raw = { source: { repo: 'own', sha: '', license: 'GPL-3.0' }, timeline: [], polities: [], ...OWN_CONTENT };
 
+/**
+ * A stop of a journey. The leg into it runs from the previous stop (or `from`) through `via`; `sea` marks the leg, or
+ * the listed segments of [start, ...via, stop] (0 = start → first point), as going by sea: no line is drawn there.
+ */
 export interface JourneyStop {
-  year: Year; era: I18n; name: I18n; modern: I18n; lon: number; lat: number; via?: LonLat[]; from?: LonLat;
+  year: Year; era: I18n; name: I18n; modern: I18n; lon: number; lat: number; via?: LonLat[]; from?: LonLat; sea?: true | number[];
   title: I18n; desc: I18n; quote?: I18n;
 }
 /** A historical journey (秦始皇东巡, 张骞通西域, 玄奘西行 …) told stop by stop; `person` (default: `id`) is its traveller. */
 export interface Journey { id: string; dyn: string; color: string; short: I18n; title: I18n; span: I18n; stops: JourneyStop[]; person?: string }
-/** A great work: wall, canal, road or route, drawn as a line through its active years. */
-export interface Work { id: string; kind: 'wall' | 'canal' | 'road' | 'route' | 'sea' | string; name: I18n; span: [Year, Year]; summary: I18n; label: LonLat | null; lines: LonLat[][] }
+/** A great work: wall, canal, road or route, drawn as a line through its active years (never a sea lane: no maritime lines). */
+export interface Work { id: string; kind: 'wall' | 'canal' | 'road' | 'route' | string; name: I18n; span: [Year, Year]; summary: I18n; label: LonLat | null; lines: LonLat[][] }
 /** A historical figure; `fl` marks a span that is only their active period, `alive` a living person (span ends today). */
 export interface Person { id: string; name: I18n; title: I18n; dyn: string; span: [Year, Year]; aliases: string[]; tokens: string[]; fl?: boolean; alive?: boolean; bio?: I18n }
 interface Dynasty { id: string; name: I18n; short: I18n; start: Year; end: Year; color: string; seat: I18n; summary: I18n }

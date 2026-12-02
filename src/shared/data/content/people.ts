@@ -570,9 +570,9 @@ export const PEOPLE: Content['people'] = [
 
 // ------------------------------------------------------------------ journeys
 
-const s = (year: Year, era: T, name: T, modern: T, at: LonLat, title: T, desc: T, o: { via?: LonLat[]; quote?: T } = {}): JourneyStop => ({
+const s = (year: Year, era: T, name: T, modern: T, at: LonLat, title: T, desc: T, o: { via?: LonLat[]; quote?: T; sea?: true | number[] } = {}): JourneyStop => ({
   year, era: L(era), name: L(name), modern: L(modern), lon: at[0], lat: at[1],
-  ...(o.via ? { via: o.via } : {}), title: L(title), desc: L(desc), ...(o.quote ? { quote: L(o.quote) } : {}),
+  ...(o.via ? { via: o.via } : {}), ...(o.sea ? { sea: o.sea } : {}), title: L(title), desc: L(desc), ...(o.quote ? { quote: L(o.quote) } : {}),
 });
 
 const XIANYANG: LonLat = [108.71, 34.33];
@@ -622,12 +622,12 @@ export const JOURNEYS: Content['journeys'] = [
         ['扫平燕代', 'The end of Yan and Dai'],
         ['王贲率军远征辽东，俘虏燕王喜，燕国灭亡；回师途中又攻取代地，俘虏代王嘉。同年王翦平定楚国江南之地，设会稽郡。',
           'Wang Ben marched far into Liaodong and captured King Xi, ending Yan, and on the way back took Dai and its king Jia. In the same year Wang Jian finished off Chu south of the Yangtze and made it the commandery of Kuaiji.'],
-        { via: [[116.35, 39.88], [119.0, 40.0]] }),
+        { via: [[116.35, 39.88], [119.0, 40.0], [120.4, 40.75], [121.6, 41.5]] }),
       s(-221, ['秦王政二十六年', 'King Zheng 26'], ['临淄', 'Linzi'], ['山东淄博', 'Zibo, Shandong'], [118.35, 36.82],
         ['齐国不战而降', 'Qi gives up without a fight'],
         ['齐国长期“事秦谨”，不援助其他五国。王贲从燕地南下，直入临淄，齐王建投降，六国至此全部灭亡。',
           'Qi had long kept careful peace with Qin and never helped the other five. Wang Ben came south from Yan straight into Linzi, King Jian surrendered, and all six states were gone.'],
-        { via: [[121.0, 39.5], [117.8, 38.0]] }),
+        { via: [[121.1, 41.1], [119.6, 40.0], [117.3, 39.1], [117.0, 37.9]] }),
       s(-221, ['始皇帝元年', 'First Emperor, year 1'], ['咸阳', 'Xianyang'], ['陕西咸阳', 'Xianyang, Shaanxi'], XIANYANG,
         ['称皇帝 · 设郡县', 'Emperor, and commanderies'],
         ['秦王认为自己功业超过三皇五帝，改称“皇帝”，自号始皇帝。朝议后采纳李斯的主张，不再分封，分天下为三十六郡，统一文字、货币、度量衡。',
@@ -888,7 +888,7 @@ export const JOURNEYS: Content['journeys'] = [
         ['知密州 · 明月几时有', 'Mizhou and the moon'],
         ['为了离弟弟苏辙近一些，苏轼请求调往山东，出任密州知州。在密州他写下悼念亡妻的《江城子》和中秋怀念苏辙的《水调歌头》。',
           'To be nearer his brother he asked for Shandong and became prefect of Mizhou. There he wrote his lament for his first wife and, at mid-autumn, the lyric to the moon for Su Zhe.'],
-        { quote: ['「但愿人长久，千里共婵娟。」——苏轼《水调歌头》', '“May we both live long, and share this moon though a thousand li apart.” — Su Shi'] }),
+        { via: [[120.62, 31.3], [119.42, 32.39], [119.0, 33.6], [118.6, 35.1]], quote: ['「但愿人长久，千里共婵娟。」——苏轼《水调歌头》', '“May we both live long, and share this moon though a thousand li apart.” — Su Shi'] }),
       s(1077, ['熙宁十年', 'Xining 10'], ['徐州', 'Xuzhou'], ['江苏徐州', 'Xuzhou, Jiangsu'], [117.18, 34.26],
         ['徐州抗洪', 'Saving Xuzhou from the flood'],
         ['到任不久黄河决口，洪水围城。苏轼住在城墙上指挥军民筑堤抗洪，保住了徐州城，事后又增筑城墙、修建黄楼。',
@@ -917,12 +917,12 @@ export const JOURNEYS: Content['journeys'] = [
         ['渡海到儋州', 'Across the sea to Hainan'],
         ['苏轼被贬到海南岛上的儋州，这是宋代仅次于死刑的处罚。他在当地办学讲学，培养出海南第一位举人。',
           'He was sent across the strait to Danzhou on Hainan, the harshest punishment short of death. There he taught, and one of his students became the island’s first provincial graduate.'],
-        { via: [[112.0, 22.0], [110.1, 20.9]] }),
+        { via: [[112.0, 22.0], [111.3, 21.95], [110.4, 21.5], [110.1, 20.9], [110.17, 20.33], [110.0, 19.9]], sea: [5] }),
       s(1101, ['建中靖国元年', 'Jianzhong Jingguo 1'], ['常州', 'Changzhou'], ['江苏常州', 'Changzhou, Jiangsu'], [119.97, 31.81],
         ['北归 · 病逝常州', 'Home at last, and death'],
         ['宋徽宗即位后大赦，苏轼得以北归。他途经金山时题写自画像，回顾平生，同年七月病逝于常州。',
           'Pardoned on Huizong’s accession, he came north. At Jinshan he wrote a verse on his own portrait looking back on his life, and in the seventh month he died at Changzhou.'],
-        { via: [[110.1, 20.9], [114.36, 25.4], [115.89, 28.68], [118.8, 32.06]], quote: ['「问汝平生功业，黄州惠州儋州。」——苏轼《自题金山画像》', '“Ask what you achieved in life: Huangzhou, Huizhou, Danzhou.” — Su Shi'] }),
+        { via: [[110.0, 19.9], [110.17, 20.33], [110.1, 20.9], [114.36, 25.4], [115.89, 28.68], [118.8, 32.06]], sea: [1], quote: ['「问汝平生功业，黄州惠州儋州。」——苏轼《自题金山画像》', '“Ask what you achieved in life: Huangzhou, Huizhou, Danzhou.” — Su Shi'] }),
     ],
   },
   {

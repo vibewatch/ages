@@ -12,7 +12,7 @@ Every map label uses one scale, defined as CSS tokens on `.labels` in `src/clien
 | **Weight** | capital 700, cities 600, lesser places 500; other labels use weight for rank inside their category |
 | **Colour** | category: settlement, capital, water, relief, admin, work, polity |
 | **Letter-spacing** | areal features (rivers, regions, polities) are spread along their extent |
-| **Italic** | man-made lines (walls, canals, roads, sea routes), and English river names |
+| **Italic** | man-made lines (walls, canals, roads), and English river names |
 | **Halo** | on the light styles (atlas, relief, plain) place, river and polity names carry a soft paper halo so they read over relief and fills; none on ink |
 
 ### Size tokens
@@ -43,7 +43,7 @@ Polity names are sized by territory area (`s-xl` 26, `s-l` 19, `s-m` 14, `s-s` 1
 | River, lake | `.river` | 500 | `--c-water` | `#9fcbe0` | `#134f7a` |
 | Admin area, level 1 | `.admin.l1` | 600 | `--c-admin-1` | `#f2e2bf` | `#3a2715` |
 | Admin area | `.admin` | 500 | `--c-admin` | `#ddd0b4` | `#4a3a28` |
-| Wall, canal, road, sea route | `.work.k-*` | 600 italic | the work's line colour | | |
+| Wall, canal, road | `.work.k-*` | 600 italic | the work's line colour | | |
 | Polity | `.polity` | 800 (neighbours 600) | the polity's colour mixed toward the background | | |
 
 Interactive text such as tooltips (`.maptip`) and model tags (`.tag`) belongs to the UI, not the map, and is not covered by these tokens.

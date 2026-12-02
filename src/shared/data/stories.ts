@@ -1,5 +1,5 @@
 import { formatYear } from '../lib/timeline.ts';
-import type { Journey } from './corpus.ts';
+import type { Journey, JourneyStop } from './corpus.ts';
 import type { Formation, I18n, LonLat, ModelRecipe, StoryStep, Troops, Year } from './types.ts';
 
 /**
@@ -486,10 +486,10 @@ export const STORIES: Record<string, StoryStep[]> = {
   chibi: [
     year(208), title('赤壁之战', 'Battle of the Red Cliffs', '208年 · 三分天下由此定', '208 CE · the Three Kingdoms take shape'), fly(113.4, 30.05, 16, 0.9),
     cap('208年，曹操率大军顺江东下，战船首尾相连。', '208: Cao Cao’s great fleet sails down the Yangtze, ships chained together.'),
-    { do: 'fleet', pts: [[112.2, 30.35], [112.8, 30.15], [113.4, 29.98], [113.72, 29.9]], model: 'warship', color: '#2874a6', count: 8, dur: 5, label: lbl('曹军水师', 'Cao Cao’s fleet'), keep: true },
+    { do: 'fleet', pts: [[112.2, 30.35], [112.8, 30.15], [113.4, 29.98], [113.72, 29.9]], model: 'warship', color: '#2874a6', count: 8, dur: 5, label: lbl('曹军水师', 'Cao Cao’s fleet'), keep: true, river: true },
     cap('孙刘联军以火船突袭，东南风起。', 'The Sun–Liu allies send fire ships on a south-east wind.'),
     fly(113.85, 29.95, 9, 0.9, 1.4),
-    { do: 'fleet', pts: [[114.3, 30.35], [114.1, 30.12], [113.88, 29.94]], model: 'fireship', color: '#e67e22', count: 5, dur: 3.5, label: lbl('周瑜·黄盖', 'Zhou Yu & Huang Gai') },
+    { do: 'fleet', pts: [[114.3, 30.35], [114.1, 30.12], [113.88, 29.94]], model: 'fireship', color: '#e67e22', count: 5, dur: 3.5, label: lbl('周瑜·黄盖', 'Zhou Yu & Huang Gai'), river: true },
     { do: 'fx', lon: 113.78, lat: 29.9, fx: 'fire', dur: 6, par: true },
     { do: 'fx', lon: 113.62, lat: 29.95, fx: 'fire', dur: 6, par: true },
     banner(113.75, 29.92, '火烧赤壁', 'Red Cliffs ablaze', '#d35400'),
@@ -518,7 +518,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     fly(114.5, 32.8, 32, 0.85),
     cap('263年魏灭蜀后，266年司马炎代魏建立西晋，定都洛阳；279年分兵水陆大举伐吴。', 'After conquering Shu, Sima Yan founds the Western Jin at Luoyang in 266 and launches the final campaign against Wu.'),
     { do: 'fleet', model: 'warship', dur: 5, color: '#1a5276', count: 7, keep: true, follow: true, label: lbl('王濬楼船水师', 'Wang Jun’s Fleet'),
-      pts: [[111.3, 30.7], [113.5, 30.1], [116.0, 30.5], [117.8, 31.3], [118.78, 32.06]] },
+      pts: [[111.3, 30.7], [113.5, 30.1], [116.0, 30.5], [117.8, 31.3], [118.78, 32.06]], river: true },
     { do: 'clash', lon: 118.78, lat: 32.06, a: '#1a5276', b: '#c0392b', winner: 'a', siege: true, angle: 210, dur: 4.5, count: 24, labels: [lbl('西晋水陆大军', 'Western Jin'), lbl('东吴', 'Wu')] },
     wipe(280, 118.78, 32.06, '#1a5276', 3.5),
     { do: 'highlight', polity: 'wjin', dur: 3, par: true },
@@ -586,7 +586,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     cap('581年，杨坚夺取北周政权建立隋朝，定都大兴（长安）；588年命晋王杨广统兵五十一万南下伐陈。', '581 CE: Yang Jian founds the Sui dynasty at Chang’an and in 588 sends 510,000 troops south against Chen.'),
     { do: 'army', pts: [[108.94, 34.27], [113.5, 33.6], [116.8, 32.5], [118.5, 32.1]], color: '#148f77', dur: 4, count: 38, unit: 'mixed', label: lbl('韩擒虎·贺若弼隋军', 'Sui Northern Force'), par: true },
     { do: 'fleet', model: 'warship', dur: 4, color: '#148f77', count: 6, label: lbl('杨素长江水师', 'Sui River Fleet'),
-      pts: [[111.3, 30.7], [114.3, 30.6], [117.0, 30.5], [118.6, 31.9]] },
+      pts: [[111.3, 30.7], [114.3, 30.6], [117.0, 30.5], [118.6, 31.9]], river: true },
     { do: 'clash', lon: 118.78, lat: 32.06, a: '#148f77', b: '#c0392b', winner: 'a', siege: true, angle: 210, dur: 4.5, count: 26, labels: [lbl('隋军', 'Sui'), lbl('南朝陈', 'Chen')] },
     wipe(589, 118.78, 32.06, '#148f77', 3.8),
     { do: 'highlight', polity: 'sui', dur: 3, par: true },
@@ -675,8 +675,11 @@ export const STORIES: Record<string, StoryStep[]> = {
   jianzhen: [
     title('鉴真东渡', 'Jianzhen Sails to Japan', '753年 · 六次东渡 · 唐招提寺', '753 · The sixth attempt reaches Japan'), year(753), fly(125, 32, 34, 0.85),
     cap('扬州大明寺高僧鉴真应日本留学僧邀请，历经十余年五次东渡失败、双目失明仍矢志不渝。', 'Invited by Japanese monks, Master Jianzhen of Yangzhou perseveres through five failed crossings and blindness.'),
-    { do: 'route', model: { kind: 'junk' }, dur: 7, color: '#2e86c1', keep: true, label: lbl('第六次东渡航线', '6th Crossing'),
-      pts: [[119.42, 32.39], [120.6, 31.9], [121.8, 31.3], [124.5, 30.6], [128.0, 30.0], [130.3, 31.4], [130.4, 33.6], [132.5, 34.0], [135.0, 34.5], [135.8, 34.68]] },
+    // down the Yangtze the route is drawn; the crossing to Japan goes by sea, so the junk sails on without a line
+    { do: 'route', model: { kind: 'junk' }, dur: 1.4, color: '#2e86c1', keep: true, trail: true, label: lbl('第六次东渡航线', '6th Crossing'),
+      pts: [[119.42, 32.39], [120.6, 31.9], [121.3, 31.6]] },
+    { do: 'route', model: { kind: 'junk' }, dur: 5.6, color: '#2e86c1', keep: true, trail: true, sea: true,
+      pts: [[121.3, 31.6], [121.8, 31.3], [124.5, 30.6], [128.0, 30.0], [130.3, 31.4], [130.4, 33.6], [132.5, 34.0], [135.0, 34.5], [135.8, 34.68]] },
     { do: 'spawn', lon: 135.8, lat: 34.68, model: { kind: 'temple', hero: 'sites-a/st_toshodaiji' }, label: lbl('唐招提寺', 'Tōshōdai-ji') },
     { do: 'fx', lon: 135.8, lat: 34.68, fx: 'glow', color: '#f1c40f', dur: 3 },
     banner(135.8, 34.68, '唐招提寺', 'Tōshōdai-ji in Nara', '#2e86c1', lbl('传授律宗 · 医药 · 建筑与雕塑', 'Buddhism, medicine & Tang architecture')),
@@ -741,14 +744,15 @@ export const STORIES: Record<string, StoryStep[]> = {
     { do: 'fx', lon: 114.31, lat: 34.8, fx: 'glow', color: '#f1c40f', dur: 3 },
     cap('北宋庆历年间（1041—1048），布衣毕昇发明胶泥活字印刷术：刻字烧硬、密布铁范、松脂蜡固、刷墨印书。', 'During the Qingli era, commoner Bi Sheng carves characters on clay cubes, fires them hard and sets them in an iron frame.'),
     fly(115.0, 32.0, 36, 0.84, 2.0),
+    // overland to Korea, the western regions and Southeast Asia; to Japan by sea (no line across the sea: a glow there)
     ...([
-      [[114.31, 34.8], [126.97, 37.56], '#d68910'],
-      [[114.31, 34.8], [135.76, 35.01], '#2980b9'],
-      [[114.31, 34.8], [94.66, 40.14], '#8e44ad'],
-      [[114.31, 34.8], [106.6, 10.8], '#1abc9c'],
-    ] as [LonLat, LonLat, string][]).map(([from, to, color]): StoryStep => ({
-      do: 'route', pts: [from, to], color, dur: 3.4, dashed: true, keep: true, par: true,
+      [[[114.31, 34.8], [116.4, 39.9], [119.0, 40.0], [120.4, 40.75], [121.6, 41.5], [123.17, 41.27], [124.4, 40.5], [125.3, 40.1], [125.75, 39.02], [126.97, 37.56]], '#d68910'],
+      [[[114.31, 34.8], [94.66, 40.14]], '#8e44ad'],
+      [[[114.31, 34.8], [108.37, 22.82], [105.85, 21.03], [105.4, 18.6], [106.3, 17.4], [107.58, 16.46], [108.0, 12.7], [106.6, 10.8]], '#1abc9c'],
+    ] as [LonLat[], string][]).map(([pts, color]): StoryStep => ({
+      do: 'route', pts, color, dur: 3.4, dashed: true, keep: true, par: true,
     })),
+    { do: 'fx', lon: 135.76, lat: 35.01, fx: 'glow', color: '#2980b9', dur: 3.4, par: true },
     { do: 'wait', dur: 3.5 },
     banner(114.31, 34.8, '活字印刷术', 'Movable-Type Printing', '#d68910', lbl('沈括《梦溪笔谈》记载 · “若印数十百千本，则极为神速”', 'recorded in Shen Kuo’s Brush Talks')),
     cap('活字印刷术后来传到朝鲜、日本、东南亚，并经丝绸之路西传欧洲，对人类文明传播产生深远影响。', 'Spreading east to Korea and Japan and west toward Europe, movable type transforms the transmission of human knowledge.', 4.2),
@@ -830,7 +834,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     { do: 'spawn', lon: 119.58, lat: 23.57, model: { kind: 'gate', style: 'story_penghu' }, label: lbl('澎湖巡检司', 'Penghu Inspection Office') },
     ...([
       [[116.4, 39.9], [91.11, 29.65], '#c0392b'],
-      [[116.4, 39.9], [119.58, 23.57], '#2980b9'],
+      [[116.4, 39.9], [118.6, 24.9], '#2980b9'], // to the coast at Quanzhou: Penghu lies across the water (no line at sea)
       [[116.4, 39.9], [102.83, 24.88], '#1e8449'],
       [[116.4, 39.9], [89.19, 42.95], '#d68910'],
     ] as [LonLat, LonLat, string][]).map(([from, to, color]): StoryStep => ({
@@ -1016,7 +1020,8 @@ export const STORIES: Record<string, StoryStep[]> = {
     { do: 'fx', lon: 122.1, lat: 30.0, fx: 'battle', dur: 2.5 },
     banner(122.1, 30.0, '定海失陷', 'Dinghai falls', '#566573'),
     year(1842),
-    { do: 'fleet', model: 'warship', dur: 5, color: '#566573', count: 5, pts: [[122.0, 31.3], [121.4, 31.5], [120.3, 31.95], [119.4, 32.2], [118.85, 32.1]] },
+    // up the Yangtze from Wusong: on the river the route is drawn (the sea passage before it is not)
+    { do: 'fleet', model: 'warship', dur: 5, color: '#566573', count: 5, pts: [[121.5, 31.38], [120.3, 31.95], [119.4, 32.2], [118.85, 32.1]], river: true },
     { do: 'spawn', lon: 118.78, lat: 32.06, model: { kind: 'scroll' }, label: lbl('《南京条约》', 'Treaty of Nanking') },
     banner(118.78, 32.06, '《南京条约》', 'Treaty of Nanking', '#7b241c', lbl('中国第一个不平等条约', 'China’s first unequal treaty')),
     { do: 'fx', lon: 114.17, lat: 22.32, fx: 'flag', color: '#566573' },
@@ -1429,7 +1434,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     cap('1949年4月21日，人民解放军百万雄师横渡长江。', '21 April 1949: a million soldiers cross the Yangtze.'),
     ...([[[116.9, 30.95], [117.4, 30.4]], [[117.8, 31.45], [118.2, 31.0]], [[118.5, 32.05], [118.7, 31.7]], [[119.4, 32.45], [119.5, 32.05]],
       [[120.2, 32.15], [120.3, 31.85]]] as [LonLat, LonLat][])
-      .map(([from, to]): StoryStep => ({ do: 'fleet', model: 'boat', dur: 3.5, color: PLA, count: 4, pts: [from, to], par: true })),
+      .map(([from, to]): StoryStep => ({ do: 'fleet', model: 'boat', dur: 3.5, color: PLA, count: 4, pts: [from, to], par: true, river: true })),
     { do: 'wait', dur: 3.6 },
     { do: 'fx', lon: 118.78, lat: 32.06, fx: 'flag', color: PLA },
     banner(118.78, 32.06, '解放南京', 'Nanjing liberated', PLA, lbl('4月23日', '23 April')),
@@ -1511,8 +1516,12 @@ export const STORIES: Record<string, StoryStep[]> = {
     year(1992), title('邓小平南方谈话与社会主义市场经济', 'Deng Xiaoping’s Southern Tour', '1992年春 · 发展才是硬道理 · 浦东开发开放', 'Spring 1992 · “Development is the hard truth” & market economy'),
     fly(114.2, 26.5, 32, 0.85),
     cap('1992年初，邓小平先后视察武昌、深圳、珠海、上海等地，发表重要谈话：“计划和市场都是经济手段，发展才是硬道理。”', 'Early 1992: Deng Xiaoping visits Wuchang, Shenzhen, Zhuhai and Shanghai, declaring that both planning and markets are economic tools.'),
-    { do: 'route', model: { kind: 'train', style: 'crh' }, dur: 5.5, color: '#de2910', keep: true, label: lbl('1992南方谈话足迹', '1992 Southern Tour'),
-      pts: [[114.3, 30.56], [114.06, 22.54], [113.57, 22.27], [121.47, 31.23]] },
+    { do: 'route', model: { kind: 'train', style: 'crh' }, dur: 2.4, color: '#de2910', keep: true, trail: true, label: lbl('1992南方谈话足迹', '1992 Southern Tour'),
+      pts: [[114.3, 30.56], [114.06, 22.54], [113.91, 22.48]] },
+    // from Shekou to Zhuhai by boat across the Pearl River estuary: no line across the water
+    { do: 'route', model: { kind: 'boat' }, dur: 0.8, color: '#de2910', keep: true, trail: true, sea: true, pts: [[113.91, 22.48], [113.57, 22.27]] },
+    { do: 'route', model: { kind: 'train', style: 'crh' }, dur: 2.6, color: '#de2910', keep: true, trail: true,
+      pts: [[113.57, 22.27], [113.26, 23.13], [117.0, 27.0], [121.47, 31.23]] },
     { do: 'spawn', lon: 121.5, lat: 31.24, model: { kind: 'skyline', style: 'story_pudong' }, label: lbl('上海浦东陆家嘴', 'Pudong Lujiazui, Shanghai') },
     { do: 'fx', lon: 121.5, lat: 31.24, fx: 'glow', color: '#f1c40f', dur: 3 },
     banner(121.5, 31.24, '社会主义市场经济体制', 'Socialist Market Economy', '#de2910', lbl('1992年中共十四大确立目标', '14th Party Congress sets the goal')),
@@ -1607,7 +1616,8 @@ export const STORIES: Record<string, StoryStep[]> = {
     cap('2013年，中国提出共建“丝绸之路经济带”和“21世纪海上丝绸之路”的倡议。', 'In 2013 China proposes building a Silk Road Economic Belt and a 21st-century Maritime Silk Road.'),
     { do: 'route', model: { kind: 'train' }, dur: 7, color: '#b9770e', keep: true, label: lbl('丝绸之路经济带', 'Silk Road Economic Belt'),
       pts: [[108.94, 34.27], [103.83, 36.06], [98.5, 39.7], [94.66, 40.14], [87.6, 43.8], [80.4, 44.2], [76.9, 43.25], [69.3, 41.3], [63.5, 39.7], [58.4, 37.95], [51.4, 35.7]] },
-    { do: 'route', dur: 7, color: '#1f5f8b', keep: true, dashed: true, label: lbl('21世纪海上丝绸之路', 'Maritime Silk Road'),
+    // the maritime road: ships sail it without a line (no line is drawn across the sea)
+    { do: 'fleet', model: 'boat', count: 3, dur: 7, color: '#1f5f8b', keep: true, label: lbl('21世纪海上丝绸之路', 'Maritime Silk Road'),
       pts: [[119.3, 26.08], [117.0, 21.5], [111.0, 13.0], [105.5, 4.0], [103.8, 1.29], [98.5, 5.5], [92.0, 6.0], [79.86, 6.93], [72.0, 11.5], [62.0, 18.0], [54.0, 17.0]] },
     banner(108.94, 34.27, '共商 · 共建 · 共享', 'Planned, built and shared together', '#b9770e', lbl('政策沟通 · 设施联通 · 贸易畅通 · 资金融通 · 民心相通', 'policy, infrastructure, trade, finance, people')),
     cap('倡议秉持共商、共建、共享原则，推动与沿线国家互联互通，构建人类命运共同体。', 'Following the principle of planning, building and sharing together, it links China with partner countries towards a community with a shared future.', 4.2),
@@ -1740,6 +1750,38 @@ export const TRAVELLER: Record<string, 'army' | { army: Troops } | Omit<ModelRec
 };
 
 /**
+ * The line a step paints on the map, if any: routes and armies unless they go by sea, fleets only on a river, and
+ * works being built. (An army given only `from`/`to` is a short bowed arrow between them.)
+ */
+export function drawnLine(st: StoryStep): LonLat[] | null {
+  switch (st.do) {
+    case 'route': return st.sea ? null : st.pts;
+    case 'army': return st.sea ? null : st.pts && st.pts.length >= 2 ? st.pts : [st.from ?? st.pts![0], st.to ?? st.pts![st.pts!.length - 1]];
+    case 'fleet': return st.river ? st.pts : null;
+    case 'build': return st.pts;
+    default: return null;
+  }
+}
+
+const pathLength = (pts: LonLat[]): number => pts.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]), 0);
+
+/**
+ * The leg from `prev` to stop `s`, as [start, ...via, stop], split into runs over land and by sea (`s.sea`: the whole
+ * leg, or the listed segments). Sea runs are travelled without a line: no line is drawn across the sea.
+ */
+export function journeyLegs(prev: JourneyStop, s: JourneyStop): { pts: LonLat[]; sea: boolean }[] {
+  const pts: LonLat[] = [s.from ?? [prev.lon, prev.lat], ...(s.via ?? []), [s.lon, s.lat]];
+  const atSea = (k: number) => s.sea === true || (Array.isArray(s.sea) && s.sea.includes(k));
+  const runs: { pts: LonLat[]; sea: boolean }[] = [];
+  for (let k = 0; k < pts.length - 1; k++) {
+    const last = runs[runs.length - 1];
+    if (last && last.sea === atSea(k)) last.pts.push(pts[k + 1]);
+    else runs.push({ pts: [pts[k], pts[k + 1]], sea: atSea(k) });
+  }
+  return runs;
+}
+
+/**
  * A journey (张骞通西域, 玄奘西行, 苏轼贬谪 …) as a 3D story: the traveller crosses the map stop by stop, leaving a
  * trail; each stop raises a banner, tells what happened there and quotes the sources.
  */
@@ -1752,6 +1794,8 @@ export function journeyStory(j: Journey): StoryStep[] {
     { do: 'title', text: j.title, sub: j.span, dur: 3.6, par: true },
     { do: 'fly', lon: st[0].lon, lat: st[0].lat - 0.8, dist: 24, tilt: 0.86, dur: 2.6 },
   ];
+  // the journey's name labels its first leg drawn on land (no line, so no label, at sea)
+  const named = st.findIndex((s, i) => i > 0 && journeyLegs(st[i - 1], s).some(r => !r.sea));
   st.forEach((s, i) => {
     if (i > 0) {
       const prev = st[i - 1];
@@ -1762,9 +1806,17 @@ export function journeyStory(j: Journey): StoryStep[] {
       steps.push({ do: 'fly', lon: (Math.min(...lons) + Math.max(...lons)) / 2, lat: (Math.min(...lats) + Math.max(...lats)) / 2 - span * 0.12,
         dist: Math.min(56, Math.max(16, span * 2.2 + 10)), tilt: 0.85, dur: 2, par: true });
       if (s.year !== prev.year) steps.push({ do: 'year', year: s.year });
-      steps.push(who === 'army' || 'army' in who
-        ? { do: 'army', pts, color: j.color, dur, count: 26, unit: who === 'army' ? 'mixed' : who.army as Troops, keep: true, trail: true, ...(i === 1 ? { label: j.short } : {}) }
-        : { do: 'route', pts, color: j.color, dur, keep: true, trail: true, model: { kind: 'traveller', year: s.year, ...who }, ...(i === 1 ? { label: j.short } : {}) });
+      // a leg in runs over land (drawn) and by sea (the traveller moves on, no line), each taking its share of the time
+      const runs = journeyLegs(prev, s), total = runs.reduce((a, r) => a + pathLength(r.pts), 0) || 1;
+      let labelled = i !== named;
+      for (const r of runs) {
+        const d = Math.max(0.8, (dur * pathLength(r.pts)) / total), sea = r.sea ? { sea: true } : {};
+        const label = !labelled && !r.sea ? { label: j.short } : {};
+        if (!r.sea) labelled = true;
+        steps.push(who === 'army' || 'army' in who
+          ? { do: 'army', pts: r.pts, color: j.color, dur: d, count: 26, unit: who === 'army' ? 'mixed' : who.army as Troops, keep: true, trail: true, ...sea, ...label }
+          : { do: 'route', pts: r.pts, color: j.color, dur: d, keep: true, trail: true, model: { kind: 'traveller', year: s.year, ...who }, ...sea, ...label });
+      }
     }
     steps.push(
       { do: 'banner', lon: s.lon, lat: s.lat, text: s.name, sub: s.title, color: j.color, dur: 6 },

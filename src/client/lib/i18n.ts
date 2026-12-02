@@ -154,7 +154,6 @@ const S = {
   wkWall: { zh: '长城', en: 'Great Wall' },
   wkCanal: { zh: '运河', en: 'Canal' },
   wkRoad: { zh: '驿道 · 商路', en: 'Road / trade route' },
-  wkSea: { zh: '海上航线', en: 'Sea route' },
   qmEvents: { zh: '史事问答', en: 'Events' },
   qmKind: { zh: '题型', en: 'Question type' },
   qmEventsDesc: { zh: '年份 · 地点 · 先后', en: 'When, where and in what order' },

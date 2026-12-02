@@ -13,9 +13,9 @@ import { INK, ink } from './ink.ts';
 type FxKind = 'battle' | 'fire' | 'glow' | 'flag' | 'smoke' | 'firework';
 /** story: the playing animation · event: the selected event's model · base: the capital · scenery: the dynasty's landmarks and people · works */
 type Layer = 'story' | 'event' | 'base' | 'scenery' | 'works';
-interface ArmyOpts { trail?: boolean; from?: LonLat; to?: LonLat; pts?: LonLat[]; color: string; dur: number; count?: number; unit?: Troops; formation?: Formation; label?: string; follow?: boolean; keep?: boolean; retreat?: boolean }
+interface ArmyOpts { trail?: boolean; from?: LonLat; to?: LonLat; pts?: LonLat[]; color: string; dur: number; count?: number; unit?: Troops; formation?: Formation; label?: string; follow?: boolean; keep?: boolean; retreat?: boolean; sea?: boolean }
 interface ClashOpts { lon: number; lat: number; a: string; b: string; winner?: 'a' | 'b'; angle?: number; dur?: number; count?: number; labels?: [string?, string?]; units?: [Troops?, Troops?]; formations?: [Formation?, Formation?]; siege?: boolean; cam?: boolean }
-interface FleetOpts { pts: LonLat[]; dur: number; color?: string; count?: number; model?: 'junk' | 'warship' | 'fireship' | 'boat' | 'redboat'; label?: string; follow?: boolean; keep?: boolean }
+interface FleetOpts { pts: LonLat[]; dur: number; color?: string; count?: number; model?: 'junk' | 'warship' | 'fireship' | 'boat' | 'redboat'; label?: string; follow?: boolean; keep?: boolean; river?: boolean }
 
 /** A gently bowed route between two points (opposing arrows don't overlap). */
 function bow(a: LonLat, b: LonLat): LonLat[] {
@@ -91,7 +91,6 @@ interface StrokeOpts { weight?: number; dashed?: boolean; dim?: boolean }
 const WORK = {
   wall: { w: 0, c: '#a8916a', a: 1 },
   canal: { w: 0.075, c: '#2f7fc4', a: 0.9 },
-  sea: { w: 0.07, c: '#1f5f8b', a: 0.5 },
   road: { w: 0.05, c: '#8a5a2b', a: 0.75 },
   rail: { w: 0.05, c: '#3d3229', a: 0.9 },
   /** a learner's outline (画疆域) */
@@ -454,11 +453,15 @@ export class Fx {
     };
   }
 
-  /** Animated route: the route stroke grows along the path, optionally carrying a model at its head. */
-  async route(o: { pts: LonLat[]; dur: number; color?: string; model?: ModelRecipe; label?: string; dashed?: boolean; keep?: boolean; trail?: boolean }, layer: Layer = 'story'): Promise<void> {
+  /**
+   * Animated route: the route stroke grows along the path, optionally carrying a model at its head. A sea leg (`sea`)
+   * paints no stroke — no line is drawn across the sea — and its label rides with the model.
+   */
+  async route(o: { pts: LonLat[]; dur: number; color?: string; model?: ModelRecipe; label?: string; dashed?: boolean; keep?: boolean; trail?: boolean; sea?: boolean }, layer: Layer = 'story'): Promise<void> {
     const color = o.color ?? '#c0392b';
     const path = this.path(o.pts, 0.03);
     const line = this.trailArrow(path, color, { dashed: o.dashed, weight: o.trail ? 1 : 0.8 });
+    line.obj.visible = !o.sea;
     const g = new THREE.Group();
     g.add(line.obj);
     const it = this.add({ layer, obj: g, own: line.own });
@@ -479,6 +482,7 @@ export class Fx {
     let k = 0;
     it.update = (_dt, t, sc) => {
       line.frame(k, sc, !!carrier);
+      if (o.sea && it.label && k < 1) { it.label.pos.copy(this.at(path, k, tmp).pos).setY(1.3 * sc); this.boundsDirty = true; }
       if (carrier) {
         const a = this.at(path, k, tmp);
         carrier.position.copy(a.pos);
@@ -563,7 +567,7 @@ export class Fx {
     rb.reveal(1);
   }
 
-  /** A permanent great work drawn at a fixed scale: wall (3D ramparts with towers), canal, road or sea route. */
+  /** A permanent great work drawn at a fixed scale: wall (3D ramparts with towers), canal or road (never a sea lane). */
   work(o: { lines: LonLat[][]; kind: string; label?: string; labelAt?: LonLat | null }, layer: Layer = 'works'): void {
     const g = new THREE.Group();
     g.matrixAutoUpdate = false;
@@ -619,6 +623,8 @@ export class Fx {
     const pts = o.pts && o.pts.length >= 2 ? o.pts : bow(o.from ?? o.pts![0], o.to ?? o.pts![o.pts!.length - 1]);
     const path = this.path(pts, 0.035);
     const line = this.trailArrow(path, o.color, { dim: o.retreat, weight: o.trail ? 1 : 1.15 });
+    // no line across the sea: a sea leg, or a short approach arrow (from → to) whose bow runs over water
+    line.obj.visible = !o.sea && !(!(o.pts && o.pts.length >= 2) && pts.slice(1, -1).some(([lon, lat]) => !this.geo.isLand(lon, lat)));
     const n = Math.min(48, o.count ?? 30);
     const unit = o.unit ?? 'foot';
     const troops = this.formation(deploy(o.formation ?? 'column', unit, n, this.year), o.color, unit);
@@ -968,11 +974,12 @@ export class Fx {
     return v.flyTo({ lon: o.lon ?? p.lon, lat: o.lat ?? p.lat, dist, tilt, heading }, dur);
   }
 
-  /** A fleet sailing a sea route in V formation, leaving wakes. */
+  /** A fleet sailing in V formation, leaving wakes; its route stroke is drawn on a river only (no line across the sea). */
   async fleet(o: FleetOpts, layer: Layer = 'story'): Promise<void> {
     const s = this.s, n = Math.min(9, o.count ?? 5);
     const path = this.path(o.pts, 0.02);
     const line = this.trailArrow(path, o.color ?? '#1f5f8b');
+    line.obj.visible = !!o.river;
     const g = new THREE.Group();
     g.add(line.obj);
     const it = this.add({ layer, obj: g, own: line.own });
