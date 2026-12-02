@@ -193,7 +193,7 @@ for (const era of ERAS) {
     const at = labels(grid, owner, list.length);
     const entry: (typeof snaps)[string]['p'] = [];
     // neighbours first, so the states are painted over them where the outlines touch
-    const order = list.map((p, i) => i).sort((a, b) => Number(polity(list[a])!.role !== 'neighbor') - Number(polity(list[b])!.role !== 'neighbor'));
+    const order = list.map((_, i) => i).sort((a, b) => Number(polity(list[a])!.role !== 'neighbor') - Number(polity(list[b])!.role !== 'neighbor'));
     for (const i of order) {
       const rs = trace(grid, owner, i).map(r => smooth(simplify(r, STEP * 1.0))).filter(r => ringArea(r) > 1);
       if (!rs.length) continue;

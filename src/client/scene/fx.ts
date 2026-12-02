@@ -1030,7 +1030,7 @@ export class Fx {
     const it = this.add({ layer, obj: g, own: [] });
     it.label = this.labels.add({ el, pos: this.geo.pos(o.lon, o.lat, 0.35), prio: 96, group: 'story', anchor: 'above', pinned: true });
     const dur = o.dur ?? 4, ep = this.epoch;
-    this.tween(dur).then(() => { if (ep === this.epoch || layer !== 'story') { el.classList.add('out'); return this.tween(0.6); } }).then(() => this.remove(it));
+    this.tween(dur).then(() => { if (ep === this.epoch || layer !== 'story') { el.classList.add('out'); return this.tween(0.6); } return undefined; }).then(() => this.remove(it));
     await this.wait(0.8);
   }
 
