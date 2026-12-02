@@ -20,6 +20,12 @@ describe('classroom playlist', () => {
     expect(decodePlaylist(null)).toEqual([]);
   });
 
+  it('keeps the rest of a shared list, in order, when some of its items were removed since', () => {
+    expect(decodePlaylist(`e.gone_event~e.qin_unify~j.gone_journey~j.${j}~e.zhangqian~e.also-gone`))
+      .toEqual([{ k: 'e', id: 'qin_unify' }, { k: 'j', id: j }, { k: 'e', id: 'zhangqian' }]);
+    expect(encodePlaylist([{ k: 'e', id: 'gone_event' }, { k: 'e', id: 'zhangqian' }])).toBe('e.zhangqian');
+  });
+
   it('makes a chapter into a playlist of its events to know', () => {
     const c = CHAPTERS[4];
     const p = chapterPlaylist(c, 'Ch 5');

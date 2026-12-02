@@ -113,7 +113,8 @@ export class ReportView {
     }
   }
 
-  /** Draws the report on a portrait canvas (1080 × 1350) — the picture a parent receives. */
+  /** Draws the report on a portrait canvas (1080 × 1350) — the picture a parent receives. Every line has a maximum width
+   * (the canvas squeezes a longer one), so the English lines and large numbers stay inside their column. */
   draw(r: Report = this.data()): HTMLCanvasElement {
     const L = lang;
     const c = document.createElement('canvas');
@@ -123,26 +124,26 @@ export class ReportView {
     const font = (w: number, px: number) => `${w} ${px}px system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif`;
     g.fillStyle = COLORS.paper; g.fillRect(0, 0, c.width, c.height);
     g.fillStyle = COLORS.zhu; g.fillRect(0, 0, c.width, 14);
-    g.fillStyle = COLORS.ink; g.font = font(800, 64); g.fillText(t('rpTitle'), 80, 150);
-    g.fillStyle = COLORS.ink2; g.font = font(500, 34); g.fillText(`${this.range(r)} · Ages ${L === 'zh' ? '长河' : 'Changhe'}`, 80, 205);
+    g.fillStyle = COLORS.ink; g.font = font(800, 64); g.fillText(t('rpTitle'), 80, 150, 920);
+    g.fillStyle = COLORS.ink2; g.font = font(500, 34); g.fillText(`${this.range(r)} · Ages ${L === 'zh' ? '长河' : 'Changhe'}`, 80, 205, 920);
     // three numbers
     const stats: [string, string][] = [[String(r.streak), t('rpStreak')], [`${r.activeDays}/7`, t('rpDays')], [String(r.answers), t('rpAnswers')]];
     stats.forEach(([big, label], i) => {
       const x = 80 + i * 320;
-      g.fillStyle = COLORS.ink; g.font = font(800, 96); g.fillText(big, x, 350);
-      g.fillStyle = COLORS.ink2; g.font = font(500, 30); g.fillText(label, x, 400);
+      g.fillStyle = COLORS.ink; g.font = font(800, 96); g.fillText(big, x, 350, 290);
+      g.fillStyle = COLORS.ink2; g.font = font(500, 30); g.fillText(label, x, 400, 290);
     });
     // mastery bar
     const ms = r.mastery;
-    g.fillStyle = COLORS.ink; g.font = font(700, 40); g.fillText(t('mastTitle'), 80, 500);
+    g.fillStyle = COLORS.ink; g.font = font(700, 40); g.fillText(t('mastTitle'), 80, 500, 920);
     const parts: [number, string][] = [[ms.mastered, COLORS.mastered], [ms.practised, COLORS.practised], [ms.due + ms.weak, COLORS.due], [ms.seen - ms.mastered - ms.practised - ms.due - ms.weak, COLORS.seen], [ms.total - ms.seen, COLORS.track]];
     let x = 80; const W = 920;
     for (const [n, col] of parts) { if (!n) continue; const w = (n / Math.max(1, ms.total)) * W; g.fillStyle = col; g.fillRect(x, 530, Math.max(0, w - 4), 28); x += w; }
-    g.fillStyle = COLORS.ink2; g.font = font(500, 30); g.fillText(t('mastLine', { m: ms.mastered, p: ms.practised, d: ms.due + ms.weak, n: ms.total }), 80, 605);
+    g.fillStyle = COLORS.ink2; g.font = font(500, 30); g.fillText(t('mastLine', { m: ms.mastered, p: ms.practised, d: ms.due + ms.weak, n: ms.total }), 80, 605, 920);
     // chapters
     r.chapters.forEach(({ c: ch, score, passed }, i) => {
       const y = 690 + i * 56;
-      g.fillStyle = COLORS.ink; g.font = font(600, 30); g.fillText(`${ch.n}. ${tr(ch.short, L)}`, 80, y + 22);
+      g.fillStyle = COLORS.ink; g.font = font(600, 30); g.fillText(`${ch.n}. ${tr(ch.short, L)}`, 80, y + 22, 280);
       g.fillStyle = COLORS.track; g.fillRect(380, y, 540, 24);
       g.fillStyle = passed ? COLORS.practised : COLORS.mastered; g.fillRect(380, y, 540 * score, 24);
       g.fillStyle = COLORS.ink2; g.font = font(600, 28); g.fillText(passed ? '✓' : `${Math.round(score * 100)}%`, 940, y + 22);

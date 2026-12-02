@@ -243,10 +243,11 @@ export class App {
     }
     this.timeline.set(year, true, false);
     for (const [k, on] of Object.entries(this.savedLayers) as [keyof Layers, boolean][]) this.atlas.setLayer(k, on);
-    this.atlas.onPin = e => this.openEvent(e);
-    this.atlas.onPlace = p => this.openPlace(p);
-    this.atlas.onPerson = p => this.openPerson(p);
-    this.atlas.onLife = l => this.openLife(l);
+    // (a click on the map while presenting leaves the presentation: the card opens in the column it hides)
+    this.atlas.onPin = e => { this.leavePresent(); this.openEvent(e); };
+    this.atlas.onPlace = p => { this.leavePresent(); this.openPlace(p); };
+    this.atlas.onPerson = p => { this.leavePresent(); this.openPerson(p); };
+    this.atlas.onLife = l => { this.leavePresent(); this.openLife(l); };
     for (const s of subjects) this.navigate(s, 'arrive');
     const linked = subjects.length > 0 || link.year != null || link.compare != null;
     // a link that named nothing we know (#e=gone) or a year out of range: the address shows what is actually open
@@ -257,8 +258,18 @@ export class App {
     this.ready = true;
     intro.finish(this.atlas, subjects.length > 0);
     // a shared classroom playlist (#show=…): open it for the teacher to start
-    const show = decodePlaylist(showParams.get('show'));
-    if (show.length) { this.showPath(false, false); this.classroom.loadShared({ title: showParams.get('st') ?? '', items: show }); this.classroom.toggle(true); }
+    this.openShared(showParams);
+  }
+
+  /** A shared classroom playlist in the address (#show=…&st=…): opened for the teacher to start. */
+  private openShared(q: URLSearchParams): boolean {
+    const show = decodePlaylist(q.get('show'));
+    if (!show.length) return false;
+    this.leavePresent();
+    this.showPath(false, false);
+    this.classroom.loadShared({ title: q.get('st') ?? '', items: show });
+    if (this.classroom.open) this.classroom.render(); else this.classroom.toggle(true);
+    return true;
   }
 
   // ------------------------------------------------------------------------------------------------ classroom
@@ -270,6 +281,8 @@ export class App {
     this.closeCard();
     this.lesson.stop();
     if (this.quiz.open) this.toggleQuiz();
+    this.episode.stop();
+    if (this.trail.active) this.trail.close();
     this.showPath(false, false);
     this.shell.pop(null);
     this.root.classList.add('present-on');
@@ -284,6 +297,11 @@ export class App {
     this.progress.see(e.id);
   }
 
+  /** A link or a click on the map opens something: the presentation (which hides the column) ends first. */
+  private leavePresent(): void {
+    if (this.presenter?.on) this.presenter.stop();
+  }
+
   private endPresent(): void {
     this.stopStory();
     this.atlas.select(null, false);
@@ -295,6 +313,7 @@ export class App {
 
   /** Opens a subject: the one way in for deep links (`arrive`), a changed hash (`hash`) and search hits (`pick`). */
   navigate(s: Subject, how: Arrival = 'pick'): void {
+    this.leavePresent();
     const view = this.atlas.view;
     switch (s.kind) {
       case 'event':
@@ -361,11 +380,14 @@ export class App {
       if (l.lang && l.lang !== lang) setLang(l.lang);
       const cmp = l.compare != null ? clampYear(l.compare) : null;
       if (cmp !== this.period.compareYear) this.setCompare(cmp, false);
+      // a classroom playlist pasted into an open tab (only the hash changes, so the page does not reload)
+      if (this.openShared(new URLSearchParams(location.hash.slice(1)))) return;
       // no trail in the link, or one that does not exist: the running trail ends
       if ((!l.trail || !TRAIL.get(l.trail)) && this.trail.active) this.trail.close(false);
       if (l.trail) {
         const trl = TRAIL.get(l.trail);
         if (trl && (this.trail.active?.trail.id !== trl.id || this.trail.active?.index !== (l.trailStop ?? 0))) {
+          this.leavePresent();
           this.trail.start(trl, l.trailStop ?? 0);
           // a card, lesson or journey the link also names opens over the stop's own (as on arrival)
           for (const x of linkSubjects(l)) if (x.kind !== 'trail' && !this.isCurrent(x)) this.navigate(x, 'hash');
