@@ -637,7 +637,9 @@ export class App {
     const journey = this.player?.state !== 'idle' ? readLink().journey : undefined;
     const subject = journey ? { journey }
       : this.card.event ? { event: this.card.event.id }
-      : this.card.era ? { era: this.card.era.id }
+      // (the year too while it is inside the era, as openEra and saveYear write it: a language switch, a compare toggle
+      // or a trail step must not drop the year the learner moved to)
+      : this.card.era ? { era: this.card.era.id, ...(this.timeline.year >= this.card.era.start && this.timeline.year <= this.card.era.end ? { year: this.timeline.year } : {}) }
       : this.card.place ? { place: this.card.place.p.id, year: this.timeline.year }
       : this.card.person ? { person: this.card.person.id }
       : this.card.life ? { life: this.card.life.id }
@@ -897,6 +899,8 @@ export class App {
   private watchContext(canvas: HTMLCanvasElement): void {
     let note: HTMLElement | null = null, timer = 0;
     canvas.addEventListener('webglcontextlost', () => {
+      // (a second loss before the first reload offer: one timer, so one button)
+      clearTimeout(timer);
       note?.remove();
       note = h('div', { class: 'nogl gl-lost', role: 'alert' }, h('p', { text: t('glLost') }));
       this.root.append(note);
