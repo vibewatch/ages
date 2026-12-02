@@ -24,7 +24,7 @@ export const ADDED_LATEQING: HistEvent[] = [
   ev({ id: 'ep-xinchou', y: 1901, k: 'diplomacy', at: [116.4, 39.9], w: 2, m: 'scroll', c: 'g8a.2 hs1.5', who: [['李鸿章', 'Li Hongzhang']],
     t: ['《辛丑条约》签订', 'The Boxer Protocol signed'],
     s: ['1901年9月，清政府与十一国在北京签订《辛丑条约》：赔款白银4.5亿两，分39年还清；划定北京东交民巷为使馆界，由各国驻兵保护；拆毁大沽炮台，允许列强在北京到山海关铁路沿线要地驻兵；严禁中国人成立或参加反帝组织。',
-      'In September 1901 the Qing signed the Boxer Protocol with eleven powers in Beijing: an indemnity of 450 million taels over 39 years; a Legation Quarter in Dongjiaomin Lane guarded by foreign troops; the Dagu forts razed and foreign garrisons along the Beijing–Shanhaiguan railway; and Chinese forbidden to form or join anti-foreign groups.'],
+      'In September 1901 the Qing signed the Boxer Protocol with eleven powers in Beijing: an indemnity of 450 million taels over 39 years; a Legation Quarter in Dongjiaomin Lane guarded by foreign troops; the Dagu forts razed and foreign garrisons along the Beijing–Shanhaiguan railway; and Chinese forbidden to form or join anti-imperialist groups.'],
     p: [['赔款4.5亿两', '450 million taels'], ['使馆界与驻兵', 'Legation Quarter and garrisons'], ['拆毁大沽炮台', 'Dagu forts razed']],
     wiki: ['辛丑条约', 'Boxer Protocol'] }),
 ];

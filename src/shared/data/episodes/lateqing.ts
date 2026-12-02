@@ -193,7 +193,7 @@ export const LATEQING: Episode[] = [
         year: 1859,
         text: {
           zh: '1859年，洪仁玕提出[[ep-zizheng|《资政新篇》]]，主张学习西方、发展近代工商业，但在战争环境中无法实施。曾国藩的湘军、李鸿章的淮军步步进逼，外国侵略者也组织洋枪队协助清军。1864年，[[m-qing-1864|湘军攻陷天京]]，太平天国运动失败。',
-          en: 'In 1859 Hong Rengan put forward [[ep-zizheng|the New Treatise on Government]], urging Western-style industry and trade, but it could not be carried out in the middle of a war. Zeng Guofan’s Hunan Army and Li Hongzhang’s Huai Army closed in, and foreign powers organised foreign-armed units to help the Qing. In 1864 [[m-qing-1864|the Hunan Army took Tianjing]] and the Taiping movement was over.',
+          en: 'In 1859 Hong Rengan put forward [[ep-zizheng|the New Treatise on Government]], urging Western-style industry and trade, but it could not be carried out in the middle of a war. Zeng Guofan’s Hunan Army and Li Hongzhang’s Huai Army closed in, and the foreign aggressors also organised units armed with Western rifles to help the Qing. In 1864 [[m-qing-1864|the Hunan Army took Tianjing]] and the Taiping movement was over.',
         },
       },
     ],
@@ -284,7 +284,7 @@ export const LATEQING: Episode[] = [
     },
     answer: {
       zh: '列强不满足于已得的权益，想进一步打开中国市场，便借口挑起第二次鸦片战争。英法联军攻入北京、焚毁圆明园，逼清政府签订《天津条约》《北京条约》；沙俄趁火打劫，割占了一百五十多万平方千米领土。列强势力从沿海深入内地，中国半殖民地化程度大大加深。',
-      en: 'The powers wanted more than they had won and sought to open China’s market further, so they found pretexts for a second war. Anglo-French forces entered Beijing and burned the Yuanmingyuan (Old Summer Palace), forcing the treaties of Tianjin and Beijing on the Qing; Russia seized more than 1.5 million square kilometres. Foreign power reached from the coast deep inland, and China sank much further towards semi-colonial status.',
+      en: 'The powers wanted more than they had won and sought to open China’s market further, so they found pretexts for a second war. Anglo-French forces entered Beijing and burned the Yuanmingyuan (Old Summer Palace), forcing the treaties of Tianjin and Beijing on the Qing; Russia, profiting from China’s trouble, seized more than 1.5 million square kilometres. Foreign power reached from the coast deep inland, and China sank much further towards semi-colonial status.',
     },
     maps: [
       { year: 1856, label: { zh: '1856年 · 战争爆发', en: '1856 · war begins' } },
@@ -452,7 +452,7 @@ export const LATEQING: Episode[] = [
       {
         text: {
           zh: '洋务运动引进了西方先进的生产技术，创办了中国第一批近代企业，培养了一批翻译、科技人才，在客观上为中国民族资本主义的产生和发展起了一定的促进作用，是中国近代化的开端。',
-          en: 'The movement brought in advanced Western production techniques, created China’s first modern enterprises and trained translators and technical specialists. It also, without meaning to, helped Chinese-owned capitalism arise and grow. It was the beginning of China’s modernisation.',
+          en: 'The movement brought in advanced Western production techniques, created China’s first modern enterprises and trained translators and technical specialists. It also, without meaning to, did something to help Chinese-owned capitalism arise and grow. It was the beginning of China’s modernisation.',
         },
       },
       {
@@ -633,7 +633,7 @@ export const LATEQING: Episode[] = [
         q: { zh: '为什么说清朝在中法战争中“不败而败”？', en: 'Why is the Sino-French War called a defeat without being beaten?' },
         options: [
           { zh: '清军一仗也没有打赢', en: 'The Qing lost every battle' },
-          { zh: '镇南关大捷后，清政府仍签订了有损主权的条约', en: 'After the victory at Zhennan Pass the Qing still signed a treaty against its interests' },
+          { zh: '镇南关大捷后，清政府仍签订了有损主权的条约', en: 'After the victory at Zhennan Pass the Qing still signed a treaty that hurt its sovereignty' },
           { zh: '法国割占了台湾', en: 'France took Taiwan' },
           { zh: '战争以清朝灭亡告终', en: 'The war ended with the fall of the Qing' },
         ],
@@ -693,7 +693,7 @@ export const LATEQING: Episode[] = [
         year: 1894,
         text: {
           zh: '1894年9月，北洋舰队与日本舰队在黄海激战。“致远”舰受重伤、弹药将尽，管带邓世昌下令开足马力冲向日舰“吉野”，不幸被鱼雷击中，他与舰上大部分官兵壮烈殉国。战后李鸿章为保存实力，命令北洋舰队躲进威海卫港内。11月，[[l-qing-43|日军攻陷旅顺]]，屠杀全城军民。',
-          en: 'In September 1894 the Beiyang Fleet fought the Japanese in the Yellow Sea. The Zhiyuan, badly damaged and nearly out of shells, was ordered by its captain Deng Shichang to charge the Japanese cruiser Yoshino at full speed; struck by a torpedo, it sank with him and most of its crew. Afterwards Li Hongzhang, to preserve the fleet, kept it inside Weihaiwei harbour. In November [[l-qing-43|the Japanese took Lüshun]] and massacred its people.',
+          en: 'In September 1894 the Beiyang Fleet fought the Japanese in the Yellow Sea. With the Zhiyuan badly damaged and nearly out of shells, its captain Deng Shichang ordered it to charge the Japanese cruiser Yoshino at full speed; struck by a torpedo, it sank with him and most of its crew. Afterwards Li Hongzhang, to preserve the fleet, kept it inside Weihaiwei harbour. In November [[l-qing-43|the Japanese took Lüshun]] and massacred its people.',
         },
       },
       {
@@ -739,7 +739,7 @@ export const LATEQING: Episode[] = [
     ],
     sources: [
       {
-        quote: { zh: '世间无物抵春愁，合向苍冥一哭休。四万万人齐下泪，天涯何处是神州？', en: 'Nothing in the world can match this spring’s grief; I can only cry out to the blue heavens. Four hundred million weep together — where in all the world is China now?' },
+        quote: { zh: '世间无物抵春愁，合向苍冥一哭休。四万万人齐下泪，天涯何处是神州？', en: 'Nothing in the world can ease this spring’s grief; I can only cry out to the blue heavens. Four hundred million weep together — where in all the world is China now?' },
         cite: { zh: '谭嗣同《有感一章》（1896年）', en: 'Tan Sitong, A Poem of Feeling (1896)' },
         gloss: { zh: '《马关条约》签订一年后，谭嗣同写下这首诗，表达对国家将被瓜分的悲愤。', en: 'Written a year after the treaty, the poem voices Tan Sitong’s grief and anger that China was being carved up.' },
       },
@@ -816,7 +816,7 @@ export const LATEQING: Episode[] = [
         year: 1897,
         text: {
           zh: '此后，维新派在北京、上海等地创办报刊、组织学会：梁启超主编《时务报》，严复翻译《天演论》，宣传“物竞天择，适者生存”，警醒国人。1897年[[l-qing-47|德国强占胶州湾]]，瓜分狂潮袭来，变法更显得刻不容缓。',
-          en: 'The reformers then founded papers and study societies in Beijing, Shanghai and elsewhere: Liang Qichao edited the Shiwu Bao, and Yan Fu’s translation Tianyan Lun (Evolution and Ethics) spread the warning that “creatures compete, nature selects, and the fittest survive”. In 1897 [[l-qing-47|Germany seized Jiaozhou Bay]] and the scramble began; reform could not wait.',
+          en: 'The reformers then founded papers and study societies in Beijing, Shanghai and elsewhere: Liang Qichao edited the Shiwu Bao (Current Affairs), and Yan Fu’s translation Tianyan Lun (Evolution and Ethics) spread the warning that “creatures compete, nature selects, and the fittest survive”. In 1897 [[l-qing-47|Germany seized Jiaozhou Bay]] and the scramble began; reform could not wait.',
         },
       },
     ],
@@ -929,7 +929,7 @@ export const LATEQING: Episode[] = [
         year: 1899,
         text: {
           zh: '甲午战争后，列强强租港湾、划分势力范围，外国教会势力也深入内地，一些教士和教民仗势欺压百姓，各地民教冲突不断。德国强占胶州湾后，山东成为矛盾最尖锐的地方。',
-          en: 'After 1895 the powers leased harbours and carved out spheres of influence, and foreign missions spread deep inland; some missionaries and converts used their protection to bully their neighbours, and clashes multiplied. After Germany seized Jiaozhou Bay, Shandong became the most bitterly contested place of all.',
+          en: 'After 1895 the powers leased harbours and carved out spheres of influence, and foreign missions spread deep inland; some missionaries and converts used their protection to bully their neighbours, and clashes multiplied. After Germany seized Jiaozhou Bay, tensions ran sharpest of all in Shandong.',
         },
       },
       {
@@ -957,7 +957,7 @@ export const LATEQING: Episode[] = [
         year: 1901,
         text: {
           zh: '1901年，清政府派李鸿章等与十一国签订[[ep-xinchou|《辛丑条约》]]：赔款白银4.5亿两，分39年还清；划定北京东交民巷为使馆界，由各国驻兵保护，不准中国人居住；拆毁大沽炮台，允许列强在北京到山海关铁路沿线要地驻兵；严禁中国人成立或参加反帝组织。',
-          en: 'In 1901 the Qing, represented by Li Hongzhang and others, signed [[ep-xinchou|the Boxer Protocol]] with eleven powers: an indemnity of 450 million taels, paid over 39 years; Dongjiaomin Lane in Beijing became a Legation Quarter guarded by foreign troops, where no Chinese could live; the Dagu forts were razed and foreign troops stationed at key points on the Beijing–Shanhaiguan railway; and Chinese were forbidden to form or join anti-foreign groups.',
+          en: 'In 1901 the Qing, represented by Li Hongzhang and others, signed [[ep-xinchou|the Boxer Protocol]] with eleven powers: an indemnity of 450 million taels, paid over 39 years; Dongjiaomin Lane in Beijing became a Legation Quarter guarded by foreign troops, where no Chinese could live; the Dagu forts were razed and foreign troops stationed at key points on the Beijing–Shanhaiguan railway; and Chinese were forbidden to form or join anti-imperialist groups.',
         },
       },
     ],
@@ -966,7 +966,7 @@ export const LATEQING: Episode[] = [
         year: 1901,
         text: {
           zh: '《辛丑条约》的巨额赔款加重了人民负担；使馆界和驻兵使列强直接控制了京城和通往海上的要道；禁止反帝斗争，等于让清政府替列强镇压人民。清政府完全成为“洋人的朝廷”，中国完全沦为半殖民地半封建社会。',
-          en: 'The vast indemnity weighed on the people; the Legation Quarter and garrisons gave the powers direct control of the capital and its road to the sea; banning anti-foreign struggle made the Qing their policeman over its own people. The Qing became wholly a “foreigners’ court”, and China fully a semi-colonial, semi-feudal society.',
+          en: 'The vast indemnity weighed on the people; the Legation Quarter and garrisons gave the powers direct control of the capital and its road to the sea; banning anti-imperialist struggle made the Qing their policeman over its own people. The Qing became wholly a “foreigners’ court”, and China fully a semi-colonial, semi-feudal society.',
         },
       },
       {
@@ -1015,11 +1015,11 @@ export const LATEQING: Episode[] = [
         options: [
           { zh: '赔款4.5亿两', en: 'The 450-million-tael indemnity' },
           { zh: '划定使馆界', en: 'Creating the Legation Quarter' },
-          { zh: '严禁中国人成立或参加反帝组织', en: 'Forbidding Chinese to form or join anti-foreign groups' },
+          { zh: '严禁中国人成立或参加反帝组织', en: 'Forbidding Chinese to form or join anti-imperialist groups' },
           { zh: '拆毁大沽炮台', en: 'Razing the Dagu forts' },
         ],
         answer: 2,
-        why: { zh: '清政府要负责禁止和镇压反帝斗争，等于替列强维持统治秩序。', en: 'The Qing had to forbid and suppress anti-foreign struggle — in effect keeping order for the powers.' },
+        why: { zh: '清政府要负责禁止和镇压反帝斗争，等于替列强维持统治秩序。', en: 'The Qing had to forbid and suppress anti-imperialist struggle — in effect keeping order for the powers.' },
       },
       {
         q: { zh: '“量中华之物力，结与国之欢心”反映了清政府怎样的态度？', en: 'What attitude does “measure out China’s resources to win the goodwill of the friendly nations” reveal?' },
@@ -1047,7 +1047,7 @@ export const LATEQING: Episode[] = [
     },
     answer: {
       zh: '孙中山建立革命团体、成立同盟会、提出三民主义，革命党人多次起义；1911年武昌起义成功，各省纷纷独立，1912年中华民国成立，清帝退位。它推翻了统治中国两千多年的君主专制制度，使民主共和观念深入人心；但没有改变半殖民地半封建社会的性质，果实很快被袁世凯窃取。',
-      en: 'Sun Yat-sen founded revolutionary societies and then the Tongmenghui and put forward the Three Principles of the People; revolutionaries rose again and again; in 1911 the Wuchang rising succeeded, province after province broke away, the Republic of China was founded in 1912 and the Qing emperor abdicated. The revolution ended more than two thousand years of monarchy and planted the idea of a democratic republic, but it did not change China’s semi-colonial, semi-feudal nature, and Yuan Shikai soon seized its fruits.',
+      en: 'Sun Yat-sen founded revolutionary societies and then the Tongmenghui and put forward the Three Principles of the People; revolutionaries rose again and again; in 1911 the Wuchang rising succeeded, province after province broke away, the Republic of China was founded in 1912 and the Qing emperor abdicated. The revolution ended more than two thousand years of autocratic monarchy and planted the idea of a democratic republic, but it did not change China’s semi-colonial, semi-feudal nature, and Yuan Shikai soon seized its fruits.',
     },
     maps: [
       { year: 1905, label: { zh: '1905年 · 同盟会成立', en: '1905 · the Tongmenghui founded' } },
@@ -1076,7 +1076,7 @@ export const LATEQING: Episode[] = [
         year: 1911,
         text: {
           zh: '同盟会成立后，革命党人发动了多次武装起义；1907年，秋瑾在绍兴准备起义，事情败露后被害。1911年4月，黄兴领导[[huanghuagang|广州起义]]，失败后烈士遗骸葬于黄花岗。5月，清政府宣布“铁路国有”，把民间集资修筑的铁路权出卖给列强，四川爆发[[l-qing-55|保路运动]]，清政府调湖北新军入川镇压。',
-          en: 'After 1905 the revolutionaries launched one armed rising after another; in 1907 Qiu Jin was preparing a rising at Shaoxing when the plot was discovered, and she was executed. In April 1911 Huang Xing led [[huanghuagang|the Guangzhou rising]]; it failed, and its martyrs were buried at Huanghuagang. In May the Qing announced it would nationalise the railways — handing lines built with private money to foreign lenders — and [[l-qing-55|the Railway Protection Movement]] broke out in Sichuan; the government sent Hubei’s New Army into Sichuan to crush it.',
+          en: 'After 1905 the revolutionaries launched one armed rising after another; in 1907 Qiu Jin was preparing a rising at Shaoxing when the plot was discovered, and she was executed. In April 1911 Huang Xing led [[huanghuagang|the Guangzhou rising]]; it failed, and its martyrs were buried at Huanghuagang. In May the Qing announced it would nationalise the railways — selling to the foreign powers the rights to lines being built with Chinese private money — and [[l-qing-55|the Railway Protection Movement]] broke out in Sichuan; the government sent Hubei’s New Army into Sichuan to crush it.',
         },
       },
       {
@@ -1099,7 +1099,7 @@ export const LATEQING: Episode[] = [
         year: 1912,
         text: {
           zh: '辛亥革命推翻了清朝的统治，结束了统治中国两千多年的君主专制制度，建立了资产阶级共和国，使民主共和观念深入人心，也为民族资本主义的发展创造了条件。',
-          en: 'The 1911 Revolution overthrew the Qing, ended more than two thousand years of monarchy, set up a bourgeois republic, planted the idea of democracy and the republic deep in people’s minds, and opened the way for Chinese-owned capitalism to grow.',
+          en: 'The 1911 Revolution overthrew the Qing, ended more than two thousand years of autocratic monarchy, set up a bourgeois republic, planted the idea of democracy and the republic deep in people’s minds, and opened the way for Chinese-owned capitalism to grow.',
         },
       },
       {
@@ -1148,7 +1148,7 @@ export const LATEQING: Episode[] = [
         q: { zh: '辛亥革命最重要的历史功绩是什么？', en: 'What was the 1911 Revolution’s greatest achievement?' },
         options: [
           { zh: '彻底改变了中国半殖民地半封建社会的性质', en: 'It wholly changed China’s semi-colonial, semi-feudal nature' },
-          { zh: '结束了两千多年的君主专制制度', en: 'It ended more than two thousand years of monarchy' },
+          { zh: '结束了两千多年的君主专制制度', en: 'It ended more than two thousand years of autocratic monarchy' },
           { zh: '废除了所有不平等条约', en: 'It abolished all unequal treaties' },
           { zh: '使孙中山长期执掌全国政权', en: 'It kept Sun Yat-sen in power for many years' },
         ],

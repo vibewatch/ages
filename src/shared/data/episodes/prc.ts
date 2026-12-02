@@ -14,7 +14,7 @@ export const PRC: Episode[] = [
     },
     answer: {
       zh: '解放战争的胜利使国民党政府在大陆的统治覆灭；中国人民政治协商会议制定《共同纲领》、选出中央人民政府，开国大典宣告新中国成立。它结束了一百多年来被侵略、被奴役的历史，人民成为国家的主人，中国从此走上独立自主的道路。',
-      en: 'Victory in the War of Liberation ended Kuomintang rule on the mainland; the CPPCC adopted the Common Programme and chose a Central People’s Government, and the founding ceremony proclaimed the new state. It ended more than a century of invasion and subjugation, made the people masters of the country and set China on an independent path.',
+      en: 'Victory in the War of Liberation ended Kuomintang rule on the mainland; the Chinese People’s Political Consultative Conference (CPPCC) adopted the Common Programme and chose a Central People’s Government, and the founding ceremony proclaimed the new state. It ended more than a century of invasion and subjugation, made the people masters of the country and set China on an independent path.',
     },
     maps: [
       { year: 1949, label: { zh: '1949年 · 新中国成立', en: '1949 · the PRC is founded' } },
@@ -131,7 +131,7 @@ export const PRC: Episode[] = [
     },
     answer: {
       zh: '抗美援朝打退了逼近国门的战争，保卫了国家安全，为建设赢得了和平环境；土地改革让农民分得土地，摧毁了封建土地制度；西藏和平解放使祖国大陆实现统一。到1952年底，国民经济得到恢复，新政权站稳了脚跟。',
-      en: 'The War to Resist US Aggression and Aid Korea drove war back from the border and won peace for construction; land reform gave the peasants land and ended the feudal land system; and the peaceful liberation of Tibet completed the unification of the mainland. By the end of 1952 the economy had recovered and the new state stood firm.',
+      en: 'The War to Resist US Aggression and Aid Korea drove back a war that had reached China’s door, safeguarded the nation’s security and won peace for construction; land reform gave the peasants land and ended the feudal land system; and the peaceful liberation of Tibet completed the unification of the mainland. By the end of 1952 the economy had recovered and the new state stood firm.',
     },
     maps: [
       { year: 1950, label: { zh: '1950年 · 新政权初建', en: '1950 · a new state' } },
@@ -259,7 +259,7 @@ export const PRC: Episode[] = [
     },
     answer: {
       zh: '“一五”计划集中力量发展重工业，建成了一批新中国的第一，打下了工业化的初步基础；1954年宪法确立了人民代表大会制度；对农业、手工业和资本主义工商业的社会主义改造到1956年底基本完成，我国初步建立起社会主义基本制度。',
-      en: 'The First Five-Year Plan put heavy industry first and produced a string of the new China’s “firsts”, laying the groundwork for industry; the 1954 Constitution fixed the system of people’s congresses; and the socialist transformation of farming, handicrafts and private business was basically complete by the end of 1956, establishing the basic socialist system.',
+      en: 'The First Five-Year Plan put heavy industry first and produced a string of the new China’s “firsts”, laying the groundwork for industry; the 1954 Constitution fixed the system of people’s congresses; and the socialist transformation of farming, handicrafts and private business was basically complete by the end of 1956, when the basic socialist system was initially established.',
     },
     maps: [
       { year: 1953, label: { zh: '1953年 · “一五”开始', en: '1953 · the plan begins' } },
@@ -307,7 +307,7 @@ export const PRC: Episode[] = [
         year: 1956,
         text: {
           zh: '“一五”计划使我国开始改变工业落后的面貌，向社会主义工业化迈出了第一步。三大改造的完成，使生产资料公有制成为经济的基础，我国初步建立起社会主义基本制度，从此进入社会主义初级阶段。',
-          en: 'The plan began to change China’s industrial backwardness, a first step towards socialist industrialisation. With the transformations complete, public ownership of the means of production became the basis of the economy: the basic socialist system was in place, and China entered the primary stage of socialism.',
+          en: 'The plan began to change China’s industrial backwardness, a first step towards socialist industrialisation. With the transformations complete, public ownership of the means of production became the basis of the economy: the basic socialist system was initially established, and China entered the primary stage of socialism.',
         },
       },
       {
@@ -354,7 +354,7 @@ export const PRC: Episode[] = [
         q: { zh: '1956年底三大改造基本完成，标志着', en: 'The completion of the three transformations at the end of 1956 marked' },
         options: [
           { zh: '新民主主义革命取得胜利', en: 'The victory of the New Democratic Revolution' },
-          { zh: '我国初步建立起社会主义基本制度', en: 'The establishment of China’s basic socialist system' },
+          { zh: '我国初步建立起社会主义基本制度', en: 'The initial establishment of China’s basic socialist system' },
           { zh: '我国已经实现工业化', en: 'China’s completed industrialisation' },
           { zh: '改革开放开始', en: 'The start of reform and opening-up' },
         ],
@@ -378,11 +378,11 @@ export const PRC: Episode[] = [
     span: [1956, 1976],
     question: {
       zh: '社会主义制度建立后，中国在探索建设道路时为什么既取得了成就，又走了弯路？',
-      en: 'Once the socialist system was in place, why did China’s search for a way to build it bring both achievements and serious detours?',
+      en: 'Once the socialist system was in place, why did China’s search for a way to build it bring both achievements and detours?',
     },
     answer: {
       zh: '八大提出了集中力量发展生产力的正确方向，但由于缺乏经验、急于求成，“大跃进”和人民公社化运动忽视了经济规律，“文化大革命”更使国家遭受严重挫折。即使在曲折中，广大人民仍艰苦奋斗，建成了大庆油田等一批成就；这些经验教训成为后来改革的出发点。',
-      en: 'The Eighth Congress set the right course of developing production, but inexperience and haste led the Great Leap Forward and the communes to ignore economic laws, and the Cultural Revolution brought grave setbacks. Even amid these twists people worked hard and achieved Daqing and much else; the lessons became the starting point for later reform.',
+      en: 'The Eighth Congress set the right course of developing production, but inexperience and haste led the Great Leap Forward and the communes to ignore economic laws, and the Cultural Revolution brought grave setbacks. Even amid these twists people worked hard and built the Daqing oilfield, among other achievements; the lessons became the starting point for later reform.',
     },
     maps: [
       { year: 1956, label: { zh: '1956年 · 八大召开', en: '1956 · Eighth Congress' } },
@@ -634,7 +634,7 @@ export const PRC: Episode[] = [
     },
     answer: {
       zh: '南方谈话回答了计划与市场的争论，十四大确立社会主义市场经济体制的改革目标；加入世界贸易组织使中国更深地融入世界经济。经济快速发展，举办了北京奥运会、上海世博会，提出“一带一路”倡议，到2021年打赢脱贫攻坚战、全面建成小康社会。',
-      en: 'Deng’s southern talks settled the plan-or-market debate, and the 14th Congress set the goal of a socialist market economy; joining the WTO tied China more closely to the world economy. Rapid growth followed, with the Beijing Olympics, the Shanghai Expo and the Belt and Road Initiative, and by 2021 the campaign against poverty was won and a moderately prosperous society declared.',
+      en: 'Deng’s southern talks settled the plan-or-market debate, and the 14th Congress set the goal of a socialist market economy; joining the WTO tied China more closely to the world economy. Rapid growth followed, with the Beijing Olympics, the Shanghai Expo and the Belt and Road Initiative, and by 2021 the campaign against poverty was won and a moderately prosperous society declared built in all respects.',
     },
     maps: [
       { year: 1992, label: { zh: '1992年 · 南方谈话', en: '1992 · the southern talks' } },
@@ -699,7 +699,7 @@ export const PRC: Episode[] = [
     terms: [
       { term: { zh: '社会主义市场经济体制', en: 'Socialist market economy' }, def: { zh: '在社会主义国家宏观调控下，使市场对资源配置起基础性作用的经济体制，1992年十四大确立为改革目标。', en: 'An economy where, under state macro-control, the market plays the basic role in allocating resources; made the goal of reform by the 14th Congress in 1992.' } },
       { term: { zh: '世界贸易组织', en: 'World Trade Organization (WTO)' }, def: { zh: '协调各成员间贸易规则的国际组织，中国于2001年正式加入。', en: 'The international body that sets trade rules among its members; China joined in 2001.' } },
-      { term: { zh: '小康社会', en: 'Moderately prosperous society (xiaokang)' }, def: { zh: '人民生活比温饱更宽裕的发展阶段，2021年我国宣告全面建成小康社会。', en: 'A stage where life is more comfortable than mere sufficiency; China declared it achieved in 2021.' } },
+      { term: { zh: '小康社会', en: 'Moderately prosperous society (xiaokang)' }, def: { zh: '人民生活比温饱更宽裕的发展阶段，2021年我国宣告全面建成小康社会。', en: 'A stage where life is more comfortable than mere sufficiency; China declared it built in all respects in 2021.' } },
     ],
     sources: [
       {
@@ -804,7 +804,7 @@ export const PRC: Episode[] = [
       {
         text: {
           zh: '民族区域自治既维护了国家统一，又保障了少数民族管理本民族内部事务的权利，促进了各民族共同繁荣。港澳回归洗雪了百年耻辱，“一国两制”为用和平方式解决历史遗留问题提供了新思路。',
-          en: 'Regional autonomy kept the country united while guaranteeing minorities the right to manage their own affairs, helping all peoples prosper together. The return of Hong Kong and Macao wiped away a century of humiliation, and “one country, two systems” offered a new way to settle history’s leftovers peacefully.',
+          en: 'Regional autonomy kept the country united while guaranteeing minorities the right to manage their own affairs, helping all peoples prosper together. The return of Hong Kong and Macao wiped away a century of humiliation, and “one country, two systems” offered a new way to settle questions left over from history peacefully.',
         },
       },
       {

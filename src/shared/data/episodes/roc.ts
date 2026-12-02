@@ -213,7 +213,7 @@ export const ROC: Episode[] = [
       {
         quote: { zh: '我们现在认定只有这两位先生，可以救治中国政治上、道德上、学术上、思想上一切的黑暗。', en: 'We now hold that only these two gentlemen can cure all the darkness in China’s politics, morals, learning and thought.' },
         cite: { zh: '陈独秀《本志罪案之答辩书》（《新青年》，1919年）', en: 'Chen Duxiu, “A Reply to the Charges against This Magazine” (New Youth, 1919)' },
-        gloss: { zh: '“两位先生”就是“德先生”（民主）和“赛先生”（科学），这是新文化运动的两面旗帜。', en: 'The “two gentlemen” are Mr. De (democracy) and Mr. Sai (science), the movement’s two banners.' },
+        gloss: { zh: '“两位先生”就是“德先生”（民主）和“赛先生”（科学），这是新文化运动的两面旗帜。', en: 'The “two gentlemen” are Mr De (democracy) and Mr Sai (science), the movement’s two banners.' },
       },
       {
         quote: { zh: '中国的土地可以征服而不可以断送！中国的人民可以杀戮而不可以低头！', en: 'China’s land may be conquered but not signed away! China’s people may be slaughtered but will not bow their heads!' },
@@ -257,7 +257,7 @@ export const ROC: Episode[] = [
           { zh: '德治与法治', en: 'Rule by virtue and rule by law' },
         ],
         answer: 0,
-        why: { zh: '“德先生”是民主（Democracy），“赛先生”是科学（Science），是新文化运动的基本口号。', en: '“Mr. De” is Democracy and “Mr. Sai” is Science, the movement’s basic watchwords.' },
+        why: { zh: '“德先生”是民主（Democracy），“赛先生”是科学（Science），是新文化运动的基本口号。', en: '“Mr De” is Democracy and “Mr Sai” is Science, the movement’s basic watchwords.' },
       },
     ],
   },
@@ -582,7 +582,7 @@ export const ROC: Episode[] = [
         year: 1935,
         text: {
           zh: '由于“左”倾错误的领导，第五次反“围剿”失败，1934年10月中央红军被迫[[long_march|开始长征]]。1935年1月[[zunyi|遵义会议]]事实上确立了毛泽东在党中央和红军的领导地位。此后红军四渡赤水、飞夺泸定桥、爬雪山过草地，1936年10月三大主力[[l-roc-18|在会宁等地会师]]。',
-          en: 'Under “Left” errors in leadership the fifth campaign against encirclement was lost, and in October 1934 the Central Red Army had to [[long_march|begin the Long March]]. In January 1935 [[zunyi|the Zunyi Meeting]] in effect placed Mao at the head of the party centre and the army. The Red Army then crossed the Chishui four times, took the Luding Bridge and crossed snow mountains and grasslands; in October 1936 the three main forces [[l-roc-18|joined up at Huining and nearby]].',
+          en: 'Because of the leadership’s “Left” errors the fifth campaign against encirclement was lost, and in October 1934 the Central Red Army had to [[long_march|begin the Long March]]. In January 1935 [[zunyi|the Zunyi Meeting]] in effect placed Mao at the head of the party centre and the army. The Red Army then crossed the Chishui River four times, took the Luding Bridge and crossed snow mountains and grasslands; in October 1936 the three main forces [[l-roc-18|joined up at Huining and nearby]].',
         },
       },
     ],
@@ -711,7 +711,7 @@ export const ROC: Episode[] = [
         year: 1935,
         text: {
           zh: '1935年，日本又策动“华北事变”，妄图把华北变成第二个“满洲国”。12月9日，北平学生举行抗日救国示威游行，喊出“停止内战，一致对外”，[[dec9|一二·九运动]]掀起了全国抗日救亡运动的新高潮。中国共产党也提出建立抗日民族统一战线的主张。',
-          en: 'In 1935 Japan engineered the North China Incident, aiming to make North China a second Manchukuo. On 9 December students in Beiping marched to save the nation, crying “stop the civil war, unite against the foreign enemy”, and [[dec9|the December 9th Movement]] raised a new national tide of resistance. The Communist Party called for an anti-Japanese national united front.',
+          en: 'In 1935 Japan engineered the North China Incident, aiming to make North China a second Manchukuo. On 9 December students in Beiping (as Beijing was then called) marched to save the nation, crying “stop the civil war, unite against the foreign enemy”, and [[dec9|the December 9th Movement]] raised a new national tide of resistance. The Communist Party called for an anti-Japanese national united front.',
         },
       },
       {
@@ -860,7 +860,7 @@ export const ROC: Episode[] = [
         year: 1945,
         text: {
           zh: '抗日战争是近代以来中国人民反抗外敌入侵第一次取得完全胜利的民族解放战争。1945年10月，中国政府[[l-roc-29|在台北接受日本投降]]，被日本侵占50年的台湾回到祖国怀抱。中国战场是世界反法西斯战争的东方主战场，为世界反法西斯战争的胜利作出了重大贡献。',
-          en: 'It was the first complete victory of the Chinese people against a foreign invader in modern times. In October 1945 the Chinese government [[l-roc-29|accepted Japan’s surrender in Taipei]], and Taiwan, held by Japan for fifty years, returned to the motherland. China was the main Eastern theatre of the world war against fascism and made a great contribution to its victory.',
+          en: 'The War of Resistance was the first war of national liberation in modern times in which the Chinese people won complete victory over a foreign invader. In October 1945 the Chinese government [[l-roc-29|accepted Japan’s surrender in Taipei]], and Taiwan, held by Japan for fifty years, returned to the motherland. China was the main Eastern theatre of the world war against fascism and made a great contribution to its victory.',
         },
       },
       {
@@ -1094,7 +1094,7 @@ export const ROC: Episode[] = [
         year: 1899,
         text: {
           zh: '甲午战争后，清政府放宽了民间设厂的限制，一批爱国人士提出“实业救国”。状元[[zhang_jian|张謇]]在家乡南通创办大生纱厂，又兴办学校。第一次世界大战期间，欧洲列强忙于战争，暂时放松了对中国的经济侵略，民族工业迎来了发展的“短暂的春天”。',
-          en: 'After the war of 1894–95 the Qing eased limits on private factories, and patriots called for “saving the nation through industry”. The top examination graduate [[zhang_jian|Zhang Jian]] founded the Dasheng cotton mill and schools in his home town of Nantong. During the First World War the European powers, busy fighting, eased their economic pressure on China, and native industry enjoyed a “brief spring”.',
+          en: 'After the war of 1894–95 the Qing eased limits on private factories, and patriots called for “saving the nation through industry”. The top examination graduate [[zhang_jian|Zhang Jian]] founded the Dasheng cotton mill and schools in his home town of Nantong. During the First World War the European powers, busy fighting, eased their economic aggression against China, and native industry enjoyed a “brief spring”.',
         },
       },
     ],
@@ -1117,7 +1117,7 @@ export const ROC: Episode[] = [
         year: 1912,
         text: {
           zh: '[[roc_found|中华民国成立]]后，政府提倡剪辫、禁止缠足，废除跪拜礼，改称“先生”“君”，中山装、西装逐渐流行。[[xinwenhua|新文化运动]]提倡白话文和新道德，进一步冲击了旧礼俗。报纸、电影也走进了城市居民的生活。',
-          en: 'Once [[roc_found|the Republic was founded]] the government urged men to cut their queues, banned foot-binding and abolished the kowtow, and people now called one another “Mr.” (xiansheng or jun); Sun Yat-sen suits and Western suits caught on. [[xinwenhua|The New Culture Movement]] championed the vernacular and a new morality and further shook old customs. Newspapers and films entered city life.',
+          en: 'Once [[roc_found|the Republic was founded]] the government urged men to cut their queues, banned foot-binding and abolished the kowtow, and people now called one another “Mr” (xiansheng or jun); Sun Yat-sen suits and Western suits caught on. [[xinwenhua|The New Culture Movement]] championed the vernacular and a new morality and further shook old customs. Newspapers and films entered city life.',
         },
       },
     ],
@@ -1174,7 +1174,7 @@ export const ROC: Episode[] = [
         options: [
           { zh: '清政府大力扶持', en: 'The Qing government backed it strongly' },
           { zh: '中国废除了全部不平等条约', en: 'China had abolished all the unequal treaties' },
-          { zh: '欧洲列强忙于战争，暂时放松了对中国的经济侵略', en: 'The European powers, busy at war, eased their economic pressure on China' },
+          { zh: '欧洲列强忙于战争，暂时放松了对中国的经济侵略', en: 'The European powers, busy at war, eased their economic aggression against China' },
           { zh: '外国资本全部撤出中国', en: 'All foreign capital had left China' },
         ],
         answer: 2,
