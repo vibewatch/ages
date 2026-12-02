@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as THREE from 'three';
 import { readLink } from '../../src/client/lib/link.ts';
+import { speak } from '../../src/client/lib/speech.ts';
 import { Progress, load, save } from '../../src/client/lib/storage.ts';
 import { articleUrl, parseExtract } from '../../src/client/lib/wikipedia.ts';
 import { bakeStaticMeshes } from '../../src/client/models/pp-kit.ts';
@@ -352,3 +353,43 @@ describe('3D scene-graph baking and static matrix freezing', () => {
   });
 });
 
+
+describe('narration', () => {
+  afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
+
+  /** An engine that never reports the end of an utterance (and stays 'speaking' until cancelled). */
+  const stalled = () => {
+    const synth = { paused: false, cancel: vi.fn(), speak: vi.fn(), getVoices: () => [{ lang: 'zh_CN' }, { lang: 'zh-HK' }] };
+    vi.stubGlobal('window', { speechSynthesis: synth });
+    vi.stubGlobal('speechSynthesis', synth);
+    vi.stubGlobal('SpeechSynthesisUtterance', class { lang = ''; voice: unknown = null; rate = 1; onend: unknown; onerror: unknown; constructor(public text: string) {} });
+    return synth;
+  };
+
+  it('ends a stalled utterance at the safety timeout so later captions do not queue behind it', async () => {
+    vi.useFakeTimers();
+    const synth = stalled();
+    let finished = false;
+    void speak('天下', 'zh').then(() => { finished = true; });
+    expect(synth.speak).toHaveBeenCalledOnce();
+    expect((synth.speak.mock.calls[0][0] as { voice: { lang: string } }).voice.lang).toBe('zh_CN');
+    await vi.advanceTimersByTimeAsync(20_000);
+    expect(finished).toBe(true);
+    expect(synth.cancel).toHaveBeenCalledOnce();
+  });
+
+  it('does not count time spent paused', async () => {
+    vi.useFakeTimers();
+    const synth = stalled();
+    synth.paused = true;
+    let finished = false;
+    void speak('Qin unifies the realm.', 'en').then(() => { finished = true; });
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(finished).toBe(false);
+    expect(synth.cancel).not.toHaveBeenCalled();
+    synth.paused = false;
+    await vi.advanceTimersByTimeAsync(20_000);
+    expect(finished).toBe(true);
+    expect(synth.cancel).toHaveBeenCalledOnce();
+  });
+});
