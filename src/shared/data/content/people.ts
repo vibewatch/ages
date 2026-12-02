@@ -187,7 +187,7 @@ export const PEOPLE: Content['people'] = [
     ['孙仲谋', '仲谋', '吴大帝'], ['孙权', '孙刘联军'],
     ['继承兄长孙策的江东基业，联合刘备在赤壁击败曹操，又袭取荆州、在夷陵大败刘备。229年在武昌称帝，后迁都建业，开发江南，并派船队到达夷洲（今台湾）。',
       'He inherited his brother’s domain south of the Yangtze, beat Cao Cao at Red Cliffs with Liu Bei, then took Jing province and crushed Liu Bei at Yiling. Proclaimed emperor of Wu in 229, he ruled from Jianye, opened up the south and sent a fleet to Yizhou, probably Taiwan.']),
-  p('lusu', ['鲁肃', 'Lu Su'], ['东吴谋臣 · 力主联刘抗曹', 'Wu strategist of the alliance with Liu Bei'], 'sanguo', [172, 217],
+  p('lusu', ['鲁肃', 'Lu Su'], ['东吴谋臣 · 力主联刘抗曹', 'Wu strategist of the alliance with Liu Bei'], 'donghan', [172, 217],
     ['鲁子敬', '子敬'], ['鲁肃'],
     ['临淮东城人，早年即向孙权提出鼎足江东、以观天下之变的方略。曹操南下时与周瑜力主抗战，促成孙刘联盟；周瑜死后接掌兵权，维持与刘备的盟好。',
       'From Dongcheng in Linhuai, he advised the young Sun Quan to hold the south and wait on events. When Cao Cao came south he and Zhou Yu pressed for war and brought about the alliance with Liu Bei, which he kept alive after taking over Zhou Yu’s command.']),

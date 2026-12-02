@@ -28,7 +28,7 @@ export const EXTRA_PEOPLE: Person[] = [
     ['距今约70万—20万年前生活在周口店龙骨山洞穴的直立人，会制造打制石器，掌握天然火的使用与保存，是东亚古人类演化的重要实证。', 'Homo erectus communities who lived in the caves of Dragon Bone Hill at Zhoukoudian 700,000–200,000 years ago, making chipped stone tools and keeping fire across generations.']),
   pp('huangdi', ['黄帝', 'Yellow Emperor'], ['华夏人文初祖', 'Legendary ancestor of the Huaxia'], 'neo', [-2717, -2599], ['轩辕', '轩辕氏', '有熊氏'],
     ['古史传说中的中原部落联盟首领，与炎帝战于阪泉、合流结盟，又于涿鹿击败蚩尤，被尊为中华“人文初祖”。', 'Legendary chieftain of the Yellow River tribal confederation who united with the Yan Emperor after Banquan and defeated Chiyou at Zhuolu, revered as the cultural ancestor of the Chinese people.']),
-  pp('dayu', ['大禹', 'Yu the Great'], ['治水英雄 · 夏朝奠基者', 'Tamer of the Flood · founder of Xia'], 'xia', [-2123, -2025], ['禹', '夏禹', '文命'],
+  pp('dayu', ['大禹', 'Yu the Great'], ['治水英雄 · 夏朝奠基者', 'Tamer of the Flood · founder of Xia'], 'xia', [-2123, -2030], ['禹', '夏禹', '文命'],
     ['传说以疏导之法治理黄河水患，十三年“三过家门而不入”；受舜禅让继位，涂山会盟诸侯、划定九州，奠定夏王朝基业。', 'Legendary flood-tamer who spent thirteen years dredging channels to guide the rivers to the sea, received Shun’s abdication, assembled the lords at Mount Tu and founded the Xia dynasty.']),
   pp('fuhao', ['妇好', 'Fu Hao'], ['商王武丁之妻 · 女将军', 'Consort of King Wu Ding · general'], 'shang', [-1250, -1200], ['后母辛'],
     ['商王武丁王后，甲骨卜辞记载她多次率万余大军征伐羌方、土方、巴方并主持大型祭祀；1976年殷墟妇好墓完好出土青铜器、玉器近两千件。', 'Queen consort of King Wu Ding of Shang, recorded in oracle-bone inscriptions as leading armies of up to 13,000 soldiers and presiding over state rituals; her intact tomb at Yinxu yielded nearly 2,000 bronzes and jades.']),

@@ -274,6 +274,26 @@ describe('stories', () => {
     expect(personNamed('明成祖')?.id).toBe('zhudi');
     expect(personNamed('花木兰')).toBeUndefined();
   });
+  it('keep people, era bands and rulers consistent with one another', () => {
+    // a person's life overlaps the era band their card names (鲁肃, d. 217, is 东汉 like 周瑜, not 三国)
+    for (const p of PEOPLE) {
+      const era = ERAS.find(e => e.id === eraIdOfDyn(p.dyn))!;
+      expect(p.span[1] >= era.start - 1 && p.span[0] <= era.end + 1, `${p.id} ${p.span} vs ${era.id}`).toBe(true);
+    }
+    // no name or alias belongs to two people, so personNamed() cannot pick the wrong one
+    const owner = new Map<string, string>();
+    for (const p of PEOPLE) for (const k of new Set([p.name.zh, ...p.aliases])) {
+      expect(owner.get(k) ?? p.id, `${k}: ${owner.get(k)} and ${p.id}`).toBe(p.id);
+      owner.set(k, p.id);
+    }
+    // a ruler's reign on the timeline lies within the life (or active span) of the person card it names
+    for (const r of RULERS.filter(x => !x.name.zh.includes('·'))) {
+      for (const n of r.name.zh.replace(/[（(].*?[）)]/g, ' ').split(/\s+/).filter(Boolean)) {
+        const p = personNamed(n);
+        if (p) expect(r.start >= p.span[0] && r.end <= p.span[1], `${r.name.zh} ${r.start}–${r.end} vs ${p.id} ${p.span}`).toBe(true);
+      }
+    }
+  });
   it('follow at least one traveller through every era band', () => {
     for (const e of ERAS.filter(x => x.scope === 'china')) {
       expect(JOURNEYS.some(j => eraIdOfDyn(j.dyn) === e.id), e.id).toBe(true);
