@@ -1,15 +1,15 @@
 /**
  * 八年级下册 — 1949 to today, one lesson per unit of the 2026 edition, which tells the PRC’s history in time order
- * (curriculum.ts). Topics the earlier edition gathered in theme units (ethnic autonomy, Hong Kong and Macao, defence,
+ * (curriculum.ts); unit 1 (1949–1956) has two, the founding and consolidation (g8b-1) and the socialist system (g8b-1b). Topics the earlier edition gathered in theme units (ethnic autonomy, Hong Kong and Macao, defence,
  * diplomacy, science, daily life) are taught in the lesson of their years.
  */
 import type { Lesson } from '../types.ts';
 
 export const G8B: Lesson[] = [
   {
-    id: 'g8b-1', book: 'g8b', unit: 1, minutes: 16,
-    title: { zh: '中华人民共和国成立和社会主义制度建立', en: 'The founding of the People’s Republic and the establishment of the socialist system' },
-    blurb: { zh: '开国大典，西藏和平解放、抗美援朝和土地改革，民族区域自治，“一五”计划、第一部宪法和三大改造，以及和平共处五项原则。', en: 'The founding ceremony; the peaceful liberation of Tibet, the War to Resist US Aggression and Aid Korea and land reform; regional ethnic autonomy; the First Five-Year Plan, the first constitution and the socialist transformation; and the Five Principles of Peaceful Coexistence.' },
+    id: 'g8b-1', book: 'g8b', unit: 1, minutes: 10,
+    title: { zh: '中华人民共和国的成立和巩固', en: 'Founding and consolidating the People’s Republic' },
+    blurb: { zh: '开国大典，民族区域自治与西藏和平解放，抗美援朝和土地改革。', en: 'The founding ceremony; regional ethnic autonomy and the peaceful liberation of Tibet; the War to Resist US Aggression and Aid Korea and land reform.' },
     steps: [
       {
         year: 1949, at: [116.4, 39.9, 25],
@@ -26,29 +26,16 @@ export const G8B: Lesson[] = [
         body: { zh: '1949年4月人民海军成立，11月人民空军成立。人民解放军由单一的陆军逐步发展成为诸军兵种合成的强大军队，成为保卫祖国的钢铁长城。', en: 'The People’s Navy was founded in April 1949 and the Air Force in November. The PLA grew from an army of foot soldiers into combined services – a great wall of steel guarding the country.' },
       },
       {
-        year: 1947, at: [104, 36, 60],
+        ev: 'neimenggu',
         title: { zh: '统一的多民族国家', en: 'A unified multi-ethnic country' },
         body: { zh: '我国是统一的多民族国家，共有56个民族。1947年，内蒙古率先实行民族区域自治；新中国成立后，国家坚持民族平等、民族团结和各民族共同繁荣，在少数民族聚居的地方普遍实行区域自治。', en: 'China is a unified multi-ethnic country of 56 ethnic groups. Inner Mongolia led the way with regional autonomy in 1947; after 1949 the new state upheld ethnic equality, unity and common prosperity, with autonomy wherever minorities live in compact communities.' },
       },
-      { ev: 'neimenggu' },
       { ev: 'tibet1951' },
       {
         ev: 'kangmei',
         body: { zh: '朝鲜内战爆发后，美国派兵侵略朝鲜，战火烧到鸭绿江边。1950年10月，中国人民志愿军在彭德怀率领下赴朝作战，涌现出黄继光、邱少云等英雄。1953年7月签订停战协定。', en: 'When civil war broke out in Korea the United States sent troops to invade it and the fighting reached the Yalu. In October 1950 the Chinese People’s Volunteers under Peng Dehuai entered Korea; heroes such as Huang Jiguang and Qiu Shaoyun emerged. An armistice was signed in July 1953.' },
       },
       { ev: 'tugai' },
-      {
-        year: 1953, at: [116, 36, 50],
-        title: { zh: '过渡时期总路线', en: 'The general line for the transition' },
-        body: { zh: '国民经济恢复后，1953年党提出过渡时期总路线：逐步实现国家的社会主义工业化，并逐步实现对农业、手工业和资本主义工商业的社会主义改造。', en: 'With the economy restored, in 1953 the Party set out the general line for the transition: gradually industrialise the country and transform agriculture, handicrafts and capitalist industry and commerce along socialist lines.' },
-      },
-      {
-        ev: 'five_year',
-        body: { zh: '1953—1957年“一五”计划集中主要力量发展重工业：长春第一汽车制造厂生产出第一辆国产汽车，武汉长江大桥建成。1957年计划超额完成，我国开始改变工业落后的面貌。', en: 'The First Five-Year Plan of 1953–1957 concentrated on heavy industry: Changchun’s First Automobile Works built China’s first lorry and the Wuhan Yangtze River Bridge was completed. The plan was overfulfilled in 1957 and China’s industrial backwardness began to change.' },
-      },
-      { ev: 'constitution54' },
-      { ev: 'bandung' },
-      { ev: 'sanda_gaizao' },
     ],
     checks: [
       {
@@ -71,6 +58,33 @@ export const G8B: Lesson[] = [
         answer: 3, ev: 'neimenggu',
         why: { zh: '1947年内蒙古自治区成立，是我国第一个省级民族自治区；新疆（1955）、广西（1958）、西藏（1965）自治区随后成立。', en: 'Inner Mongolia became autonomous in 1947, the first at provincial level; Xinjiang (1955), Guangxi (1958) and Tibet (1965) followed.' },
       },
+    ],
+    keys: [
+      { zh: '1949年10月1日中华人民共和国成立，中国人民从此站起来了，开辟了中国历史的新纪元。', en: 'The People’s Republic of China was founded on 1 October 1949: the Chinese people had stood up, and a new era in Chinese history began.' },
+      { zh: '1950年10月中国人民志愿军赴朝作战，抗美援朝战争的胜利保卫了新中国的安全，提高了中国的国际威望。', en: 'The Chinese People’s Volunteers entered Korea in October 1950; victory in the War to Resist US Aggression and Aid Korea safeguarded the new China and raised its standing in the world.' },
+      { zh: '1950年颁布《土地改革法》，1952年底土地改革基本完成，彻底摧毁了封建土地制度，农民成为土地的主人。', en: 'Under the 1950 Land Reform Law, land reform was largely complete by the end of 1952; the feudal land system was destroyed and peasants owned the land.' },
+      { zh: '民族区域自治制度是我国的一项基本政治制度；1947年内蒙古自治区成立，是第一个省级民族自治区。', en: 'Regional ethnic autonomy is one of China’s basic political systems; Inner Mongolia, autonomous from 1947, was the first provincial-level autonomous region.' },
+    ],
+  },
+  {
+    id: 'g8b-1b', book: 'g8b', unit: 1, minutes: 8,
+    title: { zh: '社会主义制度的建立', en: 'Establishing the socialist system' },
+    blurb: { zh: '过渡时期总路线，“一五”计划，第一部宪法，和平共处五项原则与万隆会议，三大改造。', en: 'The general line for the transition; the First Five-Year Plan; the first constitution; the Five Principles of Peaceful Coexistence and Bandung; and the socialist transformation.' },
+    steps: [
+      {
+        year: 1953, at: [116, 36, 50],
+        title: { zh: '过渡时期总路线', en: 'The general line for the transition' },
+        body: { zh: '国民经济恢复后，1953年党提出过渡时期总路线：逐步实现国家的社会主义工业化，并逐步实现对农业、手工业和资本主义工商业的社会主义改造。', en: 'With the economy restored, in 1953 the Party set out the general line for the transition: gradually industrialise the country and transform agriculture, handicrafts and capitalist industry and commerce along socialist lines.' },
+      },
+      {
+        ev: 'five_year',
+        body: { zh: '1953—1957年“一五”计划集中主要力量发展重工业：长春第一汽车制造厂生产出第一辆国产汽车，武汉长江大桥建成。1957年计划超额完成，我国开始改变工业落后的面貌。', en: 'The First Five-Year Plan of 1953–1957 concentrated on heavy industry: Changchun’s First Automobile Works built China’s first lorry and the Wuhan Yangtze River Bridge was completed. The plan was overfulfilled in 1957 and China’s industrial backwardness began to change.' },
+      },
+      { ev: 'constitution54' },
+      { ev: 'bandung' },
+      { ev: 'sanda_gaizao' },
+    ],
+    checks: [
       {
         q: { zh: '“一五”计划的基本任务是？', en: 'What was the main task of the First Five-Year Plan?' },
         options: [{ zh: '优先发展轻工业和农业', en: 'Putting light industry and farming first' }, { zh: '大力发展农业', en: 'Farming first' }, { zh: '扩大对外贸易', en: 'Expanding foreign trade' }, { zh: '集中力量发展重工业', en: 'Concentrating on heavy industry' }],
@@ -90,12 +104,9 @@ export const G8B: Lesson[] = [
         answer: 2, ev: 'sanda_gaizao',
         why: { zh: '三大改造完成，生产资料私有制基本转变为社会主义公有制，我国初步建立起社会主义基本制度，进入社会主义初级阶段。', en: 'Private ownership of the means of production became public ownership: the basic socialist system was set up and China entered the primary stage of socialism.' },
       },
+      { order: ['tugai', 'constitution54', 'bandung', 'sanda_gaizao'] },
     ],
     keys: [
-      { zh: '1949年10月1日中华人民共和国成立，中国人民从此站起来了，开辟了中国历史的新纪元。', en: 'The People’s Republic of China was founded on 1 October 1949: the Chinese people had stood up, and a new era in Chinese history began.' },
-      { zh: '1950年10月中国人民志愿军赴朝作战，抗美援朝战争的胜利保卫了新中国的安全，提高了中国的国际威望。', en: 'The Chinese People’s Volunteers entered Korea in October 1950; victory in the War to Resist US Aggression and Aid Korea safeguarded the new China and raised its standing in the world.' },
-      { zh: '1950年颁布《土地改革法》，1952年底土地改革基本完成，彻底摧毁了封建土地制度，农民成为土地的主人。', en: 'Under the 1950 Land Reform Law, land reform was largely complete by the end of 1952; the feudal land system was destroyed and peasants owned the land.' },
-      { zh: '民族区域自治制度是我国的一项基本政治制度；1947年内蒙古自治区成立，是第一个省级民族自治区。', en: 'Regional ethnic autonomy is one of China’s basic political systems; Inner Mongolia, autonomous from 1947, was the first provincial-level autonomous region.' },
       { zh: '1953—1957年“一五”计划集中主要力量发展重工业；1954年第一部宪法通过，人民代表大会制度成为我国的根本政治制度。', en: 'The First Five-Year Plan (1953–1957) focused on heavy industry; the 1954 Constitution made the people’s congresses China’s fundamental political system.' },
       { zh: '1953年周恩来提出和平共处五项原则；1955年万隆会议上提出“求同存异”方针。', en: 'Zhou Enlai proposed the Five Principles of Peaceful Coexistence in 1953 and “seeking common ground while setting aside differences” at Bandung in 1955.' },
       { zh: '1956年底三大改造基本完成，我国初步建立起社会主义基本制度，进入社会主义初级阶段。', en: 'The socialist transformation was largely complete by the end of 1956; China established the basic socialist system and entered the primary stage of socialism.' },
@@ -287,7 +298,7 @@ export const G8B: Lesson[] = [
       {
         year: 2012, at: [116.4, 39.9, 40],
         title: { zh: '中共十八大', en: 'The 18th Party Congress' },
-        body: { zh: '2012年11月，中共十八大在北京召开，号召全党全国人民为全面建成小康社会、实现中华民族伟大复兴的中国梦而奋斗。', en: 'The 18th Party Congress met in Beijing in November 2012 and called on the Party and the nation to complete a moderately prosperous society and to work for the Chinese Dream of national rejuvenation.' },
+        body: { zh: '2012年11月，中共十八大在北京召开，提出确保到2020年全面建成小康社会。此后，习近平提出了实现中华民族伟大复兴的中国梦。', en: 'The 18th Party Congress met in Beijing in November 2012 and set the goal of completing a moderately prosperous society in all respects by 2020. Xi Jinping then put forward the Chinese Dream of the great rejuvenation of the Chinese nation.' },
       },
       {
         ev: 'belt_road',
@@ -296,7 +307,7 @@ export const G8B: Lesson[] = [
       {
         year: 2017, at: [116.4, 39.9, 40],
         title: { zh: '新时代', en: 'A new era' },
-        body: { zh: '2012年中共十八大以来，中国特色社会主义事业取得历史性成就。2017年中共十九大宣布中国特色社会主义进入新时代，确立了习近平新时代中国特色社会主义思想。', en: 'Since the 18th Party Congress of 2012 socialism with Chinese characteristics has made historic achievements. In 2017 the 19th Congress declared that it had entered a new era and adopted Xi Jinping Thought on Socialism with Chinese Characteristics for a New Era.' },
+        body: { zh: '2012年中共十八大以来，中国特色社会主义事业取得历史性成就。2017年中共十九大宣布中国特色社会主义进入新时代，确立了习近平新时代中国特色社会主义思想的指导地位。', en: 'Since the 18th Party Congress of 2012 socialism with Chinese characteristics has made historic achievements. In 2017 the 19th Congress declared that it had entered a new era and made Xi Jinping Thought on Socialism with Chinese Characteristics for a New Era the Party’s guiding thought.' },
       },
       {
         year: 2020, at: [106.5, 27.5, 60],

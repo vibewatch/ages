@@ -91,7 +91,7 @@ export const CHAPTERS: Chapter[] = [
   C(10, 'new-china', '新中国', 'The People’s Republic', [1949, 2025], {
     zh: '新中国巩固政权、建设工业与国防；1978年起改革开放，经济飞速发展，香港、澳门相继回归。',
     en: 'The new state secures itself and builds industry and defence; from 1978 reform and opening-up bring rapid growth, and Hong Kong and Macao return.',
-  }, ['prc'], ['founding', 'five_year', 'liangdan', 'third_plenum', 'shenzhen', 'hk_return'], ['g8b-1', 'g8b-2', 'g8b-3', 'g8b-4', 'g8b-5', 'g8b-6', 'g8b-7']),
+  }, ['prc'], ['founding', 'five_year', 'liangdan', 'third_plenum', 'shenzhen', 'hk_return'], ['g8b-1', 'g8b-1b', 'g8b-2', 'g8b-3', 'g8b-4', 'g8b-5', 'g8b-6', 'g8b-7']),
 ];
 
 export const CHAPTER = new Map(CHAPTERS.map(c => [c.id, c]));

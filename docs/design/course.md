@@ -1,6 +1,6 @@
 # 历史课堂 · Course design and lesson authoring
 
-The course turns the atlas into a classroom: **one lesson per textbook unit** (八上 unit 2 has two: g8a-2b, formerly g8a-8, holds the economy, schooling and publishing that the 2025 edition folded into that unit from the old unit 8) of the 统编版 middle-school books
+The course turns the atlas into a classroom: **one lesson per textbook unit** (八上 unit 2 has two: g8a-2b, formerly g8a-8, holds the economy, schooling and publishing that the 2025 edition folded into that unit from the old unit 8; 八下 unit 1 has two: g8b-1, the founding and consolidation of 1949–1953, and g8b-1b, the First Five-Year Plan, the 1954 Constitution and the socialist transformation to 1956) of the 统编版 middle-school books
 (七上 → 八下; 八下 follows the 2026 edition, whose seven units run in time order) and the high-school 《中外历史纲要（上）》, each told in steps on the map and checked with 随堂检测.
 It is modelled on pocket-planet's geography classroom (lesson → steps that drive the globe → quiz → score and take-aways
 → next lesson).

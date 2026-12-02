@@ -66,7 +66,7 @@ Map + HUD    headline card (dynasty · year · reign) · area card · line key c
 | 7 | 明清 The shape of China | 1368–1840 | ch7-1…4 |
 | 8 | 近代 Crisis and reform | 1840–1912 | g8a-1, g8a-2, g8a-2b, g8a-3 |
 | 9 | 革命与抗战 Revolution and war | 1912–1949 | g8a-4…7 |
-| 10 | 新中国 The People's Republic | 1949–today | g8b-1…7 |
+| 10 | 新中国 The People's Republic | 1949–today | g8b-1, g8b-1b, g8b-2…7 |
 
 Each chapter has a one-sentence **big idea**, 5–6 **events to know** (each opens its card; ▶ marks a 3D story) and its
 **map lessons**. Chapters 1 and 8–10 reuse the middle-school lessons; chapters 2–7 have their own (Phase C). A chapter is done

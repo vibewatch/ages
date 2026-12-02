@@ -1,4 +1,4 @@
-/** The history course: one lesson per textbook unit (two in 八上 unit 2) (统编版初中 and 高中纲要上). Authoring guide: docs/design/course.md. */
+/** The history course: one lesson per textbook unit (two in 八上 unit 2 and 八下 unit 1) (统编版初中 and 高中纲要上). Authoring guide: docs/design/course.md. */
 import type { Book, Lesson } from '../types.ts';
 import { G7A } from './g7a.ts';
 import { G7B } from './g7b.ts';

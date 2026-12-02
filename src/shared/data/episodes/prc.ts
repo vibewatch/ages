@@ -832,7 +832,7 @@ export const PRC: Episode[] = [
     ],
     causes: ['prc-founding'],
     leads: [],
-    textbook: [{ book: 'g8b', unit: 1 }, { book: 'g8b', unit: 4 }, { book: 'hs1', unit: 9 }, { book: 'hs1', unit: 10 }],
+    textbook: [{ book: 'g8b', unit: 1 }, { book: 'g8b', unit: 3 }, { book: 'g8b', unit: 4 }, { book: 'hs1', unit: 9 }, { book: 'hs1', unit: 10 }],
     themes: ['unity', 'frontier'],
     checks: [
       {
@@ -966,7 +966,7 @@ export const PRC: Episode[] = [
     ],
     causes: ['prc-founding'],
     leads: [],
-    textbook: [{ book: 'g8b', unit: 1 }, { book: 'g8b', unit: 2 }, { book: 'hs1', unit: 9 }],
+    textbook: [{ book: 'g8b', unit: 1 }, { book: 'g8b', unit: 2 }, { book: 'g8b', unit: 3 }, { book: 'hs1', unit: 9 }],
     themes: ['exchange'],
     checks: [
       {
