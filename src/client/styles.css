@@ -4,8 +4,8 @@
       left, tools and the period's figures top right, the line key bottom left, the phase line and the timeline bottom centre;
    2. one side panel on the left — the lesson, quiz and card stacked; the card unfolds the Wikipedia reader to its right;
    3. popovers under the toolbar, one at a time (时期详情, study hall, settings), and dialogs (course picker, help).
-   One accent — vermilion (朱) — marks what is selected, live or primary; dynasty colours come from the data. Controls
-   and popovers are pocket-planet cut-corner slabs. The ink map style switches everything to dark.
+   One accent — vermilion (朱) — marks what is selected, live or primary; dynasty colours come from the data. Cards and
+   controls have rounded corners from one set of radius tokens (see "corner radii"). The ink map style switches everything to dark.
    Borderless and flat: surfaces are translucent frosted planes and controls are tinted fills — no border, no hairline,
    no drop shadow. State is shown by fill and colour; only keyboard focus draws an outline.
    Text is warm charcoal, never pure black. Type: Geist for Latin and numbers, the system CJK sans for Chinese, on one
@@ -87,6 +87,8 @@ body { background: #1b1f24; }
 :root[data-map=paper] body { background: #dce6df; }
 :root[data-map=plain] body { background: #e6eef4; }
 :root[data-map=atlas] body { background: #e4e6de; }
+/* every button, select and text field is a rounded rectangle (--r-s; see "corner radii" below) */
+button, select, textarea, input:not([type=checkbox]):not([type=radio]) { border-radius: var(--r-s); }
 button { font: inherit; color: inherit; cursor: pointer; }
 [hidden] { display: none !important; }
 /* a view's heading takes focus when the view opens (panel.ts) so Tab continues inside it; it is not a control */
@@ -269,7 +271,7 @@ h2, h3 { font-weight: 700; }
 .tag-route { background: var(--zhu); color: #fff; }
 .tag-army { --c: #8e2b20; background: color-mix(in srgb, var(--c) 86%, transparent); color: #fff; font-weight: 700; letter-spacing: 0.04em; }
 .tag-banner {
-  --c: #a93226; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 22px 9px; border-radius: 0;
+  --c: #a93226; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 22px 9px; border-radius: var(--r);
   background: color-mix(in srgb, var(--c) 88%, transparent);
   white-space: nowrap; transform-origin: 50% 100%; animation: banner-in 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) both; transition: opacity 0.6s, transform 0.6s;
 }
@@ -447,7 +449,7 @@ b.w { font-family: 'Linux Libertine', 'Times New Roman', serif; font-weight: 700
 .hub-tabs button { flex: 1; }
 .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .sw { display: flex; flex-direction: column; gap: 6px; padding: 5px 5px 7px; border: 0; background: var(--well); font-size: var(--t-s); color: var(--ink-2); }
-.sw i { display: block; height: 46px; border-radius: 0; }
+.sw i { display: block; height: 46px; border-radius: calc(var(--r-s) - 5px); }
 .sw-ink i { background: radial-gradient(circle at 30% 40%, #6e5a40 0 18%, transparent 19%), linear-gradient(135deg, #3e4630 0%, #5c5238 45%, #1c2a33 46%, #0e1820 100%); }
 .sw-atlas i { background: radial-gradient(circle at 30% 40%, #c9a24a 0 18%, transparent 19%), linear-gradient(135deg, #dce0cc 0%, #e0d3b6 45%, #c8dce4 46%, #98bacc 100%); }
 .sw-paper i { background: radial-gradient(circle at 30% 40%, #b07e58 0 18%, transparent 19%), linear-gradient(135deg, #72a66c 0%, #d0c284 45%, #7cbad4 46%, #306e9a 100%); }
@@ -457,11 +459,11 @@ b.w { font-family: 'Linux Libertine', 'Times New Roman', serif; font-weight: 700
 .switches { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .switch-card {
   position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 10px; font-size: var(--t-s);
-  border-radius: 0; background: var(--well); cursor: pointer; color: var(--ink-2);
+  border-radius: var(--r-s); background: var(--well); cursor: pointer; color: var(--ink-2);
 }
 .switch-card:hover { color: var(--ink); background: var(--well-2); }
 .switch-card input { position: absolute; opacity: 0; pointer-events: none; }
-.sw-track { position: relative; flex: none; width: 30px; height: 18px; border-radius: 0; background: #c9ccd2; transition: background .15s; }
+.sw-track { position: relative; flex: none; width: 30px; height: 18px; border-radius: var(--r-pill); background: #c9ccd2; transition: background .15s; }
 .sw-track::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform .15s; }
 .switch-card input:checked ~ .sw-track { background: var(--zhu); }
 .switch-card input:checked ~ .sw-track::after { transform: translateX(12px); }
@@ -470,7 +472,7 @@ b.w { font-family: 'Linux Libertine', 'Times New Roman', serif; font-weight: 700
 
 .hub-list { display: flex; flex-direction: column; gap: 6px; }
 .hub-list.journeys { display: grid; gap: 0; }
-.jn { display: grid; grid-template-columns: 32px 1fr; column-gap: 10px; align-items: center; text-align: left; border: 0; border-radius: 0; background: none; padding: 6px 10px; color: var(--ink); }
+.jn { display: grid; grid-template-columns: 32px 1fr; column-gap: 10px; align-items: center; text-align: left; border: 0; background: none; padding: 6px 10px; color: var(--ink); }
 .jn:hover, .jn:focus-visible { background: var(--well); }
 .jn i { grid-row: span 2; width: 28px; height: 28px; display: grid; place-items: center; font-style: normal; font-size: var(--t-xs); font-weight: 700; color: #fff; background: var(--c); border-radius: 50%; }
 .jn b { font-size: var(--t-m); font-weight: 600; }
@@ -724,13 +726,13 @@ details.sec > :last-child { margin-bottom: 8px; }
 .tb-stop-note { color: var(--ink-2); }
 .card .caps { font-size: var(--t-xs); color: var(--ink-2); margin: 0 0 4px; line-height: 1.6; }
 .card .periods { list-style: none; padding: 0; margin: 0; font-size: var(--t-xs); }
-.card .periods li { display: grid; grid-template-columns: 7.6em 1fr; gap: 6px; padding: 3px 6px; line-height: 1.45; border-radius: 0; color: var(--ink-2); }
+.card .periods li { display: grid; grid-template-columns: 7.6em 1fr; gap: 6px; padding: 3px 6px; line-height: 1.45; border-radius: var(--r-s); color: var(--ink-2); }
 .card .periods li.cur { background: var(--zhu-fill); color: var(--ink); }
 .card .periods .y { color: var(--ink-3); font-size: var(--t-2xs); padding-top: 1px; font-variant-numeric: tabular-nums; }
 .card .periods b { color: var(--ink); font-weight: 700; }
 .evlist { list-style: none; margin: 0; padding: 0; }
 .evlist button {
-  width: 100%; display: flex; gap: 8px; align-items: baseline; border: 0; background: none; padding: 4px 6px; text-align: left; font-size: var(--t-xs); color: var(--ink-2); border-radius: 0;
+  width: 100%; display: flex; gap: 8px; align-items: baseline; border: 0; background: none; padding: 4px 6px; text-align: left; font-size: var(--t-xs); color: var(--ink-2);
 }
 .evlist button:hover { background: var(--well); color: var(--ink); }
 .evlist .y { color: var(--ink-3); font-size: var(--t-2xs); min-width: 5.2em; flex: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -854,11 +856,11 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 .opt.ok, .qz-order li.ok { background: rgba(29, 145, 82, 0.14); color: var(--ok-ink); opacity: 1; }
 .opt.no, .qz-order li.no { background: var(--zhu-fill); color: var(--zhu-ink); opacity: 1; }
 .qz-order { margin: 8px 18px; padding-left: 22px; font-size: var(--t-s); }
-.qz-order li { padding: 4px 6px; border-radius: 0; margin-bottom: 3px; }
+.qz-order li { padding: 4px 6px; border-radius: var(--r-s); margin-bottom: 3px; }
 .qz-row { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 12px 18px 0; font-size: var(--t-s); flex-wrap: wrap; }
 .qz-row.end { justify-content: flex-end; }
 .qz-selects { display: flex; gap: 6px; flex-wrap: wrap; }
-.qz-row select { font: inherit; padding: 6px 8px; border: 0; border-radius: 0; background: var(--well); color: var(--ink); max-width: 195px; font-size: var(--t-xs); }
+.qz-row select { font: inherit; padding: 6px 8px; border: 0; background: var(--well); color: var(--ink); max-width: 195px; font-size: var(--t-xs); }
 .qz-fb { margin: 10px 18px 0; font-weight: 700; font-size: var(--t-m); min-height: 1em; }
 .qz-fb.ok { color: var(--ok-ink); } .qz-fb.no { color: var(--zhu-ink); }
 .qz-fb:empty { display: none; }
@@ -1042,11 +1044,19 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 }
 
 /* ================================================================ narrower screens */
-/* ================================================================ square controls: buttons, chips, tags
-   One shape for every control: square corners, no border (!important, so it wins over the rounded rules further down). */
-.btn, .chip, .type-chip, .badge, .tag, .tl-play, .ib, .opt, .qz-mode, .sw, .stats > div, .seg, .seg button, .tabs, .tabs button, .ls-opt, .u-row {
-  border-radius: 0 !important;
-}
+/* ================================================================ corner radii (docs/design/map-design.md § Buttons)
+   One set of corners for every control, from the tokens of the paper-card layer (--r 12 / --r-s 8 / --r-pill 999):
+   cards and plaques --r; buttons, option rows, toggles, fields and the strip around a segmented control or tab row --r-s
+   (buttons, select and input get it from the base rule at the top); chips, badges and tags --r-pill. A button inside a
+   strip is inset by the strip's padding, so its radius is --r-s less that padding and the strip's outer curve stays even.
+   Focus rings are outlines, which follow these curves. */
+.btn, .ib, .opt, .qz-mode, .sw, .ls-opt, .u-row, .seg, .tabs { border-radius: var(--r-s); }
+.seg button { border-radius: calc(var(--r-s) - 2px); }
+.tabs button { border-radius: calc(var(--r-s) - 3px); }
+.chip, .type-chip, .badge, .tb-badge, .src-prov, .ep-tag, .tag, .stats > div { border-radius: var(--r-pill); }
+/* a chip that is a link may wrap to two lines, where a pill's ends would cut into the text */
+.chip.link { border-radius: var(--r-s); }
+.tag-banner { border-radius: var(--r); }
 .btn:focus-visible, .chip:focus-visible, .ib:focus-visible, .opt:focus-visible, .seg button:focus-visible, .tabs button:focus-visible { outline-offset: -2px; }
 
 @media (max-width: 1180px) {
@@ -1179,7 +1189,7 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
   outline: 1px solid var(--card-line); outline-offset: -1px;
 }
 
-/* the search field and its result rows are rounded (the other controls stay square, see above) */
+/* the search field and its result rows are rounded like every other control */
 .search::before, .hits li { border-radius: var(--r-s); }
 :focus-visible { outline: 2px solid var(--zhu); outline-offset: 2px; }
 
@@ -1546,7 +1556,7 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 .tl-ctl { grid-row: 1; grid-column: 2; display: flex; align-items: center; gap: 1px; margin: 0; }
 .tl-ctl > .ib { width: 30px; height: 30px; background: none; filter: none; }
 .tl-ctl > .ib:not(.tl-play):hover { background: var(--well); color: var(--ink); }
-.tl-ctl > .tl-play { width: 32px !important; height: 32px !important; margin: 0 2px; border-radius: 50% !important; }
+.tl-ctl > .tl-play { width: 32px !important; height: 32px !important; margin: 0 2px; border-radius: 50%; }
 .tl-ctl > .tl-speed { min-width: 30px; padding: 0 4px; font-size: var(--t-xs); font-weight: 600; font-variant-numeric: tabular-nums; }
 .tl-ctl > .tl-detail { width: auto; padding: 0 7px; font-size: var(--t-2xs); font-weight: 600; color: var(--ink-2); white-space: nowrap; }
 .tl-ctl > .tl-detail.on { color: var(--ink-2); background: none; }
