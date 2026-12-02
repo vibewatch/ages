@@ -362,7 +362,7 @@ export const SUITANG: Episode[] = [
         q: { zh: '唐太宗实行轻徭薄赋、虚心纳谏等措施，主要是吸取了什么教训？', en: 'Taizong lightened labour and taxes and welcomed criticism. What lesson was he chiefly drawing?' },
         options: [
           { zh: '秦朝因焚书坑儒、钳制思想而亡', en: 'Qin fell for burning books and silencing scholars' },
-          { zh: '隋朝滥用民力、拒谏而速亡', en: 'The Sui overtaxed its people, ignored advice and fell' },
+          { zh: '隋朝滥用民力、拒谏而速亡', en: 'The Sui overtaxed its people, ignored advice and fell fast' },
           { zh: '东汉因外戚宦官交替专权而亡', en: 'The Eastern Han fell to consort kin and eunuchs in turn' },
           { zh: '东突厥强大', en: 'The Eastern Turks were strong' },
         ],
@@ -1007,7 +1007,7 @@ export const SUITANG: Episode[] = [
         q: { zh: '安禄山能够发动叛乱，最主要的制度原因是？', en: 'What was the main institutional reason An Lushan was able to rebel?' },
         options: [
           { zh: '科举制不完善，胡人将领无法做官', en: 'Flawed examinations kept non-Han generals out of office' },
-          { zh: '节度使集军政财权，外重内轻', en: 'Governors held troops, government and revenue' },
+          { zh: '节度使集军政财权，外重内轻', en: 'Governors held troops, rule and revenue, outweighing the centre' },
           { zh: '唐朝没有军队', en: 'The Tang had no army' },
           { zh: '三省六部制被废除', en: 'The three departments and six ministries had been abolished' },
         ],

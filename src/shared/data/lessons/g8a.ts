@@ -259,9 +259,9 @@ export const G8A: Lesson[] = [
       },
       {
         q: { zh: '“农村包围城市、武装夺取政权”革命道路的起点是？', en: 'Where did the road of “encircling the cities from the countryside” begin?' },
-        options: [{ zh: '南昌起义打响武装反抗第一枪', en: 'The Nanchang Uprising, the first shot of armed revolt' }, { zh: '井冈山革命根据地的建立', en: 'The Jinggangshan revolutionary base' }, { zh: '遵义会议', en: 'The Zunyi Conference' }, { zh: '红军长征', en: 'The Long March' }],
+        options: [{ zh: '秋收起义部队攻克长沙', en: 'The Autumn Harvest troops’ capture of Changsha' }, { zh: '井冈山革命根据地的建立', en: 'The Jinggangshan revolutionary base' }, { zh: '遵义会议', en: 'The Zunyi Conference' }, { zh: '红军长征', en: 'The Long March' }],
         answer: 1, ev: 'jinggang',
-        why: { zh: '1927年毛泽东率秋收起义部队到井冈山，建立第一个农村革命根据地，开辟了农村包围城市、武装夺取政权的道路。', en: 'Mao led the Autumn Harvest troops to Jinggangshan in 1927 and built the first rural base, opening the road of surrounding the cities and seizing power by arms.' },
+        why: { zh: '1927年秋收起义部队在进攻长沙途中受挫，毛泽东率部转向井冈山，建立第一个农村革命根据地，开辟了农村包围城市、武装夺取政权的道路。', en: 'Checked on the way to Changsha in 1927, Mao turned the Autumn Harvest troops to Jinggangshan and built the first rural base, opening the road of surrounding the cities and seizing power by arms.' },
       },
       { order: ['huangpu', 'nanchang', 'long_march', 'zunyi'] },
       { where: 'zunyi' },

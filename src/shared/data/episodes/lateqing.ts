@@ -754,11 +754,11 @@ export const LATEQING: Episode[] = [
         options: [
           { zh: '割台湾、澎湖列岛', en: 'Ceding Taiwan and Penghu' },
           { zh: '赔款白银二亿两', en: 'The 200-million-tael indemnity' },
-          { zh: '开放沙市、重庆、苏州、杭州为商埠', en: 'Opening Shashi, Chongqing, Suzhou and Hangzhou as trading ports' },
+          { zh: '允许日本在北京至山海关沿线驻兵', en: 'Letting Japan station troops from Beijing to Shanhaiguan' },
           { zh: '允许日本在通商口岸开设工厂', en: 'Allowing Japan to build factories in the treaty ports' },
         ],
         answer: 3,
-        why: { zh: '在中国开设工厂就是把资本投到中国，利用当地原料和廉价劳动力。', en: 'Building factories in China meant investing capital there to use its materials and cheap labour.' },
+        why: { zh: '在中国开设工厂就是把资本投到中国，利用当地原料和廉价劳动力。在北京至山海关沿线驻兵是1901年《辛丑条约》的内容。', en: 'Building factories in China meant investing capital there to use its materials and cheap labour. Troops along the Beijing–Shanhaiguan line came with the Boxer Protocol of 1901.' },
       },
       {
         q: { zh: '甲午战争后列强掀起瓜分中国狂潮，主要原因是什么？', en: 'Why did the powers launch their scramble for China after this war?' },
