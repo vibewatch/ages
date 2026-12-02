@@ -28,9 +28,6 @@ const OUT_OF_RANGE: Record<string, string> = {
   'neimenggu hs1.9': 'as in 八下: the first autonomous region opens ethnic autonomy under the PRC',
 };
 
-/** Units with fewer than three tagged events: the new-era units are taught mostly in written steps. */
-const THIN = new Set(['g8b.6', 'g8b.7']);
-
 /** Path-lesson steps on an event the event's tags do not put in the lesson's unit. */
 const STEP_ELSEWHERE: Record<string, string> = {};
 
@@ -86,9 +83,7 @@ describe('textbook tags', () => {
       expect(unitLessons(u.book, u.unit).length, t).toBeGreaterThanOrEqual(1);
       expect(unitTest(u.book, u.unit, 1).length, t).toBeGreaterThanOrEqual(3);
       const n = EVENTS.filter(e => has(e, u.book, u.unit)).length;
-      if (THIN.has(t)) expect(n, `${t} has events now: drop it from THIN`).toBeLessThan(3);
-      else expect(n, t).toBeGreaterThanOrEqual(3);
-      expect(n, t).toBeGreaterThanOrEqual(1);
+      expect(n, t).toBeGreaterThanOrEqual(3);
     }
   });
 

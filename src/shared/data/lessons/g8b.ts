@@ -293,11 +293,10 @@ export const G8B: Lesson[] = [
   {
     id: 'g8b-6', book: 'g8b', unit: 6, minutes: 10,
     title: { zh: '中国特色社会主义进入新时代', en: 'Socialism with Chinese characteristics enters a new era' },
-    blurb: { zh: '中共十八大和十九大，“一带一路”倡议，决胜脱贫攻坚。', en: 'The 18th and 19th Party Congresses, the Belt and Road Initiative, and the final push against poverty.' },
+    blurb: { zh: '中共十八大和十九大，“一带一路”倡议，港珠澳大桥，决胜脱贫攻坚。', en: 'The 18th and 19th Party Congresses, the Belt and Road Initiative, the Hong Kong–Zhuhai–Macao Bridge, and the final push against poverty.' },
     steps: [
       {
-        year: 2012, at: [116.4, 39.9, 40],
-        title: { zh: '中共十八大', en: 'The 18th Party Congress' },
+        ev: 'cpc18',
         body: { zh: '2012年11月，中共十八大在北京召开，提出确保到2020年全面建成小康社会。此后，习近平提出了实现中华民族伟大复兴的中国梦。', en: 'The 18th Party Congress met in Beijing in November 2012 and set the goal of completing a moderately prosperous society in all respects by 2020. Xi Jinping then put forward the Chinese Dream of the great rejuvenation of the Chinese nation.' },
       },
       {
@@ -305,10 +304,10 @@ export const G8B: Lesson[] = [
         body: { zh: '2013年我国提出共建“一带一路”倡议，同沿线国家共商共建共享，积极推动构建人类命运共同体。', en: 'In 2013 China proposed the Belt and Road Initiative, to be planned, built and shared with partner countries, and works to build a community with a shared future for mankind.' },
       },
       {
-        year: 2017, at: [116.4, 39.9, 40],
-        title: { zh: '新时代', en: 'A new era' },
+        ev: 'cpc19',
         body: { zh: '2012年中共十八大以来，中国特色社会主义事业取得历史性成就。2017年中共十九大宣布中国特色社会主义进入新时代，确立了习近平新时代中国特色社会主义思想的指导地位。', en: 'Since the 18th Party Congress of 2012 socialism with Chinese characteristics has made historic achievements. In 2017 the 19th Congress declared that it had entered a new era and made Xi Jinping Thought on Socialism with Chinese Characteristics for a New Era the Party’s guiding thought.' },
       },
+      { ev: 'hzmb' },
       {
         year: 2020, at: [106.5, 27.5, 60],
         title: { zh: '决胜脱贫攻坚', en: 'The final push against poverty' },
@@ -319,7 +318,7 @@ export const G8B: Lesson[] = [
       {
         q: { zh: '2017年中共十九大作出的重大判断是？', en: 'What major judgement did the 19th Party Congress make in 2017?' },
         options: [{ zh: '中国特色社会主义进入新时代', en: 'Socialism with Chinese characteristics has entered a new era' }, { zh: '建立社会主义市场经济体制', en: 'A socialist market economy is to be built' }, { zh: '把工作中心转移到经济建设上来', en: 'The focus of work shifts to economic construction' }, { zh: '社会主义基本制度初步建立', en: 'The basic socialist system has been set up' }],
-        answer: 0,
+        answer: 0, ev: 'cpc19',
         why: { zh: '十九大宣布中国特色社会主义进入新时代；建立社会主义市场经济体制是1992年十四大的目标，工作中心转移是1978年十一届三中全会的决策，社会主义基本制度在1956年初步建立。', en: 'The 19th Congress declared a new era. A socialist market economy was the goal of the 14th Congress in 1992, the shift to economic construction was decided in 1978, and the basic socialist system was set up in 1956.' },
       },
       {
@@ -338,7 +337,7 @@ export const G8B: Lesson[] = [
   {
     id: 'g8b-7', book: 'g8b', unit: 7, minutes: 8,
     title: { zh: '全面建设社会主义现代化国家', en: 'Building a modern socialist country in all respects' },
-    blurb: { zh: '脱贫攻坚战全面胜利，全面建成小康社会，中共二十大与中国式现代化。', en: 'Victory over absolute poverty, a moderately prosperous society achieved, and the 20th Party Congress and Chinese modernisation.' },
+    blurb: { zh: '脱贫攻坚战全面胜利，全面建成小康社会，中国空间站，中共二十大与中国式现代化。', en: 'Victory over absolute poverty, a moderately prosperous society achieved, the Chinese space station, and the 20th Party Congress and Chinese modernisation.' },
     steps: [
       { ev: 'ep-poverty' },
       {
@@ -346,9 +345,9 @@ export const G8B: Lesson[] = [
         title: { zh: '第一个百年奋斗目标', en: 'The first centenary goal' },
         body: { zh: '2021年7月1日，在庆祝中国共产党成立100周年大会上，我国宣告在中华大地上全面建成了小康社会，实现了第一个百年奋斗目标。', en: 'On 1 July 2021, at the gathering for the Party’s hundredth anniversary, China declared that a moderately prosperous society had been built in all respects – the first of its two centenary goals.' },
       },
+      { ev: 'css' },
       {
-        year: 2022, at: [116.4, 39.9, 40],
-        title: { zh: '中共二十大', en: 'The 20th Party Congress' },
+        ev: 'cpc20',
         body: { zh: '2022年10月，中共二十大在北京召开，提出团结带领全国各族人民全面建成社会主义现代化强国、实现第二个百年奋斗目标，以中国式现代化全面推进中华民族伟大复兴。', en: 'The 20th Party Congress, held in Beijing in October 2022, set the task of leading the people of all ethnic groups to build a great modern socialist country – the second centenary goal – and of advancing national rejuvenation through Chinese modernisation.' },
       },
     ],
@@ -362,7 +361,7 @@ export const G8B: Lesson[] = [
       {
         q: { zh: '中共二十大提出，以什么全面推进中华民族伟大复兴？', en: 'According to the 20th Party Congress, through what is national rejuvenation to be advanced?' },
         options: [{ zh: '家庭联产承包责任制', en: 'The household responsibility system' }, { zh: '“一国两制”', en: '“One country, two systems”' }, { zh: '计划经济体制', en: 'A planned economy' }, { zh: '中国式现代化', en: 'Chinese modernisation' }],
-        answer: 3,
+        answer: 3, ev: 'cpc20',
         why: { zh: '二十大提出以中国式现代化全面推进中华民族伟大复兴；家庭联产承包责任制是农村改革的内容，“一国两制”是解决台湾、香港、澳门问题的构想。', en: 'The 20th Congress named Chinese modernisation as the way. The household responsibility system belongs to rural reform, and “one country, two systems” to the questions of Taiwan, Hong Kong and Macao.' },
       },
       { order: ['founding', 'third_plenum', 'belt_road', 'ep-poverty'] },

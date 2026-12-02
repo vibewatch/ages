@@ -673,8 +673,8 @@ export const PRC: Episode[] = [
       {
         year: 2021,
         text: {
-          zh: '2012年中共十八大后，国家把脱贫攻坚作为头等大事。2021年，我国宣告[[ep-poverty|脱贫攻坚战取得全面胜利]]，现行标准下的农村贫困人口全部脱贫，困扰中华民族几千年的绝对贫困问题得到历史性解决；同年宣告全面建成小康社会。',
-          en: 'After the 18th Party Congress in 2012 the state made ending poverty its first priority. In 2021 China declared [[ep-poverty|complete victory over poverty]]: by the current standard every rural poor person had left poverty, and the absolute poverty that had troubled the nation for thousands of years was eliminated — a historic achievement. That year a moderately prosperous society was declared built in all respects.',
+          zh: '2012年[[cpc18|中共十八大]]后，国家把脱贫攻坚作为头等大事。2021年，我国宣告[[ep-poverty|脱贫攻坚战取得全面胜利]]，现行标准下的农村贫困人口全部脱贫，困扰中华民族几千年的绝对贫困问题得到历史性解决；同年宣告全面建成小康社会。',
+          en: 'After the [[cpc18|18th Party Congress]] in 2012 the state made ending poverty its first priority. In 2021 China declared [[ep-poverty|complete victory over poverty]]: by the current standard every rural poor person had left poverty, and the absolute poverty that had troubled the nation for thousands of years was eliminated — a historic achievement. That year a moderately prosperous society was declared built in all respects.',
         },
       },
     ],
@@ -692,7 +692,7 @@ export const PRC: Episode[] = [
         },
       },
     ],
-    events: ['nanxun', 'l-prc-15', 'wto', 'olympics2008', 'l-prc-19', 'belt_road', 'ep-poverty'],
+    events: ['nanxun', 'l-prc-15', 'wto', 'olympics2008', 'l-prc-19', 'belt_road', 'cpc18', 'ep-poverty'],
     people: [
       { name: { zh: '邓小平', en: 'Deng Xiaoping' }, role: { zh: '1992年视察南方并发表重要谈话', en: 'Toured the south and spoke in 1992' }, person: 'dengxiaoping' },
     ],

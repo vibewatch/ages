@@ -651,8 +651,7 @@ export const HS1: Lesson[] = [
       { ev: 'sco' },
       { ev: 'change' },
       {
-        year: 2017, at: [116.4, 39.9, 40],
-        title: { zh: '中国特色社会主义进入新时代', en: 'Socialism with Chinese characteristics enters a new era' },
+        ev: 'cpc19',
         body: { zh: '2012年中共十八大以来，党和国家事业取得历史性成就、发生历史性变革。2017年中共十九大宣布中国特色社会主义进入新时代，确立了习近平新时代中国特色社会主义思想的指导地位。', en: 'Since the 18th Party Congress of 2012 the Party and the country have made historic achievements and undergone historic change. In 2017 the 19th Congress declared that socialism with Chinese characteristics had entered a new era and established the guiding position of Xi Jinping Thought on Socialism with Chinese Characteristics for a New Era.' },
       },
       { ev: 'belt_road' },
