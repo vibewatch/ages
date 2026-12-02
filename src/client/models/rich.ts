@@ -3949,7 +3949,7 @@ export function personModel(gp: THREE.Group, r: ModelRecipe): void {
   else {
     const a = figure(gp, { ...common, armR: { fwd: 0.8, bend: 1.0 }, armL: { fwd: 0.2, bend: 0.3 } });
     if (modern) box(gp, '#f1ece0', a.handR[0], a.handR[1], a.handR[2] + 0.01, 0.05, 0.065, 0.012); // a book
-    else if (era === 'ming' || era === 'qing') box(gp, '#e8dcc0', a.handR[0], a.handR[1], a.handR[2] + 0.01, 0.022, 0.1, 0.006); // 笏 tablet
+    else if (era === 'ming') box(gp, '#e8dcc0', a.handR[0], a.handR[1], a.handR[2] + 0.01, 0.022, 0.1, 0.006); // 笏 tablet (the Qing did away with it)
     else cyl(gp, P.paper, a.handR[0], a.handR[1], a.handR[2] + 0.01, 0.012, 0.12, 8).rotation.z = Math.PI / 2;
   }
 }

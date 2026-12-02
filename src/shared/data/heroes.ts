@@ -530,6 +530,7 @@ const PERSON_OVERRIDE: Record<string, { role?: PersonRole; year?: number; prop?:
   赵云: { role: 'general' },
   吕布: { role: 'general', prop: 'halberd' },
   袁绍: { role: 'general', prop: 'sword' },
+  孙策: { role: 'general', prop: 'sword' }, // the warlord who won Jiangdong
   周瑜: { role: 'general', prop: 'sword' },
   陆逊: { role: 'general', prop: 'sword' },
   姜维: { role: 'general' },
@@ -549,6 +550,7 @@ const PERSON_OVERRIDE: Record<string, { role?: PersonRole; year?: number; prop?:
   刘裕: { role: 'ruler', prop: 'sword' },
   花木兰: { role: 'general', year: 450, prop: 'sword', female: true },
   北魏孝文帝: { role: 'ruler' },
+  冯太后: { role: 'ruler', year: 482, female: true }, // the regent empress dowager behind the Northern Wei reforms
   贾思勰: { role: 'scholar', year: 540, prop: 'rice' },
   郦道元: { role: 'scholar', year: 515, prop: 'map' },
   // Sui, Tang & Five Dynasties
@@ -596,6 +598,8 @@ const PERSON_OVERRIDE: Record<string, { role?: PersonRole; year?: number; prop?:
   李元昊: { role: 'ruler', year: 1038, eth: 'steppe' },
   野利仁荣: { role: 'scholar', year: 1038, prop: 'scroll', eth: 'steppe' },
   完颜阿骨打: { role: 'ruler', year: 1115, eth: 'steppe' },
+  耶律楚材: { role: 'scholar', year: 1230, prop: 'book', eth: 'steppe' }, // a Khitan minister of the Mongol khans, not a ruler (汗 in his title)
+  陆秀夫: { role: 'scholar', year: 1270 }, // the Song minister at Yashan (帝 in 负帝): a Song official, not a Yuan khan (1270, as 文天祥)
   丘处机: { role: 'scholar', year: 1222, prop: 'staff' },
   元好问: { role: 'scholar', year: 1230, prop: 'brush' },
   // Yuan
@@ -633,6 +637,7 @@ const PERSON_OVERRIDE: Record<string, { role?: PersonRole; year?: number; prop?:
   鲁迅: { role: 'scholar', year: 1925, prop: 'book' },
   蒋介石: { role: 'general' },
   毛泽东: { role: 'ruler', year: 1949 },
+  刘少奇: { role: 'scholar', year: 1959 }, // a PRC card: dressed as head of state, not by the 40-years-old rule (1938)
   邓小平: { role: 'ruler', year: 1978 },
   袁隆平: { role: 'scholar', year: 1975, prop: 'rice' },
 };

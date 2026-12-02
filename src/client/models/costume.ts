@@ -27,9 +27,11 @@ export function costume(role: PersonRole, era: Era): Look {
 export function personLook(role: PersonRole, era: Era, o: { person?: string; female?: boolean; eth?: string } = {}): Look {
   let look: Look = { ...costume(role, era) };
   if (o.eth === 'steppe') {
+    // the steppe robe and braided hair, never the period's Chinese court dress (冕服 蔽膝, 补子, Qing 朝珠 and queue)
     look = {
       ...look, top: o.female ? '#b91c1c' : '#d6c8a8', bottom: '#27272a', accent: '#eab308',
-      piling: '#991b1b', pattern: 'yuan', wideSleeves: false,
+      piling: '#991b1b', pattern: 'yuan', wideSleeves: false, outfit: 'deel', bixi: undefined, badge: undefined, chaozhu: false,
+      ...(o.female ? {} : { hairStyle: 'braid' as const }),
       hat: o.female ? 'khitan' : 'boli', hatColor: o.female ? '#eab308' : '#52341e',
     };
   }
@@ -181,6 +183,8 @@ const PERSON_LOOK: Record<string, Partial<Look>> = {
   武则天: { top: '#b91c1c', bottom: '#d97706', accent: '#facc15', pibo: '#eab308', cape: '#7f1d1d', hat: 'crown', hatColor: '#eab308', hairStyle: 'highbun', beard: 'none' },
   狄仁杰: { top: '#581c87', accent: '#eab308', hat: 'ruanjiao', beard: 'long' },
   唐玄宗: { top: '#d97706', accent: '#991b1b', badge: '#facc15', badgeRound: true, hat: 'ruanjiao', beard: 'goatee' },
+  // Tibetan tsenpo: the tall red wound turban of his statues, not a Mongol 钹笠帽
+  松赞干布: { hat: 'turban', hatColor: '#b91c1c' },
   鉴真: { top: '#9a3412', bottom: '#57534e', accent: '#d97706', hat: 'douli', hatColor: '#c29d64', hairStyle: 'bald', blind: true },
   王维: { top: '#5f7d6b', bottom: '#e7e5e4', accent: '#3f5a4a', hat: 'ruanjiao', beard: 'goatee' },
   杜甫: { top: '#64748b', bottom: '#334155', accent: '#475569', hat: 'fujin', hatColor: '#334155', beard: 'long' },
@@ -227,6 +231,9 @@ const PERSON_LOOK: Record<string, Partial<Look>> = {
   郭守敬: { top: '#1e3a5f', accent: '#eab308', outfit: 'deel', pattern: 'yuan', hat: 'boli', hatColor: '#292524', beard: 'long' },
   // a Tibetan lama: maroon robe over a saffron shirt, bareheaded and shaven, as 萨迦 monks still dress
   萨迦班智达: { top: '#7f1d1d', bottom: '#7f1d1d', accent: '#d97706', cape: '#7f1d1d', hairStyle: 'bald', beard: 'none' },
+  八思巴: { top: '#7f1d1d', bottom: '#7f1d1d', accent: '#d97706', cape: '#7f1d1d', hairStyle: 'bald', beard: 'none' },
+  // a Han weaver of Songjiang in a plain cotton jacket and skirt — not the Mongol noblewoman's 罟罟冠 and robe
+  黄道婆: { top: '#3b5068', bottom: '#d6cfc2', accent: '#1e293b', outfit: 'dress', pattern: 'songdress', wideSleeves: false, hat: 'none', hairStyle: 'bun' },
   脱脱: { top: '#881337', accent: '#eab308', outfit: 'deel', pattern: 'yuan', badge: '#eab308', hat: 'boli', hatColor: '#451a03', hatBadge: '#eab308', beard: 'moustache', hairStyle: 'braid' },
 
   // ---- Ming (明) ----
@@ -253,6 +260,8 @@ const PERSON_LOOK: Record<string, Partial<Look>> = {
   洪秀全: { top: '#eab308', bottom: '#b91c1c', accent: '#dc2626', outfit: 'roundrobe', pattern: 'mingrobe', piling: undefined, chaozhu: false, hat: 'taiping', hairStyle: 'long', beard: 'full' },
   曾国藩: { top: '#2b4560', jacket: '#18181b', outfit: 'magua', pattern: 'qingmagua', armor: undefined, badge: '#38bdf8', chaozhu: true, feathers: true, hat: 'qingguan', hairStyle: 'queue', beard: 'long', stance: 'relax' },
   左宗棠: { top: '#1e293b', jacket: '#eab308', outfit: 'magua', pattern: 'qingmagua', armor: undefined, badge: '#dc2626', chaozhu: true, feathers: true, hat: 'qingguan', hairStyle: 'queue', beard: 'full' },
+  // a Han revolutionary (who often dressed as a man): a plain dark gown, not the Manchu 旗装 and 两把头
+  秋瑾: { top: '#1f2937', bottom: '#1f2937', accent: '#475569', outfit: 'changshan', pattern: undefined, hat: 'none', hairStyle: 'bun' },
   李鸿章: { top: '#312e81', jacket: '#eab308', outfit: 'magua', pattern: 'qingmagua', badge: '#38bdf8', chaozhu: true, feathers: true, hat: 'qingguan', hair: '#9ca3af', beardColor: '#e5e7eb', beard: 'long', hairStyle: 'queue' },
 
   // ---- Republic & PRC (民国 / 现代) ----
