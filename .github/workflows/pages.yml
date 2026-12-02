@@ -19,21 +19,29 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # A slower CI run for an older commit must not deploy over a newer one: deploy only the current tip of main.
+  # Deploy a tested commit if it is newer than what is live, so a slower CI run for an older commit can't overwrite a
+  # newer site, while a steady stream of pushes still gets each green commit out.
   gate:
     if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     outputs:
-      sha: ${{ steps.tip.outputs.sha }}
+      sha: ${{ steps.newer.outputs.sha }}
     steps:
-      - id: tip
+      - id: newer
         env:
           GH_TOKEN: ${{ github.token }}
-          TESTED: ${{ github.event.workflow_run.head_sha }}
+          REPO: ${{ github.repository }}
+          TESTED: ${{ github.event.workflow_run.head_sha || github.sha }}
         run: |
-          tip=$(gh api repos/${{ github.repository }}/commits/main --jq .sha)
-          if [ -z "$TESTED" ] || [ "$TESTED" = "$tip" ]; then echo "sha=$tip" >> "$GITHUB_OUTPUT"
-          else echo "main has moved on from $TESTED to $tip; that commit's own CI run will deploy it"; fi
+          live=$(gh api "repos/$REPO/deployments?environment=github-pages&per_page=20" \
+            --jq '.[] | "\(.id) \(.sha)"' | while read -r id sha; do
+              state=$(gh api "repos/$REPO/deployments/$id/statuses" --jq '.[0].state' 2>/dev/null || true)
+              [ "$state" = success ] && { echo "$sha"; break; }
+            done)
+          if [ -z "$live" ] || [ "$live" = "$TESTED" ]; then echo "sha=$TESTED" >> "$GITHUB_OUTPUT"; exit 0; fi
+          rel=$(gh api "repos/$REPO/compare/$live...$TESTED" --jq .status)
+          if [ "$rel" = ahead ]; then echo "sha=$TESTED" >> "$GITHUB_OUTPUT"
+          else echo "live site $live is not behind $TESTED ($rel); not deploying"; fi
 
   build:
     needs: gate
