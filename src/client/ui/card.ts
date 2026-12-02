@@ -12,6 +12,7 @@ import { SNAPSHOTS } from '../../shared/data/territories.ts';
 import { trailsForEvent, trailsForPlace, type Trail } from '../../shared/data/trails.ts';
 import type { Episode, Era, EventKind, HistEvent, I18n, Lesson, ModelRecipe, Place, Wiki, Year } from '../../shared/data/types.ts';
 import { phaseAt } from '../../shared/lib/chronicle.ts';
+import { LANE_ERA_RE } from '../../shared/lib/quiz.ts';
 import { eraAt, formatYear } from '../../shared/lib/timeline.ts';
 import { kindName, lang, t } from '../lib/i18n.ts';
 import type { Progress } from '../lib/storage.ts';
@@ -53,10 +54,19 @@ const PHONE = matchMedia('(max-width: 720px)');
 
 const LIFE_COLOR: Record<LifeKind, string> = { person: '#b8322a', building: '#8a6a3a', custom: '#3f7f6a', food: '#c0782a' };
 
+/** The middle of a span (an open end counts as 2025): where a dated row moves the timeline. */
+const mid = (a: Year, b: Year): Year => Math.round((a + Math.min(b, 2025)) / 2);
+
 /** A generic model for events without their own recipe. */
 const KIND_MODEL: Record<EventKind, ModelRecipe> = {
   prehistory: { kind: 'hut' }, politics: { kind: 'palace' }, war: { kind: 'army' }, reform: { kind: 'ding' }, culture: { kind: 'scroll' },
   science: { kind: 'compass' }, economy: { kind: 'junk' }, diplomacy: { kind: 'camel' }, revolution: { kind: 'flag' },
+};
+
+/** Enter / Space on a clickable list row (role=button) act as a click. */
+const keyClick = (e: Event): void => {
+  const k = (e as KeyboardEvent).key;
+  if (k === 'Enter' || k === ' ') { e.preventDefault(); e.stopPropagation(); (e.currentTarget as HTMLElement).click(); }
 };
 
 /**
@@ -65,12 +75,6 @@ const KIND_MODEL: Record<EventKind, ModelRecipe> = {
  * the text, no hero buttons, and a handle that closes it. Shows an event, an era, a place
  * or a person. The Wikipedia reader unfolds to its right (on phones, in its place) and folds back.
  */
-/** Enter / Space on a clickable list row (role=button) act as a click. */
-const keyClick = (e: Event): void => {
-  const k = (e as KeyboardEvent).key;
-  if (k === 'Enter' || k === ' ') { e.preventDefault(); e.stopPropagation(); (e.currentTarget as HTMLElement).click(); }
-};
-
 export class Card {
   readonly el: HTMLElement;
   private body: HTMLElement;
@@ -301,6 +305,31 @@ export class Card {
   private eraLink(era: Era): HTMLElement {
     return h('button', { type: 'button', class: 'era-link', style: `--c:${era.color}`, onclick: () => this.hooks.era(era.id) }, h('i'), tr(era.name, lang));
   }
+  /** A list of dated rows (names, notes, rulers, journey stops); a row moves the timeline to its year. */
+  private yearRows(rows: { y: string; to: Year; label: Node; cls?: string }[]): HTMLElement {
+    return h('ul', { class: 'periods' }, ...rows.map(r => h('li', {
+      class: r.cls, style: 'cursor:pointer', role: 'button', tabindex: 0, onkeydown: keyClick,
+      onclick: () => this.hooks.year?.(r.to),
+    }, h('span', { class: 'y', text: r.y }), r.label)));
+  }
+  /** 线索: the trails through the subject, each opening at the subject's stop. */
+  private trailsSec(list: { trail: Trail; stopIndex: number }[]): HTMLElement | null {
+    return list.length ? this.sec(t('trails'), true,
+      h('div', { class: 'people card-trails', 'data-testid': 'card-trails' },
+        ...list.map(({ trail, stopIndex }) =>
+          h('button', {
+            type: 'button',
+            class: 'chip link trail-chip',
+            'data-act': 'open-trail',
+            'data-trail': trail.id,
+            style: `--tc:${trail.color}`,
+            onclick: () => this.hooks.trail?.(trail, stopIndex),
+          }, `${tr(trail.title, lang)} (${stopIndex + 1}/${trail.stops.length})`)))) : null;
+  }
+  private lifeChips(items: LifeItem[]): HTMLElement {
+    return h('div', { class: 'people' }, ...items.map(x =>
+      h('button', { type: 'button', class: `chip link life-chip k-${x.kind}`, onclick: () => this.hooks.life(x) }, tr(x.name, lang))));
+  }
   /** Title block; in the minimised state it is all that shows under the hero. */
   private title(eyebrow: HTMLElement | null, title: string, sub?: string | null, badges: (Node | null)[] = []): HTMLElement {
     return h('div', { class: 'ttl' }, eyebrow, h('h2', { text: title }), sub ? h('p', { class: 'sub', text: sub }) : null,
@@ -327,7 +356,6 @@ export class Card {
     const modern = p.modern && p.modern.zh !== now.zh ? p.modern : now.zh !== p.name.zh ? p.name : undefined;
     const wikiName = p.tier > 3 && p.modern?.zh && !p.modern.zh.includes('·') ? p.modern : p.name;
     const capYears = (p.capital ?? []).reduce((s, [a, b]) => s + Math.max(1, Math.min(b, 1949) - a), 0);
-    const placeTrails = trailsForPlace(p.id, id => EVENT.get(id)?.place);
     this.setHero(placeModel(p, year), t(p.kind === 'pass' ? 'pass' : 'place'), '#c9a45c', null);
     const showNames = names.length > 1 || (names.length === 1 && names[0].name.zh !== now.zh);
     fill(this.body,
@@ -338,42 +366,27 @@ export class Card {
       life ? h('p', { class: 'sum', text: tr(life.desc, L) }) : null,
       h('div', { class: 'acts' },
         this.wikiBtn(life?.wiki ?? { zh: wikiName.zh, en: wikiName.en }, tr(wikiName, L))),
-      showNames ? this.sec(t('namesThrough'), true, h('ul', { class: 'periods' },
-        ...names.map(n => h('li', {
-          class: year >= n.from && year <= n.to ? 'cur' : '',
-          style: 'cursor:pointer', role: 'button', tabindex: 0, onkeydown: keyClick,
-          onclick: () => this.hooks.year?.(Math.round((n.from + Math.min(n.to, 2025)) / 2)),
-        }, h('span', { class: 'y', text: this.span(n.from, n.to) }), h('b', { text: tr(n.name, L) }))))) : null,
+      showNames ? this.sec(t('namesThrough'), true, this.yearRows(names.map(n => ({
+        y: this.span(n.from, n.to), to: mid(n.from, n.to), label: h('b', { text: tr(n.name, L) }), cls: year >= n.from && year <= n.to ? 'cur' : '',
+      })))) : null,
       p.capital?.length ? this.sec(t('asCapital'), true,
         h('div', { class: 'people caps-list', 'data-testid': 'place-capitals' },
           ...p.capital.map(([a, b]) => {
-            const mid = Math.round((a + Math.min(b, 2025)) / 2);
-            const capEra = eraAt(mid);
+            const y = mid(a, b);
+            const capEra = eraAt(y);
             const label = capEra ? `${tr(capEra.name, L)} · ${this.span(a, b)}` : this.span(a, b);
             return h('button', {
               type: 'button',
               class: 'chip link' + (year >= a && year <= b ? ' on' : ''),
               'data-act': 'jump-capital',
-              'data-year': String(mid),
-              onclick: () => this.hooks.year?.(mid),
+              'data-year': String(y),
+              onclick: () => this.hooks.year?.(y),
             }, label);
           }))) : null,
-      placeTrails.length ? this.sec(t('trails'), true,
-        h('div', { class: 'people card-trails', 'data-testid': 'card-trails' },
-          ...placeTrails.map(({ trail, stopIndex }) =>
-            h('button', {
-              type: 'button',
-              class: 'chip link trail-chip',
-              'data-act': 'open-trail',
-              'data-trail': trail.id,
-              style: `--tc:${trail.color}`,
-              onclick: () => this.hooks.trail?.(trail, stopIndex),
-            }, `${tr(trail.title, L)} (${stopIndex + 1}/${trail.stops.length})`)))) : null,
-      notes.length ? this.sec(t('notes'), true, h('ul', { class: 'periods' },
-        ...notes.map(n => h('li', {
-          style: 'cursor:pointer', role: 'button', tabindex: 0, onkeydown: keyClick,
-          onclick: () => this.hooks.year?.(Math.round((n.from + Math.min(n.to, 2025)) / 2)),
-        }, h('span', { class: 'y', text: this.span(n.from, n.to) }), h('span', { text: tr(n.text, L) }))))) : null,
+      this.trailsSec(trailsForPlace(p.id, id => EVENT.get(id)?.place)),
+      notes.length ? this.sec(t('notes'), true, this.yearRows(notes.map(n => ({
+        y: this.span(n.from, n.to), to: mid(n.from, n.to), label: h('span', { text: tr(n.text, L) }),
+      })))) : null,
       evs.length ? this.sec(t('nearby'), true, this.evList(evs)) : null,
     );
   }
@@ -422,11 +435,10 @@ export class Card {
       h('div', { class: 'acts' },
         ...this.journeyBtn(p),
         this.wikiBtn({ zh: p.name.zh, en: p.name.en }, tr(p.name, L))),
-      jStops.length ? this.sec(t('journey'), true, h('ul', { class: 'periods' },
-        ...jStops.map(s => h('li', {
-          style: 'cursor:pointer', role: 'button', tabindex: 0, onkeydown: keyClick,
-          onclick: () => this.hooks.year?.(s.year),
-        }, h('span', { class: 'y', text: formatYear(s.year, L, { short: true }) }), h('span', { text: `${tr(s.name, L)}${s.title.zh && s.title.zh !== s.name.zh ? ' · ' + tr(s.title, L) : ''}` }))))) : null,
+      jStops.length ? this.sec(t('journey'), true, this.yearRows(jStops.map(s => ({
+        y: formatYear(s.year, L, { short: true }), to: s.year,
+        label: h('span', { text: `${tr(s.name, L)}${s.title.zh && s.title.zh !== s.name.zh ? ' · ' + tr(s.title, L) : ''}` }),
+      })))) : null,
       evs.length ? this.sec(t('events'), true, this.evList(evs)) : null,
     );
   }
@@ -452,8 +464,7 @@ export class Card {
       p ? this.episodeChips(personEpisodes(p.id)) : null,
       h('div', { class: 'acts' }, ...(p ? this.journeyBtn(p) : []), this.wikiBtn(l.wiki, tr(l.name, L))),
       evs.length ? this.sec(t(p ? 'events' : 'relEvent'), true, this.evList(evs)) : null,
-      others.length ? this.sec(t('sameEra'), true, h('div', { class: 'people' }, ...others.map(x =>
-        h('button', { type: 'button', class: `chip link life-chip k-${x.kind}`, onclick: () => this.hooks.life(x) }, tr(x.name, L))))) : null,
+      others.length ? this.sec(t('sameEra'), true, this.lifeChips(others)) : null,
     );
   }
 
@@ -488,7 +499,8 @@ export class Card {
     const i = list.indexOf(e);
     const place = e.place ? PLACE.get(e.place) : undefined;
     // in a boundary year (221 BCE: Warring States ends, Qin begins) the new era wins, as on the headline (eraAt)
-    const era = ERAS.findLast(x => x.scope === e.scope && e.year >= x.start && e.year <= x.end && !x.lane) ?? ERAS.findLast(x => x.scope === e.scope && e.year >= x.start && e.year <= x.end);
+    const spans = (x: Era) => x.scope === e.scope && e.year >= x.start && e.year <= x.end;
+    const era = ERAS.findLast(x => spans(x) && !x.lane) ?? ERAS.findLast(spans);
     const when = formatYear(e.year, L) + (e.end && e.end !== e.year ? ' – ' + formatYear(e.end, L) : '');
     const learned = this.progress.learned.has(e.id);
     const learnBtn = h('button', { type: 'button', class: 'btn ghost' + (learned ? ' on' : ''), 'aria-pressed': String(learned), title: t('markLearned') }, icon('check'), h('span', { text: t('learned') }));
@@ -509,7 +521,6 @@ export class Card {
     });
     const src = eventSources(e);
     const wsync = eventWorldLink(e.id, e.year, e.end);
-    const evTrails = trailsForEvent(e.id);
     const twin = LIFE.find(l => lifeEvent(l) === e);
     const rawModel = (!e.model?.hero && twin?.model) ? twin.model : (e.model ?? KIND_MODEL[e.kind]);
     const evModel: ModelRecipe = rawModel.year !== undefined ? rawModel : { ...rawModel, year: e.year };
@@ -533,17 +544,7 @@ export class Card {
       e.points.length ? this.sec(t('keyPoints'), true, h('ul', { class: 'points' }, ...e.points.map(p => h('li', { text: tr(p, L) })))) : null,
       e.people?.length ? this.sec(t('people'), true, h('div', { class: 'people' }, ...e.people.map(p => this.personChip(p)))) : null,
       units.length ? this.sec(t('textbook'), false, h('ul', { class: 'units' }, ...units)) : null,
-      evTrails.length ? this.sec(t('trails'), true,
-        h('div', { class: 'people card-trails', 'data-testid': 'card-trails' },
-          ...evTrails.map(({ trail, stopIndex }) =>
-            h('button', {
-              type: 'button',
-              class: 'chip link trail-chip',
-              'data-act': 'open-trail',
-              'data-trail': trail.id,
-              style: `--tc:${trail.color}`,
-              onclick: () => this.hooks.trail?.(trail, stopIndex),
-            }, `${tr(trail.title, L)} (${stopIndex + 1}/${trail.stops.length})`)))) : null,
+      this.trailsSec(trailsForEvent(e.id)),
       this.sec(t('worldSync'), false,
         h('div', { class: 'card-world', 'data-testid': 'card-world' },
           h('b', { class: 'cw-title', text: tr(wsync.title, L) }),
@@ -563,17 +564,12 @@ export class Card {
     const dy = dynastyOfEra(era.name.zh);
     const overview = era.overview ?? dy?.summary;
     const rulers = RULERS.filter(r => r.era === era.id);
-    const LANE_RE: Record<string, RegExp> = {
-      liao: /契丹|辽|耶律|澶渊|燕云/,
-      xixia: /西夏|党项|元昊|兴庆/,
-      jin: /女真|金朝|金军|完颜|阿骨打|靖康|岳飞|绍兴和议/,
-    };
     const evs = EVENTS.filter(e =>
       e.scope === era.scope &&
       e.source !== 'chronicle' &&
       e.year >= era.start &&
       e.year <= era.end &&
-      (!era.lane || (LANE_RE[era.id]?.test(e.title.zh + e.summary.zh) ?? true))
+      (!era.lane || (LANE_ERA_RE[era.id]?.test(e.title.zh + e.summary.zh) ?? true))
     ).sort((a, b) => a.year - b.year);
     const figures = PEOPLE.filter(p => eraIdOfDyn(p.dyn) === era.id).sort((a, b) => a.span[0] - b.span[0]);
     const journeys = JOURNEYS.filter(j => eraIdOfDyn(j.dyn) === era.id);
@@ -592,8 +588,7 @@ export class Card {
           ? h('div', { class: 'eyebrow' }, h('button', { type: 'button', class: 'ey-p link', 'data-act': 'open-place', onclick: () => this.hooks.place?.(cap) }, '★ ' + seat))
           : this.eyebrow('★ ' + seat))
       : null;
-    const model: ModelRecipe = capitalModel(era);
-    this.setHero(model, t('era'), era.color, [i + 1, ERAS.length],
+    this.setHero(capitalModel(era), t('era'), era.color, [i + 1, ERAS.length],
       i > 0 ? () => this.hooks.era(ERAS[i - 1].id) : undefined, i < ERAS.length - 1 ? () => this.hooks.era(ERAS[i + 1].id) : undefined);
     fill(this.body,
       this.title(seatEl, tr(era.name, L)),
@@ -635,15 +630,12 @@ export class Card {
             h('div', { class: 'wl-body' },
               h('b', { text: tr(w.title, L) }),
               h('p', { class: 'wl-sum', text: tr(w.summary, L) })))))) : null,
-      rulers.length ? this.sec(t('rulers'), true, h('ul', { class: 'periods' },
-        ...rulers.map(r => h('li', {
-          style: 'cursor:pointer', role: 'button', tabindex: 0, onkeydown: keyClick,
-          onclick: () => this.hooks.year?.(Math.round((r.start + r.end) / 2)),
-        }, h('span', { class: 'y', text: this.span(r.start, r.end) }), h('b', { text: tr(r.name, L) }))))) : null,
+      rulers.length ? this.sec(t('rulers'), true, this.yearRows(rulers.map(r => ({
+        y: this.span(r.start, r.end), to: Math.round((r.start + r.end) / 2), label: h('b', { text: tr(r.name, L) }),
+      })))) : null,
       journeys.length ? this.sec(t('journeys'), true, h('div', { class: 'acts' }, ...journeys.map(j => this.playJourneyBtn(j)))) : null,
       figures.length ? this.sec(t('figures'), true, h('div', { class: 'people' }, ...figures.map(p => this.personChip(p.name)))) : null,
-      life.length ? this.sec(t('lifeOf'), true, h('div', { class: 'people' }, ...life.map(x =>
-        h('button', { type: 'button', class: `chip link life-chip k-${x.kind}`, onclick: () => this.hooks.life(x) }, tr(x.name, L))))) : null,
+      life.length ? this.sec(t('lifeOf'), true, this.lifeChips(life)) : null,
       evs.length ? this.sec(t('pEvents'), true, this.evList(evs)) : null,
     );
   }

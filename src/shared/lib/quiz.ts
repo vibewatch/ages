@@ -54,7 +54,8 @@ export function titleGivesYear(e: HistEvent): boolean {
   return re.test(e.title.zh) || re.test(e.title.en);
 }
 
-const LANE_ERA_RE: Record<string, RegExp> = {
+/** A lane era (Liao, Western Xia, Jin) shares its years with Song: its events are the ones that name it. */
+export const LANE_ERA_RE: Record<string, RegExp> = {
   liao: /契丹|辽|耶律|澶渊|燕云/,
   xixia: /西夏|党项|元昊|兴庆/,
   jin: /女真|金朝|金军|完颜|阿骨打|靖康|岳飞|绍兴和议/,

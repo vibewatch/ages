@@ -20,6 +20,9 @@ import { arrowGroup, fill, h, iconBtn } from './dom.ts';
 type Mode = 'events' | 'maps' | 'locate' | 'mistakes';
 const MODES: Mode[] = ['events', 'maps', 'locate', 'mistakes'];
 
+/** A graded map answer's first word. */
+const verdict = (g: 'correct' | 'close' | 'wrong'): string => t(g === 'correct' ? 'correct' : g === 'close' ? 'close_' : 'wrong');
+
 export class Quiz {
   readonly el: HTMLElement;
   private body: HTMLElement;
@@ -206,7 +209,7 @@ export class Quiz {
     const openBtn = h('button', { type: 'button', class: 'btn ghost', 'data-act': 'open-event', hidden: true, text: t('openCard') });
     const next = h('button', { type: 'button', class: 'btn primary', 'data-act': 'next', hidden: true, text: t('nextQ'), onclick: () => { this.i++; this.ask(); } });
     const nodes: Node[] = [this.head(`${this.i + 1}/${this.qs.length}`), h('p', { class: 'qz-q', text: tr(q.prompt, L) })];
-    const finish = (ok: boolean, msg: string, pts = ok ? 1 : 0, ev?: HistEvent, why?: I18n) => {
+    const finish = (ok: boolean, msg: string, { pts = ok ? 1 : 0, ev, why }: { pts?: number; ev?: HistEvent; why?: I18n } = {}) => {
       this.answered = true;
       this.score += pts;
       fb.textContent = msg;
@@ -222,39 +225,36 @@ export class Quiz {
       next.hidden = false;
       next.focus();
     };
+    /** multiple choice: a pick marks itself and the right option, then `pick` grades it */
+    const choices = (labels: string[], cls: string, answer: number, pick: (ok: boolean) => void) => {
+      const box = h('div', { class: cls }, ...labels.map((text, idx) => h('button', {
+        type: 'button', class: 'opt', text,
+        onclick: (ev: Event) => {
+          if (!next.hidden) return;
+          const ok = idx === answer;
+          (ev.currentTarget as HTMLElement).classList.add(ok ? 'ok' : 'no');
+          box.querySelectorAll('button')[answer]?.classList.add('ok');
+          pick(ok);
+        },
+      })));
+      return box;
+    };
     if (q.type === 'when') {
       const e = EVENT.get(q.event)!;
       const mKey = q.key ?? `when:${e.id}`;
-      const opts = h('div', { class: 'qz-opts' }, ...q.options.map(y => h('button', {
-        type: 'button', class: 'opt', text: formatYear(y, L),
-        onclick: (ev: Event) => {
-          if (!next.hidden) return;
-          const ok = y === q.answer;
-          this.progress.answer(mKey, ok, [e.id]);
-          (ev.currentTarget as HTMLElement).classList.add(ok ? 'ok' : 'no');
-          opts.querySelectorAll('button').forEach(b => { if (b.textContent === formatYear(q.answer, L)) b.classList.add('ok'); });
-          finish(ok, ok ? t('correct') : t('answerWas', { a: formatYear(q.answer, L) }), ok ? 1 : 0, e);
-          this.reveal(e.id);
-        },
-      })));
-      nodes.push(opts);
+      nodes.push(choices(q.options.map(y => formatYear(y, L)), 'qz-opts', q.options.indexOf(q.answer), ok => {
+        this.progress.answer(mKey, ok, [e.id]);
+        finish(ok, ok ? t('correct') : t('answerWas', { a: formatYear(q.answer, L) }), { ev: e });
+        this.reveal(e.id);
+      }));
     } else if (q.type === 'choice') {
       const e = q.event ? EVENT.get(q.event) : undefined;
       const mKey = q.key ?? (q.event ? `choice:${q.event}` : '');
-      const opts = h('div', { class: 'qz-opts col' }, ...q.options.map((o, idx) => h('button', {
-        type: 'button', class: 'opt', text: tr(o, L),
-        onclick: (ev: Event) => {
-          if (!next.hidden) return;
-          const ok = idx === q.answer;
-          this.progress.answer(mKey, ok, [q.event]);
-          (ev.currentTarget as HTMLElement).classList.add(ok ? 'ok' : 'no');
-          const all = opts.querySelectorAll('button');
-          all[q.answer]?.classList.add('ok');
-          finish(ok, ok ? t('correct') : t('wrong'), ok ? 1 : 0, e, q.why);
-          if (e) this.reveal(e.id);
-        },
-      })));
-      nodes.push(opts);
+      nodes.push(choices(q.options.map(o => tr(o, L)), 'qz-opts col', q.answer, ok => {
+        this.progress.answer(mKey, ok, [q.event]);
+        finish(ok, ok ? t('correct') : t('wrong'), { ev: e, why: q.why });
+        if (e) this.reveal(e.id);
+      }));
     } else if (q.type === 'map' && q.kind === 'draw') {
       // 画疆域: names and territories hidden; click round the border, then compare with the real one
       this.mapOn = true;
@@ -299,8 +299,7 @@ export class Quiz {
         this.atlas.hold(q.polity!);
         hint.hidden = true;
         bar.hidden = true;
-        const msg = `${t(g === 'correct' ? 'correct' : g === 'close' ? 'close_' : 'wrong')} ${t('drawScore', { n: Math.round(o.iou * 100) })}`;
-        finish(g === 'correct', msg, g === 'correct' ? 1 : 0, undefined, q.why);
+        finish(g === 'correct', `${verdict(g)} ${t('drawScore', { n: Math.round(o.iou * 100) })}`, { why: q.why });
       };
       this.atlas.setPickMode((lon, lat) => { if (!this.answered && !this.waiting) { pts.push([lon, lat]); update(); } }, true);
       update();
@@ -322,20 +321,13 @@ export class Quiz {
       show(0);
       if (q.polity) { this.atlas.flyToPolity(q.polity); this.atlas.hold(q.polity); } else void this.atlas.home();
       const hint = h('p', { class: 'qz-hint', 'data-testid': 'map-hint', text: t('mapHint') });
-      const opts = h('div', { class: 'qz-opts col' }, ...q.options.map((o, idx) => h('button', {
-        type: 'button', class: 'opt', text: tr(o, L),
-        onclick: (ev: Event) => {
-          if (!next.hidden) return;
-          const ok = idx === q.answer;
-          this.progress.answer(q.key, ok);
-          (ev.currentTarget as HTMLElement).classList.add(ok ? 'ok' : 'no');
-          opts.querySelectorAll('button')[q.answer]?.classList.add('ok');
-          this.onBlind(false);
-          hint.hidden = true;
-          show(shown);
-          finish(ok, ok ? t('correct') : t('wrong'), ok ? 1 : 0, undefined, q.why);
-        },
-      })));
+      const opts = choices(q.options.map(o => tr(o, L)), 'qz-opts col', q.answer, ok => {
+        this.progress.answer(q.key, ok);
+        this.onBlind(false);
+        hint.hidden = true;
+        show(shown);
+        finish(ok, ok ? t('correct') : t('wrong'), { why: q.why });
+      });
       nodes.push(hint);
       if (chips.length) nodes.push(h('div', { class: 'qz-maps', role: 'group' }, ...chips));
       nodes.push(opts);
@@ -345,13 +337,11 @@ export class Quiz {
       nodes.push(h('p', { class: 'qz-hint', text: t('clickMap') }));
       this.atlas.home();
       this.atlas.setPickMode((lon, lat) => {
-        this.atlas.setPickMode(null);
-        const km = Math.round(distKm([lon, lat], [q.lon, q.lat]));
+        const km = this.guess(lon, lat, q);
         const g = gradeWhere(km);
         this.progress.answer(mKey, g === 'correct', [q.event]);
-        this.atlas.fx.spawn({ lon, lat, model: { kind: 'flag', color: '#2e86de' }, scale: 0.8 });
         this.atlas.fx.ring(this.atlas.geo.pos(q.lon, q.lat, 0.02), g === 'wrong' ? '#ff6b4a' : '#5bd36b', 4);
-        finish(g === 'correct', `${t(g === 'correct' ? 'correct' : g === 'close' ? 'close_' : 'wrong')} ${t('kmAway', { n: km })}`, g === 'correct' ? 1 : 0, e);
+        finish(g === 'correct', `${verdict(g)} ${t('kmAway', { n: km })}`, { ev: e });
         this.reveal(q.event);
       });
     } else if (q.type === 'locate') {
@@ -360,16 +350,14 @@ export class Quiz {
       this.onYear(q.year);
       this.atlas.home();
       this.atlas.setPickMode((lon, lat) => {
-        this.atlas.setPickMode(null);
-        const km = Math.round(distKm([lon, lat], [q.lon, q.lat]));
+        const km = this.guess(lon, lat, q);
         const pts = locatePoints(km);
         const p = PLACE.get(q.place);
-        this.atlas.fx.spawn({ lon, lat, model: { kind: 'flag', color: '#2e86de' }, scale: 0.8 });
         this.atlas.fx.ring(this.atlas.geo.pos(q.lon, q.lat, 0.02), pts >= 60 ? '#5bd36b' : '#ff6b4a', 4);
         this.atlas.flyTo({ lon: q.lon, lat: q.lat - 1.5, dist: 34, tilt: 0.85 }, 1.4);
         const today = p ? ` · ${t('today')} ${tr(p.modern ?? p.name, L)}` : '';
         this.atlas.fx.spawn({ lon: q.lon, lat: q.lat, model: { kind: 'flag', color: '#c8372d' }, scale: 0.8, label: tr(q.name, L) });
-        finish(pts >= 60, `${t('kmAway', { n: km })} · +${pts}${today}`, pts);
+        finish(pts >= 60, `${t('kmAway', { n: km })} · +${pts}${today}`, { pts });
       }, true);
     } else {
       const picked: string[] = [];
@@ -400,12 +388,19 @@ export class Quiz {
         this.progress.answer(mKey, ok, ok ? q.answer : q.answer.filter((id, k) => picked[k] !== id)); // a miss counts only for the events out of place
         list.replaceChildren(...q.answer.map((id, k) => h('li', { class: picked[k] === id ? 'ok' : 'no', text: `${formatYear(EVENT.get(id)!.year, L, { short: true })} · ${tr(EVENT.get(id)!.title, L)}` })));
         check.disabled = true;
-        finish(ok, ok ? t('correct') : t('wrong'), ok ? 1 : 0, EVENT.get(q.answer[0]));
+        finish(ok, ok ? t('correct') : t('wrong'), { ev: EVENT.get(q.answer[0]) });
       });
       nodes.push(h('p', { class: 'qz-hint', text: t('orderHint') }), h('div', { class: 'qz-opts col' }, ...btns), list, h('div', { class: 'qz-row' }, undo, check));
     }
     nodes.push(fb, whyBox, h('div', { class: 'qz-row end' }, openBtn, next));
     this.body.replaceChildren(...nodes);
+  }
+
+  /** A click on the map answers a where / locate question: picking stops, a blue flag marks the guess; its distance in km. */
+  private guess(lon: number, lat: number, q: { lon: number; lat: number }): number {
+    this.atlas.setPickMode(null);
+    this.atlas.fx.spawn({ lon, lat, model: { kind: 'flag', color: '#2e86de' }, scale: 0.8 });
+    return Math.round(distKm([lon, lat], [q.lon, q.lat]));
   }
 
   /** Flies to the answer and shows its model briefly. */
@@ -417,10 +412,11 @@ export class Quiz {
     if (e.model) this.atlas.fx.spawn({ lon: e.lon, lat: e.lat, model: e.model, label: tr(e.title, lang) });
   }
 
-  /** Lifts a map-reading question: names back, highlight released. */
+  /** a map-reading question is open: the names are hidden */
   private mapOn = false;
   /** a 画疆域 question is open: the territories are hidden */
   private drawing = false;
+  /** Lifts a map-reading question: names back, highlight released. */
   private clearMap(): void {
     if (!this.mapOn) return;
     this.mapOn = false;
