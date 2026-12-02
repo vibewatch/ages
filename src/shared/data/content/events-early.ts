@@ -239,7 +239,7 @@ export const LANDMARKS_EARLY: Content['landmarks'] = [
   l('xihan', 23, -36, '陈汤、甘延寿远征康居，斩郅支单于', 'Chen Tang and Gan Yanshou march into Kangju and kill Zhizhi Chanyu', site('郅支城（今哈萨克斯坦塔拉兹）', 'Zhizhi’s city (modern Taraz, Kazakhstan)', 71.37, 42.90)),
   l('xihan', 24, -33, '王昭君出塞，嫁呼韩邪单于和亲', 'Wang Zhaojun leaves the frontier to marry Huhanye Chanyu', site('漠南（今内蒙古呼和浩特一带）', 'south of the Gobi (around modern Hohhot, Inner Mongolia)', 111.66, 40.73)),
   l('xihan', 25, -26, '刘向、刘歆父子校理宫廷藏书，编成《别录》《七略》', 'Liu Xiang and his son Liu Xin collate the palace library and catalogue it', CHANGAN),
-  l('xihan', 26, -2, '大月氏使者伊存口授佛经，佛教初传中原', 'Yicun, envoy of the Yuezhi, recites Buddhist scripture at court: Buddhism first reaches China', CHANGAN),
+  l('xihan', 26, -2, '大月氏使者伊存口授佛经，佛教初传中原', 'Yicun, envoy of the Yuezhi, teaches Buddhist scripture by word of mouth: Buddhism first reaches China', CHANGAN),
   l('xihan', 27, 2, '汉朝统计全国户口，约五千九百万人', 'A Han census counts some 59 million people', CHANGAN),
   l('xihan', 28, 10, '王莽推行五均六筦和币制改革', 'Wang Mang introduces state price controls, monopolies and a new coinage', CHANGAN),
   l('xihan', 29, 17, '王匡、王凤聚众绿林山，起兵反抗新朝', 'Wang Kuang and Wang Feng gather followers in the Lülin hills and rise against Xin', site('绿林山（今湖北京山）', 'Lülin hills (modern Jingshan, Hubei)', 112.90, 31.10)),
