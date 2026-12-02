@@ -1012,7 +1012,7 @@ export class App {
       void this.atlas.home();
       return;
     }
-    if (e.key === ' ' && !e.defaultPrevented && !(e.target as HTMLElement).closest('button,[role=button]')) {
+    if (e.key === ' ' && !e.defaultPrevented && !(e.target as HTMLElement).closest('button,[role=button],summary')) {
       // (reading an episode: Space pages through its text; the annals' play would run unseen under it)
       if (this.player.state === 'idle' && this.shell.panel.top === this.episode.el) return;
       if (this.player.state !== 'idle') this.player.toggle(); else this.timeline.setPlaying(!this.timeline.playing);

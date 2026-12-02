@@ -134,8 +134,8 @@ export class Shell {
   /** Opens one page over the stream (or none): 本期, 专题 and settings are mutually exclusive. */
   pop(which: Popover | null): void {
     const { hub, settings, period } = this.p;
-    const was = !hub.el.hidden ? 'hub' : !settings.el.hidden ? 'settings' : null;
-    const inside = was && (was === 'hub' ? hub.el : settings.el).contains(document.activeElement);
+    const was = !hub.el.hidden ? 'hub' : !settings.el.hidden ? 'settings' : !period.view.hidden ? 'details' : null;
+    const inside = was && (was === 'hub' ? hub.el : was === 'settings' ? settings.el : period.view).contains(document.activeElement);
     period.view.hidden = which !== 'details';
     period.pressed(which === 'details');
     if (which === 'hub') hub.show(); else hub.toggle(false);
@@ -147,7 +147,7 @@ export class Shell {
     if (which === 'hub' || which === 'settings') {
       const menu = which === 'hub' ? hub.el : settings.el;
       if (!menu.contains(document.activeElement)) [...menu.querySelectorAll<HTMLElement>('button, input')].find(x => x.tabIndex >= 0)?.focus({ preventScroll: true });
-    } else if (inside && which === null) this.root.querySelector<HTMLElement>(was === 'hub' ? '.b-hub' : '.b-settings')?.focus({ preventScroll: true });
+    } else if (inside && which === null) this.root.querySelector<HTMLElement>(`.b-${was}`)?.focus({ preventScroll: true });
     // a page needs room: a peeking phone sheet opens
     if (which && this.col.dataset.sheet === 'peek') this.col.dataset.sheet = 'half';
     this.paintTabs();

@@ -12,6 +12,8 @@ export class TrailBar {
   readonly el: HTMLElement;
   private current: Trail | null = null;
   private idx = 0;
+  /** what had focus when the trail started, to hand it back if the trail closes with focus inside the bar */
+  private opener: HTMLElement | null = null;
   onStop: (trail: Trail, stop: TrailStop, index: number) => void = () => {};
   onClose: () => void = () => {};
 
@@ -26,6 +28,8 @@ export class TrailBar {
   start(trail: Trail, index = 0): void {
     this.current = trail;
     this.idx = Math.max(0, Math.min(trail.stops.length - 1, index));
+    const at = document.activeElement as HTMLElement | null;
+    if (at && at !== document.body && !this.el.contains(at)) this.opener = at;
     this.el.hidden = false;
     this.render();
     this.onStop(trail, trail.stops[this.idx], this.idx);
@@ -43,8 +47,11 @@ export class TrailBar {
   close(notify = true): void {
     if (!this.current) return;
     this.current = null;
+    const inside = this.el.contains(document.activeElement);
     this.el.hidden = true;
     fill(this.el);
+    if (inside && this.opener?.isConnected) this.opener.focus({ preventScroll: true });
+    this.opener = null;
     if (notify) this.onClose();
   }
 
@@ -84,6 +91,9 @@ export class TrailBar {
         },
       }, String(i + 1)))));
 
+    // the bar is rebuilt on every step: a focused control keeps focus in its replacement (the close button when it is disabled)
+    const at = document.activeElement as HTMLElement | null;
+    const keep = at && this.el.contains(at) ? (at.dataset.act ? `[data-act="${at.dataset.act}"]` : at.dataset.stop ? '.tb-dot.on' : '.tb-close') : null;
     fill(this.el,
       h('div', { class: 'tb-head' },
         h('span', { class: 'tb-badge', text: t('trails') }),
@@ -97,5 +107,9 @@ export class TrailBar {
         h('span', { class: 'tb-year', text: formatYear(stop.year, L) }),
         h('b', { class: 'tb-stop-title', text: tr(stop.title, L) }),
         h('span', { class: 'tb-stop-note', text: tr(stop.note, L) })));
+    if (keep) {
+      const b = this.el.querySelector<HTMLButtonElement>(keep);
+      (b && !b.disabled ? b : closeBtn).focus({ preventScroll: true });
+    }
   }
 }
