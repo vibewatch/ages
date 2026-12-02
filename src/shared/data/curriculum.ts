@@ -53,7 +53,7 @@ export const UNITS: Unit[] = [
   U('hs1', 7, '中国共产党成立与新民主主义革命兴起', 'The founding of the CPC and the rise of the New Democratic Revolution', [1915, 1937]),
   U('hs1', 8, '中华民族的抗日战争和人民解放战争', 'The War of Resistance against Japan and the War of Liberation', [1931, 1949]),
   U('hs1', 9, '中华人民共和国成立和社会主义革命与建设', 'Founding of the PRC; socialist revolution and construction', [1949, 1976]),
-  U('hs1', 10, '改革开放与社会主义现代化建设新时期', 'Reform and opening-up and the new era of modernisation', [1978, 2025]),
+  U('hs1', 10, '改革开放与社会主义现代化建设新时期', 'Reform and opening-up and the new period of socialist modernisation', [1978, 2025]),
 ];
 
 export const unitOf = (book: Book, unit: number): Unit | undefined => UNITS.find(u => u.book === book && u.unit === unit);

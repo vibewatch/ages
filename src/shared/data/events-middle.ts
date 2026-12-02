@@ -94,7 +94,7 @@ export const EVENTS_MIDDLE: HistEvent[] = [
       'Late Tang was split by regional governors, eunuchs and factions. Wang Xianzhi and Huang Chao rose in 875 and took Chang’an in 880; the dynasty never recovered, and Zhu Wen ended it in 907.'],
     p: [['藩镇割据、宦官专权', 'governors and eunuchs'], ['875年黄巢起义', 'rising of 875'], ['880年攻入长安', 'Chang’an taken, 880']],
     wiki: ['黄巢之乱', 'Huang Chao Rebellion'] }),
-  ev({ id: 'tang_fall', y: 907, k: 'politics', at: 'kaifeng', w: 2, m: 'flag', c: 'g7b.2 hs1.3', who: [['朱温', 'Zhu Wen']],
+  ev({ id: 'tang_fall', y: 907, k: 'politics', at: 'kaifeng', w: 2, m: 'flag', c: 'g7b.2 hs1.2', who: [['朱温', 'Zhu Wen']],
     t: ['唐朝灭亡与五代十国', 'The fall of Tang; Five Dynasties'],
     s: ['唐末黄巢起义沉重打击了唐朝统治。907年朱温灭唐，建立后梁，历史进入五代十国时期。',
       'After the Huang Chao rebellion, Zhu Wen ended the Tang in 907 and founded Later Liang: the Five Dynasties and Ten Kingdoms.'],

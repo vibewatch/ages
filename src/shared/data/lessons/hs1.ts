@@ -71,7 +71,7 @@ export const HS1: Lesson[] = [
   {
     id: 'hs1-2', book: 'hs1', unit: 2, minutes: 15,
     title: { zh: '三国两晋南北朝的民族交融与隋唐统一多民族封建国家的发展', en: 'Ethnic integration (220–589) and the Sui–Tang empire' },
-    blurb: { zh: '分裂时期的民族交融与江南开发，隋朝重建统一，三省六部制和科举制，唐朝由盛转衰。', en: 'Ethnic integration and the opening of the south in an age of division; Sui reunification, the Three Departments and Six Ministries, the examinations, and the Tang from glory to decline.' },
+    blurb: { zh: '分裂时期的民族交融与江南开发，隋朝重建统一，三省六部制和科举制，唐朝由盛转衰，五代十国。', en: 'Ethnic integration and the opening of the south in an age of division; Sui reunification, the Three Departments and Six Ministries, the examinations, the Tang from glory to decline, and the Five Dynasties and Ten Kingdoms.' },
     steps: [
       {
         year: 220, at: [113, 32, 55],
@@ -110,6 +110,7 @@ export const HS1: Lesson[] = [
         body: { zh: '安史之乱是唐朝由盛转衰的转折点。此后藩镇割据、宦官专权、朋党之争，907年唐朝灭亡。', en: 'The An Lushan rebellion turned the Tang from glory to decline. Regional governors went their own way, eunuchs dominated the court and factions feuded until the dynasty fell in 907.' },
       },
       { ev: 'huangchao' },
+      { ev: 'tang_fall' },
     ],
     checks: [
       {
@@ -544,7 +545,7 @@ export const HS1: Lesson[] = [
       { where: 'taierzhuang', tol: 300 },
     ],
     keys: [
-      { zh: '九一八事变是中国人民局部抗战的开始，七七事变是全民族抗战的开始。', en: 'The September 18 Incident began regional resistance; the Marco Polo Bridge Incident began the nationwide war.' },
+      { zh: '九一八事变是中国人民局部抗战的开始，七七事变是全民族抗战的开始。', en: 'The September 18 Incident began local resistance; the Marco Polo Bridge Incident began the nationwide war.' },
       { zh: '正面战场与敌后战场相互配合；中国共产党是全民族抗战的中流砥柱。', en: 'The front line and the war behind the lines worked together; the CPC was the mainstay of the nation’s resistance.' },
       { zh: '抗日战争是近代以来中国反抗外敌入侵第一次取得完全胜利的民族解放战争。', en: 'The War of Resistance was China’s first complete victory over a foreign invader in modern times.' },
       { zh: '三大战役基本消灭了国民党军队主力，渡江战役后国民党在大陆的统治覆灭。', en: 'The three great campaigns destroyed the main Kuomintang armies, and after the Yangtze crossing its rule on the mainland collapsed.' },
@@ -617,7 +618,7 @@ export const HS1: Lesson[] = [
   {
     id: 'hs1-10', book: 'hs1', unit: 10, minutes: 12,
     title: { zh: '改革开放与社会主义现代化建设新时期', en: 'Reform and opening-up and the new period of socialist modernisation' },
-    blurb: { zh: '十一届三中全会的伟大转折，农村和城市改革，对外开放格局的形成，社会主义市场经济体制，“一国两制”的实践。', en: 'The great turning point of 1978, rural and urban reform, opening to the world, the socialist market economy and “one country, two systems”.' },
+    blurb: { zh: '十一届三中全会的伟大转折，农村和城市改革，对外开放格局的形成，社会主义市场经济体制，“一国两制”的实践，新时代的伟大成就。', en: 'The great turning point of 1978, rural and urban reform, opening to the world, the socialist market economy, “one country, two systems”, and the achievements of the new era.' },
     steps: [
       {
         year: 1978, at: [110, 33, 60],
@@ -649,6 +650,13 @@ export const HS1: Lesson[] = [
       { ev: 'wto' },
       { ev: 'sco' },
       { ev: 'change' },
+      {
+        year: 2017, at: [116.4, 39.9, 40],
+        title: { zh: '中国特色社会主义进入新时代', en: 'Socialism with Chinese characteristics enters a new era' },
+        body: { zh: '2012年中共十八大以来，党和国家事业取得历史性成就、发生历史性变革。2017年中共十九大宣布中国特色社会主义进入新时代，确立了习近平新时代中国特色社会主义思想的指导地位。', en: 'Since the 18th Party Congress of 2012 the Party and the country have made historic achievements and undergone historic change. In 2017 the 19th Congress declared that socialism with Chinese characteristics had entered a new era and established the guiding position of Xi Jinping Thought on Socialism with Chinese Characteristics for a New Era.' },
+      },
+      { ev: 'belt_road' },
+      { ev: 'ep-poverty' },
     ],
     checks: [
       {
@@ -677,6 +685,7 @@ export const HS1: Lesson[] = [
       { zh: '改革从农村家庭联产承包责任制开始，逐步推向城市；对外开放形成全方位、多层次、宽领域的格局。', en: 'Reform began with the household responsibility system and spread to the cities; opening-up reached all fronts and levels.' },
       { zh: '1992年中共十四大确立建立社会主义市场经济体制的改革目标。', en: 'In 1992 the 14th Party Congress set the goal of a socialist market economy.' },
       { zh: '“一国两制”在香港、澳门成功实践。', en: '“One country, two systems” was successfully applied in Hong Kong and Macao.' },
+      { zh: '2017年中共十九大宣布中国特色社会主义进入新时代；2021年我国全面建成小康社会，实现了第一个百年奋斗目标。', en: 'In 2017 the 19th Party Congress declared that socialism with Chinese characteristics had entered a new era; in 2021 China completed a moderately prosperous society in all respects, its first centenary goal.' },
     ],
   },
 ];
