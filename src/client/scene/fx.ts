@@ -70,7 +70,8 @@ interface Item {
   /** per-item resources disposed on removal (never shared library geometry) */
   own: { dispose(): void }[];
   label?: Label;
-  update?: (dt: number, t: number, s: number) => void;
+  /** dt and t run on the story clock for story items (frozen while paused); rdt is real time (hover easing) */
+  update?: (dt: number, t: number, s: number, rdt: number) => void;
   /** 0..1 visibility used for fades */
   fade?: (k: number) => void;
 }
@@ -168,7 +169,7 @@ export class Fx {
         if (tw.t >= tw.dur) { this.tweens.splice(this.tweens.indexOf(tw), 1); tw.done(); }
       }
     }
-    for (const it of this.items) it.update?.(sdt, t, this.s);
+    for (const it of this.items) it.update?.(sdt, it.layer === 'story' ? this.clock : t, this.s, dt);
     this.stepFollow(sdt);
     this.missiles.step(sdt);
     this.particles.step(sdt, this.view.renderer.getPixelRatio() * this.view.canvas.clientHeight * 0.5 * this.view.camera.projectionMatrix.elements[5]);
@@ -481,7 +482,10 @@ export class Fx {
         animate(rigs, t);
       }
     };
+    const ep = this.epoch;
     await this.tween(o.dur, x => { k = easeOut(x) * 0.15 + x * 0.85; line.reveal(k); });
+    // the story was cleared meanwhile: nothing of this route is left to finish
+    if (layer === 'story' && ep !== this.epoch) return;
     k = 1;
     line.reveal(1);
     if (!o.keep && layer === 'story') {
@@ -512,7 +516,7 @@ export class Fx {
       }
       segs.count = 0; towers.count = 0;
       g.add(segs, towers);
-      it.own.push(seg, tower, mat);
+      it.own.push(seg, tower, mat, segs, towers);
       const m = new THREE.Matrix4(), sc = new THREE.Vector3(), p = new THREE.Vector3(), qq = new THREE.Quaternion();
       await this.tween(o.dur, k => {
         const shown = Math.floor(k * n);
@@ -583,7 +587,7 @@ export class Fx {
         segs.computeBoundingSphere();
         if (ti > 0) towers.computeBoundingSphere();
         g.add(segs, towers);
-        it.own.push(seg, tower, mat);
+        it.own.push(seg, tower, mat, segs, towers);
       } else {
         const path = this.path(line, 0.012);
         const style = WORK[o.kind as keyof typeof WORK] ?? WORK.road;
@@ -660,7 +664,10 @@ export class Fx {
       }
     };
     if (o.follow) this.followWith(() => tmp);
+    const ep = this.epoch;
     await this.tween(o.dur, x => { k = 0.7 * x + 0.3 * x * x * (3 - 2 * x); line.reveal(k); });
+    // cleared meanwhile: leave the next story's camera follow and clock alone
+    if (layer === 'story' && ep !== this.epoch) return;
     k = 1; moving = false;
     line.reveal(1);
     dust.stop = true;
@@ -690,7 +697,8 @@ export class Fx {
     const horse = unit === 'horse' || unit === 'chariot';
     return {
       meshes: [...meshes.values()],
-      own: [mat],
+      // the baked unit geometry is shared; the instance buffers are not
+      own: [mat, ...meshes.values()],
       jit,
       slots,
       xs: horse ? 1.3 : 1,
@@ -887,7 +895,7 @@ export class Fx {
     if (gone()) return;
     const ls = sides.find(sd => sd.id === loser);
     if (ls) {
-      this.particles.emitter('smoke', c.clone(), () => this.s);
+      fires.push(this.particles.emitter('smoke', c.clone(), () => this.s));
       // the loser's ground burns behind the rout
       for (let j = 0; j < 3; j++) fires.push(this.particles.emitter('fire', ground(at(ls, D * (0.3 + Math.random() * 0.5), (Math.random() - 0.5) * D * 0.8)), () => this.s * 0.6));
       for (const f of fires) f.k = 1;
@@ -907,7 +915,7 @@ export class Fx {
         g.add(m);
         const start = this.clock;
         const prev = it.update;
-        it.update = (dt, t, sc) => { prev?.(dt, t, sc); m.scale.setScalar(Math.max(0.001, s * 1.2 * fk * Math.min(1, (this.clock - start) / 0.6))); animate(r, t); };
+        it.update = (dt, t, sc, rdt) => { prev?.(dt, t, sc, rdt); m.scale.setScalar(Math.max(0.001, s * 1.2 * fk * Math.min(1, (this.clock - start) / 0.6))); animate(r, t); };
       }).catch(() => {});
     }
     if (layer === 'story') this.tween(HOLD + 1).then(() => this.tween(FADE, x => {
@@ -997,7 +1005,9 @@ export class Fx {
       }
     };
     if (o.follow) this.followWith(() => tmp);
+    const ep = this.epoch;
     await this.tween(o.dur, x => { k = x; line.reveal(x); });
+    if (layer === 'story' && ep !== this.epoch) return;
     sailing = false;
     if (o.follow) this.followWith(null);
     if (layer === 'story' && !o.keep) this.tween(HOLD).then(() => { for (const sh of ships) if (sh) sh.wake.stop = true; return this.tween(FADE, x => line.fade(x)); }).then(() => this.remove(it));
@@ -1013,8 +1023,8 @@ export class Fx {
     const g = new THREE.Group();
     const it = this.add({ layer, obj: g, own: [] });
     it.label = this.labels.add({ el, pos: this.geo.pos(o.lon, o.lat, 0.35), prio: 96, group: 'story', anchor: 'above', pinned: true });
-    const dur = o.dur ?? 4;
-    this.tween(dur).then(() => { el.classList.add('out'); return this.tween(0.6); }).then(() => this.remove(it));
+    const dur = o.dur ?? 4, ep = this.epoch;
+    this.tween(dur).then(() => { if (ep === this.epoch || layer !== 'story') { el.classList.add('out'); return this.tween(0.6); } }).then(() => this.remove(it));
     await this.wait(0.8);
   }
 
@@ -1111,9 +1121,9 @@ export class Fx {
     const ud = g.userData as SpawnState;
     ud.boost = 1; ud.k = 1; ud.top = 0; ud.rad = 0; ud.shown = true; ud.model = m; ud.baseR = baseR; ud.z = 1;
     this.boundsDirty = true;
-    it.update = (dt, t, sc) => {
+    it.update = (_dt, t, sc, rdt) => {
       if (Math.abs(ud.boost - ud.k) > 1e-4) {
-        ud.k += (ud.boost - ud.k) * Math.min(1, dt * 14);
+        ud.k += (ud.boost - ud.k) * Math.min(1, rdt * 14);
         if (Math.abs(ud.boost - ud.k) <= 1e-4) ud.k = ud.boost;
       }
       const baseZ = (layer === 'story' ? sc : mapScale(this.dist)) * k0 * (layer === 'base' || layer === 'scenery' ? 0.7 : 1);
@@ -1145,7 +1155,7 @@ export class Fx {
       }
       if (rigs.length && vis && g.visible) animate(rigs, t, seed);
     };
-    it.update(0, 0, this.s);
+    it.update(0, 0, this.s, 0);
     // the rise uses real time when paused so selected-event models still appear
     const start = performance.now();
     this.rising++;

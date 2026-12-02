@@ -57,7 +57,8 @@ export class StoryPlayer {
       const p = this.run(st, () => ci++, caps);
       if ('par' in st && st.par) pending.push(p); else await p;
     }
-    await Promise.race([Promise.all(pending), sleep(4000)]);
+    // parallel steps get up to 4 story-seconds to finish: a pause holds the ending too
+    await Promise.race([Promise.all(pending), this.atlas.fx.wait(4)]);
     if (my !== this.token) return false;
     this.set('idle');
     return true;
