@@ -92,7 +92,7 @@ export const REIGNS: Content['reigns'] = [
   ...R('晋武帝', 'Emperor Wu of Jin', [[265, '泰始', 'Taishi'], [275, '咸宁', 'Xianning'], [280, '太康', 'Taikang']]),
   ...R('晋惠帝', 'Emperor Hui of Jin', [
     [290, '永熙', 'Yongxi'], [291, '元康', 'Yuankang'], [300, '永康', 'Yongkang'], [301, '永宁', 'Yongning'],
-    [302, '太安', "Tai'an"], [304, '永安', "Yong'an"], [305, '永兴', 'Yongxing', 2], [306, '光熙', 'Guangxi'],
+    [302, '太安', "Tai'an"], [304, '永兴', 'Yongxing'], [306, '光熙', 'Guangxi'],
   ]),
   ...R('晋怀帝', 'Emperor Huai of Jin', [[307, '永嘉', 'Yongjia']]),
   ...R('晋愍帝', 'Emperor Min of Jin', [[313, '建兴', 'Jianxing']]),
