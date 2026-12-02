@@ -21,7 +21,7 @@ const S = (id: string, zh: string, en: string, lon: number, lat: number, modern:
 
 const Q = 'qing', NM = 'qing_nanming', DS = 'qing_dashun', DX = 'qing_daxi', WZ = 'qing_wuzhou', MZ = 'qing_mingzheng';
 const NL = 'qing_nl_taiwan', KH = 'qing_khalkha', ZG = 'qing_zhunge', HS = 'qing_hoshut', YK = 'qing_yarkand';
-const TP = 'qing_taiping', YB = 'qing_yakub', RI = 'qing_ru_ili', RU = 'russia', JP = 'japan', JO = 'joseon', AN = 'annam';
+const TP = 'qing_taiping', YB = 'qing_yakub', RI = 'qing_ru_ili', RU = 'russia', JP = 'japan', JO = 'joseon', AN = 'annam', VN = 'qing_vietnam';
 const KZ = 'qing_kazakh', KO = 'qing_kokand', BK = 'qing_bukhara', AF = 'qing_afghan', PE = 'qing_persia', MG = 'qing_mughal';
 const SK = 'qing_sikh', BI = 'qing_brindia', AH = 'qing_ahom', LD = 'qing_ladakh', NP = 'qing_nepal', BT = 'qing_bhutan';
 const SM = 'qing_sikkim', BU = 'qing_burma', AR = 'qing_arakan', SI = 'qing_siam', LA = 'qing_laos', FR = 'qing_frindochina';
@@ -479,7 +479,7 @@ S('kathmandu', '加德满都', 'Kathmandu', 85.32, 27.70, '尼泊尔加德满都
 S('pokhara', '博卡拉', 'Pokhara', 83.99, 28.21, '尼泊尔博卡拉', [[1644, NP]], { r: 250 });
 S('punakha', '普那卡', 'Punakha', 89.86, 27.60, '不丹普那卡', [[1644, BT]], { r: 220 });
 S('gangtok', '哲孟雄（甘托克）', 'Sikkim (Gangtok)', 88.61, 27.33, '锡金甘托克', [[1644, SM], [1890, BI, 'treaty.sikkim']], { r: 80 });
-// 缅甸 · 暹罗 · 南掌 · 安南
+// 缅甸 · 暹罗 · 南掌 · 安南（1803年嘉庆帝改封越南：同一片土地，只换名号）
 S('ava', '阿瓦', 'Ava', 96.08, 21.87, '缅甸曼德勒', [[1644, BU], [1886, BI, 'treaty.burma']], { r: 600, b: 20 });
 S('bago', '勃固', 'Bago (Pegu)', 96.48, 17.33, '缅甸勃固', [[1644, BU], [1852, BI, 'est']], { r: 500 });
 S('mrauku', '阿拉干（妙乌）', 'Arakan (Mrauk U)', 93.19, 20.59, '缅甸妙乌', [[1644, AR], [1785, BU, 'est'], [1826, BI, 'treaty.yandabo']], { r: 400 });
@@ -491,7 +491,7 @@ S('chiangmai', '景迈（兰纳）', 'Chiang Mai (Lan Na)', 98.99, 18.79, '泰�
 S('phitsanulok', '彭世洛', 'Phitsanulok', 100.26, 16.82, '泰国彭世洛', [[1644, SI]], { r: 500 });
 S('luangprabang', '南掌（琅勃拉邦）', 'Lan Xang (Luang Prabang)', 102.14, 19.89, '老挝琅勃拉邦', [[1644, LA], [1893, FR, 'treaty.frsiam']], { r: 400 });
 S('vientiane', '万象', 'Vientiane', 102.60, 17.97, '老挝万象', [[1644, LA], [1779, SI, 'est'], [1893, FR, 'treaty.frsiam']], { r: 400 });
-const an: Hold[] = [[1644, AN], [1885, FR, 'treaty.zhongfa']];
+const an: Hold[] = [[1644, AN], [1803, VN, 'qsg.shuguo'], [1885, FR, 'treaty.zhongfa']];
 S('thanglong', '升龙（河内）', 'Thăng Long (Hanoi)', 105.85, 21.03, '越南河内', an, { r: 400, b: 20 });
 S('langson', '谅山', 'Lạng Sơn', 106.76, 21.85, '越南谅山', an, { r: 150 });
 S('caobang', '高平', 'Cao Bằng', 106.25, 22.67, '越南高平', an, { r: 150 });
@@ -558,6 +558,8 @@ export const QING: OwnEra = {
     { id: AR, name: { zh: '阿拉干', en: 'Arakan' }, color: '#c4b8a0', role: 'neighbor' },
     { id: SI, name: { zh: '暹罗', en: 'Siam' }, color: '#c2bb9e', role: 'neighbor' },
     { id: LA, name: { zh: '南掌（老挝）', en: 'Lan Xang (Laos)' }, color: '#bfb89a', role: 'neighbor' },
+    // the same kingdom as 安南 (shared colour, so no line is drawn): the Qing named it 越南 from 1803 (嘉庆八年)
+    { id: VN, name: { zh: '越南', en: 'Vietnam' }, color: '#bfc9ca', role: 'neighbor' },
     { id: FR, name: { zh: '法属印度支那', en: 'French Indochina' }, color: '#b3bbc2', role: 'neighbor' },
     { id: RY, name: { zh: '琉球', en: 'Ryukyu' }, color: '#c3c2a8', role: 'neighbor' },
   ],

@@ -578,7 +578,7 @@ ev(840, null, 'est', 'qikou xilin tongcheng');
 ev(840, 'huihu_w', 'est', 'qiuci yanqi');
 ev(842, 'tubo_bu', 'xts.tubo', `lhasa supi xiangxiong bailan dangxiang fusi tuyuhun_w lanzhou hezhou shanzhou shancheng kuozhou
   taozhou minzhou linzhou_l dangzhou diezhou shicheng boxian guazhou shazhou ganzhou suzhou_l liangzhou yizhou_l pulei
-  yutian shule congling xiaobolu dabolu`);
+  yutian shule congling xiaobolu dabolu yuanzhou huizhou qinzhou weizhou chengzhou wuzhou_l xizhou jiaohe weizhou_j songzhou_j`);
 // 848–851 张议潮's 归义军 takes back 河西; 849 秦、原 and the passes return; 861 凉州; 866 the Uyghurs at 西州
 ev(849, T, 'jts.xuanzong2', 'qinzhou yuanzhou weizhou chengzhou wuzhou_l huizhou');
 ev(848, GUIYI, 'xts.tubo', 'shazhou guazhou');
