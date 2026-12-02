@@ -250,7 +250,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     { do: 'spawn', lon: 109.26, lat: 34.68, model: { kind: 'monument', style: 'story_shangyang' }, label: lbl('栎阳南门立木', 'Pillar of Trust at Yueyang') },
     { do: 'fx', lon: 109.26, lat: 34.68, fx: 'glow', color: '#d4ac0d', dur: 2.5 },
     cap('前356年，秦孝公任用商鞅变法，于城南门“立木取信”，颁布新法。', '356 BCE: backed by Duke Xiao of Qin, Shang Yang sets a wooden pole at the south gate to establish trust in the law.'),
-    banner(109.26, 34.68, '废井田 · 奖军功 · 行县制', 'Fiefs Abolished · Merit in Battle · Counties', QIN, lbl('富国强兵', 'rich state and strong army')),
+    banner(109.26, 34.68, '废井田 · 奖军功 · 行县制', 'Well-fields Abolished · Merit in Battle · Counties', QIN, lbl('富国强兵', 'rich state and strong army')),
     { do: 'army', pts: [[107.4, 34.4], [109.26, 34.68], [110.2, 34.5]], color: QIN, dur: 3.5, count: 28, unit: 'mixed', label: lbl('秦国锐士', 'Qin New Army') },
     orbit(35, 4, true),
     cap('商鞅变法废除贵族世袭特权，奖励耕织与军功，使秦国国富兵强，为统一六国奠定基础。', 'Abolishing hereditary privilege and rewarding farming and battle merit, the reforms make Qin the strongest state.', 4.2),
@@ -344,9 +344,9 @@ export const STORIES: Record<string, StoryStep[]> = {
     { do: 'build', kind: 'canal', dur: 4, pts: [[111.1, 26.1], [110.82, 25.78], [110.69, 25.6], [110.52, 25.42], [110.29, 25.27]] },
     { do: 'spawn', lon: 110.69, lat: 25.6, model: { kind: 'bridge', hero: 'places-sites/pl_lingqu', style: 'story_lingqu' }, label: lbl('灵渠铧嘴与陡门', 'Lingqu Ploughshare & Locks') },
     { do: 'route', model: { kind: 'boat' }, dur: 3.5, pts: [[111.1, 26.1], [110.69, 25.6], [110.29, 25.27]] },
-    banner(110.69, 25.6, '沟通长江与珠江', 'Yangtze Meets Pearl River', '#2980b9', lbl('南渠 · 北渠 · 陡门', 'world’s earliest contour canal')),
+    banner(110.69, 25.6, '沟通长江与珠江', 'Yangtze Meets Pearl River', '#2980b9', lbl('南渠 · 北渠 · 陡门', 'south channel · north channel · lock gates')),
     orbit(38, 4, true),
-    cap('灵渠以铧嘴分湘水入漓水，沟通长江与珠江两大水系，促进了岭南与中原的融合。', 'Splitting the Xiang into the Li, Lingqu connects the Yangtze and Pearl River systems, integrating Lingnan.', 4),
+    cap('灵渠以铧嘴分湘水入漓水，沟通长江与珠江两大水系，促进了岭南与中原的融合。', 'Its ploughshare weir sends part of the Xiang into the Li, linking the Yangtze and Pearl River systems and binding Lingnan to the Central Plains.', 4),
   ],
 
   dazexiang: [
@@ -409,18 +409,18 @@ export const STORIES: Record<string, StoryStep[]> = {
       pts: [[108.94, 34.27], [104.0, 35.6], [102.6, 37.9], [100.4, 38.9], [98.5, 39.7], [94.66, 40.14], [89.2, 42.9], [84.0, 41.7],
         [80.3, 41.2], [76.0, 39.5], [72.8, 40.6], [71.8, 40.4], [69.0, 39.0], [67.2, 37.0]] },
     { do: 'spawn', lon: 94.66, lat: 40.14, model: { kind: 'gate', hero: 'places-sites/pl_yumenguan', style: 'story_yumenguan' }, label: lbl('敦煌玉门关', 'Yumen Pass') },
-    cap('他历经匈奴十余年扣留，持汉节不失，远达大宛、康居、大月氏。', 'Held over a decade by the Xiongnu yet keeping his imperial staff, he reaches Ferghana, Sogdiana and Bactria.'),
+    cap('他历经匈奴十余年扣留，持汉节不失，远达大宛、康居、大月氏。', 'Held over a decade by the Xiongnu yet never giving up his envoy’s staff, he reaches Dayuan (Ferghana), Kangju and the Yuezhi.'),
     { do: 'route', dur: 6, color: '#b9770e', dashed: true, keep: true,
       pts: [[67.2, 37.0], [71.0, 38.0], [75.99, 39.47], [79.9, 37.1], [84.0, 37.5], [88.2, 39.0], [94.66, 40.14], [98.5, 39.7], [102.6, 37.9], [108.94, 34.27]] },
     year(-119),
     banner(94.66, 40.14, '凿空西域', 'Blazing the Trail West', '#b9770e', lbl('丝绸之路贯通欧亚', 'linking China and Central Asia')),
-    cap('前119年张骞第二次出使乌孙，中西陆上交通大动脉——丝绸之路正式开通。', 'His second mission in 119 BCE cements ties across the Tarim Basin, opening the Silk Road across Eurasia.', 4),
+    cap('前119年张骞第二次出使乌孙，中西陆上交通大动脉——丝绸之路正式开通。', 'His second mission, to the Wusun in 119 BCE, opens the Silk Road, the great overland artery between China and the West.', 4),
   ],
 
   xiyu_duhu: [
     year(-60), title('西域都护府设立', 'Protectorate of the Western Regions', '前60年 · 新疆正式归属中央政权', '60 BCE · Xinjiang enters central governance'),
     fly(86.5, 41.2, 34, 0.85),
-    cap('前60年，西汉在乌垒城（今新疆轮台）设立西域都护府，作为管理西域的最高长官。', '60 BCE: the Western Han establishes the Protectorate of the Western Regions at Wulei (modern Luntai).'),
+    cap('前60年，西汉在乌垒城（今新疆轮台）设立西域都护府，作为管理西域的最高机构。', '60 BCE: the Western Han establishes the Protectorate of the Western Regions at Wulei (modern Luntai).'),
     { do: 'route', model: { kind: 'rider' }, dur: 4.5, color: '#a93226', keep: true, label: lbl('汉使护西域', 'Han Garrison Route'),
       pts: [[94.66, 40.14], [89.19, 42.95], [86.15, 41.77], [84.25, 41.78]] },
     { do: 'spawn', lon: 84.25, lat: 41.78, model: { kind: 'gate', hero: 'places-cities/pl_luntai', style: 'story_wulei' }, label: lbl('乌垒城都护府', 'Wulei Seat of Protector-General') },
@@ -428,7 +428,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     { do: 'highlight', polity: 'whan', dur: 3.5, par: true },
     banner(84.25, 41.78, '西域都护府', 'Protectorate of the Western Regions', '#a93226', lbl('前60年 · 统辖西域三十六国', '60 BCE · governing the Tarim states')),
     orbit(35, 4, true),
-    cap('西域都护颁行汉朝号令，屯田驻军、保障丝路畅通，标志西域正式归属中央政权。', 'Enforcing imperial decrees and protecting Silk Road garrisons, it marks Xinjiang’s formal inclusion in central rule.', 4.2),
+    cap('西域都护颁行汉朝号令，屯田驻军、保障丝路畅通，标志西域正式归属中央政权。', 'The Protector-General enforces Han decrees, garrisons soldier-farmers and keeps the Silk Road open: Xinjiang formally comes under central rule.', 4.2),
   ],
 
   zhaojun: [
@@ -459,7 +459,7 @@ export const STORIES: Record<string, StoryStep[]> = {
   huangjin: [
     year(184), title('黄巾起义', 'The Yellow Turban Rebellion', '184年 · 苍天已死，黄天当立', '184 CE · “The blue sky is dead, the yellow sky shall rise”'),
     fly(114.4, 35.6, 40, 0.84),
-    cap('东汉后期外戚、宦官交替专权，土地兼并严重。184年，张角以太平道组织徒众，头裹黄巾，在八州同时起义。', 'Late Eastern Han: consort clans and eunuchs take turns in power and land is swallowed by the rich. In 184 Zhang Jiao’s Way of Great Peace rises in eight provinces, its followers in yellow turbans.'),
+    cap('东汉后期外戚、宦官交替专权，土地兼并严重。184年，张角以太平道组织徒众，头裹黄巾，在八州同时起义。', 'Late Eastern Han: consort clans and eunuchs vie for power and the rich swallow the land. In 184 Zhang Jiao’s Way of Great Peace rises in eight provinces, in yellow turbans.'),
     { do: 'fx', lon: 115.0, lat: 37.2, fx: 'flag', color: '#d4ac0d', par: true },
     { do: 'fx', lon: 113.5, lat: 34.0, fx: 'flag', color: '#d4ac0d', par: true },
     { do: 'fx', lon: 112.53, lat: 33.0, fx: 'flag', color: '#d4ac0d' },
@@ -480,7 +480,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     { do: 'fx', lon: 114.38, lat: 35.15, fx: 'fire', dur: 4.5, par: true },
     banner(114.38, 35.15, '火烧乌巢', 'Burning the Wuchao Depot', '#d35400', lbl('断袁军粮草', 'Yuan’s grain depot torched')),
     { do: 'clash', lon: 114.05, lat: 34.78, a: '#2874a6', b: '#b7950b', winner: 'a', angle: 90, dur: 5.5, count: 30, labels: [lbl('曹军', 'Cao Cao'), lbl('袁军', 'Yuan Shao')], units: ['horse', 'mixed'], formations: ['wedge', 'line'] },
-    cap('曹操率轻骑夜袭乌巢烧毁袁军粮草，以少胜多歼灭袁绍主力，为统一北方奠定基础。', 'Leading a night raid to burn Yuan Shao’s grain depot at Wuchao, Cao Cao wins a decisive victory and unites the north.', 4.2),
+    cap('曹操率轻骑夜袭乌巢烧毁袁军粮草，以少胜多歼灭袁绍主力，为统一北方奠定基础。', 'A night raid burns Yuan Shao’s grain at Wuchao; Cao Cao’s smaller army destroys Yuan’s main force, paving his way to uniting the north.', 4.2),
   ],
 
   chibi: [
@@ -529,12 +529,12 @@ export const STORIES: Record<string, StoryStep[]> = {
   xijin_fall: [
     year(291), title('西晋的灭亡', 'Fall of the Western Jin', '291—316年 · 八王之乱 · 永嘉之乱', '291–316 · War of the Eight Princes & the Yongjia disaster'),
     fly(112.0, 35.4, 30, 0.86),
-    cap('西晋统治腐朽，291年起皇族诸王争权，混战长达十六年，史称“八王之乱”，国力大衰。', 'The Western Jin is rotten; from 291 imperial princes fight one another for sixteen years – the War of the Eight Princes.'),
+    cap('西晋统治腐朽，291年起皇族诸王争权，混战长达十六年，史称“八王之乱”，国力大衰。', 'Under a corrupt court, Western Jin princes fight one another for sixteen years from 291 — the War of the Eight Princes — and the state is drained.'),
     { do: 'fx', lon: 112.45, lat: 34.62, fx: 'smoke', dur: 3, par: true },
     banner(112.45, 34.62, '八王之乱', 'War of the Eight Princes', '#566573'),
     year(311),
     { do: 'army', pts: [[111.52, 36.08], [111.8, 35.4], [112.3, 34.9], [112.45, 34.68]], color: '#7d3c98', dur: 3.2, count: 30, unit: 'horse', label: lbl('匈奴汉国军', 'Xiongnu Han army') },
-    { do: 'clash', lon: 112.45, lat: 34.62, a: '#7d3c98', b: '#2471a3', winner: 'a', siege: true, angle: 0, dur: 5, count: 24, labels: [lbl('匈奴汉国', 'Han-Zhao'), lbl('晋军', 'Jin')], units: ['horse', 'foot'] },
+    { do: 'clash', lon: 112.45, lat: 34.62, a: '#7d3c98', b: '#2471a3', winner: 'a', siege: true, angle: 0, dur: 5, count: 24, labels: [lbl('匈奴汉国', 'Xiongnu Han'), lbl('晋军', 'Jin')], units: ['horse', 'foot'] },
     { do: 'fx', lon: 112.45, lat: 34.62, fx: 'fire', dur: 4, par: true },
     banner(112.45, 34.62, '永嘉之乱', 'The Yongjia disaster', '#7d3c98', lbl('311年 · 洛阳陷落', '311 · Luoyang falls')),
     year(316),
@@ -558,7 +558,7 @@ export const STORIES: Record<string, StoryStep[]> = {
 
   feishui: [
     year(383), title('淝水之战', 'Battle of the Fei River', '383年 · 以少胜多', '383 CE · the few defeat the many'), fly(113.5, 33.3, 34, 0.85),
-    cap('383年，前秦苻坚号称百万大军南下。', '383: Fu Jian of Former Qin marches south with a vast army.'),
+    cap('383年，前秦苻坚号称百万大军南下。', '383: Fu Jian of Former Qin marches south with an army he boasts is a million strong.'),
     { do: 'army', pts: [[108.94, 34.27], [110.8, 34.1], [112.9, 33.6], [114.8, 33.0], [116.45, 32.55]], color: '#7b7d7d', dur: 6, count: 70, unit: 'mixed', label: lbl('前秦大军', 'Former Qin'), follow: true },
     fly(116.7, 32.4, 11, 0.92, 1.4),
     { do: 'clash', lon: 116.72, lat: 32.42, a: '#2e86c1', b: '#7b7d7d', winner: 'a', angle: 225, dur: 7, count: 26, labels: [lbl('东晋北府兵', 'Jin Beifu army'), lbl('前秦', 'Former Qin')], units: ['foot', 'mixed'], formations: ['wedge', 'wings'] },
@@ -621,7 +621,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     { do: 'highlight', polity: 'tang', dur: 3, par: true },
     banner(108.94, 34.27, '贞观之治 · 天可汗', 'Zhenguan Era · Heavenly Qaghan', RED, lbl('轻徭薄赋 · 万国来朝', 'light taxes · envoys from across Asia')),
     orbit(35, 4.2, true),
-    cap('唐军击败东突厥后，北方和西北各族尊奉唐太宗为“天可汗”，政治清明、经济复苏，史称“贞观之治”。', 'Northern and western peoples hail Taizong as “Heavenly Qaghan” as Chang’an becomes a cosmopolitan capital.', 4.2),
+    cap('唐军击败东突厥后，北方和西北各族尊奉唐太宗为“天可汗”，政治清明、经济复苏，史称“贞观之治”。', 'With the Eastern Turks defeated, northern and western peoples hail Taizong as “Heavenly Qaghan”; clean government and recovery mark the Rule of Zhenguan.', 4.2),
   ],
 
   xuanzang: [
@@ -639,7 +639,7 @@ export const STORIES: Record<string, StoryStep[]> = {
   ],
 
   wencheng: [
-    title('文成公主入藏', 'Princess Wencheng', '641年 · 唐蕃和亲 · 促进吐蕃经济社会发展', '641 · Tang–Tibet alliance'), year(640), fly(100, 33, 40, 0.85),
+    title('文成公主入藏', 'Princess Wencheng', '641年 · 唐蕃和亲 · 促进吐蕃经济社会发展', '641 · Tang–Tubo marriage alliance'), year(640), fly(100, 33, 40, 0.85),
     cap('641年，唐太宗以文成公主远嫁吐蕃赞普松赞干布，从长安踏上唐蕃古道。', '641: Princess Wencheng sets out from Chang’an along the Tang–Tubo road to wed Songtsen Gampo.'),
     { do: 'route', model: { kind: 'tent' }, dur: 7, color: '#c0392b', keep: true, label: lbl('唐蕃古道', 'Tang–Tubo Ancient Road'),
       pts: [[108.94, 34.27], [105.7, 34.6], [103.8, 36.06], [101.78, 36.62], [101.1, 36.4], [99.6, 35.3], [97.0, 33.0], [94.0, 31.5], [92.0, 30.8], [91.11, 29.65]] },
@@ -673,7 +673,7 @@ export const STORIES: Record<string, StoryStep[]> = {
   ],
 
   jianzhen: [
-    title('鉴真东渡', 'Jianzhen Sails to Japan', '753年 · 六次东渡 · 唐招提寺', '753 · The sixth attempt reaches Nara'), year(753), fly(125, 32, 34, 0.85),
+    title('鉴真东渡', 'Jianzhen Sails to Japan', '753年 · 六次东渡 · 唐招提寺', '753 · The sixth attempt reaches Japan'), year(753), fly(125, 32, 34, 0.85),
     cap('扬州大明寺高僧鉴真应日本留学僧邀请，历经十余年五次东渡失败、双目失明仍矢志不渝。', 'Invited by Japanese monks, Master Jianzhen of Yangzhou perseveres through five failed crossings and blindness.'),
     { do: 'route', model: { kind: 'junk' }, dur: 7, color: '#2e86c1', keep: true, label: lbl('第六次东渡航线', '6th Crossing'),
       pts: [[119.42, 32.39], [120.6, 31.9], [121.8, 31.3], [124.5, 30.6], [128.0, 30.0], [130.3, 31.4], [130.4, 33.6], [132.5, 34.0], [135.0, 34.5], [135.8, 34.68]] },
@@ -681,7 +681,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     { do: 'fx', lon: 135.8, lat: 34.68, fx: 'glow', color: '#f1c40f', dur: 3 },
     banner(135.8, 34.68, '唐招提寺', 'Tōshōdai-ji in Nara', '#2e86c1', lbl('传授律宗 · 医药 · 建筑与雕塑', 'Buddhism, medicine & Tang architecture')),
     orbit(35, 4, true),
-    cap('753年鉴真第六次东渡终于抵达日本奈良，主持营造唐招提寺，传播佛法、医药与盛唐建筑艺术。', 'Reaching Nara in 753, Jianzhen builds Tōshōdai-ji and transmits Buddhist precepts, medicine and Tang architecture.', 4),
+    cap('753年鉴真第六次东渡终于抵达日本，次年入奈良，后主持营造唐招提寺，传播佛法、医药与盛唐建筑艺术。', 'Reaching Japan in 753 and Nara the next year, Jianzhen later builds Tōshōdai-ji, passing on Buddhist precepts, medicine and Tang architecture.', 4),
   ],
 
   anshi: [
@@ -739,7 +739,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     fly(114.31, 34.8, 12, 0.9),
     { do: 'spawn', lon: 114.31, lat: 34.8, model: { kind: 'printing', style: 'movable' }, label: lbl('胶泥活字印书局', 'Clay Movable Type Workshop') },
     { do: 'fx', lon: 114.31, lat: 34.8, fx: 'glow', color: '#f1c40f', dur: 3 },
-    cap('北宋庆历年间（1041—1048），布衣毕昇发明胶泥活字印刷术：刻字烧硬、密布铁范、松脂腊固、刷墨印书。', 'During the Qingli era, commoner Bi Sheng carves characters on clay cubes, fires them hard and sets them in an iron frame.'),
+    cap('北宋庆历年间（1041—1048），布衣毕昇发明胶泥活字印刷术：刻字烧硬、密布铁范、松脂蜡固、刷墨印书。', 'During the Qingli era, commoner Bi Sheng carves characters on clay cubes, fires them hard and sets them in an iron frame.'),
     fly(115.0, 32.0, 36, 0.84, 2.0),
     ...([
       [[114.31, 34.8], [126.97, 37.56], '#d68910'],
@@ -750,7 +750,7 @@ export const STORIES: Record<string, StoryStep[]> = {
       do: 'route', pts: [from, to], color, dur: 3.4, dashed: true, keep: true, par: true,
     })),
     { do: 'wait', dur: 3.5 },
-    banner(114.31, 34.8, '活字印刷术', 'Movable-Type Printing', '#d68910', lbl('沈括《梦溪笔谈》记载 · 若止印三二本未为简易，若印数十百千本则极为神速', 'recorded in Shen Kuo’s Brush Talks')),
+    banner(114.31, 34.8, '活字印刷术', 'Movable-Type Printing', '#d68910', lbl('沈括《梦溪笔谈》记载 · “若印数十百千本，则极为神速”', 'recorded in Shen Kuo’s Brush Talks')),
     cap('活字印刷术后来传到朝鲜、日本、东南亚，并经丝绸之路西传欧洲，对人类文明传播产生深远影响。', 'Spreading east to Korea and Japan and west toward Europe, movable type transforms the transmission of human knowledge.', 4.2),
   ],
 
@@ -805,7 +805,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     { do: 'fx', lon: 113.08, lat: 22.1, fx: 'fire', dur: 3, par: true },
     wipe(1280, 116.4, 39.9, '#1e8449', 4),
     year(1330), { do: 'highlight', polity: 'yuan', dur: 3, par: true }, orbit(30, 4, true),
-    cap('1279年崖山海战后南宋灭亡，元朝疆域空前辽阔。', '1279: the Song’s last stand at Yamen; the Yuan becomes the largest empire China had seen.', 4),
+    cap('1279年崖山海战后南宋灭亡，元朝疆域空前辽阔。', '1279: the Southern Song falls after its last stand at Yamen; the Yuan rules a territory vaster than any before it.', 4),
   ],
 
   yuan_found: [
@@ -813,7 +813,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     fly(116.4, 39.9, 28, 0.86),
     { do: 'spawn', lon: 116.4, lat: 39.9, model: { kind: 'palace', hero: 'capitals/cap_yuan', style: 'story_dadu' }, label: lbl('元大都', 'Yuan Capital Dadu') },
     banner(116.4, 39.9, '大元建国', 'Proclamation of Great Yuan', '#1e8449', lbl('1271年 · 忽必烈定国号大元', '1271 · Kublai Khan names the Great Yuan')),
-    cap('1271年，忽必烈取《易经》“大哉乾元”之意改国号为大元，次年定都大都（今北京）。', '1271: Kublai Khan proclaims the Great Yuan dynasty, after “great is the Qian origin” in the Book of Changes; the next year Dadu (modern Beijing) becomes his capital.'),
+    cap('1271年，忽必烈取《易经》“大哉乾元”之意改国号为大元，次年定都大都（今北京）。', '1271: Kublai Khan names his dynasty Great Yuan, from “Great is the Qian origin” in the Book of Changes; the next year he makes Dadu (Beijing) his capital.'),
     fly(116.5, 32.0, 36, 0.85, 2.0),
     { do: 'army', pts: [[112.14, 32.01], [114.3, 30.56], [118.78, 32.06], [120.16, 30.27]], color: '#1e8449', dur: 4.5, count: 40, unit: 'mixed', label: lbl('伯颜南下灭宋', 'Bayan’s Campaign'), follow: true },
     wipe(1279, 120.16, 30.27, '#1e8449', 3.8),
@@ -876,7 +876,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     year(1421),
     { do: 'spawn', lon: 116.397, lat: 39.916, model: { kind: 'palace', hero: 'capitals/cap_ming', style: 'story_forbidden_city' }, label: lbl('北京紫禁城', 'The Forbidden City') },
     { do: 'fx', lon: 116.397, lat: 39.916, fx: 'glow', color: '#f1c40f', dur: 3 },
-    banner(116.397, 39.916, '紫禁城建成', 'The Forbidden City Completed', '#d4ac0d', lbl('前朝后寝 · 左祖右社 · 中轴对称', 'axial symmetry · world’s largest palace complex')),
+    banner(116.397, 39.916, '紫禁城建成', 'The Forbidden City Completed', '#d4ac0d', lbl('前朝后寝 · 左祖右社 · 中轴对称', 'court in front, residence behind · axial symmetry')),
     orbit(45, 5, true),
     cap('1421年明朝正式迁都北京；紫禁城分外朝与内廷，严格依南北中轴线对称布局，是现存规模最大的木结构宫殿建筑群。', 'In 1421 Beijing becomes the Ming capital; the Forbidden City stands as the world’s largest surviving wooden palace complex.', 4.2),
   ],
@@ -929,7 +929,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     { do: 'army', pts: [[123.43, 41.8], [121.1, 41.1], [119.75, 40.0]], color: '#8e44ad', dur: 3.2, count: 36, unit: 'horse', label: lbl('多尔衮八旗清军', 'Qing Eight Banners') },
     { do: 'clash', lon: 119.75, lat: 40.0, a: '#8e44ad', b: RED, winner: 'a', angle: 210, dur: 4.8, count: 28, labels: [lbl('清军与吴三桂', 'Qing & Wu Sangui'), lbl('大顺军', 'Dashun')], units: ['horse', 'mixed'] },
     wipe(1644, 116.4, 39.9, '#8e44ad', 3.8),
-    cap('1644年4月李自成攻占北京，明朝灭亡；镇守山海关的吴三桂降清，清军入关击败李自成并迁都北京。', 'After Li Zicheng takes Beijing, general Wu Sangui opens Shanhai Pass to the Manchu Eight Banners, who enter and make Beijing the Qing capital.', 4.2),
+    cap('1644年4月李自成攻占北京，明朝灭亡；镇守山海关的吴三桂降清，清军入关击败李自成并迁都北京。', 'Li Zicheng takes Beijing and the Ming falls; general Wu Sangui opens Shanhai Pass to the Manchu Eight Banners, who enter and make Beijing the Qing capital.', 4.2),
   ],
 
   zheng_chenggong: [
@@ -945,7 +945,7 @@ export const STORIES: Record<string, StoryStep[]> = {
   taiwan_fu: [
     year(1683), title('收复台湾，设台湾府', 'Taiwan Prefecture', '1683—1684年 · 澎湖海战 · 台湾隶属福建省', '1683–1684 · the Penghu battle & a new prefecture'),
     fly(119.2, 23.9, 26, 0.86),
-    cap('1683年，康熙帝派施琅率水师从福建出发，进攻据守台湾的郑氏政权。', '1683: the Kangxi emperor sends Shi Lang’s fleet from Fujian against the Zheng regime holding Taiwan.'),
+    cap('1683年，康熙帝派施琅率水师从福建出发，进攻据守台湾的郑氏政权。', '1683: the Kangxi Emperor sends Shi Lang’s fleet from Fujian against the Zheng regime holding Taiwan.'),
     { do: 'fleet', pts: [[118.1, 24.4], [118.8, 24.0], [119.5, 23.62]], model: 'warship', color: '#b03a2e', count: 8, dur: 4, label: lbl('施琅水师', 'Shi Lang’s fleet'), keep: true },
     { do: 'fx', lon: 119.58, lat: 23.57, fx: 'battle', dur: 3.5, par: true },
     { do: 'fx', lon: 119.6, lat: 23.52, fx: 'fire', dur: 3.5 },
@@ -964,7 +964,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     { do: 'clash', lon: 124.2, lat: 53.4, a: '#a569bd', b: '#566573', winner: 'a', siege: true, angle: 200, dur: 5, count: 20, labels: [lbl('清军', 'Qing'), lbl('沙俄', 'Russia')] },
     year(1689), { do: 'spawn', lon: 116.6, lat: 51.98, model: { kind: 'scroll' }, label: lbl('尼布楚', 'Nerchinsk') },
     banner(116.6, 51.98, '《尼布楚条约》', 'Treaty of Nerchinsk', '#a569bd', lbl('1689年', '1689')),
-    cap('1689年签订《尼布楚条约》，划定中俄东段边界。', '1689: the Treaty of Nerchinsk fixes the eastern border.'),
+    cap('1689年签订《尼布楚条约》，划定中俄东段边界。', '1689: the Treaty of Nerchinsk fixes the eastern section of the China–Russia border.'),
   ],
 
   zungar: [
@@ -995,7 +995,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     { do: 'spawn', lon: 81.32, lat: 43.92, model: { kind: 'yurt', style: 'story_torghut' }, label: lbl('伊犁安置', 'Resettled at Ili') },
     banner(81.32, 43.92, '回归祖国', 'Home at last', '#a04000', lbl('1771年7月 · 抵达伊犁', 'July 1771 · Ili')),
     orbit(36, 4, true),
-    cap('1771年7月，土尔扈特部回到伊犁，乾隆帝拨给牧地、牲畜和粮食，妥善安置了他们。', 'In July 1771 they reach Ili; the Qianlong emperor grants them pastures, livestock and grain.', 4),
+    cap('1771年7月，土尔扈特部回到伊犁，乾隆帝拨给牧地、牲畜和粮食，妥善安置了他们。', 'In July 1771 they reach Ili; the Qianlong Emperor grants them pastures, livestock and grain.', 4),
   ],
 
   humen: [
@@ -1032,9 +1032,9 @@ export const STORIES: Record<string, StoryStep[]> = {
     { do: 'army', pts: [[110.08, 23.52], [110.29, 25.27], [112.94, 28.23], [114.3, 30.56], [117.0, 30.5], [118.78, 32.06]], color: RED, dur: 6, count: 40, unit: 'mixed', label: lbl('太平军北进东征', 'Taiping Army'), keep: true, follow: true },
     year(1853),
     { do: 'spawn', lon: 118.78, lat: 32.06, model: { kind: 'scroll' }, label: lbl('《天朝田亩制度》', 'Land System of the Heavenly Dynasty') },
-    banner(118.78, 32.06, '定都天京', 'Capital at Tianjing', RED, lbl('1853年 · 颁布《天朝田亩制度》', '1853 · Nanjing renamed Tianjing')),
+    banner(118.78, 32.06, '定都天京', 'Capital at Tianjing', RED, lbl('1853年 · 颁布《天朝田亩制度》', '1853 · the Land System of the Heavenly Dynasty')),
     year(1864),
-    { do: 'clash', lon: 118.78, lat: 32.06, a: '#8e44ad', b: RED, winner: 'a', siege: true, angle: 45, dur: 4.5, count: 28, labels: [lbl('湘军·洋枪队', 'Qing & Ever-Victorious Army'), lbl('太平军', 'Taiping')] },
+    { do: 'clash', lon: 118.78, lat: 32.06, a: '#8e44ad', b: RED, winner: 'a', siege: true, angle: 45, dur: 4.5, count: 28, labels: [lbl('湘军·洋枪队', 'Xiang Army & Ever-Victorious Army'), lbl('太平军', 'Taiping')] },
     cap('1853年太平军攻占南京改名天京；历经天京事变与中外反动势力联合镇压，1864年天京陷落，沉重打击了清朝统治和外国侵略势力。', 'Establishing their capital at Tianjing in 1853, the Taiping shake Qing rule across 18 provinces before falling in 1864.', 4.5),
   ],
 
@@ -1074,7 +1074,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     })),
     { do: 'wait', dur: 3.6 },
     orbit(35, 4.2, true),
-    cap('70年代起又以“求富”为口号开办轮船招商局、开平煤矿、汉阳铁厂，筹建北洋舰队，客观上促进了中国民族资本主义产生。', 'Adding civilian steamships, mines and ironworks under “Seeking Wealth”, the movement lays the foundations of modern Chinese industry.', 4.2),
+    cap('70年代起又以“求富”为口号开办轮船招商局、开平煤矿、汉阳铁厂，筹建北洋舰队，客观上促进了中国民族资本主义产生。', 'From the 1870s, under “Seeking Wealth”, come steamships, mines, ironworks and the Beiyang Fleet, indirectly spurring the rise of Chinese national capitalism.', 4.2),
   ],
 
   zuo_xinjiang: [
@@ -1131,7 +1131,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     { do: 'fx', lon: 116.4, lat: 39.9, fx: 'fire', dur: 3.5, par: true },
     year(1901),
     { do: 'spawn', lon: 116.4, lat: 39.9, model: { kind: 'scroll' }, label: lbl('1901《辛丑条约》', 'Boxer Protocol (1901)') },
-    banner(116.4, 39.9, '《辛丑条约》', 'The Boxer Protocol', '#7b241c', lbl('赔款白银4.5亿两 · 划定东交民巷使馆界', '450M taels indemnity · semi-colonial abyss')),
+    banner(116.4, 39.9, '《辛丑条约》', 'The Boxer Protocol', '#7b241c', lbl('赔款白银4.5亿两 · 划定东交民巷使馆界', '450 million taels · the Legation Quarter')),
     cap('1900年8月八国联军攻陷北京；1901年清政府被迫签订《辛丑条约》，中国完全陷入半殖民地半封建社会的深渊。', 'Beijing falls in August 1900; the 1901 Boxer Protocol imposes a 450-million-tael indemnity, reducing China to complete semi-colonial status.', 4.5),
   ],
 
@@ -1146,7 +1146,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     { do: 'fx', lon: 116.01, lat: 40.36, fx: 'glow', color: '#f1c40f', dur: 3 },
     banner(116.01, 40.36, '“人”字形轨道与竖井开凿法', 'Switchback Track & Vertical Shafts', '#2980b9', lbl('1909年提前两年全线通车', 'completed two years ahead of schedule in 1909')),
     orbit(40, 4.2, true),
-    cap('詹天佑独创“竖井开凿法”打通居庸关与八达岭隧道，设计青龙桥“人”字形轨道，1909年提前两年全线通车。', 'Using vertical shafts for the Badaling tunnel and a clever zigzag switchback at Qinglongqiao, the line opens in 1909 ahead of schedule.', 4.2),
+    cap('詹天佑采用“竖井开凿法”打通八达岭隧道，设计青龙桥“人”字形轨道，1909年提前两年全线通车。', 'Using vertical shafts for the Badaling tunnel and a clever zigzag switchback at Qinglongqiao, the line opens in 1909 ahead of schedule.', 4.2),
   ],
 
   huanghuagang: [
@@ -1170,7 +1170,7 @@ export const STORIES: Record<string, StoryStep[]> = {
       [120.16, 30.27], [108.3, 22.8], [117.3, 31.9], [113.26, 23.13], [119.3, 26.08], [104.07, 30.67]] as LonLat[])
       .map(([lon, lat]): StoryStep => ({ do: 'fx', lon, lat, fx: 'flag', color: '#c0392b', par: true })),
     { do: 'wait', dur: 2 },
-    cap('一个多月内十几个省宣布独立，清朝统治土崩瓦解。', 'Within weeks over a dozen provinces declare independence.'),
+    cap('一个多月内十几个省宣布独立，清朝统治土崩瓦解。', 'Within little more than a month over a dozen provinces declare independence and Qing rule crumbles.'),
     wipe(1912, 118.78, 32.06, '#c0392b', 4),
     { do: 'spawn', lon: 118.78, lat: 32.06, model: { kind: 'flag' }, label: lbl('南京临时政府', 'Nanjing Provisional Government') },
     cap('1912年1月1日中华民国成立，两千多年的君主专制制度结束。', '1 January 1912: the Republic of China is founded, ending two thousand years of monarchy.', 4),
@@ -1191,7 +1191,7 @@ export const STORIES: Record<string, StoryStep[]> = {
   ],
 
   may4: [
-    title('五四运动', 'The May Fourth Movement', '1919年5月4日 · 新民主主义革命开端', '4 May 1919 · Dawn of New Democratic Revolution'), year(1919), fly(116.39, 39.9, 8, 0.95),
+    title('五四运动', 'The May Fourth Movement', '1919年5月4日 · 新民主主义革命开端', '4 May 1919 · Start of the New Democratic Revolution'), year(1919), fly(116.39, 39.9, 8, 0.95),
     { do: 'spawn', lon: 116.39, lat: 39.905, model: { kind: 'gate', style: 'tiananmen' }, label: lbl('天安门', 'Tiananmen') },
     { do: 'fx', lon: 116.39, lat: 39.9, fx: 'flag', color: '#ecf0f1' },
     banner(116.39, 39.905, '外争主权，内除国贼', 'Defend Sovereignty, Punish Traitors', '#c0392b', lbl('1919年5月4日 · 北京学生游行', '4 May 1919 · Beijing students rally')),
@@ -1235,9 +1235,9 @@ export const STORIES: Record<string, StoryStep[]> = {
     cap('1927年8月1日凌晨，周恩来、贺龙、叶挺、朱德、刘伯承等领导革命军在南昌发动武装起义。', 'At dawn on 1 August 1927, Zhou Enlai, He Long, Ye Ting, Zhu De and Liu Bocheng lead an armed uprising in Nanchang.'),
     { do: 'clash', lon: 115.86, lat: 28.68, a: RED, b: '#2e86c1', winner: 'a', siege: true, angle: 220, dur: 5, count: 26, labels: [lbl('起义军', 'Insurgent Troops'), lbl('国民党守军', 'KMT Garrison')] },
     { do: 'fx', lon: 115.86, lat: 28.68, fx: 'flag', color: RED },
-    banner(115.86, 28.68, '八一南昌起义', 'Nanchang Uprising', RED, lbl('人民军队诞生的标志', 'First shot of armed resistance')),
+    banner(115.86, 28.68, '八一南昌起义', 'Nanchang Uprising', RED, lbl('人民军队诞生的标志', 'birth of the people’s army')),
     { do: 'army', pts: [[115.86, 28.68], [116.35, 27.95], [116.6, 26.1], [116.63, 23.66]], color: RED, dur: 3.8, count: 24, unit: 'foot', label: lbl('起义军南下', 'March South') },
-    cap('南昌起义打响了武装反抗国民党反动派的第一枪，标志着中国共产党独立领导革命战争、创建人民军队的开端。', 'Firing the first shot of armed resistance, 1 August becomes the founding day of the People’s Liberation Army.', 4.2),
+    cap('南昌起义打响了武装反抗国民党反动派的第一枪，标志着中国共产党独立领导革命战争、创建人民军队的开端。', 'It fires the first shot against the Kuomintang reactionaries and marks the start of the CPC leading its own revolutionary war and building a people’s army.', 4.2),
   ],
 
   jinggang: [
@@ -1288,7 +1288,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     { do: 'army', from: [123.43, 41.8], to: [126.63, 45.75], color: JP, dur: 4, count: 26, unit: 'mixed' },
     { do: 'fx', lon: 126.63, lat: 45.75, fx: 'flag', color: RED },
     banner(126.63, 45.75, '东北抗日联军', 'Northeast Anti-Japanese United Army', RED, lbl('杨靖宇 · 赵尚志 · 白山黑水抗战', 'guerrilla resistance in the Northeast')),
-    cap('短短四个多月东北三省沦陷。九一八事变揭开了世界反法西斯战争的序幕；中国共产党派杨靖宇等组织东北抗日游击队。', 'Within little more than four months the three north-eastern provinces fall. The incident opens the world’s war against fascism; the CPC sends Yang Jingyu and others to lead guerrilla resistance.', 4.2),
+    cap('短短四个多月东北三省沦陷。九一八事变揭开了世界反法西斯战争的序幕；中国共产党派杨靖宇等组织东北抗日游击队。', 'In little over four months the north-east falls. The incident raises the curtain on the world anti-fascist war; the CPC sends Yang Jingyu and others to lead guerrillas.', 4.2),
   ],
 
   xian_incident: [
@@ -1301,20 +1301,20 @@ export const STORIES: Record<string, StoryStep[]> = {
     { do: 'route', dur: 3.2, color: RED, dashed: true, keep: true, label: lbl('周恩来率中共代表团赴西安谈判', 'Zhou Enlai flies to Xi’an'),
       pts: [[109.49, 36.59], [109.2, 35.4], [108.94, 34.27]] },
     { do: 'fx', lon: 108.94, lat: 34.27, fx: 'glow', color: '#f1c40f', dur: 3 },
-    banner(108.94, 34.27, '西安事变和平解决', 'Peaceful Resolution', RED, lbl('抗日民族统一战线初步形成', 'United Front preliminarily formed')),
-    cap('中国共产党从全民族利益出发，派周恩来等到西安调停；西安事变的和平解决，揭开了国共两党由内战到联合抗日的序幕。', 'With Zhou Enlai mediating on behalf of the CPC, the incident is resolved peacefully, forging the Anti-Japanese National United Front.', 4.5),
+    banner(108.94, 34.27, '西安事变和平解决', 'Peaceful Resolution', RED, lbl('抗日民族统一战线初步形成', 'the United Front takes initial shape')),
+    cap('中国共产党从全民族利益出发，派周恩来等到西安调停；西安事变的和平解决，揭开了国共两党由内战到联合抗日的序幕。', 'With Zhou Enlai mediating for the CPC, the incident ends peacefully, opening the way from civil war to joint KMT–CPC resistance to Japan.', 4.5),
   ],
 
   july7: [
     year(1936), title('七七事变', 'The Marco Polo Bridge Incident', '1937年7月7日 · 全民族抗战开始', '7 July 1937 · the War of Resistance begins'), fly(116.21, 39.85, 7, 0.95),
     { do: 'spawn', lon: 116.21, lat: 39.85, model: { kind: 'bridge', style: 'lugou' }, label: lbl('卢沟桥', 'Marco Polo Bridge') },
     { do: 'clash', lon: 116.23, lat: 39.85, a: '#2e86c1', b: JP, angle: 270, dur: 5, count: 18, labels: [lbl('第29军', '29th Army'), lbl('日军', 'Japanese')] },
-    banner(116.21, 39.85, '卢沟桥', 'Marco Polo Bridge', '#7b241c', lbl('“卢沟桥即其坟墓”', '“Lugou Bridge shall be our grave”')),
+    banner(116.21, 39.85, '卢沟桥', 'Marco Polo Bridge', '#7b241c', lbl('“卢沟桥即其坟墓”', '“The bridge shall be their grave”')),
     cap('1937年7月7日，日军炮轰宛平城，中国守军奋起抵抗。', '7 July 1937: Japanese guns shell Wanping and Chinese troops fight back.'),
     fly(112, 34, 52, 0.85),
     wipe(1937, 116.21, 39.85, JP, 4.5),
     { do: 'highlight', polity: 'jp_occ', dur: 3 },
-    cap('日本发动全面侵华战争，全民族抗战开始。', 'Japan launches full-scale invasion; the whole nation rises in resistance.'),
+    cap('日本发动全面侵华战争，全民族抗战开始。', 'Japan launches a full-scale invasion; the whole nation rises in resistance.'),
   ],
 
   pingxingguan: [
@@ -1329,7 +1329,7 @@ export const STORIES: Record<string, StoryStep[]> = {
   ],
 
   taierzhuang: [
-    year(1938), title('台儿庄战役', 'Battle of Taierzhuang', '1938年3—4月 · 抗战以来中国正面战场最大一场胜仗', 'March–April 1938 · Li Zongren’s decisive victory at Taierzhuang'),
+    year(1938), title('台儿庄战役', 'Battle of Taierzhuang', '1938年3—4月 · 抗战以来中国正面战场最大一场胜仗', 'March–April 1938 · the greatest victory yet on the frontal battlefield'),
     fly(117.73, 34.56, 14, 0.88),
     cap('1938年春，日军南北夹击徐州；第五战区司令长官李宗仁指挥中国军队在山东枣庄台儿庄内外合围日军。', 'Spring 1938: defending Xuzhou, Fifth War Zone commander Li Zongren draws Japanese forces into a trap at the canal town of Taierzhuang.'),
     { do: 'army', pts: [[117.55, 35.1], [117.65, 34.8], [117.73, 34.58]], color: JP, dur: 3, count: 28, unit: 'mixed', label: lbl('日军矶谷·坂本支队', 'Japanese 10th Division') },
@@ -1354,7 +1354,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     ]),
     { do: 'clash', lon: 113.6, lat: 37.85, a: RED, b: JP, winner: 'a', angle: 270, dur: 5, count: 32, labels: [lbl('八路军百团雄师', '8th Route Army'), lbl('华北日军', 'North China Area Army')] },
     orbit(35, 4, true),
-    cap('百团大战作战1800余次，毙伤日伪军2.5万多人，破坏交通线2000多千米，提高了共产党和八路军的威望。', 'In over 1,800 engagements, the Eighth Route Army destroys 2,000 km of rail and road lines, shattering Japan’s blockade of the base areas.', 4.2),
+    cap('百团大战作战1800余次，毙伤日伪军2.5万多人，破坏交通线2000多千米，提高了共产党和八路军的威望。', 'In 1,800-plus engagements over 25,000 Japanese and puppet troops are killed or wounded and 2,000 km of lines wrecked, raising the standing of the CPC and Eighth Route Army.', 4.2),
   ],
 
   yuanzheng: [
@@ -1378,7 +1378,7 @@ export const STORIES: Record<string, StoryStep[]> = {
   victory1945: [
     year(1945), title('抗日战争伟大胜利', 'Victory in the War of Resistance', '1945年8月15日日本投降 · 9月2日签署投降书 · 台湾光复', 'August–October 1945 · Japan surrenders & Taiwan returns to China'),
     fly(114.5, 32.5, 44, 0.84),
-    cap('1945年8月，中国抗日战场展开全面大反攻；8月15日日本天皇宣布无条件投降，9月9日中国战区受降仪式在南京举行。', 'August 1945: Chinese forces launch a general counter-offensive; Japan announces unconditional surrender on 15 August and signs at Nanjing on 9 September.'),
+    cap('1945年8月，中国抗日战场展开全面大反攻；8月15日日本天皇宣布无条件投降，9月9日中国战区受降仪式在南京举行。', 'August 1945: Chinese forces launch a general counter-offensive; Japan announces unconditional surrender on 15 August, and its forces in China surrender at Nanjing on 9 September.'),
     ...([
       [109.49, 36.59, '#de2910'],
       [118.78, 32.06, '#e74c3c'],
@@ -1391,7 +1391,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     })),
     { do: 'spawn', lon: 118.78, lat: 32.06, model: { kind: 'scroll' }, label: lbl('南京受降仪式', 'Surrender Ceremony at Nanjing') },
     { do: 'fx', lon: 121.56, lat: 25.03, fx: 'flag', color: '#c0392b' },
-    banner(118.78, 32.06, '抗日战争伟大胜利', 'Victory After Fourteen Years', '#c0392b', lbl('1945年9月 · 台湾回到祖国怀抱', 'Sep–Oct 1945 · Taiwan restored to China')),
+    banner(118.78, 32.06, '抗日战争伟大胜利', 'Victory After Fourteen Years', '#c0392b', lbl('1945年10月25日 · 台湾回到祖国怀抱', '25 October 1945 · Taiwan restored to China')),
     orbit(35, 4.5, true),
     cap('十四年浴血抗战，中国人民赢得近代以来反抗外敌入侵第一次完全胜利，被日本侵占50年的台湾回到祖国怀抱。', 'After 14 years of sacrifice, China wins its first complete victory against foreign invasion in modern times, and Taiwan returns after 50 years of occupation.', 4.5),
   ],
@@ -1452,13 +1452,13 @@ export const STORIES: Record<string, StoryStep[]> = {
   ],
 
   kangmei: [
-    year(1950), title('抗美援朝', 'War to Resist US Aggression and Aid Korea', '1950—1953年 · 保家卫国 · 抗美援朝立国之战', '1950–1953 · Crossing the Yalu & defending peace'), fly(125.8, 40, 26, 0.85),
+    year(1950), title('抗美援朝', 'War to Resist US Aggression and Aid Korea', '1950—1953年 · 保家卫国 · 抗美援朝立国之战', '1950–1953 · Crossing the Yalu to defend home and country'), fly(125.8, 40, 26, 0.85),
     { do: 'army', pts: [[124.4, 40.6], [124.9, 40.1], [125.4, 39.6], [125.75, 39.1]], color: PLA, dur: 4, count: 40, label: lbl('中国人民志愿军（彭德怀）', 'Chinese People’s Volunteers'), follow: true },
     cap('1950年10月，彭德怀率中国人民志愿军雄赳赳、气昂昂跨过鸭绿江，赴朝作战。', 'October 1950: commanded by Peng Dehuai, the Chinese People’s Volunteers cross the Yalu River.'),
     { do: 'clash', lon: 126.2, lat: 39.3, a: PLA, b: '#1f4e79', winner: 'a', angle: 120, dur: 5, count: 28, labels: [lbl('志愿军', 'Volunteers'), lbl('“联合国军”', '“UN Command”')], formations: ['wings', 'line'] },
     year(1952),
     { do: 'clash', lon: 127.47, lat: 38.32, a: PLA, b: '#1f4e79', winner: 'a', angle: 90, dur: 4.5, count: 24, labels: [lbl('上甘岭志愿军守军', 'Shangganling Defenders'), lbl('美军攻势', 'US Assault')] },
-    banner(127.47, 38.32, '上甘岭战役 · 三八线', 'Triangle Hill & the 38th Parallel', PLA, lbl('黄继光 · 邱少云 · 最可爱的人', 'heroes of the Volunteers')),
+    banner(127.47, 38.32, '上甘岭战役 · 三八线', 'Shangganling & the 38th Parallel', PLA, lbl('黄继光 · 邱少云 · 最可爱的人', 'heroes of the Volunteers')),
     year(1953),
     { do: 'spawn', lon: 126.68, lat: 37.96, model: { kind: 'scroll' }, label: lbl('板门店停战协定', 'Panmunjom Armistice') },
     cap('志愿军连续发动五次战役并取得上甘岭战役胜利，1953年7月美国被迫在板门店签订停战协定。', 'After five offensives and the defence of Shangganling, the armistice is signed at Panmunjom in July 1953.', 4.2),
@@ -1517,7 +1517,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     { do: 'fx', lon: 121.5, lat: 31.24, fx: 'glow', color: '#f1c40f', dur: 3 },
     banner(121.5, 31.24, '社会主义市场经济体制', 'Socialist Market Economy', '#de2910', lbl('1992年中共十四大确立目标', '14th Party Congress sets the goal')),
     orbit(42, 4.5, true),
-    cap('南方谈话进一步解放了人们的思想；同年中共十四大明确提出建立社会主义市场经济体制，改革开放进入新阶段。', 'Emancipating minds across the country, the Southern Tour propels China’s 14th Congress to establish a socialist market economy.', 4.2),
+    cap('南方谈话进一步解放了人们的思想；同年中共十四大明确提出建立社会主义市场经济体制，改革开放进入新阶段。', 'The tour frees thinking across the country; that year the 14th Party Congress sets the goal of a socialist market economy.', 4.2),
   ],
 
   hk_return: [
@@ -1573,7 +1573,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     { do: 'spawn', lon: 121.47, lat: 31.23, model: { kind: 'scroll' }, label: lbl('1972《中美联合公报》', '1972 Shanghai Communiqué') },
     banner(121.47, 31.23, '乒乓外交与《上海公报》', 'Ping-Pong Diplomacy & Shanghai Communiqué', '#2980b9', lbl('1972年尼克松访华·田中角荣访华 · 1979年中美建交', '1972 Nixon visit · 1979 US–China diplomatic ties')),
     orbit(35, 4, true),
-    cap('1972年尼克松访华签署《上海公报》、中日建交，1979年中美正式建交，我国外交工作打开崭新局面。', 'Followed by Nixon’s 1972 visit, China–Japan normalisation and formal US–China diplomatic relations in 1979, China enters a new diplomatic era.', 4.2),
+    cap('1972年尼克松访华签署《上海公报》、中日建交，1979年中美正式建交，我国外交工作打开崭新局面。', 'Nixon’s 1972 visit, China–Japan ties that year and formal US–China relations in 1979 open a new era in Chinese diplomacy.', 4.2),
   ],
 
   shenzhou5: [
