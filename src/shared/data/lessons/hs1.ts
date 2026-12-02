@@ -543,7 +543,7 @@ export const HS1: Lesson[] = [
       { where: 'taierzhuang', tol: 300 },
     ],
     keys: [
-      { zh: '九一八事变是中国人民局部抗战的开始，七七事变是全民族抗战的开始。', en: 'The September 18 Incident began local resistance; the Marco Polo Bridge Incident began the nationwide war.' },
+      { zh: '九一八事变是中国人民局部抗战的开始，七七事变是全民族抗战的开始。', en: 'The September 18 Incident began regional resistance; the Marco Polo Bridge Incident began the nationwide war.' },
       { zh: '正面战场与敌后战场相互配合；中国共产党是全民族抗战的中流砥柱。', en: 'The front line and the war behind the lines worked together; the CPC was the mainstay of the nation’s resistance.' },
       { zh: '抗日战争是近代以来中国反抗外敌入侵第一次取得完全胜利的民族解放战争。', en: 'The War of Resistance was China’s first complete victory over a foreign invader in modern times.' },
       { zh: '三大战役基本消灭了国民党军队主力，渡江战役后国民党在大陆的统治覆灭。', en: 'The three great campaigns destroyed the main Kuomintang armies, and after the Yangtze crossing its rule on the mainland collapsed.' },

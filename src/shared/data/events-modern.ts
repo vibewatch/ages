@@ -216,7 +216,7 @@ export const EVENTS_MODERN: HistEvent[] = [
     t: ['九一八事变', 'September 18 Incident'],
     s: ['1931年9月18日夜，日本关东军炸毁沈阳北大营附近柳条湖一段铁路，反诬中国军队所为，随即进攻东北军。不到半年东北三省全部沦陷。1932年日本扶植伪满洲国。',
       'On 18 September 1931 Japan’s Kwantung Army blew up a railway near Shenyang, blamed China and attacked. All three north-eastern provinces fell within months; Japan set up “Manchukuo” in 1932.'],
-    p: [['1931年9月18日', '18 September 1931'], ['局部抗战开始', 'start of local resistance'], ['东北抗日联军（杨靖宇）', 'Northeast Anti-Japanese United Army']],
+    p: [['1931年9月18日', '18 September 1931'], ['局部抗战开始', 'start of regional resistance'], ['东北抗日联军（杨靖宇）', 'Northeast Anti-Japanese United Army']],
     wiki: ['九一八事变', 'September 18 Incident'] }),
   ev({ id: 'dec9', y: 1935, k: 'revolution', at: [116.31, 40.0], w: 2, m: 'flag', c: 'g8a.6 hs1.8',
     t: ['一二·九运动', 'December 9th Movement'],
