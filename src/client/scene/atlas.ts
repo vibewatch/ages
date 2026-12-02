@@ -211,8 +211,12 @@ export class Atlas {
     this.geo.setHeightmap(hm.rgba, hm.w, hm.h);
     const canvas = document.createElement('canvas');
     canvas.className = 'gl';
+    // a screen reader meets the map as one image; its places and events are the buttons laid over it, and the annals
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', ui('mapAlt'));
     const vignette = document.createElement('div');
     vignette.className = 'vignette';
+    vignette.setAttribute('aria-hidden', 'true');
     this.host.append(canvas, vignette);
     this.view = new View(canvas, this.geo, this.lowfx);
     // stories, cross-fades and pending years animate: full frame rate while they run
@@ -1416,6 +1420,7 @@ export class Atlas {
     this.setHover(null);
     this.lang = l;
     this.layoutDirty = true;
+    this.view.canvas.setAttribute('aria-label', ui('mapAlt'));
     for (const [id, target] of this.pins) {
       const e = EVENT.get(id);
       if (e) target.label.el.setAttribute('aria-label', tr(e.title, l));

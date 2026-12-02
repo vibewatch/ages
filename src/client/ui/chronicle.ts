@@ -129,8 +129,8 @@ export class Chronicle {
       h('button', { type: 'button', onclick: () => this.onOpen(e), title: tr(e.summary, L) },
         h('span', { class: 'ch-y', text: formatYear(e.year, L, { short: true }) }),
         h('span', { class: 'ch-t', text: tr(e.headline ?? e.title, L) }),
-        this.progress?.learned.has(e.id) ? h('i', { class: 'ch-ok', text: '✓' }) : null,
-        hasScript(e) ? h('i', { class: 'ch-s', title: t('chStory'), text: '▶' }) : null,
+        this.progress?.learned.has(e.id) ? h('i', { class: 'ch-ok', role: 'img', 'aria-label': t('learned'), text: '✓' }) : null,
+        hasScript(e) ? h('i', { class: 'ch-s', title: t('chStory'), role: 'img', 'aria-label': t('chStory'), text: '▶' }) : null,
         e.weight <= 1 ? h('span', { class: 'ch-k', text: kindName(e.kind) }) : null))));
     this.cur = null;
   }

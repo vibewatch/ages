@@ -94,7 +94,7 @@ export class Shell {
     };
     settings.render();
 
-    this.brand = h('div', { class: 'brand' }, h('span', { class: 'logo', 'aria-hidden': 'true' }), h('b', { text: 'Ages' }), h('span', { class: 'brand-k' }));
+    this.brand = h('div', { class: 'brand', role: 'heading', 'aria-level': 1 }, h('span', { class: 'logo', 'aria-hidden': 'true' }), h('b', { text: 'Ages' }), h('span', { class: 'brand-k' }));
     this.tools = h('div', { class: 'tools' }, search.el, setBtn, langBtn);
     this.pops = [period.view, hub.el, settings.el];
     for (const x of this.pops) x.classList.add('page');

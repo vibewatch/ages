@@ -140,7 +140,7 @@ export class Learn {
         h('div', { class: 'u-h' },
           h('span', { class: 'u-n', text: String(u.unit).padStart(2, '0') }),
           h('span', { class: 'u-t', text: tr(u.title, L) }),
-          passed ? h('i', { class: 'u-ok', text: '✓', title: t('learned') }) : null),
+          passed ? h('i', { class: 'u-ok', text: '✓', title: t('learned'), role: 'img', 'aria-label': t('learned') }) : null),
         ...lessons.map(l => this.row('u-ls', '▶', tr(l.title, L), `${t('lsMin', { n: l.minutes })} · ${tr(l.blurb, L)}`, this.progress.scores[l.id], () => this.onLesson(l), l.id)),
         this.row('u-test', '✎', t('lsTest'), t('lsTestDesc'), this.progress.scores[`test:${u.book}-${u.unit}`], () => this.onTest(u.book, u.unit)));
     });
@@ -156,7 +156,7 @@ export class Learn {
   /** A lesson or unit-test row: mark, title, a line under it and the best score. */
   private row(cls: string, mark: string, title: string, sub: string, best: [number, number] | undefined, onclick: () => void, id?: string): HTMLElement {
     return h('button', { type: 'button', class: `u-row ${cls}`, 'data-lesson': id, onclick },
-      h('i', { class: 'u-mk', text: mark }),
+      h('i', { class: 'u-mk', 'aria-hidden': 'true', text: mark }),
       h('span', { class: 'u-rt' }, h('b', { text: title }), h('small', { text: sub })),
       best ? h('span', { class: 'u-best' + (best[0] / best[1] >= PASS ? ' ok' : ''), text: t('lsBest', { s: best[0], n: best[1] }) }) : null);
   }

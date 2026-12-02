@@ -265,7 +265,7 @@ export class Card {
   }
   private eyebrow(...parts: (string | Node | null | undefined)[]): HTMLElement {
     const kids = parts.filter(Boolean) as (string | Node)[];
-    return h('div', { class: 'eyebrow' }, icon('pin'), ...kids.flatMap((k, i) => (i ? [h('i', { text: '·' }), k] : [k])));
+    return h('div', { class: 'eyebrow' }, icon('pin'), ...kids.flatMap((k, i) => (i ? [h('i', { 'aria-hidden': 'true', text: '·' }), k] : [k])));
   }
   private stats(...cells: ([string, string | Node] | null)[]): HTMLElement {
     return h('dl', { class: 'stats' }, ...(cells.filter(Boolean) as [string, string | Node][]).map(([k, v]) => h('div', {}, h('dt', { text: k }), h('dd', {}, v))));
@@ -292,7 +292,7 @@ export class Card {
       h('button', { type: 'button', onclick: () => this.hooks.open(e) },
         h('span', { class: 'y', text: formatYear(e.year, lang, { short: true }) }),
         h('span', { text: tr(e.title, lang) }),
-        this.progress.learned.has(e.id) ? h('i', { class: 'ok', text: '✓' }) : null))));
+        this.progress.learned.has(e.id) ? h('i', { class: 'ok', role: 'img', 'aria-label': t('learned'), text: '✓' }) : null))));
   }
   private span(a: Year, b: Year): string {
     return a === b ? formatYear(a, lang, { short: true }) : `${formatYear(a, lang, { short: true })} – ${b >= 2100 ? '' : formatYear(b, lang, { short: true })}`;
@@ -516,7 +516,7 @@ export class Card {
       const ls = LESSON.get(`${c.book}-${c.unit}`);
       const label = [h('b', { text: tr(BOOKS[c.book].name, L) }), ' ', h('span', { text: u ? tr(u.title, L) : `#${c.unit}` })];
       return h('li', {}, ls && this.hooks.lesson
-        ? h('button', { type: 'button', class: 'unit-link', 'data-act': 'open-lesson', 'data-lesson': ls.id, onclick: () => this.hooks.lesson?.(ls) }, ...label, h('i', { class: 'unit-go', text: ' →' }))
+        ? h('button', { type: 'button', class: 'unit-link', 'data-act': 'open-lesson', 'data-lesson': ls.id, onclick: () => this.hooks.lesson?.(ls) }, ...label, h('i', { class: 'unit-go', 'aria-hidden': 'true', text: ' →' }))
         : h('span', {}, ...label));
     });
     const src = eventSources(e);
@@ -533,8 +533,8 @@ export class Card {
       : null;
     fill(this.body,
       this.title(h('div', { class: 'eyebrow' }, h('b', { class: 'ey-y', text: when }),
-        placeEl ? h('i', { text: '·' }) : null, placeEl,
-        era ? h('i', { text: '·' }) : null, era ? this.eraLink(era) : null), tr(e.title, L), null, [
+        placeEl ? h('i', { 'aria-hidden': 'true', text: '·' }) : null, placeEl,
+        era ? h('i', { 'aria-hidden': 'true', text: '·' }) : null, era ? this.eraLink(era) : null), tr(e.title, L), null, [
         this.progress.watched.has(e.id) ? h('span', { class: 'badge seen', text: '✓ ' + t('watched') }) : null,
       ]),
       h('p', { class: 'sum', text: tr(e.summary, L) }),

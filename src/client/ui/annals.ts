@@ -15,6 +15,8 @@ interface Row { year: Year; el: HTMLElement; e?: HistEvent; era?: Era; top: numb
 
 /** the reader's pause on a row (ms) before the year is final and the entry "settled" */
 const SETTLE_MS = 420;
+/** the year is announced once it has rested this long, and during play at most this often */
+const SAY_REST_MS = 900, SAY_PLAY_MS = 5000;
 /** play's scroll speed at 1× (px per second), and the longest frame it steps (s: a stalled tab does not leap) */
 const PLAY_PX_S = 42, PLAY_MAX_DT = 0.1;
 /** a row brought to the "now" line sits this many px above it (so the line crosses it) */
@@ -44,6 +46,10 @@ export class Annals {
   private thumb: HTMLElement;
   private nowMark: HTMLElement;
   private yearEl: HTMLElement;
+  /** the year and era for a screen reader: said once the year rests, and at most every SAY_PLAY_MS while playing */
+  private sayEl: HTMLElement;
+  private sayTimer = 0;
+  private saidAt = 0;
   private eraEl: HTMLButtonElement;
   private rulerEl: HTMLElement;
   private playBtn: HTMLButtonElement;
@@ -93,7 +99,9 @@ export class Annals {
   onReach: (e: HistEvent | null, settled: boolean) => void = () => {};
 
   constructor() {
-    this.yearEl = h('div', { class: 'tl-year', 'aria-live': 'polite' });
+    // (the readout changes every frame while reading or playing: it is not itself a live region)
+    this.yearEl = h('div', { class: 'tl-year' });
+    this.sayEl = h('p', { class: 'sr-only', 'aria-live': 'polite' });
     this.eraEl = h('button', { type: 'button', class: 'tl-era', onclick: () => { const e = eraAt(this.year); if (e) this.onEra(e.id); } });
     this.rulerEl = h('div', { class: 'tl-ruler' });
     this.playBtn = iconBtn('play', t('play'), () => this.setPlaying(!this.playing), 'tl-play');
@@ -117,7 +125,7 @@ export class Annals {
     this.ruler = h('div', { class: 'an-ruler', role: 'slider', tabindex: 0, 'aria-label': t('era'), 'aria-valuemin': -2_000_000, 'aria-valuemax': YEAR_MAX },
       this.segs, this.thumb, this.nowMark);
     this.stream = h('div', { class: 'an-stream', tabindex: -1 });
-    this.el = h('div', { class: 'annals' }, this.ruler, this.chaps, this.stream, h('i', { class: 'an-line', 'aria-hidden': 'true' }));
+    this.el = h('div', { class: 'annals' }, this.ruler, this.chaps, this.stream, h('i', { class: 'an-line', 'aria-hidden': 'true' }), this.sayEl);
 
     this.stream.addEventListener('scroll', () => this.onScroll(), { passive: true });
     for (const ev of ['wheel', 'touchstart'] as const) this.stream.addEventListener(ev, () => { this.reading = true; this.setPlaying(false); }, { passive: true });
@@ -443,7 +451,26 @@ export class Annals {
     this.rulerEl.title = [this.rulerEl.textContent, ...regionalReignsAt(y).map(x => `${tr(x.regime, lang)}${lang === 'zh' ? '：' : ': '}${tr(x.reign.label, lang)}`)].filter(Boolean).join('\n');
     this.ruler.setAttribute('aria-valuenow', String(y));
     this.ruler.setAttribute('aria-valuetext', `${formatYear(y, lang)} ${era ? tr(era.name, lang) : ''}`);
+    this.say();
     this.onRender(y);
+  }
+
+  /** Announces the year once it rests (SAY_REST_MS), or every SAY_PLAY_MS at most during play. The ruler slider speaks
+   * its own value while it has focus, so nothing is added then. */
+  private say(): void {
+    // (play renders every frame: its pending announcement is kept, not pushed back by each frame)
+    if (this.playing && this.sayTimer) return;
+    clearTimeout(this.sayTimer);
+    const wait = this.playing ? Math.max(SAY_REST_MS, this.saidAt + SAY_PLAY_MS - performance.now()) : SAY_REST_MS;
+    this.sayTimer = window.setTimeout(() => {
+      this.sayTimer = 0;
+      if (document.activeElement === this.ruler) return;
+      const era = eraAt(this.year);
+      const text = `${era ? `${tr(era.name, lang)} ` : ''}${formatYear(this.year, lang)}`;
+      if (text === this.sayEl.textContent) return;
+      this.sayEl.textContent = text;
+      this.saidAt = performance.now();
+    }, wait);
   }
 
   relabel(): void {

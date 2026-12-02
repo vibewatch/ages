@@ -242,7 +242,7 @@ export class LessonView {
       s.src ? h('p', { class: 'ls-src', 'data-testid': 'lesson-src' }, h('span', { text: t('lsSource') }), h('cite', { text: tr(s.src, L) })) : null,
       e ? h('div', { class: 'ls-acts' },
         // see it: the step's story is its main action
-        hasStory(e) ? h('button', { type: 'button', class: 'btn ls-watch', 'data-act': 'watch', onclick: () => this.hooks.play(e) }, h('i', { text: '▶' }), h('span', { text: t('lsWatch') })) : null,
+        hasStory(e) ? h('button', { type: 'button', class: 'btn ls-watch', 'data-act': 'watch', onclick: () => this.hooks.play(e) }, h('i', { 'aria-hidden': 'true', text: '▶' }), h('span', { text: t('lsWatch') })) : null,
         h('button', { type: 'button', class: 'btn ghost', 'data-act': 'more', text: t('lsMore'), onclick: () => this.hooks.open(e) })) : null);
     const last = this.i === this.lesson!.steps.length - 1;
     fill(this.nav,

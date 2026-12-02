@@ -253,7 +253,7 @@ export class PathView {
       h('p', { class: 'pl-idea', text: tr(c.idea, L) }),
       // see it first: the chapter opens with its best 3D story
       story ? h('button', { type: 'button', class: 'pl-watch', 'data-act': 'chapter-watch', onclick: () => this.hooks.play(story) },
-        h('i', { text: '▶' }), h('span', {}, h('b', { text: t('chWatch') }), h('small', { text: tr(story.title, L) }))) : null,
+        h('i', { 'aria-hidden': 'true', text: '▶' }), h('span', {}, h('b', { text: t('chWatch') }), h('small', { text: tr(story.title, L) }))) : null,
       // read first: the chapter's episodes, one question each
       eps.length ? h('h4', { text: t('pathEpisodes') }) : null,
       eps.length ? h('div', { class: 'pl-eps' }, ...eps.map((ep, k) => h('button', {
@@ -265,7 +265,7 @@ export class PathView {
         type: 'button', class: 'pl-key', 'data-ev': e.id, 'data-m': lv, title: levelName(lv), onclick: () => this.hooks.event(e),
       }, h('i', { class: 'pl-kn', 'aria-hidden': 'true', text: String(k + 1) }), h('small', { text: formatYear(e.year, L, { short: true }) }),
         h('span', {}, h('b', { text: tr(e.title, L) }), WHY[e.id] ? h('em', { text: tr(WHY[e.id], L) }) : null),
-        e.story ? h('i', { class: 'pl-play', 'aria-label': t('chStory'), text: '▶' }) : null); })),
+        e.story ? h('i', { class: 'pl-play', role: 'img', 'aria-label': t('chStory'), text: '▶' }) : null); })),
       h('h4', { text: t('pathLessons') }),
       h('div', { class: 'pl-lessons' }, ...c.lessons.map((id, i) => {
         const l = LESSON.get(id);

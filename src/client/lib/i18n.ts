@@ -5,6 +5,7 @@ import { load, save } from './storage.ts';
 const S = {
   brand: { zh: '长河', en: 'Ages' },
   brandSub: { zh: '3D 中国历史地图', en: '3D Atlas of Chinese History' },
+  mapAlt: { zh: '三维历史地图：疆域、都城与事件随年份变化', en: '3D historical map: borders, capitals and events change with the year' },
   search: { zh: '搜索事件、朝代、地点或年份', en: 'Search events, eras, places, or years' },
   noHits: { zh: '没有找到', en: 'No matches' },
   lang: { zh: 'EN', en: '中' },
