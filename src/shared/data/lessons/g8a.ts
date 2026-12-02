@@ -15,16 +15,16 @@ export const G8A: Lesson[] = [
       { ev: 'humen' },
       {
         ev: 'opium_war',
-        body: { zh: '1840年英国发动鸦片战争。1842年清政府被迫签订中国近代史上第一个不平等条约《南京条约》：割香港岛，赔款2100万银元，开放五口通商，协定关税。', en: 'Britain launched the Opium War in 1840. In 1842 the Qing signed the Treaty of Nanking, modern China’s first unequal treaty: Hong Kong Island ceded, 21 million silver dollars paid, five ports opened and tariffs set by agreement.' },
+        body: { zh: '1840年英国发动鸦片战争。1842年清政府被迫签订中国近代史上第一个不平等条约《南京条约》：割香港岛，赔款2100万银元，开放五口通商，协定关税。', en: 'Britain launched the Opium War in 1840. In 1842 the Qing was forced to sign the Treaty of Nanking, modern China’s first unequal treaty: Hong Kong Island ceded, 21 million silver dollars paid, five ports opened and tariffs set by agreement.' },
       },
       {
         ev: 'yuanmingyuan',
-        body: { zh: '1856年英法发动第二次鸦片战争。1860年英法联军攻入北京，洗劫并焚毁“万园之园”圆明园；清政府被迫签订《北京条约》，割九龙司地方一区给英国。', en: 'Britain and France began the Second Opium War in 1856. In 1860 their troops took Beijing, looted and burned the Old Summer Palace, and the Qing ceded part of Kowloon to Britain in the Convention of Peking.' },
+        body: { zh: '1856年英法发动第二次鸦片战争。1860年英法联军攻入北京，洗劫并焚毁“万园之园”圆明园；清政府被迫签订《北京条约》，割九龙司地方一区给英国。', en: 'Britain and France began the Second Opium War in 1856. In 1860 their troops took Beijing, looted and burned the Old Summer Palace, and in the Convention of Peking the Qing was forced to cede part of Kowloon to Britain.' },
       },
       { ev: 'russia_land' },
       {
         ev: 'taiping',
-        body: { zh: '1851年洪秀全领导金田起义，建号太平天国；1853年定都天京，颁布《天朝田亩制度》。1864年天京陷落，运动在中外反动势力联合镇压下失败。', en: 'Hong Xiuquan rose at Jintian in 1851 and proclaimed the Taiping Heavenly Kingdom; in 1853 it made Nanjing its Heavenly Capital and issued its land system. Crushed by Qing and foreign forces together, it fell in 1864.' },
+        body: { zh: '1851年洪秀全领导金田起义，建号太平天国；1853年定都天京，颁布《天朝田亩制度》。1864年天京陷落，运动在中外反动势力联合镇压下失败。', en: 'Hong Xiuquan rose at Jintian in 1851 and proclaimed the Taiping Heavenly Kingdom; in 1853 it made Nanjing its Heavenly Capital and issued the Land System of the Heavenly Dynasty. Crushed by Qing and foreign forces together, it fell in 1864.' },
       },
     ],
     checks: [
@@ -46,13 +46,13 @@ export const G8A: Lesson[] = [
     keys: [
       { zh: '1840年鸦片战争爆发，1842年《南京条约》是中国近代史上第一个不平等条约，中国开始沦为半殖民地半封建社会。', en: 'The Opium War began in 1840; the 1842 Treaty of Nanking was the first unequal treaty, and China began to become semi-colonial and semi-feudal.' },
       { zh: '第二次鸦片战争中英法联军火烧圆明园；沙俄割占中国东北和西北领土150多万平方千米。', en: 'In the Second Opium War Anglo-French troops burned the Old Summer Palace; Russia annexed over 1.5 million km² in the northeast and northwest.' },
-      { zh: '太平天国运动颁布《天朝田亩制度》，是中国旧式农民战争的最高峰。', en: 'The Taiping Heavenly Kingdom issued its land system and was the high point of China’s old-style peasant wars.' },
+      { zh: '太平天国运动颁布《天朝田亩制度》，是中国旧式农民战争的最高峰。', en: 'The Taiping Heavenly Kingdom issued the Land System of the Heavenly Dynasty and was the high point of China’s old-style peasant wars.' },
     ],
   },
   {
     id: 'g8a-2', book: 'g8a', unit: 2, minutes: 14,
     title: { zh: '早期现代化的初步探索和民族危机加剧', en: 'First steps towards modernisation and a deepening national crisis' },
-    blurb: { zh: '洋务运动、甲午战争、戊戌变法和八国联军侵华。', en: 'The Self-Strengthening Movement, the war of 1894, the 1898 reform and the Eight-Nation Alliance.' },
+    blurb: { zh: '洋务运动、甲午战争、戊戌变法和八国联军侵华。', en: 'The Self-Strengthening Movement, the Sino-Japanese War of 1894, the 1898 reform and the Eight-Nation Alliance.' },
     steps: [
       {
         year: 1861, at: [116, 33, 50],
@@ -67,11 +67,11 @@ export const G8A: Lesson[] = [
       { ev: 'sino_french' },
       {
         ev: 'jiawu',
-        body: { zh: '1894年日本发动甲午中日战争。黄海海战中邓世昌指挥“致远”舰英勇作战，壮烈殉国。1895年北洋舰队在威海卫全军覆没，标志着洋务运动的失败。', en: 'Japan started the war of 1894. Deng Shichang fought the cruiser Zhiyuan to the end in the Yellow Sea battle. The Beiyang Fleet was wiped out at Weihaiwei in 1895, marking the failure of self-strengthening.' },
+        body: { zh: '1894年日本发动甲午中日战争。黄海海战中邓世昌指挥“致远”舰英勇作战，壮烈殉国。1895年北洋舰队在威海卫全军覆没，标志着洋务运动的失败。', en: 'Japan started the Sino-Japanese War in 1894. In the Yellow Sea battle Deng Shichang fought the cruiser Zhiyuan bravely and died for his country. The Beiyang Fleet was wiped out at Weihaiwei in 1895, marking the failure of self-strengthening.' },
       },
       {
         ev: 'maguan',
-        body: { zh: '1895年清政府被迫签订《马关条约》，割辽东半岛、台湾全岛及所有附属各岛屿、澎湖列岛给日本，赔款白银2亿两，允许日本在通商口岸开设工厂，大大加深了中国社会的半殖民地化。', en: 'The 1895 Treaty of Shimonoseki ceded the Liaodong Peninsula, Taiwan and the Penghu Islands to Japan, imposed 200 million taels and let Japan open factories in the treaty ports, deepening China’s semi-colonial status.' },
+        body: { zh: '1895年清政府被迫签订《马关条约》，割辽东半岛、台湾全岛及所有附属各岛屿、澎湖列岛给日本，赔款白银2亿两，允许日本在通商口岸开设工厂，大大加深了中国社会的半殖民地化。', en: 'The 1895 Treaty of Shimonoseki ceded the Liaodong Peninsula, Taiwan with all its islands and the Penghu Islands to Japan, exacted an indemnity of 200 million taels of silver and let Japan open factories in the treaty ports, greatly deepening China’s semi-colonial status.' },
       },
       {
         year: 1898, at: [119, 34, 50],
@@ -80,11 +80,11 @@ export const G8A: Lesson[] = [
       },
       {
         ev: 'wuxu',
-        body: { zh: '1895年康有为等发动“公车上书”。1898年光绪帝颁布“明定国是”诏书，宣布变法；慈禧太后发动政变，谭嗣同等“戊戌六君子”遇害，变法历时103天失败。', en: 'Kang Youwei and others petitioned the throne in 1895. In 1898 the Guangxu Emperor decreed reform, but Empress Dowager Cixi staged a coup; Tan Sitong and five others were executed and the reform ended after 103 days.' },
+        body: { zh: '1895年康有为等发动“公车上书”。1898年光绪帝颁布“明定国是”诏书，宣布变法；慈禧太后发动政变，谭嗣同等“戊戌六君子”遇害，变法历时103天失败。', en: 'Kang Youwei and others petitioned the throne in 1895. In 1898 the Guangxu Emperor decreed reform, but Empress Dowager Cixi staged a coup; Tan Sitong and five others were executed and the reform failed after 103 days.' },
       },
       {
         ev: 'baguo',
-        body: { zh: '1900年八国联军侵华，镇压义和团运动，攻占北京。1901年清政府被迫签订《辛丑条约》，赔款白银4.5亿两，划定使馆界，拆毁大沽炮台。中国完全沦为半殖民地半封建社会。', en: 'In 1900 the Eight-Nation Alliance invaded, crushed the Boxers and took Beijing. The 1901 Boxer Protocol imposed 450 million taels, a legation quarter and the razing of the Dagu forts. China became fully semi-colonial and semi-feudal.' },
+        body: { zh: '1900年八国联军侵华，镇压义和团运动，攻占北京。1901年清政府被迫签订《辛丑条约》，赔款白银4.5亿两，划定使馆界，拆毁大沽炮台。中国完全沦为半殖民地半封建社会。', en: 'In 1900 the Eight-Nation Alliance invaded, crushed the Boxers and took Beijing. In 1901 the Qing was forced to sign the Boxer Protocol: an indemnity of 450 million taels of silver, a legation quarter and the razing of the Dagu forts. China became fully semi-colonial and semi-feudal.' },
       },
     ],
     checks: [
@@ -110,9 +110,9 @@ export const G8A: Lesson[] = [
       { where: 'weihai', why: { zh: '1895年北洋舰队在威海卫全军覆没。', en: 'The Beiyang Fleet was destroyed at Weihaiwei in 1895.' } },
     ],
     keys: [
-      { zh: '洋务运动以“自强”“求富”为口号学习西方先进技术，是中国近代化的开端，但没有使中国走上富强道路。', en: 'The Self-Strengthening Movement learned Western technology to gain strength and wealth; it began China’s modernisation but did not make China strong.' },
-      { zh: '1895年《马关条约》大大加深了中国社会的半殖民地化；1898年戊戌变法是爱国救亡运动，起了思想启蒙作用。', en: 'The 1895 Treaty of Shimonoseki deepened China’s semi-colonial status; the 1898 reform was a patriotic movement that opened minds.' },
-      { zh: '1901年《辛丑条约》使清政府成为“洋人的朝廷”，中国完全沦为半殖民地半封建社会。', en: 'The 1901 Boxer Protocol made the Qing a court serving foreigners; China became fully semi-colonial and semi-feudal.' },
+      { zh: '洋务运动以“自强”“求富”为口号学习西方先进技术，是中国近代化的开端，但没有使中国走上富强道路。', en: 'The Self-Strengthening Movement learned Western technology to gain strength and wealth; it began China’s modernisation but did not set China on the road to wealth and power.' },
+      { zh: '1895年《马关条约》大大加深了中国社会的半殖民地化；1898年戊戌变法是爱国救亡运动，起了思想启蒙作用。', en: 'The 1895 Treaty of Shimonoseki greatly deepened China’s semi-colonial status; the 1898 reform was a patriotic movement to save the nation and an intellectual awakening.' },
+      { zh: '1901年《辛丑条约》使清政府成为“洋人的朝廷”，中国完全沦为半殖民地半封建社会。', en: 'The 1901 Boxer Protocol made the Qing “the foreigners’ court”; China became fully semi-colonial and semi-feudal.' },
     ],
   },
   {
@@ -127,7 +127,7 @@ export const G8A: Lesson[] = [
       },
       {
         ev: 'tongmenghui',
-        body: { zh: '1905年中国同盟会在日本东京成立，孙中山任总理，以“驱除鞑虏，恢复中华，创立民国，平均地权”为纲领，是第一个全国性的资产阶级革命政党。孙中山将纲领概括为三民主义。', en: 'The Tongmenghui was founded in Tokyo in 1905 with Sun Yat-sen at its head. Its programme made it China’s first nationwide bourgeois revolutionary party; Sun summed it up as the Three Principles of the People.' },
+        body: { zh: '1905年中国同盟会在日本东京成立，孙中山任总理，以“驱除鞑虏，恢复中华，创立民国，平均地权”为纲领，是第一个全国性的资产阶级革命政党。孙中山将纲领概括为三民主义。', en: 'The Tongmenghui was founded in Tokyo in 1905 with Sun Yat-sen at its head. Its programme was to drive out the Manchus, restore China, found a republic and equalise land rights, and it was China’s first nationwide bourgeois revolutionary party; Sun summed up the programme as the Three Principles of the People.' },
       },
       { ev: 'huanghuagang' },
       {
@@ -136,7 +136,7 @@ export const G8A: Lesson[] = [
       },
       {
         ev: 'roc_found', polity: 'roc',
-        body: { zh: '1912年1月1日孙中山在南京就任临时大总统，中华民国成立；2月清帝退位，两千多年的君主专制制度结束。3月颁布《中华民国临时约法》。', en: 'On 1 January 1912 Sun Yat-sen became provisional president in Nanjing and the Republic of China was founded; in February the last emperor abdicated, ending over two thousand years of monarchy. A Provisional Constitution followed in March.' },
+        body: { zh: '1912年1月1日孙中山在南京就任临时大总统，中华民国成立；2月清帝退位，两千多年的君主专制制度结束。3月颁布《中华民国临时约法》。', en: 'On 1 January 1912 Sun Yat-sen became provisional president in Nanjing and the Republic of China was founded; in February the last emperor abdicated, ending over two thousand years of autocratic monarchy. A Provisional Constitution followed in March.' },
       },
       {
         year: 1913, at: [116.4, 39.9, 40],
@@ -154,17 +154,17 @@ export const G8A: Lesson[] = [
       },
       {
         q: { zh: '辛亥革命最大的历史功绩是？', en: 'What was the 1911 Revolution’s greatest achievement?' },
-        options: [{ zh: '结束了两千多年的君主专制制度', en: 'Ending over two thousand years of monarchy' }, { zh: '彻底完成了反帝反封建的任务', en: 'Completing the fight against imperialism and feudalism' }, { zh: '建立了工农民主政权', en: 'Setting up a workers’ and peasants’ government' }, { zh: '使中国实现了完全独立', en: 'Making China fully independent' }],
+        options: [{ zh: '结束了两千多年的君主专制制度', en: 'Ending over two thousand years of autocratic monarchy' }, { zh: '彻底完成了反帝反封建的任务', en: 'Completing the fight against imperialism and feudalism' }, { zh: '建立了工农民主政权', en: 'Setting up a workers’ and peasants’ government' }, { zh: '使中国实现了完全独立', en: 'Making China fully independent' }],
         answer: 0, ev: 'wuchang',
-        why: { zh: '辛亥革命推翻了清朝统治，结束了统治中国两千多年的君主专制制度，使民主共和观念深入人心；但没有改变中国半殖民地半封建社会的性质。', en: 'It ended the Qing and the age-old monarchy and spread the idea of a republic, but China remained semi-colonial and semi-feudal.' },
+        why: { zh: '辛亥革命推翻了清朝统治，结束了统治中国两千多年的君主专制制度，使民主共和观念深入人心；但没有改变中国半殖民地半封建社会的性质。', en: 'It ended the Qing and two thousand years of autocratic monarchy and spread the idea of a republic, but China remained semi-colonial and semi-feudal.' },
       },
       { order: ['wuxu', 'tongmenghui', 'wuchang', 'roc_found'] },
       { where: 'wuchang' },
     ],
     keys: [
       { zh: '1905年中国同盟会在东京成立，是第一个全国性的资产阶级革命政党；孙中山提出民族、民权、民生三民主义。', en: 'The Tongmenghui, founded in Tokyo in 1905, was the first nationwide bourgeois revolutionary party; Sun Yat-sen set out the Three Principles: nationalism, democracy and the people’s livelihood.' },
-      { zh: '1911年武昌起义爆发，辛亥革命推翻清朝统治，结束了两千多年的君主专制制度，使民主共和观念深入人心。', en: 'The Wuchang Uprising of 1911 began the revolution that overthrew the Qing, ended the monarchy and spread the idea of a democratic republic.' },
-      { zh: '1912年中华民国成立，《中华民国临时约法》是中国第一部具有资产阶级共和国宪法性质的法典；革命果实被袁世凯窃取。', en: 'The Republic of China was founded in 1912; its Provisional Constitution was China’s first republican constitution. Yuan Shikai seized the fruits of the revolution.' },
+      { zh: '1911年武昌起义爆发，辛亥革命推翻清朝统治，结束了两千多年的君主专制制度，使民主共和观念深入人心。', en: 'The Wuchang Uprising of 1911 began the revolution that overthrew the Qing, ended autocratic monarchy and spread the idea of a democratic republic.' },
+      { zh: '1912年中华民国成立，《中华民国临时约法》是中国第一部具有资产阶级共和国宪法性质的法典；革命果实被袁世凯窃取。', en: 'The Republic of China was founded in 1912; its Provisional Constitution was China’s first law with the character of a bourgeois republican constitution. Yuan Shikai seized the fruits of the revolution.' },
     ],
   },
   {
@@ -175,11 +175,11 @@ export const G8A: Lesson[] = [
       {
         year: 1915, at: [116.4, 36, 45],
         title: { zh: '思想文化的启蒙', en: 'A call for new thinking' },
-        body: { zh: '辛亥革命后，北洋政府统治下尊孔复古的逆流泛滥。先进的知识分子认识到，必须从思想文化上启发民众的觉悟。', en: 'Under the Beiyang government a tide of Confucian revivalism swept the country. Progressive intellectuals saw that the people’s minds had to be awakened first.' },
+        body: { zh: '辛亥革命后，北洋政府统治下尊孔复古的逆流泛滥。先进的知识分子认识到，必须从思想文化上启发民众的觉悟。', en: 'Under the Beiyang government a reactionary tide of Confucius worship and revivalism swept the country. Progressive intellectuals saw that the people had to be awakened through ideas and culture.' },
       },
       {
         ev: 'xinwenhua',
-        body: { zh: '1915年陈独秀在上海创办《青年杂志》（后改名《新青年》），新文化运动兴起。运动提倡民主和科学，反对专制和迷信；提倡新文学，鲁迅发表第一篇现代白话小说《狂人日记》。', en: 'Chen Duxiu founded New Youth in Shanghai in 1915 and the New Culture Movement began. It championed democracy and science against autocracy and superstition, and a new vernacular literature; Lu Xun wrote the first modern vernacular short story, A Madman’s Diary.' },
+        body: { zh: '1915年陈独秀在上海创办《青年杂志》（后改名《新青年》），新文化运动兴起。运动提倡民主和科学，反对专制和迷信；提倡新文学，鲁迅发表第一篇现代白话小说《狂人日记》。', en: 'Chen Duxiu founded Youth Magazine (later New Youth) in Shanghai in 1915 and the New Culture Movement began. It championed democracy and science against autocracy and superstition, and a new vernacular literature; Lu Xun wrote the first modern vernacular short story, A Madman’s Diary.' },
       },
       {
         year: 1918, at: [116.4, 39.9, 30],
@@ -192,7 +192,7 @@ export const G8A: Lesson[] = [
       },
       {
         ev: 'cpc_found',
-        body: { zh: '1921年7月，中共一大在上海召开，最后一天转移到浙江嘉兴南湖的游船上举行，确定党的名称为中国共产党。中国共产党的诞生是开天辟地的大事变。', en: 'In July 1921 the First Congress met in Shanghai and, on its last day, on a boat on South Lake in Jiaxing; it named the party the Communist Party of China. Its founding was an epoch-making event.' },
+        body: { zh: '1921年7月，中共一大在上海召开，最后一天转移到浙江嘉兴南湖的游船上举行，确定党的名称为中国共产党。中国共产党的诞生是开天辟地的大事变。', en: 'In July 1921 the Party’s First National Congress met in Shanghai and, on its last day, on a boat on South Lake in Jiaxing; it named the party the Communist Party of China. Its founding was an epoch-making event.' },
       },
     ],
     checks: [
@@ -229,11 +229,11 @@ export const G8A: Lesson[] = [
       },
       {
         ev: 'huangpu',
-        body: { zh: '1924年1月国民党一大在广州召开，对三民主义作出新的解释，标志着国共合作正式形成。同年创办黄埔军校，为国民革命培养了大批军事人才。', en: 'The Kuomintang’s First Congress met in Guangzhou in January 1924 and reinterpreted the Three Principles, marking the start of KMT–CPC cooperation. The Whampoa Military Academy, founded that year, trained the revolution’s officers.' },
+        body: { zh: '1924年1月国民党一大在广州召开，对三民主义作出新的解释，标志着国共合作正式形成。同年创办黄埔军校，为国民革命培养了大批军事人才。', en: 'The Kuomintang’s First Congress met in Guangzhou in January 1924 and reinterpreted the Three Principles, marking the formal start of KMT–CPC cooperation. The Whampoa Military Academy, founded that year, trained the revolution’s officers.' },
       },
       {
         ev: 'beifa',
-        body: { zh: '1926年国民革命军从广东出师北伐，打倒吴佩孚、孙传芳、张作霖等北洋军阀，叶挺独立团作战英勇，所在的第四军赢得“铁军”称号。1927年蒋介石、汪精卫先后发动四一二、七一五反革命政变，国民大革命失败。', en: 'In 1926 the National Revolutionary Army marched north from Guangdong against the warlords Wu Peifu, Sun Chuanfang and Zhang Zuolin; Ye Ting’s regiment fought so hard that its Fourth Army won the name “Iron Army”. After the coups of Chiang Kai-shek on 12 April and Wang Jingwei on 15 July 1927 the revolution failed.' },
+        body: { zh: '1926年国民革命军从广东出师北伐，打倒吴佩孚、孙传芳、张作霖等北洋军阀，叶挺独立团作战英勇，所在的第四军赢得“铁军”称号。1927年蒋介石、汪精卫先后发动四一二、七一五反革命政变，国民大革命失败。', en: 'In 1926 the National Revolutionary Army marched north from Guangdong against the warlords Wu Peifu, Sun Chuanfang and Zhang Zuolin; Ye Ting’s regiment fought so hard that its Fourth Army won the name “Iron Army”. After the counter-revolutionary coups of Chiang Kai-shek on 12 April and Wang Jingwei on 15 July 1927 the National Revolution failed.' },
       },
       { ev: 'nanchang' },
       { ev: 'jinggang' },
@@ -241,7 +241,7 @@ export const G8A: Lesson[] = [
       { ev: 'ruijin' },
       {
         ev: 'long_march',
-        body: { zh: '由于第五次反“围剿”失败，1934年10月中央红军被迫撤离中央革命根据地，从瑞金等地出发，开始长征。', en: 'After the fifth campaign against the encirclements failed, the Central Red Army had to leave its base and set out from Ruijin in October 1934 on the Long March.' },
+        body: { zh: '由于第五次反“围剿”失败，1934年10月中央红军被迫撤离中央革命根据地，从瑞金等地出发，开始长征。', en: 'After it failed to break the fifth “encirclement and suppression” campaign, the Central Red Army was forced to leave the Central Revolutionary Base and set out from Ruijin in October 1934 on the Long March.' },
       },
       { ev: 'zunyi' },
       {
@@ -267,7 +267,7 @@ export const G8A: Lesson[] = [
       { where: 'zunyi' },
     ],
     keys: [
-      { zh: '1924年国民党一大召开，标志着国共合作正式形成；1926年北伐开始，1927年四一二反革命政变后国民大革命失败。', en: 'The Kuomintang’s First Congress of 1924 marked the start of KMT–CPC cooperation; the Northern Expedition began in 1926 and the revolution failed after the coup of 12 April 1927.' },
+      { zh: '1924年国民党一大召开，标志着国共合作正式形成；1926年北伐开始，1927年四一二反革命政变后国民大革命失败。', en: 'The Kuomintang’s First Congress of 1924 marked the formal start of KMT–CPC cooperation; the Northern Expedition began in 1926 and the National Revolution failed after the counter-revolutionary coup of 12 April 1927.' },
       { zh: '1927年南昌起义打响武装反抗国民党反动派的第一枪；井冈山革命根据地开辟了农村包围城市、武装夺取政权的道路。', en: 'The Nanchang Uprising of 1927 fired the first shot; the Jinggangshan base opened the road of encircling the cities from the countryside.' },
       { zh: '1935年遵义会议是党的历史上生死攸关的转折点；1936年红军三大主力会师，长征胜利结束。', en: 'The Zunyi Conference of 1935 was a life-or-death turning point for the Party; in 1936 the Red Army’s three main forces met and the Long March ended in victory.' },
     ],
@@ -289,11 +289,11 @@ export const G8A: Lesson[] = [
       { ev: 'dec9' },
       {
         ev: 'xian_incident',
-        body: { zh: '1936年12月12日，张学良、杨虎城在西安扣押蒋介石，逼其抗日。中共派周恩来等调停，事变和平解决，成为时局转换的枢纽，十年内战基本结束。', en: 'On 12 December 1936 Zhang Xueliang and Yang Hucheng detained Chiang Kai-shek in Xi’an to force him to fight Japan. The CPC sent Zhou Enlai to mediate; the peaceful settlement turned the tide and the ten-year civil war largely ended.' },
+        body: { zh: '1936年12月12日，张学良、杨虎城在西安扣押蒋介石，逼其抗日。中共派周恩来等调停，事变和平解决，成为时局转换的枢纽，十年内战基本结束。', en: 'On 12 December 1936 Zhang Xueliang and Yang Hucheng detained Chiang Kai-shek in Xi’an to force him to fight Japan. The CPC sent Zhou Enlai to mediate; its peaceful settlement was a turning point in the political situation, and the ten-year civil war largely ended.' },
       },
       {
         ev: 'july7',
-        body: { zh: '1937年7月7日，日军炮轰宛平城，中国守军奋起抵抗。七七事变标志着日本全面侵华战争的开始，也是中国全民族抗战的开始；9月国共第二次合作，抗日民族统一战线正式形成。', en: 'On 7 July 1937 Japanese guns shelled Wanping and the Chinese garrison fought back. The incident began Japan’s all-out invasion and China’s nationwide resistance; in September the second KMT–CPC united front was formed.' },
+        body: { zh: '1937年7月7日，日军炮轰宛平城，中国守军奋起抵抗。七七事变标志着日本全面侵华战争的开始，也是中国全民族抗战的开始；9月国共第二次合作，抗日民族统一战线正式形成。', en: 'On 7 July 1937 Japanese guns shelled Wanping and the Chinese garrison fought back. The incident began Japan’s all-out invasion and China’s nationwide resistance; in September the KMT and CPC joined forces for the second time and the Anti-Japanese National United Front was formally established.' },
       },
       { ev: 'songhu' },
       { ev: 'taierzhuang' },
@@ -305,7 +305,7 @@ export const G8A: Lesson[] = [
       { ev: 'qida' },
       {
         ev: 'victory1945',
-        body: { zh: '1945年8月15日日本宣布无条件投降，9月2日签署投降书。抗日战争是近代以来中国反抗外敌入侵第一次取得完全胜利的民族解放战争，台湾回到祖国怀抱。', en: 'Japan announced its unconditional surrender on 15 August 1945 and signed on 2 September. It was China’s first complete victory over a foreign invader in modern times, and Taiwan returned to China.' },
+        body: { zh: '1945年8月15日日本宣布无条件投降，9月2日签署投降书。抗日战争是近代以来中国反抗外敌入侵第一次取得完全胜利的民族解放战争，台湾回到祖国怀抱。', en: 'Japan announced its unconditional surrender on 15 August 1945 and signed on 2 September. The war was China’s first war of national liberation in modern times to end in complete victory over a foreign invader, and Taiwan returned to the motherland.' },
       },
     ],
     checks: [
@@ -325,7 +325,7 @@ export const G8A: Lesson[] = [
       { where: 'taierzhuang' },
     ],
     keys: [
-      { zh: '1931年九一八事变是中国人民抗日战争的起点；1936年西安事变和平解决，成为时局转换的枢纽。', en: 'The September 18 Incident of 1931 began China’s War of Resistance; the peaceful settlement of the Xi’an Incident in 1936 turned the tide.' },
+      { zh: '1931年九一八事变是中国人民抗日战争的起点；1936年西安事变和平解决，成为时局转换的枢纽。', en: 'The September 18 Incident of 1931 began China’s War of Resistance; the peaceful settlement of the Xi’an Incident in 1936 was a turning point in the political situation.' },
       { zh: '1937年七七事变标志着全民族抗战开始；台儿庄战役是正面战场的重大胜利，平型关大捷和百团大战是敌后战场的著名战役。', en: 'The 1937 Marco Polo Bridge Incident began nationwide resistance; Taierzhuang was a great front-line victory, Pingxingguan and the Hundred Regiments famous battles behind enemy lines.' },
       { zh: '1945年抗日战争胜利，是近代以来中国反抗外敌入侵第一次取得完全胜利的民族解放战争。', en: 'Victory in 1945 was China’s first complete victory against foreign invasion in modern times.' },
     ],
@@ -358,7 +358,7 @@ export const G8A: Lesson[] = [
       },
       {
         ev: 'dujiang',
-        body: { zh: '1949年4月21日，人民解放军百万大军在千里战线上横渡长江，23日占领南京，宣告了延续22年的国民党反动统治的覆灭。', en: 'On 21 April 1949 a million PLA troops crossed the Yangtze along a vast front; on the 23rd they took Nanjing, ending 22 years of Kuomintang rule.' },
+        body: { zh: '1949年4月21日，人民解放军百万大军在千里战线上横渡长江，23日占领南京，宣告了延续22年的国民党反动统治的覆灭。', en: 'On 21 April 1949 a million PLA troops crossed the Yangtze along a vast front; on the 23rd they took Nanjing, ending 22 years of reactionary Kuomintang rule.' },
       },
     ],
     checks: [
@@ -369,10 +369,10 @@ export const G8A: Lesson[] = [
         why: { zh: '1947年6月刘邓大军强渡黄河、千里跃进大别山，揭开了战略进攻的序幕。', en: 'In June 1947 Liu and Deng crossed the Yellow River and pushed into the Dabie Mountains, opening the strategic offensive.' },
       },
       {
-        q: { zh: '标志着延续22年的国民党反动统治覆灭的是？', en: 'What marked the end of 22 years of Kuomintang rule?' },
+        q: { zh: '标志着延续22年的国民党反动统治覆灭的是？', en: 'What marked the end of 22 years of reactionary Kuomintang rule?' },
         options: [{ zh: '辽沈战役结束', en: 'The end of the Liaoshen campaign' }, { zh: '北平和平解放', en: 'The peaceful liberation of Beiping' }, { zh: '七届二中全会召开', en: 'The Second Plenum at Xibaipo' }, { zh: '人民解放军占领南京', en: 'The PLA’s capture of Nanjing' }],
         answer: 3, ev: 'dujiang',
-        why: { zh: '1949年4月渡江战役中人民解放军占领国民政府首都南京，宣告了国民党反动统治的覆灭。', en: 'Taking Nanjing, the Nationalist capital, in the Yangtze crossing of April 1949 ended Kuomintang rule.' },
+        why: { zh: '1949年4月渡江战役中人民解放军占领国民政府首都南京，宣告了国民党反动统治的覆灭。', en: 'Taking Nanjing, the Nationalist capital, in the Yangtze crossing of April 1949 ended reactionary Kuomintang rule.' },
       },
       { order: ['july7', 'chongqing_talks', 'sanda', 'dujiang'] },
       { where: 'dujiang' },
@@ -380,7 +380,7 @@ export const G8A: Lesson[] = [
     keys: [
       { zh: '1945年重庆谈判签订“双十协定”；1946年6月国民党军队大举围攻中原解放区，全面内战爆发。', en: 'The Chongqing talks of 1945 produced the Double Tenth Agreement; in June 1946 the Kuomintang attacked the Central Plains Liberated Area and full civil war began.' },
       { zh: '1947年刘邓大军挺进大别山，揭开战略进攻的序幕；三大战役基本上消灭了国民党军队的主力。', en: 'Liu and Deng’s drive into the Dabie Mountains in 1947 opened the strategic offensive; the three great campaigns destroyed most of the Kuomintang’s main forces.' },
-      { zh: '1949年4月渡江战役，人民解放军占领南京，延续22年的国民党反动统治覆灭。', en: 'In the Yangtze crossing of April 1949 the PLA took Nanjing, ending 22 years of Kuomintang rule.' },
+      { zh: '1949年4月渡江战役，人民解放军占领南京，延续22年的国民党反动统治覆灭。', en: 'In the Yangtze crossing of April 1949 the PLA took Nanjing, ending 22 years of reactionary Kuomintang rule.' },
     ],
   },
   {
@@ -401,7 +401,7 @@ export const G8A: Lesson[] = [
       {
         year: 1912, at: [118.78, 32.06, 35],
         title: { zh: '社会习俗的变化', en: 'New customs' },
-        body: { zh: '中华民国成立后，人们剪掉辫子，劝禁缠足，以鞠躬、握手代替跪拜，中山装、西装逐渐流行，社会风气趋向文明。', en: 'After the Republic was founded men cut off their queues, foot-binding was discouraged, bows and handshakes replaced kowtows, and Sun Yat-sen suits and Western dress spread.' },
+        body: { zh: '中华民国成立后，人们剪掉辫子，劝禁缠足，以鞠躬、握手代替跪拜，中山装、西装逐渐流行，社会风气趋向文明。', en: 'After the Republic was founded men cut off their queues, foot-binding was discouraged, bows and handshakes replaced kowtows, and Sun Yat-sen suits and Western dress spread as manners modernised.' },
       },
       {
         year: 1915, at: [121.47, 31.23, 25],

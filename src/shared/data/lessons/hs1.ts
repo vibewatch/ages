@@ -34,7 +34,7 @@ export const HS1: Lesson[] = [
       },
       {
         ev: 'hanwudi', polity: 'whan',
-        body: { zh: '汉武帝颁布“推恩令”削弱王国势力，设刺史监察地方；“罢黜百家，独尊儒术”；盐铁官营、统一铸造五铢钱；北击匈奴。大一统局面从政治、思想、经济、军事上得到巩固。', en: 'Emperor Wu split up the vassal kingdoms with the Edict of Grace and sent inspectors to watch the provinces; made Confucianism the state teaching; put salt and iron under state monopoly and minted the wuzhu coin; and drove back the Xiongnu, securing unity politically, ideologically, economically and militarily.' },
+        body: { zh: '汉武帝颁布“推恩令”削弱王国势力，设刺史监察地方；“罢黜百家，独尊儒术”；盐铁官营、统一铸造五铢钱；北击匈奴。大一统局面从政治、思想、经济、军事上得到巩固。', en: 'Emperor Wu split up the vassal kingdoms with the Edict of Grace and sent inspectors (cishi) to watch the regions; made Confucianism the state teaching; put salt and iron under state monopoly and minted the wuzhu coin; and drove back the Xiongnu, securing unity politically, ideologically, economically and militarily.' },
       },
       { ev: 'xiyu_duhu' },
       { ev: 'huangjin' },
@@ -56,7 +56,7 @@ export const HS1: Lesson[] = [
         q: { zh: '汉武帝颁布“推恩令”，主要是为了？', en: 'What was Emperor Wu’s Edict of Grace mainly for?' },
         options: [{ zh: '减轻农民赋役负担', en: 'To lighten the peasants’ taxes and labour' }, { zh: '通过考试选拔人才', en: 'To recruit officials by examination' }, { zh: '联合西域的大月氏夹击匈奴', en: 'To ally with the Yuezhi in the west against the Xiongnu' }, { zh: '削弱王国，加强中央集权', en: 'To weaken the kingdoms and strengthen central power' }],
         answer: 3, ev: 'hanwudi',
-        why: { zh: '“推恩令”允许诸侯王把封地分给子弟，王国越分越小，解决了汉初王国问题，加强了中央集权。', en: 'The edict let kings divide their land among all their sons, so the kingdoms shrank with each generation and no longer threatened the throne.' },
+        why: { zh: '“推恩令”允许诸侯王把封地分给子弟，王国越分越小，解决了汉初王国问题，加强了中央集权。', en: 'The edict let kings divide their land among all their sons, so the kingdoms shrank with each generation and no longer threatened the throne; central power grew.' },
       },
       { order: ['xia_found', 'fenfeng', 'shangyang', 'qin_unify', 'hanwudi'] },
       { where: 'xiyu_duhu', tol: 500 },
@@ -143,16 +143,16 @@ export const HS1: Lesson[] = [
   {
     id: 'hs1-3', book: 'hs1', unit: 3, minutes: 15,
     title: { zh: '辽宋夏金多民族政权的并立与元朝的统一', en: 'Coexisting regimes of Liao, Song, Xia and Jin; Yuan unification' },
-    blurb: { zh: '宋代加强中央集权与“重文轻武”，多民族政权并立，经济重心南移，元朝统一与行省制度。', en: 'Song centralisation and civil rule over the military, coexisting regimes, the economic shift south, and Yuan unification with its provinces.' },
+    blurb: { zh: '宋代加强中央集权与“重文轻武”，多民族政权并立，经济重心南移，元朝统一与行省制度。', en: 'Song centralisation and the favouring of civil over military, coexisting regimes, the economic shift south, and Yuan unification with its provinces.' },
     steps: [
       {
         year: 907, at: [112, 36, 55],
         title: { zh: '五代十国', en: 'Five Dynasties and Ten Kingdoms' },
-        body: { zh: '唐朝灭亡后，中原相继出现五个王朝，南方等地先后存在十个割据政权，史称“五代十国”。同时，北方的契丹族逐渐兴起。', en: 'After the Tang fell five dynasties followed one another in the north while ten regional states rose in the south. Meanwhile the Khitan grew strong on the northern steppe.' },
+        body: { zh: '唐朝灭亡后，中原相继出现五个王朝，南方等地先后存在十个割据政权，史称“五代十国”。同时，北方的契丹族逐渐兴起。', en: 'After the Tang fell five dynasties followed one another in the north while ten regional states rose, mostly in the south. Meanwhile the Khitan grew strong on the northern steppe.' },
       },
       {
         ev: 'song_found',
-        body: { zh: '宋太祖吸取唐末五代藩镇割据的教训，收兵权、削实权、制钱谷：派文臣任知州并设通判，设转运使管理地方财赋，中央分割宰相权力。中央集权空前加强，形成“重文轻武”的风气。', en: 'Learning from the warlords of late Tang, the first Song emperor took back the generals’ armies, sent civil officials to govern prefectures under watchful vice-prefects, put local revenue under fiscal commissioners and split the chancellor’s power. Central power grew as never before, and civil rule over the military became the norm.' },
+        body: { zh: '宋太祖吸取唐末五代藩镇割据的教训，收兵权、削实权、制钱谷：派文臣任知州并设通判，设转运使管理地方财赋，中央分割宰相权力。中央集权空前加强，形成“重文轻武”的风气。', en: 'Learning from the warlords of late Tang, the first Song emperor took back the generals’ armies, sent civil officials to govern prefectures under watchful vice-prefects, put local revenue under fiscal commissioners and split the chancellor’s power. Central power grew as never before, and favouring the civil over the military became the norm.' },
       },
       {
         ev: 'wanganshi',
@@ -176,7 +176,7 @@ export const HS1: Lesson[] = [
       },
       {
         ev: 'xingsheng', polity: 'yuan',
-        body: { zh: '元朝中央设中书省总领全国政务，地方设行省；设宣政院管辖西藏地区，设澎湖巡检司管辖澎湖和台湾。行省制度加强了中央对地方的管辖，是我国省制的开端。', en: 'The Yuan Secretariat ran the whole realm and provinces (xingsheng) governed the regions; the Xuanzheng Yuan (Bureau of Buddhist and Tibetan Affairs) ruled Tibet and a police office on Penghu covered Penghu and Taiwan. The provinces tightened central control and began China’s province system.' },
+        body: { zh: '元朝中央设中书省总领全国政务，地方设行省；设宣政院管辖西藏地区，设澎湖巡检司管辖澎湖和台湾。行省制度加强了中央对地方的管辖，是我国省制的开端。', en: 'The Yuan Secretariat ran the whole realm and provinces (xingsheng) governed the regions; the Xuanzheng Yuan (Bureau of Buddhist and Tibetan Affairs) ruled Tibet and the Penghu Inspectorate governed Penghu and Taiwan. The provinces tightened central control and began China’s province system.' },
       },
       { ev: 'song_tech' },
       { ev: 'guoshoujing' },
@@ -186,11 +186,11 @@ export const HS1: Lesson[] = [
         q: { zh: '宋初加强中央集权的措施，带来的消极后果是？', en: 'What harmful result did early Song centralisation bring?' },
         options: [{ zh: '藩镇割据愈演愈烈', en: 'Regional warlords grew ever stronger' }, { zh: '“冗官、冗兵、冗费”，积贫积弱', en: 'Surplus officials, troops and spending left the state poor and weak' }, { zh: '宦官专权、朋党相争', en: 'Eunuchs ruled and factions feuded' }, { zh: '经济重心向北方转移', en: 'The economic centre moved north' }],
         answer: 1, ev: 'wanganshi',
-        why: { zh: '宋初措施消除了割据隐患，但机构重叠、军队战斗力下降，造成“三冗”和积贫积弱；藩镇割据和宦官专权是唐后期的问题。', en: 'The measures ended the warlord threat but bred overlapping offices and weak armies, hence surplus and poverty; warlords and eunuch power were late-Tang problems.' },
+        why: { zh: '宋初措施消除了割据隐患，但机构重叠、军队战斗力下降，造成“三冗”和积贫积弱；藩镇割据和宦官专权是唐后期的问题。', en: 'The measures ended the warlord threat but bred overlapping offices and weak armies, hence the surplus officials, troops and spending that left the state poor and weak; warlords and eunuch power were late-Tang problems.' },
       },
       {
         q: { zh: '元朝行省制度的历史意义是？', en: 'What was the significance of the Yuan province system?' },
-        options: [{ zh: '结束了五代十国的分裂', en: 'It ended the Five Dynasties division' }, { zh: '削弱了皇权，分散了相权', en: 'It weakened the throne and split the chancellor’s power' }, { zh: '加强中央集权，开创省制', en: 'It tightened central rule and began provinces' }, { zh: '恢复了西周的分封制度', en: 'It restored Zhou-style enfeoffment' }],
+        options: [{ zh: '结束了五代十国的分裂', en: 'It ended the Five Dynasties division' }, { zh: '削弱了皇权，分散了相权', en: 'It weakened the throne and split the chancellor’s power' }, { zh: '加强中央集权，开创省制', en: 'It tightened central rule and began the province system' }, { zh: '恢复了西周的分封制度', en: 'It restored Zhou-style enfeoffment' }],
         answer: 2, ev: 'xingsheng',
         why: { zh: '行省是中书省的派出机构，加强了中央集权，巩固了统一多民族国家，是我国省制的开端，影响至今。', en: 'The provinces were branches of the central Secretariat; they strengthened central rule over a multi-ethnic empire and are the origin of today’s provinces.' },
       },
@@ -213,7 +213,7 @@ export const HS1: Lesson[] = [
   {
     id: 'hs1-4', book: 'hs1', unit: 4, minutes: 15,
     title: { zh: '明清中国版图的奠定与面临的挑战', en: 'Ming and Qing: shaping China’s territory and facing new challenges' },
-    blurb: { zh: '废丞相、设内阁、设军机处，君主专制走向顶峰；清朝奠定版图；明清之际的思想；闭关锁国。', en: 'From abolishing the chancellor to the Grand Council, autocracy at its height; the Qing shapes China’s territory; early Qing thinkers; and the closed door.' },
+    blurb: { zh: '废丞相、设内阁、设军机处，君主专制走向顶峰；清朝奠定版图；明清之际的思想；闭关锁国。', en: 'From abolishing the chancellor to the Grand Council, autocracy at its height; the Qing shapes China’s territory; thinkers of the Ming–Qing transition; and the closed door.' },
     steps: [
       {
         year: 1368, at: [116, 35, 60],
@@ -246,7 +246,7 @@ export const HS1: Lesson[] = [
       {
         year: 1757, polity: 'qing',
         title: { zh: '统一多民族国家的巩固', en: 'Consolidating the multi-ethnic state' },
-        body: { zh: '清朝统一台湾并设台湾府，抗击沙俄、签订《尼布楚条约》，平定准噶尔和大小和卓叛乱、统一新疆，设驻藏大臣管理西藏。到18世纪中叶，奠定了中国的版图。', en: 'The Qing unified Taiwan and made it a prefecture, resisted Russia and signed the Treaty of Nerchinsk, crushed the Dzungars and the Khoja revolt to unify Xinjiang, and sent resident ministers to Tibet. By the mid-18th century China’s territory had taken shape.' },
+        body: { zh: '清朝统一台湾并设台湾府，抗击沙俄、签订《尼布楚条约》，平定准噶尔和大小和卓叛乱、统一新疆，设驻藏大臣管理西藏。到18世纪中叶，奠定了中国的版图。', en: 'The Qing unified Taiwan and made it a prefecture, resisted Russia and signed the Treaty of Nerchinsk, crushed the Dzungars and the Khoja revolt to unify Xinjiang, and posted Ambans (imperial residents) in Tibet. By the mid-18th century China’s territory had taken shape.' },
       },
       { ev: 'taiwan_fu' },
       { ev: 'torghut' },
@@ -296,16 +296,16 @@ export const HS1: Lesson[] = [
       },
       {
         ev: 'opium_war',
-        body: { zh: '鸦片战争后清政府被迫签订《南京条约》，割地、赔款、开放五口通商、协定关税，中国的领土主权和关税自主权遭到破坏，开始沦为半殖民地半封建社会。', en: 'After the Opium War the Treaty of Nanking forced China to cede land, pay indemnities, open five ports and accept fixed tariffs. Its territory and tariff autonomy were breached, and it began to become a semi-colonial, semi-feudal society.' },
+        body: { zh: '鸦片战争后清政府被迫签订《南京条约》，割地、赔款、开放五口通商、协定关税，中国的领土主权和关税自主权遭到破坏，开始沦为半殖民地半封建社会。', en: 'After the Opium War the Treaty of Nanking forced China to cede land, pay indemnities, open five ports and accept tariffs set by agreement. Its territory and tariff autonomy were breached, and it began to become a semi-colonial, semi-feudal society.' },
       },
       {
         ev: 'taiping',
-        body: { zh: '太平天国颁布《天朝田亩制度》，后期洪仁玕提出具有资本主义色彩的《资政新篇》。运动沉重打击了清朝统治和外国侵略势力，但由于农民阶级的局限而失败。', en: 'The Taiping issued a land system for the Heavenly Kingdom, and later Hong Rengan proposed a reform plan with capitalist features. The movement shook Qing rule and the foreign powers but failed through the limits of a peasant movement.' },
+        body: { zh: '太平天国颁布《天朝田亩制度》，后期洪仁玕提出具有资本主义色彩的《资政新篇》。运动沉重打击了清朝统治和外国侵略势力，但由于农民阶级的局限而失败。', en: 'The Taiping issued the Land System of the Heavenly Dynasty, and later Hong Rengan proposed A New Treatise on Aids to Administration, a reform plan with capitalist features. The movement shook Qing rule and the foreign aggressors but failed through the limits of the peasant class.' },
       },
       { ev: 'yuanmingyuan' },
       {
         ev: 'yangwu',
-        body: { zh: '洋务派以“中学为体，西学为用”为指导，以“自强”“求富”为口号，创办近代军事和民用工业、筹建海军、兴办新式学堂，开启了中国近代化的进程，但没有触动封建制度。', en: 'Guided by “Chinese learning as the core, Western learning for use”, the Self-Strengthening officials built arsenals, factories, a navy and new schools under the slogans of strength and wealth. They began China’s modernisation but left the old order untouched.' },
+        body: { zh: '洋务派以“中学为体，西学为用”为指导，以“自强”“求富”为口号，创办近代军事和民用工业、筹建海军、兴办新式学堂，开启了中国近代化的进程，但没有触动封建制度。', en: 'Guided by “Chinese learning as the core, Western learning for use”, the Self-Strengthening officials built arsenals, factories, a navy and new schools under the slogans of strength and wealth. They began China’s modernisation but left the feudal system untouched.' },
       },
       { ev: 'sino_french' },
       {
@@ -343,8 +343,8 @@ export const HS1: Lesson[] = [
     ],
     keys: [
       { zh: '鸦片战争后中国开始沦为半殖民地半封建社会；《辛丑条约》签订后完全沦为半殖民地半封建社会。', en: 'After the Opium War China began to become semi-colonial and semi-feudal; after the Boxer Protocol of 1901 it became so completely.' },
-      { zh: '太平天国是农民运动的高峰；洋务运动开启了中国近代化；戊戌变法是资产阶级维新运动和思想启蒙运动。', en: 'The Taiping marked the peak of peasant revolt, Self-Strengthening began modernisation, and the 1898 reform was a bourgeois reform and awakening.' },
-      { zh: '《马关条约》允许日本在华设厂，反映了列强对华资本输出，民族危机空前严重。', en: 'The Treaty of Shimonoseki let Japan build factories in China, marking the export of capital and a gravely deepened national crisis.' },
+      { zh: '太平天国是农民运动的高峰；洋务运动开启了中国近代化；戊戌变法是资产阶级维新运动和思想启蒙运动。', en: 'The Taiping marked the peak of peasant revolt, Self-Strengthening began modernisation, and the 1898 reform was a bourgeois reform movement and an intellectual awakening.' },
+      { zh: '《马关条约》允许日本在华设厂，反映了列强对华资本输出，民族危机空前严重。', en: 'The Treaty of Shimonoseki let Japan build factories in China, marking the export of capital and an unprecedented national crisis.' },
     ],
   },
   {
@@ -370,12 +370,12 @@ export const HS1: Lesson[] = [
       },
       {
         ev: 'roc_found', polity: 'roc',
-        body: { zh: '1912年1月1日中华民国成立，3月颁布《中华民国临时约法》，确立了资产阶级共和国的政治体制。2月清帝退位，统治中国两千多年的君主专制制度结束。', en: 'The Republic of China was founded on 1 January 1912 and its Provisional Constitution of March set up a bourgeois republic. The last emperor abdicated in February, ending more than two thousand years of monarchy.' },
+        body: { zh: '1912年1月1日中华民国成立，3月颁布《中华民国临时约法》，确立了资产阶级共和国的政治体制。2月清帝退位，统治中国两千多年的君主专制制度结束。', en: 'The Republic of China was founded on 1 January 1912 and its Provisional Constitution of March set up a bourgeois republic. The last emperor abdicated in February, ending more than two thousand years of autocratic monarchy.' },
       },
       {
         year: 1912, at: [116, 34, 55],
         title: { zh: '辛亥革命的意义与局限', en: 'What 1911 achieved, and its limits' },
-        body: { zh: '辛亥革命推翻了清朝统治，结束了两千多年的君主专制制度，使民主共和观念深入人心；但它没有改变中国半殖民地半封建的社会性质，革命果实被袁世凯窃取。', en: 'The revolution overthrew the Qing, ended two thousand years of monarchy and planted the idea of a democratic republic, but it did not change China’s semi-colonial, semi-feudal society, and Yuan Shikai seized its fruits.' },
+        body: { zh: '辛亥革命推翻了清朝统治，结束了两千多年的君主专制制度，使民主共和观念深入人心；但它没有改变中国半殖民地半封建的社会性质，革命果实被袁世凯窃取。', en: 'The revolution overthrew the Qing, ended two thousand years of autocratic monarchy and planted the idea of a democratic republic, but it did not change China’s semi-colonial, semi-feudal society, and Yuan Shikai seized its fruits.' },
       },
       {
         year: 1913, at: [116.4, 39.9, 40],
@@ -402,9 +402,9 @@ export const HS1: Lesson[] = [
       },
       {
         q: { zh: '《中华民国临时约法》的历史地位是？', en: 'What is the historical standing of the 1912 Provisional Constitution?' },
-        options: [{ zh: '第一部资产阶级共和国性质的宪法文件', en: 'China’s first constitution of a bourgeois republic' }, { zh: '中国第一部社会主义类型的宪法', en: 'China’s first socialist constitution' }, { zh: '确立了君主立宪制', en: 'It set up a constitutional monarchy' }, { zh: '宣布废除列强强加给中国的一切不平等条约', en: 'It declared all unequal treaties imposed on China void' }],
+        options: [{ zh: '第一部资产阶级共和国性质的宪法文件', en: 'China’s first constitutional document of a bourgeois republic' }, { zh: '中国第一部社会主义类型的宪法', en: 'China’s first socialist constitution' }, { zh: '确立了君主立宪制', en: 'It set up a constitutional monarchy' }, { zh: '宣布废除列强强加给中国的一切不平等条约', en: 'It declared all unequal treaties imposed on China void' }],
         answer: 0, ev: 'roc_found',
-        why: { zh: '临时约法规定主权属于国民全体、实行三权分立，是第一部资产阶级共和国性质的宪法文件；第一部社会主义类型的宪法是1954年宪法。', en: 'It vested sovereignty in the people and separated the powers: the first constitution of a bourgeois republic. The first socialist constitution came in 1954.' },
+        why: { zh: '临时约法规定主权属于国民全体、实行三权分立，是第一部资产阶级共和国性质的宪法文件；第一部社会主义类型的宪法是1954年宪法。', en: 'It vested sovereignty in the people and separated the powers: the first constitutional document of a bourgeois republic. The first socialist constitution came in 1954.' },
       },
       {
         q: { zh: '有人说辛亥革命“成功了，也失败了”。说它失败，主要是因为它？', en: 'The 1911 Revolution is said to have both succeeded and failed. In what sense did it fail?' },
@@ -417,8 +417,8 @@ export const HS1: Lesson[] = [
     ],
     keys: [
       { zh: '同盟会是第一个全国性的资产阶级革命政党，三民主义是资产阶级民主革命纲领。', en: 'The Revolutionary Alliance was the first nationwide bourgeois revolutionary party, and the Three Principles its democratic programme.' },
-      { zh: '辛亥革命推翻了清朝统治，结束了两千多年的君主专制制度，使民主共和观念深入人心。', en: 'The 1911 Revolution overthrew the Qing, ended two thousand years of monarchy and made democratic republicanism take root.' },
-      { zh: '《临时约法》是第一部资产阶级共和国性质的宪法文件；辛亥革命没有改变中国社会性质，果实被袁世凯窃取。', en: 'The Provisional Constitution was the first of a bourgeois republic; but the revolution left society unchanged and Yuan Shikai seized its fruits.' },
+      { zh: '辛亥革命推翻了清朝统治，结束了两千多年的君主专制制度，使民主共和观念深入人心。', en: 'The 1911 Revolution overthrew the Qing, ended two thousand years of autocratic monarchy and made democratic republicanism take root.' },
+      { zh: '《临时约法》是第一部资产阶级共和国性质的宪法文件；辛亥革命没有改变中国社会性质，果实被袁世凯窃取。', en: 'The Provisional Constitution was the first constitutional document of a bourgeois republic; but the revolution left society unchanged and Yuan Shikai seized its fruits.' },
       { zh: '新文化运动高举民主和科学两面大旗，是一次空前的思想解放运动。', en: 'The New Culture Movement raised the banners of democracy and science: an unprecedented liberation of thought.' },
     ],
   },
@@ -441,7 +441,7 @@ export const HS1: Lesson[] = [
       },
       {
         ev: 'nanchang',
-        body: { zh: '1927年蒋介石、汪精卫先后叛变革命，国民大革命失败。南昌起义打响了武装反抗国民党反动派的第一枪，八七会议确定了土地革命和武装反抗国民党反动派的总方针。', en: 'In 1927 Chiang Kai-shek and Wang Jingwei turned on their allies and the National Revolution failed. The Nanchang Uprising fired the first shot of armed resistance, and the August 7th meeting set the course of land revolution and armed struggle.' },
+        body: { zh: '1927年蒋介石、汪精卫先后叛变革命，国民大革命失败。南昌起义打响了武装反抗国民党反动派的第一枪，八七会议确定了土地革命和武装反抗国民党反动派的总方针。', en: 'In 1927 Chiang Kai-shek and Wang Jingwei betrayed the revolution and the National Revolution failed. The Nanchang Uprising fired the first shot of armed resistance to the Kuomintang reactionaries, and the August 7th meeting set the course of land revolution and armed resistance to them.' },
       },
       {
         ev: 'jinggang',
@@ -451,7 +451,7 @@ export const HS1: Lesson[] = [
       { ev: 'ruijin' },
       {
         ev: 'zunyi',
-        body: { zh: '第五次反“围剿”失败后红军被迫长征。1935年遵义会议事实上确立了毛泽东在党中央和红军的领导地位，是党的历史上一个生死攸关的转折点。', en: 'After the fifth encirclement campaign the Red Army set out on the Long March. The 1935 Zunyi Conference in effect confirmed Mao Zedong’s leadership of the Party and the army, a life-or-death turning point in Party history.' },
+        body: { zh: '第五次反“围剿”失败后红军被迫长征。1935年遵义会议事实上确立了毛泽东在党中央和红军的领导地位，是党的历史上一个生死攸关的转折点。', en: 'After it failed to break the fifth “encirclement and suppression” campaign the Red Army was forced to set out on the Long March. The 1935 Zunyi Conference in effect established Mao Zedong’s leadership of the Party and the army, a life-or-death turning point in Party history.' },
       },
     ],
     checks: [
@@ -469,7 +469,7 @@ export const HS1: Lesson[] = [
       },
       {
         q: { zh: '遵义会议被称为党的历史上“生死攸关的转折点”，主要因为它？', en: 'Why is the Zunyi Conference called a life-or-death turning point?' },
-        options: [{ zh: '确定了土地革命和武装反抗国民党反动派的总方针', en: 'It set the course of land revolution and armed resistance to the Kuomintang' }, { zh: '标志着第一次国共合作正式形成', en: 'It formally began the first CPC–Kuomintang alliance' }, { zh: '标志着红军三大主力会师、长征胜利结束', en: 'It marked the meeting of the three Red armies and the end of the Long March' }, { zh: '事实上确立了毛泽东在党中央和红军的领导地位', en: 'It in effect confirmed Mao Zedong’s leadership of the Party and the army' }],
+        options: [{ zh: '确定了土地革命和武装反抗国民党反动派的总方针', en: 'It set the course of land revolution and armed resistance to the Kuomintang' }, { zh: '标志着第一次国共合作正式形成', en: 'It formally began the first CPC–Kuomintang alliance' }, { zh: '标志着红军三大主力会师、长征胜利结束', en: 'It marked the meeting of the three Red armies and the end of the Long March' }, { zh: '事实上确立了毛泽东在党中央和红军的领导地位', en: 'It in effect established Mao Zedong’s leadership of the Party and the army' }],
         answer: 3, ev: 'zunyi',
         why: { zh: '遵义会议纠正了“左”倾错误的军事指挥，在最危急的关头挽救了党、挽救了红军、挽救了中国革命；土地革命方针由八七会议确定。', en: 'Zunyi corrected the leftist military command and saved the Party, the Red Army and the revolution at its darkest hour; the land-revolution course was set at the August 7th meeting.' },
       },
@@ -491,13 +491,13 @@ export const HS1: Lesson[] = [
       {
         year: 1931, at: [124, 43, 60],
         title: { zh: '局部抗战的开始', en: 'Resistance begins in the north-east' },
-        body: { zh: '1931年日本发动九一八事变，东北人民和爱国官兵奋起抵抗，中国人民的局部抗战由此开始。中国是世界反法西斯战争中开始最早、持续时间最长的国家。', en: 'Japan’s September 18 Incident of 1931 met resistance from the people and patriotic soldiers of the north-east: China’s local War of Resistance had begun, the earliest and longest fight of the world’s anti-fascist war.' },
+        body: { zh: '1931年日本发动九一八事变，东北人民和爱国官兵奋起抵抗，中国人民的局部抗战由此开始。中国是世界反法西斯战争中开始最早、持续时间最长的国家。', en: 'Japan’s September 18 Incident of 1931 met resistance from the people and patriotic soldiers of the north-east: China’s local War of Resistance had begun. China was the first country to take up arms in the world’s anti-fascist war, and fought the longest.' },
       },
       { ev: 'sept18' },
       { ev: 'dec9' },
       {
         ev: 'xian_incident',
-        body: { zh: '1936年西安事变和平解决，十年内战基本结束，成为时局转换的枢纽，国共两党由内战走向第二次合作。', en: 'The peaceful settlement of the Xi’an Incident in 1936 all but ended ten years of civil war and became the hinge of the situation: the two parties moved from war to a second alliance.' },
+        body: { zh: '1936年西安事变和平解决，十年内战基本结束，成为时局转换的枢纽，国共两党由内战走向第二次合作。', en: 'The peaceful settlement of the Xi’an Incident in 1936 all but ended ten years of civil war and was a turning point in the political situation: the two parties moved from war to a second alliance.' },
       },
       {
         ev: 'july7',
@@ -513,7 +513,7 @@ export const HS1: Lesson[] = [
       { ev: 'qida' },
       {
         ev: 'victory1945',
-        body: { zh: '抗日战争的胜利是近代以来中国反抗外敌入侵第一次取得完全胜利的民族解放战争，台湾回归祖国；中国为世界反法西斯战争的胜利作出了重大贡献，国际地位显著提高。', en: 'Victory in 1945 was China’s first complete victory over a foreign invader in modern times, and Taiwan returned to China. China made a major contribution to the world’s defeat of fascism and its international standing rose.' },
+        body: { zh: '抗日战争的胜利是近代以来中国反抗外敌入侵第一次取得完全胜利的民族解放战争，台湾回归祖国；中国为世界反法西斯战争的胜利作出了重大贡献，国际地位显著提高。', en: 'Victory in 1945 made the war China’s first war of national liberation in modern times to end in complete victory over a foreign invader, and Taiwan returned to the motherland. China made a major contribution to the world’s defeat of fascism and its international standing rose.' },
       },
       { ev: 'dabieshan' },
       {
@@ -536,7 +536,7 @@ export const HS1: Lesson[] = [
       },
       {
         q: { zh: '中国人民抗日战争胜利的历史意义是？', en: 'What was the historical significance of victory in the War of Resistance?' },
-        options: [{ zh: '结束了两千多年的君主专制制度', en: 'It ended two thousand years of monarchy' }, { zh: '推翻了国民党在大陆的统治', en: 'It overthrew Kuomintang rule on the mainland' }, { zh: '结束了半殖民地半封建社会', en: 'It ended semi-colonial, semi-feudal society' }, { zh: '反抗外敌入侵的第一次完全胜利', en: 'The first full victory over invaders in modern times' }],
+        options: [{ zh: '结束了两千多年的君主专制制度', en: 'It ended two thousand years of autocratic monarchy' }, { zh: '推翻了国民党在大陆的统治', en: 'It overthrew Kuomintang rule on the mainland' }, { zh: '结束了半殖民地半封建社会', en: 'It ended semi-colonial, semi-feudal society' }, { zh: '反抗外敌入侵的第一次完全胜利', en: 'The first full victory over invaders in modern times' }],
         answer: 3, ev: 'victory1945',
         why: { zh: '抗战胜利洗雪了近代以来的民族耻辱；结束君主专制的是辛亥革命，推翻国民党统治、结束半殖民地半封建社会的是新民主主义革命的胜利（1949年）。', en: 'Victory wiped out a century of national humiliation; monarchy ended in 1911, and Kuomintang rule and the old society ended with the revolution’s victory in 1949.' },
       },
@@ -611,23 +611,23 @@ export const HS1: Lesson[] = [
       { zh: '新中国成立标志着新民主主义革命的伟大胜利，中国人民从此站起来了。', en: 'The founding of the PRC marked the victory of the New Democratic Revolution: the Chinese people had stood up.' },
       { zh: '1954年宪法确立人民代表大会制度为根本政治制度。', en: 'The 1954 Constitution made the people’s congress system China’s fundamental political system.' },
       { zh: '1956年三大改造基本完成，社会主义基本制度在我国确立。', en: 'With socialist transformation largely complete in 1956, China’s basic socialist system was established.' },
-      { zh: '社会主义建设在探索中曲折发展，既有严重失误，也取得“两弹一星”等重大成就。', en: 'Socialist construction advanced through trial and setback, with grave errors but also achievements such as the bombs and the first satellite.' },
+      { zh: '社会主义建设在探索中曲折发展，既有严重失误，也取得“两弹一星”等重大成就。', en: 'Socialist construction advanced through trial and setback, with grave errors but also achievements such as “two bombs, one satellite”.' },
     ],
   },
   {
     id: 'hs1-10', book: 'hs1', unit: 10, minutes: 12,
-    title: { zh: '改革开放与社会主义现代化建设新时期', en: 'Reform and opening-up and the new era of modernisation' },
+    title: { zh: '改革开放与社会主义现代化建设新时期', en: 'Reform and opening-up and the new period of socialist modernisation' },
     blurb: { zh: '十一届三中全会的伟大转折，农村和城市改革，对外开放格局的形成，社会主义市场经济体制，“一国两制”的实践。', en: 'The great turning point of 1978, rural and urban reform, opening to the world, the socialist market economy and “one country, two systems”.' },
     steps: [
       {
         year: 1978, at: [110, 33, 60],
         title: { zh: '历史的转折', en: 'A historic turn' },
-        body: { zh: '1976年“文化大革命”结束后，国家百废待兴。1978年关于真理标准问题的讨论冲破了“两个凡是”的束缚，为历史性的转折作了思想准备。', en: 'When the Cultural Revolution ended in 1976 the country had much to rebuild. The 1978 debate on the criterion of truth broke the hold of the “two whatevers” and prepared minds for a historic turn.' },
+        body: { zh: '1976年“文化大革命”结束后，国家百废待兴。1978年关于真理标准问题的讨论冲破了“两个凡是”的束缚，为历史性的转折作了思想准备。', en: 'When the Cultural Revolution ended in 1976 the country had much to rebuild. The 1978 debate on the criterion of truth broke the hold of the “two whatevers” (whatever Mao had decided or instructed must stand) and prepared minds for a historic turn.' },
       },
       { ev: 'gaokao' },
       {
         ev: 'third_plenum',
-        body: { zh: '十一届三中全会重新确立解放思想、实事求是的思想路线，把工作重点转移到经济建设上来，作出改革开放的历史性决策，开启了改革开放和社会主义现代化建设新时期。', en: 'The Third Plenum of the 11th Central Committee restored the line of emancipating the mind and seeking truth from facts, shifted the focus to economic development and decided on reform and opening-up, opening a new era.' },
+        body: { zh: '十一届三中全会重新确立解放思想、实事求是的思想路线，把工作重点转移到经济建设上来，作出改革开放的历史性决策，开启了改革开放和社会主义现代化建设新时期。', en: 'The Third Plenum of the 11th Central Committee restored the line of emancipating the mind and seeking truth from facts, shifted the focus to economic development and decided on reform and opening-up, opening a new period of reform, opening-up and socialist modernisation.' },
       },
       {
         ev: 'xiaogang',
@@ -653,7 +653,7 @@ export const HS1: Lesson[] = [
     checks: [
       {
         q: { zh: '中共十一届三中全会的历史意义是？', en: 'What was the historical significance of the Third Plenum of 1978?' },
-        options: [{ zh: '实现了从新民主主义到社会主义的转变', en: 'It completed the move from New Democracy to socialism' }, { zh: '开启了改革开放的历史新时期', en: 'It opened the new era of reform and opening-up' }, { zh: '确立了社会主义市场经济体制的改革目标', en: 'It set the goal of a socialist market economy' }, { zh: '确立了人民代表大会制度', en: 'It established the people’s congress system' }],
+        options: [{ zh: '实现了从新民主主义到社会主义的转变', en: 'It completed the move from New Democracy to socialism' }, { zh: '开启了改革开放的历史新时期', en: 'It opened the new period of reform and opening-up' }, { zh: '确立了社会主义市场经济体制的改革目标', en: 'It set the goal of a socialist market economy' }, { zh: '确立了人民代表大会制度', en: 'It established the people’s congress system' }],
         answer: 1, ev: 'third_plenum',
         why: { zh: '十一届三中全会是新中国成立以来党的历史上具有深远意义的伟大转折；市场经济目标由1992年十四大确立。', en: 'The plenum was a turning point of far-reaching significance; the market-economy goal came with the 14th Congress in 1992.' },
       },
@@ -673,7 +673,7 @@ export const HS1: Lesson[] = [
       { where: 'shenzhen', tol: 300 },
     ],
     keys: [
-      { zh: '十一届三中全会是新中国成立以来党的历史上具有深远意义的伟大转折，开启了改革开放新时期。', en: 'The 1978 Third Plenum was a turning point of far-reaching significance that opened the era of reform and opening-up.' },
+      { zh: '十一届三中全会是新中国成立以来党的历史上具有深远意义的伟大转折，开启了改革开放新时期。', en: 'The 1978 Third Plenum was a turning point of far-reaching significance that opened the period of reform and opening-up.' },
       { zh: '改革从农村家庭联产承包责任制开始，逐步推向城市；对外开放形成全方位、多层次、宽领域的格局。', en: 'Reform began with the household responsibility system and spread to the cities; opening-up reached all fronts and levels.' },
       { zh: '1992年中共十四大确立建立社会主义市场经济体制的改革目标。', en: 'In 1992 the 14th Party Congress set the goal of a socialist market economy.' },
       { zh: '“一国两制”在香港、澳门成功实践。', en: '“One country, two systems” was successfully applied in Hong Kong and Macao.' },

@@ -5,12 +5,12 @@ export const G8B: Lesson[] = [
   {
     id: 'g8b-1', book: 'g8b', unit: 1, minutes: 12,
     title: { zh: '中华人民共和国的成立和巩固', en: 'Founding and consolidation of the People’s Republic of China' },
-    blurb: { zh: '开国大典、西藏和平解放、抗美援朝和土地改革。', en: 'The founding ceremony, the peaceful liberation of Tibet, the Korean War and land reform.' },
+    blurb: { zh: '开国大典、西藏和平解放、抗美援朝和土地改革。', en: 'The founding ceremony, the peaceful liberation of Tibet, the War to Resist US Aggression and Aid Korea, and land reform.' },
     steps: [
       {
         year: 1949, at: [116.4, 39.9, 25],
         title: { zh: '新政协召开', en: 'The People’s Political Consultative Conference' },
-        body: { zh: '1949年9月，中国人民政治协商会议第一届全体会议在北平召开，通过了起临时宪法作用的《共同纲领》，选举毛泽东为中央人民政府主席，决定定都北平并改名北京。', en: 'In September 1949 the first Chinese People’s Political Consultative Conference met in Beiping. It adopted the Common Programme as a provisional constitution, elected Mao Zedong chairman and made Beiping, renamed Beijing, the capital.' },
+        body: { zh: '1949年9月，中国人民政治协商会议第一届全体会议在北平召开，通过了起临时宪法作用的《共同纲领》，选举毛泽东为中央人民政府主席，决定定都北平并改名北京。', en: 'In September 1949 the first plenary session of the Chinese People’s Political Consultative Conference met in Beiping. It adopted the Common Programme as a provisional constitution, elected Mao Zedong chairman of the Central People’s Government and made Beiping, renamed Beijing, the capital.' },
       },
       {
         ev: 'founding', polity: 'prc',
@@ -19,7 +19,7 @@ export const G8B: Lesson[] = [
       { ev: 'tibet1951' },
       {
         ev: 'kangmei',
-        body: { zh: '朝鲜内战爆发后，美国派兵侵略朝鲜，战火烧到鸭绿江边。1950年10月，中国人民志愿军在彭德怀率领下赴朝作战，涌现出黄继光、邱少云等英雄。1953年7月签订停战协定。', en: 'When war broke out in Korea the United States sent troops and the fighting reached the Yalu. In October 1950 the Chinese People’s Volunteers under Peng Dehuai entered Korea; heroes such as Huang Jiguang and Qiu Shaoyun emerged. An armistice was signed in July 1953.' },
+        body: { zh: '朝鲜内战爆发后，美国派兵侵略朝鲜，战火烧到鸭绿江边。1950年10月，中国人民志愿军在彭德怀率领下赴朝作战，涌现出黄继光、邱少云等英雄。1953年7月签订停战协定。', en: 'When civil war broke out in Korea the United States sent troops to invade it and the fighting reached the Yalu. In October 1950 the Chinese People’s Volunteers under Peng Dehuai entered Korea; heroes such as Huang Jiguang and Qiu Shaoyun emerged. An armistice was signed in July 1953.' },
       },
       { ev: 'tugai' },
     ],
@@ -34,14 +34,14 @@ export const G8B: Lesson[] = [
         q: { zh: '土地改革完成的最重要意义是？', en: 'What was the main significance of completing land reform?' },
         options: [{ zh: '彻底摧毁了封建土地制度', en: 'It destroyed the feudal land system' }, { zh: '建立了社会主义基本制度', en: 'It established the basic socialist system' }, { zh: '实现了农业机械化', en: 'It mechanised farming' }, { zh: '完成了对农业的社会主义改造', en: 'It completed the socialist transformation of agriculture' }],
         answer: 0, ev: 'tugai',
-        why: { zh: '1952年底土地改革基本完成，彻底摧毁了封建土地制度，农民成为土地的主人；社会主义基本制度到1956年才初步建立。', en: 'By the end of 1952 land reform had destroyed the feudal land system and made peasants owners of the land; the socialist system came only in 1956.' },
+        why: { zh: '1952年底土地改革基本完成，彻底摧毁了封建土地制度，农民成为土地的主人；社会主义基本制度到1956年才初步建立。', en: 'By the end of 1952 land reform had destroyed the feudal land system and made peasants owners of the land; the basic socialist system was set up only in 1956.' },
       },
       { order: ['sanda', 'founding', 'kangmei', 'tibet1951'] },
       { where: 'kangmei' },
     ],
     keys: [
       { zh: '1949年10月1日中华人民共和国成立，中国人民从此站起来了，开辟了中国历史的新纪元。', en: 'The People’s Republic of China was founded on 1 October 1949: the Chinese people had stood up, and a new era in Chinese history began.' },
-      { zh: '1950年10月中国人民志愿军赴朝作战，抗美援朝战争的胜利保卫了新中国的安全，提高了中国的国际威望。', en: 'The Chinese People’s Volunteers entered Korea in October 1950; victory safeguarded the new China and raised its standing in the world.' },
+      { zh: '1950年10月中国人民志愿军赴朝作战，抗美援朝战争的胜利保卫了新中国的安全，提高了中国的国际威望。', en: 'The Chinese People’s Volunteers entered Korea in October 1950; victory in the War to Resist US Aggression and Aid Korea safeguarded the new China and raised its standing in the world.' },
       { zh: '1950年颁布《土地改革法》，1952年底土地改革基本完成，彻底摧毁了封建土地制度，农民成为土地的主人。', en: 'Under the 1950 Land Reform Law, land reform was largely complete by the end of 1952; the feudal land system was destroyed and peasants owned the land.' },
     ],
   },
@@ -107,7 +107,7 @@ export const G8B: Lesson[] = [
       },
       {
         ev: 'third_plenum',
-        body: { zh: '1978年12月中共十一届三中全会重新确立解放思想、实事求是的思想路线，把党和国家的工作中心转移到经济建设上来，作出实行改革开放的历史性决策，是新中国成立以来党的历史上具有深远意义的伟大转折。', en: 'The Third Plenum of the 11th Central Committee in December 1978 restored the line of freeing minds and seeking truth from facts, shifted the focus to economic construction and decided on reform and opening up – a great turning point of far-reaching significance.' },
+        body: { zh: '1978年12月中共十一届三中全会重新确立解放思想、实事求是的思想路线，把党和国家的工作中心转移到经济建设上来，作出实行改革开放的历史性决策，是新中国成立以来党的历史上具有深远意义的伟大转折。', en: 'The Third Plenum of the 11th Central Committee in December 1978 re-established the line of emancipating the mind and seeking truth from facts, shifted the focus of the Party’s and the state’s work to economic construction and decided on reform and opening up – a great turning point of far-reaching significance in the Party’s history since 1949.' },
       },
       { ev: 'xiaogang' },
       {
@@ -130,7 +130,7 @@ export const G8B: Lesson[] = [
         q: { zh: '新中国成立以来党的历史上具有深远意义的伟大转折是？', en: 'Which meeting was the great turning point of far-reaching significance in the Party’s history since 1949?' },
         options: [{ zh: '中共八大', en: 'The Eighth Party Congress' }, { zh: '中共十二届三中全会', en: 'The Third Plenum of the 12th Central Committee' }, { zh: '中共十一届三中全会', en: 'The Third Plenum of the 11th Central Committee' }, { zh: '中共十九大', en: 'The 19th Party Congress' }],
         answer: 2, ev: 'third_plenum',
-        why: { zh: '1978年十一届三中全会把工作中心转移到经济建设上来，作出改革开放的决策，开启了改革开放和社会主义现代化建设新时期。', en: 'The 1978 Third Plenum shifted the focus to economic construction and decided on reform and opening up, beginning a new period of modernisation.' },
+        why: { zh: '1978年十一届三中全会把工作中心转移到经济建设上来，作出改革开放的决策，开启了改革开放和社会主义现代化建设新时期。', en: 'The 1978 Third Plenum shifted the focus to economic construction and decided on reform and opening up, beginning a new period of reform, opening up and socialist modernisation.' },
       },
       {
         q: { zh: '我国农村经济体制改革的主要内容是？', en: 'What was the core of rural economic reform in China?' },
@@ -274,10 +274,10 @@ export const G8B: Lesson[] = [
         q: { zh: '被誉为“杂交水稻之父”的科学家是？', en: 'Which scientist is called the father of hybrid rice?' },
         options: [{ zh: '钱学森', en: 'Qian Xuesen' }, { zh: '邓稼先', en: 'Deng Jiaxian' }, { zh: '屠呦呦', en: 'Tu Youyou' }, { zh: '袁隆平', en: 'Yuan Longping' }],
         answer: 3, ev: 'hybrid_rice',
-        why: { zh: '1973年袁隆平培育成功籼型杂交水稻；屠呦呦发现青蒿素，邓稼先是“两弹元勋”，钱学森是航天事业的奠基人。', en: 'Yuan Longping bred indica hybrid rice in 1973; Tu Youyou discovered artemisinin, Deng Jiaxian led the bomb programme and Qian Xuesen founded China’s rocketry.' },
+        why: { zh: '1973年袁隆平培育成功籼型杂交水稻；屠呦呦发现青蒿素，邓稼先是“两弹元勋”，钱学森是航天事业的奠基人。', en: 'Yuan Longping bred indica hybrid rice in 1973; Tu Youyou discovered artemisinin, Deng Jiaxian led the bomb programme and Qian Xuesen founded China’s space programme.' },
       },
       {
-        q: { zh: '2003年“神舟五号”发射成功，中国成为世界上第几个独立掌握载人航天技术的国家？', en: 'After Shenzhou 5 in 2003, China became which country to master human spaceflight on its own?' },
+        q: { zh: '2003年“神舟五号”发射成功，中国成为世界上第几个独立掌握载人航天技术的国家？', en: 'With Shenzhou 5 in 2003, China became the world’s ___ country to master human spaceflight on its own.' },
         options: [{ zh: '第一个', en: 'The first' }, { zh: '第二个', en: 'The second' }, { zh: '第三个', en: 'The third' }, { zh: '第四个', en: 'The fourth' }],
         answer: 2, ev: 'shenzhou5',
         why: { zh: '继苏联（俄罗斯）、美国之后，中国成为世界上第三个独立掌握载人航天技术的国家，杨利伟成为中国进入太空第一人。', en: 'After the Soviet Union and the United States, China became the third; Yang Liwei was the first Chinese in space.' },

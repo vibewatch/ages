@@ -51,7 +51,7 @@ export const G7A: Lesson[] = [
     keys: [
       { zh: '元谋人是我国境内目前已确认的最早的古人类；北京人会制造和使用打制石器，会使用天然火。', en: 'Yuanmou Man is the earliest confirmed early human in China; Peking Man made chipped stone tools and used natural fire.' },
       { zh: '河姆渡（长江流域，种水稻，住干栏式房屋）和半坡（黄河流域，种粟，住半地穴式房屋）是原始农耕生活的代表。', en: 'Hemudu (Yangtze, rice, stilt houses) and Banpo (Yellow River, millet, semi-subterranean houses) show early farming life.' },
-      { zh: '良渚古城遗址实证了中华五千多年文明史；炎帝、黄帝被尊为中华民族的“人文始祖”，尧、舜、禹实行禅让。', en: 'Liangzhu is evidence of over 5,000 years of Chinese civilisation; the Yan and Yellow Emperors are honoured as the first ancestors, and Yao, Shun and Yu passed on rule by abdication.' },
+      { zh: '良渚古城遗址实证了中华五千多年文明史；炎帝、黄帝被尊为中华民族的“人文始祖”，尧、舜、禹实行禅让。', en: 'Liangzhu is evidence of over 5,000 years of Chinese civilisation; the Yan and Yellow Emperors are honoured as the first ancestors of the Chinese nation, and Yao, Shun and Yu passed on rule by abdication.' },
     ],
   },
   {
@@ -73,14 +73,14 @@ export const G7A: Lesson[] = [
       { ev: 'fenfeng' },
       {
         ev: 'kuiqiu',
-        body: { zh: '公元前770年周平王东迁洛邑，东周开始。春秋时期周王室衰微，诸侯争霸；齐桓公任用管仲改革，以“尊王攘夷”为号召，成为春秋时期第一个霸主。', en: 'In 770 BCE King Ping moved the capital east to Luoyi and the Eastern Zhou began. As the Zhou kings weakened, lords fought for supremacy; Duke Huan of Qi, who reformed his state with Guan Zhong and claimed to “honour the king and repel the barbarians”, became the first hegemon.' },
+        body: { zh: '公元前770年周平王东迁洛邑，东周开始。春秋时期周王室衰微，诸侯争霸；齐桓公任用管仲改革，以“尊王攘夷”为号召，成为春秋时期第一个霸主。', en: 'In 770 BCE King Ping moved the capital east to Luoyi and the Eastern Zhou began. As the Zhou kings weakened, lords fought for supremacy; Duke Huan of Qi, who reformed his state with Guan Zhong and rallied the lords to “honour the king and repel the barbarians”, became the first hegemon.' },
       },
       { ev: 'chengpu' },
       { ev: 'goujian' },
       { ev: 'sanjia' },
       {
         ev: 'shangyang', polity: 'qin_s',
-        body: { zh: '战国时期铁农具和牛耕逐渐推广，各国纷纷变法图强。商鞅在秦国变法：国家承认土地私有、奖励耕战、建立县制，秦国逐渐成为最强大的诸侯国。', en: 'In the Warring States period iron tools and ox ploughs spread and states reformed to grow strong. Shang Yang’s reforms in Qin recognised private land, rewarded farming and fighting and set up counties, and Qin became the strongest state.' },
+        body: { zh: '战国时期铁农具和牛耕逐渐推广，各国纷纷变法图强。商鞅在秦国变法：国家承认土地私有、奖励耕战、建立县制，秦国逐渐成为最强大的诸侯国。', en: 'In the Warring States period iron tools and ox ploughs spread and states reformed to grow strong. Shang Yang’s reforms in Qin recognised private ownership of land, rewarded farming and fighting and set up counties, and Qin became the strongest state.' },
       },
       {
         ev: 'baijia',
@@ -92,7 +92,7 @@ export const G7A: Lesson[] = [
         q: { zh: '“卧薪尝胆”的故事说的是哪位国君？', en: 'Which ruler “slept on brushwood and tasted gall” to prepare his revenge?' },
         options: [{ zh: '晋文公', en: 'Duke Wen of Jin' }, { zh: '越王勾践', en: 'King Goujian of Yue' }, { zh: '齐桓公', en: 'Duke Huan of Qi' }, { zh: '楚庄王', en: 'King Zhuang of Chu' }],
         answer: 1, ev: 'goujian',
-        why: { zh: '越王勾践被吴国打败后卧薪尝胆、发愤图强，公元前473年灭吴，成为春秋末期的霸主；晋文公在城濮之战中打败楚国。', en: 'Defeated by Wu, Goujian of Yue toughened himself, rebuilt his state and destroyed Wu in 473 BCE, the last hegemon of the period; Duke Wen of Jin beat Chu at Chengpu.' },
+        why: { zh: '越王勾践被吴国打败后卧薪尝胆、发愤图强，公元前473年灭吴，成为春秋末期的霸主；晋文公在城濮之战中打败楚国。', en: 'Defeated by Wu, Goujian of Yue toughened himself, rebuilt his state and destroyed Wu in 473 BCE, becoming a hegemon at the end of the period; Duke Wen of Jin beat Chu at Chengpu.' },
       },
       {
         q: { zh: '西周为巩固统治，把土地和人民分给王族、功臣等，这种制度是？', en: 'To secure its rule the Western Zhou granted land and people to royal kin and loyal followers. What was this system?' },
@@ -104,7 +104,7 @@ export const G7A: Lesson[] = [
         q: { zh: '使秦国成为战国时期最强大诸侯国的改革是？', en: 'Which reform made Qin the strongest of the Warring States?' },
         options: [{ zh: '商鞅变法', en: 'Shang Yang’s reforms' }, { zh: '管仲改革', en: 'Guan Zhong’s reforms' }, { zh: '孝文帝改革', en: 'Emperor Xiaowen’s reforms' }, { zh: '王安石变法', en: 'Wang Anshi’s reforms' }],
         answer: 0, ev: 'shangyang',
-        why: { zh: '商鞅变法承认土地私有、奖励耕战、建立县制，使秦国国力大增；管仲改革使齐国成为春秋首霸。', en: 'Shang Yang recognised private land, rewarded farming and fighting and created counties, making Qin powerful; Guan Zhong’s reforms had made Qi the first hegemon of the Spring and Autumn period.' },
+        why: { zh: '商鞅变法承认土地私有、奖励耕战、建立县制，使秦国国力大增；管仲改革使齐国成为春秋首霸。', en: 'Shang Yang recognised private ownership of land, rewarded farming and fighting and created counties, making Qin powerful; Guan Zhong’s reforms had made Qi the first hegemon of the Spring and Autumn period.' },
       },
       { order: ['xia_found', 'pangeng', 'muye', 'kuiqiu', 'shangyang'] },
       { where: 'pangeng', tol: 300 },
@@ -146,7 +146,7 @@ export const G7A: Lesson[] = [
     ],
     checks: [
       {
-        q: { zh: '秦朝在地方推行的行政制度是？', en: 'How did the Qin govern its provinces?' },
+        q: { zh: '秦朝在地方推行的行政制度是？', en: 'What system did the Qin use to govern local areas?' },
         options: [{ zh: '分封制', en: 'Enfeoffment' }, { zh: '郡县制', en: 'Commanderies and counties' }, { zh: '行省制', en: 'Provinces (xingsheng)' }, { zh: '科举制', en: 'Imperial examinations' }],
         answer: 1, ev: 'qin_unify',
         why: { zh: '秦朝在全国推行郡县制，郡守、县令由皇帝直接任免；分封制属于西周，行省制始于元朝。', en: 'Qin divided the realm into commanderies and counties whose officials the emperor appointed; enfeoffment belongs to the Western Zhou and the province system to the Yuan.' },
@@ -163,7 +163,7 @@ export const G7A: Lesson[] = [
     keys: [
       { zh: '前221年秦统一六国，建立第一个统一的中央集权国家；推行郡县制，统一文字、货币、度量衡。', en: 'In 221 BCE Qin founded the first unified centralised state: commanderies and counties, one script, one currency, one set of measures.' },
       { zh: '汉武帝从政治、思想、经济、军事上巩固大一统。', en: 'Emperor Wu of Han secured the empire politically, ideologically, economically and militarily.' },
-      { zh: '张骞通西域，丝绸之路开通；前60年设西域都护，新疆正式归属中央。', en: 'Zhang Qian opened the way west and the Silk Road; from 60 BCE the Protectorate of the Western Regions brought Xinjiang under the central government.' },
+      { zh: '张骞通西域，丝绸之路开通；前60年设西域都护，新疆正式归属中央。', en: 'Zhang Qian opened the way west and the Silk Road; from 60 BCE the Protectorate of the Western Regions brought Xinjiang formally under the central government.' },
     ],
   },
   {
@@ -174,7 +174,7 @@ export const G7A: Lesson[] = [
       {
         year: 190, at: [113, 33, 50],
         title: { zh: '东汉末年的割据', en: 'Warlords at the end of the Han' },
-        body: { zh: '东汉后期外戚、宦官交替专权，政治黑暗。184年爆发黄巾起义，此后地方割据势力形成，曹操、袁绍、孙权、刘备等在混战中崛起。', en: 'In the late Eastern Han consort clans and eunuchs took turns in power. The Yellow Turban rising of 184 was followed by regional warlords; Cao Cao, Yuan Shao, Sun Quan and Liu Bei rose in the fighting.' },
+        body: { zh: '东汉后期外戚、宦官交替专权，政治黑暗。184年爆发黄巾起义，此后地方割据势力形成，曹操、袁绍、孙权、刘备等在混战中崛起。', en: 'In the late Eastern Han consort clans and eunuchs took turns in power and government decayed. The Yellow Turban rising of 184 was followed by regional warlords; Cao Cao, Yuan Shao, Sun Quan and Liu Bei rose in the fighting.' },
       },
       { ev: 'guandu' },
       { ev: 'chibi' },

@@ -5,7 +5,7 @@ export const G7B: Lesson[] = [
   {
     id: 'g7b-1', book: 'g7b', unit: 1, minutes: 12,
     title: { zh: '隋唐：繁荣与开放的时代', en: 'Sui and Tang: an age of prosperity and openness' },
-    blurb: { zh: '隋朝统一全国、开通大运河、创立科举制；唐朝出现贞观之治和开元盛世，与吐蕃友好往来，安史之乱后由盛转衰。', en: 'The Sui reunites China, digs the Grand Canal and creates the examinations; the Tang flourishes, befriends Tibet and declines after the An Lushan rebellion.' },
+    blurb: { zh: '隋朝统一全国、开通大运河、创立科举制；唐朝出现贞观之治和开元盛世，与吐蕃友好往来，安史之乱后由盛转衰。', en: 'The Sui reunites China, digs the Grand Canal and creates the examinations; the Tang flourishes, befriends Tubo (Tibet) and declines after the An Lushan rebellion.' },
     steps: [
       {
         year: 581, at: [112, 33, 55],
@@ -32,7 +32,7 @@ export const G7B: Lesson[] = [
       { ev: 'wuzetian' },
       {
         ev: 'kaiyuan', polity: 'tang',
-        body: { zh: '唐玄宗前期励精图治，唐朝进入全盛时期，史称“开元盛世”。长安成为国际性大都市，日本多次派遣唐使来华学习，高僧鉴真东渡日本传播唐文化。', en: 'In his early reign Emperor Xuanzong ruled diligently and the Tang reached its height, the Kaiyuan golden age. Chang’an became a cosmopolitan city; Japan sent envoys to learn from the Tang, and the monk Jianzhen sailed to Japan.' },
+        body: { zh: '唐玄宗前期励精图治，唐朝进入全盛时期，史称“开元盛世”。长安成为国际性大都市，日本多次派遣唐使来华学习，高僧鉴真东渡日本传播唐文化。', en: 'In his early reign Emperor Xuanzong ruled diligently and the Tang reached its height, the Kaiyuan golden age. Chang’an became a cosmopolitan city; Japan sent envoys to learn from the Tang, and the monk Jianzhen sailed to Japan to spread Tang culture.' },
       },
       {
         ev: 'anshi',
@@ -51,7 +51,7 @@ export const G7B: Lesson[] = [
         q: { zh: '唐朝由盛转衰的转折点是？', en: 'What turned the Tang from prosperity to decline?' },
         options: [{ zh: '黄巢起义', en: 'The Huang Chao rebellion' }, { zh: '文成公主入藏', en: 'Princess Wencheng’s marriage into Tibet' }, { zh: '玄奘西行', en: 'Xuanzang’s journey west' }, { zh: '安史之乱', en: 'The An Lushan rebellion' }],
         answer: 3, ev: 'anshi',
-        why: { zh: '755年爆发的安史之乱历时八年，此后藩镇割据，唐朝由盛转衰；黄巢起义发生在唐朝末年，沉重打击了唐朝统治。', en: 'The eight-year An Lushan rebellion from 755 left warlord governors in power and began the Tang’s decline; the Huang Chao rebellion came near the dynasty’s end.' },
+        why: { zh: '755年爆发的安史之乱历时八年，此后藩镇割据，唐朝由盛转衰；黄巢起义发生在唐朝末年，沉重打击了唐朝统治。', en: 'The eight-year An Lushan rebellion from 755 left warlord governors in power and began the Tang’s decline; the Huang Chao rebellion, near the dynasty’s end, dealt its rule a heavy blow.' },
       },
       { order: ['sui_unify', 'grand_canal', 'zhenguan', 'kaiyuan', 'anshi'] },
       { where: 'wencheng', tol: 400 },
@@ -59,7 +59,7 @@ export const G7B: Lesson[] = [
     keys: [
       { zh: '589年隋朝统一全国；隋炀帝开通大运河，以洛阳为中心，北达涿郡，南至余杭。', en: 'The Sui reunited China in 589; Emperor Yang’s Grand Canal ran from Zhuojun to Yuhang with Luoyang at its centre.' },
       { zh: '隋朝创立科举制，隋炀帝设进士科标志着科举制正式诞生；唐太宗时出现“贞观之治”，唐玄宗前期出现“开元盛世”。', en: 'The Sui created the imperial examinations, born with Emperor Yang’s jinshi degree; the Tang saw the Reign of Zhenguan under Taizong and the Kaiyuan golden age under Xuanzong.' },
-      { zh: '641年文成公主入藏，促进了唐蕃友好；755年爆发的安史之乱是唐朝由盛转衰的转折点。', en: 'Princess Wencheng’s marriage into Tibet in 641 furthered Tang–Tibetan friendship; the An Lushan rebellion of 755 turned the Tang towards decline.' },
+      { zh: '641年文成公主入藏，促进了唐蕃友好；755年爆发的安史之乱是唐朝由盛转衰的转折点。', en: 'Princess Wencheng’s marriage into Tibet in 641 furthered Tang–Tubo friendship; the An Lushan rebellion of 755 turned the Tang towards decline.' },
     ],
   },
   {
@@ -70,7 +70,7 @@ export const G7B: Lesson[] = [
       {
         year: 907, at: [113, 38, 60],
         title: { zh: '五代十国', en: 'Five Dynasties and Ten Kingdoms' },
-        body: { zh: '907年唐朝灭亡，中原相继出现后梁、后唐、后晋、后汉、后周五个王朝，南方等地先后出现十个政权，史称“五代十国”。北方的契丹族逐渐强大，后来建立了辽。', en: 'After the Tang fell in 907, five short dynasties followed one another in the north and ten kingdoms rose in the south: the Five Dynasties and Ten Kingdoms. To the north the Khitan grew strong and later founded the Liao.' },
+        body: { zh: '907年唐朝灭亡，中原相继出现后梁、后唐、后晋、后汉、后周五个王朝，南方等地先后出现十个政权，史称“五代十国”。北方的契丹族逐渐强大，后来建立了辽。', en: 'After the Tang fell in 907, five short dynasties followed one another in the north and ten kingdoms rose, mostly in the south: the Five Dynasties and Ten Kingdoms. To the north the Khitan grew strong and later founded the Liao.' },
       },
       { ev: 'song_found' },
       { ev: 'chanyuan', polity: 'liao' },
@@ -91,7 +91,7 @@ export const G7B: Lesson[] = [
       },
       {
         ev: 'xingsheng',
-        body: { zh: '元朝中央设中书省，地方实行行省制度，这是我国省制的开端，加强了中央集权。元朝设宣政院管辖西藏，设澎湖巡检司管辖澎湖和台湾。', en: 'The Yuan ran the court through the Central Secretariat and the provinces through branch secretariats, the origin of China’s provinces, strengthening central power. It governed Tibet through the Xuanzheng Yuan and Penghu and Taiwan through the Penghu Inspectorate.' },
+        body: { zh: '元朝中央设中书省，地方实行行省制度，这是我国省制的开端，加强了中央集权。元朝设宣政院管辖西藏，设澎湖巡检司管辖澎湖和台湾。', en: 'The Yuan ran the court through the Central Secretariat and the provinces through branch secretariats, the origin of China’s provinces, strengthening central power. It governed Tibet through the Xuanzheng Yuan (Bureau of Buddhist and Tibetan Affairs) and Penghu and Taiwan through the Penghu Inspectorate.' },
       },
       { ev: 'guoshoujing' },
     ],
@@ -103,7 +103,7 @@ export const G7B: Lesson[] = [
         why: { zh: '宋真宗亲征澶州后与辽议和，宋每年给辽岁币，史称“澶渊之盟”，此后宋辽长期保持和平；绍兴和议是宋金之间的和议。', en: 'After Emperor Zhenzong went to the front at Chanzhou, the Song agreed to pay the Liao a yearly sum, and the two kept the peace for a long time; the Shaoxing peace was made between the Song and the Jin.' },
       },
       {
-        q: { zh: '元朝为加强对地方的管理，实行了什么制度？', en: 'How did the Yuan govern its provinces?' },
+        q: { zh: '元朝为加强对地方的管理，实行了什么制度？', en: 'What system did the Yuan adopt to tighten its hold on the regions?' },
         options: [{ zh: '郡县制', en: 'Commanderies and counties' }, { zh: '三省六部制', en: 'Three Departments and Six Ministries' }, { zh: '行省制度', en: 'Provinces (xingsheng)' }, { zh: '分封制', en: 'Enfeoffment' }],
         answer: 2, ev: 'xingsheng',
         why: { zh: '元朝在地方设行省，这是我国省制的开端，加强了中央对地方的管辖；三省六部制完善于隋唐。', en: 'The Yuan created provinces, the origin of China’s provinces, tightening central control; the Three Departments and Six Ministries belong to the Sui and Tang.' },
@@ -120,7 +120,7 @@ export const G7B: Lesson[] = [
   {
     id: 'g7b-3', book: 'g7b', unit: 3, minutes: 12,
     title: { zh: '明清：统一多民族封建国家的巩固与发展', en: 'Ming and Qing: consolidating and developing the unified multi-ethnic feudal state' },
-    blurb: { zh: '明朝加强皇权、郑和下西洋、戚继光抗倭；清朝统一台湾、抗击沙俄、管辖西藏和新疆，君主专制达到顶峰。', en: 'The Ming strengthens the throne, sends Zheng He to sea and fights the pirates; the Qing unifies Taiwan, resists Russia, governs Tibet and Xinjiang and takes autocracy to its peak.' },
+    blurb: { zh: '明朝加强皇权、郑和下西洋、戚继光抗倭；清朝统一台湾、抗击沙俄、管辖西藏和新疆，君主专制达到顶峰。', en: 'The Ming strengthens the throne, sends Zheng He to sea and fights the Japanese pirates; the Qing unifies Taiwan, resists Russia, governs Tibet and Xinjiang and takes autocracy to its peak.' },
     steps: [
       {
         year: 1368, at: [116, 34, 55], polity: 'ming',
@@ -139,12 +139,12 @@ export const G7B: Lesson[] = [
       { ev: 'yaksa', polity: 'qing' },
       {
         ev: 'zungar', polity: 'qing',
-        body: { zh: '康熙、雍正、乾隆三朝平定准噶尔叛乱，乾隆帝又平定大小和卓叛乱，统一新疆并设伊犁将军。清朝还设驻藏大臣，与达赖、班禅共同管理西藏。', en: 'Under Kangxi, Yongzheng and Qianlong the Qing put down the Dzungars, then Qianlong crushed the Khoja revolt, unified Xinjiang and appointed the General of Ili. The Qing also posted Ambans to govern Tibet with the Dalai Lama and the Panchen Lama.' },
+        body: { zh: '康熙、雍正、乾隆三朝平定准噶尔叛乱，乾隆帝又平定大小和卓叛乱，统一新疆并设伊犁将军。清朝还设驻藏大臣，与达赖、班禅共同管理西藏。', en: 'Under Kangxi, Yongzheng and Qianlong the Qing put down the Dzungars, then Qianlong crushed the Khoja revolt, unified Xinjiang and appointed the General of Ili. The Qing also posted Ambans (imperial residents) to govern Tibet with the Dalai Lama and the Panchen Lama.' },
       },
       { ev: 'torghut' },
       {
         ev: 'junjichu',
-        body: { zh: '1729年雍正帝设立军机处，军国大事由皇帝一人裁决，君主专制达到顶峰。清朝还实行“闭关锁国”，1757年只开放广州一处通商，使中国逐渐落后于世界潮流。', en: 'In 1729 Emperor Yongzheng set up the Grand Council and decided all affairs of state alone: autocracy reached its peak. The Qing also closed the country, opening only Guangzhou to foreign trade from 1757, and China fell behind the world.' },
+        body: { zh: '1729年雍正帝设立军机处，军国大事由皇帝一人裁决，君主专制达到顶峰。清朝还实行“闭关锁国”，1757年只开放广州一处通商，使中国逐渐落后于世界潮流。', en: 'In 1729 Emperor Yongzheng set up the Grand Council and decided all affairs of state alone: autocracy reached its peak. The Qing also closed the country, opening only Guangzhou to foreign trade from 1757, and China gradually fell behind the rest of the world.' },
       },
     ],
     checks: [
@@ -170,7 +170,7 @@ export const G7B: Lesson[] = [
       { where: 'yaksa', tol: 400 },
     ],
     keys: [
-      { zh: '明太祖废丞相、权分六部，加强皇权；1405—1433年郑和七下西洋；戚继光抗倭，基本平定倭患。', en: 'The Ming founder abolished the chancellor and ruled through the Six Ministries; Zheng He sailed seven times between 1405 and 1433; Qi Jiguang defeated the Japanese pirates.' },
+      { zh: '明太祖废丞相、权分六部，加强皇权；1405—1433年郑和七下西洋；戚继光抗倭，基本平定倭患。', en: 'The Ming founder abolished the chancellor and ruled through the Six Ministries; Zheng He sailed seven times between 1405 and 1433; Qi Jiguang largely ended the Japanese pirate raids.' },
       { zh: '1644年明朝灭亡，清军入关；1662年郑成功收复台湾；雅克萨之战后，1689年中俄签订《尼布楚条约》。', en: 'The Ming fell and the Qing entered the passes in 1644; Zheng Chenggong recovered Taiwan in 1662; after Albazin, China and Russia signed the Treaty of Nerchinsk in 1689.' },
       { zh: '清朝设驻藏大臣、平定准噶尔和大小和卓叛乱，巩固了统一多民族国家；军机处的设立标志着君主专制达到顶峰。', en: 'The Qing posted Ambans in Tibet and put down the Dzungars and the Khojas, consolidating the unified multi-ethnic state; the Grand Council marked the peak of autocracy.' },
     ],
