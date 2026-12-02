@@ -179,7 +179,7 @@ export const G8A: Lesson[] = [
       },
       {
         ev: 'xinwenhua',
-        body: { zh: '1915年陈独秀在上海创办《青年杂志》（后改名《新青年》），新文化运动兴起。运动提倡民主和科学，反对专制和迷信；提倡新文学，鲁迅发表第一篇白话小说《狂人日记》。', en: 'Chen Duxiu founded New Youth in Shanghai in 1915 and the New Culture Movement began. It championed democracy and science against autocracy and superstition, and a new vernacular literature; Lu Xun wrote the first vernacular short story, A Madman’s Diary.' },
+        body: { zh: '1915年陈独秀在上海创办《青年杂志》（后改名《新青年》），新文化运动兴起。运动提倡民主和科学，反对专制和迷信；提倡新文学，鲁迅发表第一篇现代白话小说《狂人日记》。', en: 'Chen Duxiu founded New Youth in Shanghai in 1915 and the New Culture Movement began. It championed democracy and science against autocracy and superstition, and a new vernacular literature; Lu Xun wrote the first modern vernacular short story, A Madman’s Diary.' },
       },
       {
         year: 1918, at: [116.4, 39.9, 30],
