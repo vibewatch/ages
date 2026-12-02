@@ -63,6 +63,8 @@ export class HubMenu {
   readonly el: HTMLElement;
   // Explore holds the free-roaming material; the course and the quiz live on the learning path (Practice & review)
   private tab: HubTab = load<HubTab>('hubTab', 'themes', v => v === 'themes' || v === 'journeys' || v === 'trails');
+  // (a pick does not hide the popover itself: the owner closes it through the shell, which hands focus back to the
+  // 专题 tab while it can still tell the popover held it)
   onPlay: (j: Journey) => void = () => {};
   onTrail: (trail: Trail) => void = () => {};
   onEpisode: (ep: Episode) => void = () => {};
@@ -81,11 +83,11 @@ export class HubMenu {
     const body = this.tab === 'themes' ? this.themes() : this.tab === 'journeys'
         ? h('div', { class: 'hub-list journeys' }, ...JOURNEYS.map((j, i) => h('button', {
           type: 'button', class: 'jn', 'data-journey': j.id, style: `--c:${j.color}`,
-          onclick: () => { this.toggle(false); this.onPlay(j); },
+          onclick: () => this.onPlay(j),
         }, num(i + 1), h('b', { text: tr(j.title, lang) }), h('small', { text: this.era(j) + tr(j.span, lang).replace(/（.*）|\(.*\)/, '') }))))
         : h('div', { class: 'hub-list trails', 'data-testid': 'hub-trails' }, ...TRAILS.map((tl, i) => h('button', {
           type: 'button', class: 'jn tr-item', 'data-trail': tl.id, style: `--c:${tl.color}`,
-          onclick: () => { this.toggle(false); this.onTrail(tl); },
+          onclick: () => this.onTrail(tl),
         }, num(i + 1),
           h('div', { class: 'tr-item-body' },
             h('b', { text: tr(tl.title, lang) }),
@@ -104,7 +106,7 @@ export class HubMenu {
         }, num(i + 1), h('b', { text: tr(th.name, lang) }), h('em', { class: 'tr-cnt', text: t('epThemeN', { n: eps.length }) })),
         open ? h('ol', { class: 'th-eps' }, ...eps.map(ep => h('li', {}, h('button', {
           type: 'button', class: 'th-ep', 'data-ep': ep.id,
-          onclick: () => { this.toggle(false); this.onEpisode(ep); },
+          onclick: () => this.onEpisode(ep),
         }, h('small', { text: eraShort(ep.era) }), h('span', { text: tr(ep.title, lang) }))))) : null);
     }));
   }

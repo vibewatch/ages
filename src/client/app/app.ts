@@ -550,10 +550,11 @@ export class App {
     this.settings.onChange = (k, on) => { this.atlas.setLayer(k, on); save('layers', this.atlas.layers); };
     this.settings.onSurface = s => { this.atlas.setSurface(s); save('surface', s); };
     this.settings.onHelp = () => { this.shell.pop(null); this.help.toggle(true); };
-    // (the hub hides itself; the shell's tabs and the annals' covered state follow only through pop)
+    // (the hub is closed through pop, before anything opens: focus goes back to the 专题 tab, which the trail bar and
+    // the episode's panel then remember as their opener)
     this.hub.onPlay = j => { this.shell.pop(null); void this.playJourney(j); };
     this.hub.onTrail = trl => { this.shell.pop(null); this.trail.start(trl, 0); };
-    this.hub.onEpisode = ep => this.openEpisode(ep);
+    this.hub.onEpisode = ep => { this.shell.pop(null); this.openEpisode(ep); };
     this.trail.onStop = (_tl, stop) => {
       if (stop.event && EVENT.has(stop.event)) this.openEvent(EVENT.get(stop.event)!);
       else if (stop.place && PLACE.has(stop.place)) {

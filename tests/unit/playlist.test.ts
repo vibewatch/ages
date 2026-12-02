@@ -78,4 +78,16 @@ describe('a playlist opened from a link beside the teacher\'s own', () => {
     expect(s.replaceOwn(ch)).toBe(ch);
     expect(s.list).toBe(ch);
   });
+
+  it('adds from a card to the teacher\'s own list while a shared one is held, leaving the shared one as it was', () => {
+    const s = new PlaylistSlots(mine);
+    s.openShared(theirs);
+    const added = { ...mine, items: [...mine.items, { k: 'e' as const, id: 'zhangqian' }] };
+    expect(s.editOwn(added)).toBe(added);
+    expect(s.own).toBe(added);
+    expect(s.shared).toBe(theirs);
+    expect(s.list).toBe(theirs);
+    s.dropShared();
+    expect(s.list).toBe(added);
+  });
 });

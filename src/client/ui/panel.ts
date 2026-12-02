@@ -64,7 +64,8 @@ export class Panel {
   /**
    * Keyboard focus follows the stack: a view coming on top takes it (its heading), so the next Tab stays in what was
    * just opened; closing the top view hands it to the view beneath, or back to the button that opened the stack once it
-   * is empty. Focus in a field outside the panel stays put.
+   * is empty. Focus in a field outside the panel stays put, and so does focus in a stepper that drives the panel
+   * (`data-steps-panel`: a keyboard user arrowing through a trail's stops keeps their place while the card follows).
    */
   private follow(): void {
     const top = this.top;
@@ -72,8 +73,9 @@ export class Panel {
     const was = this.shownTop;
     this.shownTop = top;
     const at = document.activeElement as HTMLElement | null;
-    const keep = !!at && !this.el.contains(at) && at.matches('input, select, textarea');
-    if (!was && top && !keep && at && at !== document.body && !this.el.contains(at)) this.opener = at;
+    const field = !!at && !this.el.contains(at) && at.matches('input, select, textarea');
+    const keep = field || (!!at && !!at.closest('[data-steps-panel]'));
+    if (!was && top && !field && at && at !== document.body && !this.el.contains(at)) this.opener = at;
     if (!top) {
       // the stack is empty: the opener is forgotten either way, and gets focus back unless focus moved on to a field
       const o = this.opener;

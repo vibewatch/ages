@@ -18,7 +18,8 @@ export class TrailBar {
   onClose: () => void = () => {};
 
   constructor() {
-    this.el = h('aside', { class: 'trail-bar', 'data-testid': 'trail-bar', hidden: true });
+    // (the card a stop opens does not take focus from the bar: see Panel)
+    this.el = h('aside', { class: 'trail-bar', 'data-testid': 'trail-bar', 'data-steps-panel': '', hidden: true });
   }
 
   get active(): { trail: Trail; index: number } | null {

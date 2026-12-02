@@ -62,15 +62,20 @@ export class ClassroomView {
   private edit(p: Playlist): void { const keep = this.slots.edit(p); if (keep) save('playlist', keep); }
   private set(items: PlayItem[], title = this.list.title): void { this.edit({ title: cleanTitle(title), items: cleanItems(items) }); this.render(); }
 
-  has(e: HistEvent): boolean { return this.list.items.some(x => x.k === 'e' && x.id === e.id); }
-  /** Adds an event (or takes it out again); false when the list is full. */
+  // (a card's 课堂 button and a journey add to the teacher's own list, even while a list opened from a link is held for
+  // the dialog: that one is only changed in the dialog, where it is on show)
+  /** Whether an event is in the teacher's own list. */
+  has(e: HistEvent): boolean { return this.slots.own.items.some(x => x.k === 'e' && x.id === e.id); }
+  private setOwn(items: PlayItem[]): void { save('playlist', this.slots.editOwn({ title: this.slots.own.title, items: cleanItems(items) })); this.render(); }
+  /** Adds an event to the teacher's own list (or takes it out again); false when the list is full. */
   toggleEvent(e: HistEvent): boolean {
-    if (this.has(e)) { this.set(this.list.items.filter(x => !(x.k === 'e' && x.id === e.id))); return true; }
-    if (this.list.items.length >= MAX_ITEMS) return false;
-    this.set([...this.list.items, { k: 'e', id: e.id }]);
+    const items = this.slots.own.items;
+    if (this.has(e)) { this.setOwn(items.filter(x => !(x.k === 'e' && x.id === e.id))); return true; }
+    if (items.length >= MAX_ITEMS) return false;
+    this.setOwn([...items, { k: 'e', id: e.id }]);
     return true;
   }
-  addJourney(j: Journey): void { this.set([...this.list.items, { k: 'j', id: j.id }]); }
+  addJourney(j: Journey): void { this.setOwn([...this.slots.own.items, { k: 'j', id: j.id }]); }
   /** Replaces the playlist with a chapter's events to know. */
   fromChapter(c: Chapter): void {
     const p = chapterPlaylist(c, t('pChapterTitle', { n: c.n, t: tr(c.title, lang) }));

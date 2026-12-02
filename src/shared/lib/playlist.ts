@@ -71,6 +71,11 @@ export class PlaylistSlots {
     this.own = p;
     return p;
   }
+  /**
+   * Changes the teacher's own list whatever is on show (an event added from its card, a journey): a shared list opened
+   * from a link stays as it was; returns the list to save.
+   */
+  editOwn(p: Playlist): Playlist { this.own = p; return p; }
   /** Replaces the teacher's own list (a chapter made into a playlist), leaving any shared one. */
   replaceOwn(p: Playlist): Playlist { this.shared = null; this.own = p; return p; }
   /** Keeps the shared list as the teacher's own; returns it to save. */
