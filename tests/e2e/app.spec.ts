@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { ERAS } from '../../src/shared/data/eras.ts';
 import { PLACE } from '../../src/shared/data/places.ts';
 import { sceneryOf } from '../../src/shared/data/scenery.ts';
-import { markPoints, mockWikipedia, openApp, setMapPose, shot, state, watchErrors } from './helpers.ts';
+import { markPoints, mockWikipedia, nextFrames, openApp, setMapPose, settleMap, shot, state, watchErrors } from './helpers.ts';
 
 /** The language switch is a standalone toggle button in the top-right toolbar. */
 async function switchLang(page: Page): Promise<void> {
@@ -280,7 +280,7 @@ test.describe('Ages atlas', () => {
     await expect(page.locator('.card')).toHaveCSS('opacity', '1');
     expect((await state(page)).fx.story).toBe(0);
     // the dynasty's landmarks and people stand on the map; a story only orbiting the camera offers no Play button
-    expect((await state(page)).fx.scenery).toBeGreaterThan(3);
+    await expect.poll(async () => (await state(page)).fx.scenery).toBeGreaterThan(3);
     // Crowded scenery returns when zooming in, rather than overlapping the selected event or territory name.
     // (the dynasty's figures come back once the story's own actors are cleared)
     await expect.poll(() => page.evaluate(() => (window as any).__atlas.atlas.marks.some((x: any) => x.key === 'person:qinshihuang')), { timeout: 30_000 }).toBe(true);
@@ -746,7 +746,8 @@ test.describe('Ages atlas', () => {
     // models carry no name plates: hovering one grows it and shows the map tooltip, a click opens its card
     await page.keyboard.press('Escape');
     await expect(card).toBeHidden();
-    await expect.poll(() => page.evaluate(() => (window as any).__atlas.atlas.view.flying), { timeout: 60_000 }).toBe(false);
+    // (still, and the year's models fully risen: a model caught mid-rise is shorter than its pick point)
+    await settleMap(page, 60_000);
     const tip = page.locator('.maptip');
     let free: { key: string; title: string; x: number; y: number } | undefined;
     await expect.poll(async () => {
@@ -756,7 +757,8 @@ test.describe('Ages atlas', () => {
         if (!onCanvas[i] || pts.some(o => o !== m && Math.hypot(o.x - m.x, o.y - m.y) < 50)) continue;
         await page.mouse.move(m.x - 60, m.y);
         await page.mouse.move(m.x, m.y, { steps: 5 });
-        await page.waitForTimeout(400);
+        // the map picks what is under the pointer on the next animation frame
+        await nextFrames(page, 2);
         if (await tip.isVisible() && (await tip.locator('b').textContent()) === m.title) { free = m; return true; }
       }
       return false;
@@ -769,28 +771,27 @@ test.describe('Ages atlas', () => {
     await expect(card).toBeHidden();
     // (a year whose pins are not all stood in for by their models)
     const freePins = () => page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.labels .pin[data-id][aria-pressed=false]')].filter(el => {
+      const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 3;
+      return r.width > 0 && document.elementFromPoint(x, y)?.closest('.pin') === el;
+    }).map(el => {
       const r = el.getBoundingClientRect();
-      return r.width > 0 && document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 3)?.closest('.pin') === el;
-    }).length);
+      return { label: el.getAttribute('aria-label'), x: r.left + r.width / 2, y: r.top + r.height / 3 };
+    }));
     for (const y of [-260, -279, -300, -330, -350]) {
       await page.evaluate(v => { location.hash = `y=${v}&lang=zh`; }, y);
       await expect.poll(() => page.evaluate(() => (window as any).__atlas.atlas.year)).toBe(y);
       await setMapPose(page, { lon: 113, lat: 35, dist: 26, tilt: 0.6 });
-      await expect.poll(() => page.evaluate(() => (window as any).__atlas.atlas.view.flying)).toBe(false);
-      await page.waitForTimeout(600);
-      if (await freePins()) break;
+      await settleMap(page);
+      // (a few seconds for the year's labels to lay out, rather than one fixed pause that a loaded machine may not draw in)
+      if (await expect.poll(async () => (await freePins()).length, { timeout: 3000 }).toBeGreaterThan(0).then(() => true, () => false)) break;
     }
     await expect.poll(async () => {
-      const pinIds = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.labels .pin[data-id][aria-pressed=false]')].filter(el => {
-        const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 3;
-        return r.width > 0 && document.elementFromPoint(x, y)?.closest('.pin') === el;
-      }).map(el => el.dataset.id!));
-      // any free pin will do (one may sit under a model's hover area)
-      for (const pinId of pinIds) {
-        const pin = page.locator(`.labels .pin[data-id="${pinId}"]`);
-        if (!await pin.hover({ timeout: 2000 }).then(() => true, () => false)) continue;
-        await page.waitForTimeout(300);
-        if (await tip.isVisible() && (await tip.locator('b').textContent()) === await pin.getAttribute('aria-label')) return true;
+      // any free pin will do (one may sit under a model's hover area); the pointer moves onto the point checked above
+      for (const pin of await freePins()) {
+        await page.mouse.move(pin.x - 40, pin.y);
+        await page.mouse.move(pin.x, pin.y, { steps: 3 });
+        await nextFrames(page, 2);
+        if (await tip.isVisible() && (await tip.locator('b').textContent()) === pin.label) return true;
       }
       return false;
     }, { timeout: 30_000 }).toBe(true);
@@ -929,7 +930,7 @@ test.describe('Ages atlas', () => {
     await name.hover();
     await expect(tip.locator('b')).toHaveText('泰山');
     // Visual captures include the end of the 700 ms model-rise animation.
-    await page.waitForTimeout(1000);
+    await settleMap(page);
     await page.screenshot({ path: test.info().outputPath('unified-place-hover.png') });
     await name.focus();
     await page.keyboard.press('Enter');
@@ -958,7 +959,8 @@ test.describe('Ages atlas', () => {
       await setMapPose(page, { lon: 110, lat: 34, dist, tilt: 0.8 });
       await expect.poll(async () => (await state(page)).pose.dist).toBeCloseTo(dist, 0);
       await expect(page.locator('.model-hit.on').first()).toBeVisible();
-      await page.waitForTimeout(1000);
+      // (models risen and hit areas laid out for this distance before measuring them)
+      await settleMap(page);
       const overlaps = await page.evaluate(() => {
         const models = [...document.querySelectorAll<HTMLElement>('.model-hit.on')];
         const labels = [...document.querySelectorAll<HTMLElement>('.labels > .on:not(.model-hit)')];
@@ -1143,7 +1145,7 @@ test.describe('Ages atlas', () => {
     await expect(course.locator('.tabs button')).toHaveCount(5);
     await course.locator('.tabs [data-book=g8a]').click();
     const units = course.locator('.unit');
-    expect(await units.count()).toBeGreaterThan(3);
+    await expect.poll(() => units.count()).toBeGreaterThan(3);
     await expect(units.first().locator('.u-ls')).toHaveCount(1);
     await expect(units.first().locator('.u-test')).toHaveCount(1);
     await shot(page, 'desktop-learn');
@@ -1230,7 +1232,9 @@ test.describe('Ages atlas', () => {
     await ep.locator('.ep-body').evaluate(el => { el.scrollTop = el.scrollHeight; });
     await expect.poll(() => state(page).then(s => s.year)).toBe(-221);
     await expect(ep.locator('.ep-map.on')).toContainText('前221');
+    // (long enough for a glide to have started, and some frames drawn even on a loaded machine)
     await page.waitForTimeout(1500);
+    await nextFrames(page, 3);
     expect(await page.evaluate(() => (window as any).__atlas.atlas.view.flying)).toBe(false);
     const after = await page.evaluate(() => (window as any).__atlas.atlas.view.pose());
     expect(Math.abs(after.lon - pose.lon) + Math.abs(after.lat - pose.lat)).toBeLessThan(0.01);
@@ -1308,7 +1312,7 @@ test.describe('Ages atlas', () => {
     await ctx.setOffline(true);
     await page.goto('about:blank');
     await openApp(page, 'e=zhenghe&lang=zh');
-    expect((await state(page)).event).toBe('zhenghe');
+    await expect.poll(async () => (await state(page)).event).toBe('zhenghe');
     await ctx.setOffline(false);
 
     // the card's share button copies the deep link, minus device flags
@@ -1771,9 +1775,16 @@ test.describe('Ages atlas', () => {
     expect(seaModels).toEqual([]);
 
     // 2. Cross-dynasty transitions & interregnum years (-206..-203 BCE, 24 CE, and Sui 614 -> Tang 624) with Period Details open
-    // (playing the annals moves the camera along with the entries, once the last one settles: frame Xi'an again after it)
-    await page.waitForTimeout(800);
-    await setMapPose(page, { lon: 111, lat: 34.5, dist: 34, tilt: 0.78 });
+    // (playing the annals moves the camera along with the entries, once the last one settles: frame Xi'an again after it,
+    // and again if a glide queued by the playback starts late — the pose must hold for a few frames)
+    await expect.poll(async () => {
+      await setMapPose(page, { lon: 111, lat: 34.5, dist: 34, tilt: 0.78 });
+      const p0 = (await state(page)).pose;
+      await nextFrames(page, 3);
+      const flying = await page.evaluate(() => (window as any).__atlas.atlas.view.flying);
+      const p1 = (await state(page)).pose;
+      return !flying && Math.abs(p1.lon - p0.lon) + Math.abs(p1.lat - p0.lat) < 0.05;
+    }).toBe(true);
     await page.locator('.b-details').click();
     const pv = page.locator('.menu.pv');
     await expect(pv).toBeVisible();

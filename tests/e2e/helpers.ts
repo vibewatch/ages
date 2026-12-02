@@ -36,6 +36,31 @@ export function setMapPose(page: Page, pose: { lon: number; lat: number; dist: n
   }, pose);
 }
 
+/**
+ * Waits until the map has drawn `n` more frames. Under webdriver the map draws on every animation frame, so this
+ * keeps pace with the machine: a fixed sleep that suffices on an idle machine can pass before a single frame on a
+ * loaded one (and is wasted time on a fast one).
+ */
+export function nextFrames(page: Page, n = 2): Promise<void> {
+  return page.evaluate(n => new Promise<void>(resolve => {
+    const view = (window as any).__atlas.atlas.view, end = view.frames + n;
+    const tick = () => (view.frames >= end ? resolve() : requestAnimationFrame(tick));
+    requestAnimationFrame(tick);
+  }), n);
+}
+
+/**
+ * Waits until the map is still — no camera flight, border cross-fade, queued year or model still rising — and has
+ * then drawn a few frames, so labels and hit areas have been laid out for the final state.
+ */
+export async function settleMap(page: Page, timeout = 30_000): Promise<void> {
+  await expect.poll(() => page.evaluate(() => {
+    const a = (window as any).__atlas.atlas;
+    return !a.view.flying && !a.fade && a.pendingYear === null && a.fx.rising === 0;
+  }), { timeout }).toBe(true);
+  await nextFrames(page, 3);
+}
+
 export async function shot(page: Page, name: string): Promise<void> {
   // software rendering is slow: let a border change that is still fading or morphing finish first
   await page.waitForFunction(() => !(window as unknown as { __atlas?: { atlas?: { fade?: unknown } } }).__atlas?.atlas?.fade, null, { timeout: 60_000 }).catch(() => {});
