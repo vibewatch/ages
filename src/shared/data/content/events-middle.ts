@@ -257,7 +257,7 @@ const BEISONG_M: Row[] = [
   r(982, '李继迁出走地斤泽，起兵抗宋', 'Li Jiqian flees to Dijinze and takes up arms against the Song', site(['地斤泽（今内蒙古伊金霍洛旗一带）', 'Dijinze (around Ejin Horo Banner, Inner Mongolia)', 109.7, 39.2])),
   r(997, '宋分全国为十五路', 'The Song divides the empire into fifteen circuits', BIANJING),
   r(1002, '李继迁攻占灵州，作为党项根据地', 'Li Jiqian takes Lingzhou as the Tangut base', site(['灵州（今宁夏吴忠）', 'Lingzhou (Wuzhong, Ningxia)', 106.2, 37.99]), true),
-  r(1004, '宋辽订立和约（澶渊之盟），此后百余年少有战事', 'The Song and Liao make the Chanyuan peace, keeping the border mostly quiet for a century', site(['澶州（今河南濮阳）', 'Chanzhou (Puyang, Henan)', 115.03, 35.76])),
+  r(1005, '宋辽订立和约（澶渊之盟），此后百余年少有战事', 'The Song and Liao make the Chanyuan peace, keeping the border mostly quiet for a century', site(['澶州（今河南濮阳）', 'Chanzhou (Puyang, Henan)', 115.03, 35.76])),
   r(1020, '李德明营建兴州，迁都于此', 'Li Deming builds Xingzhou and moves his seat there', site(['兴州（今宁夏银川）', 'Xingzhou (Yinchuan, Ningxia)', 106.23, 38.49])),
   r(1028, '李元昊攻取甘州回鹘', 'Li Yuanhao conquers the Ganzhou Uyghurs', site(['甘州（今甘肃张掖）', 'Ganzhou (Zhangye, Gansu)', 100.45, 38.93]), true),
   r(1036, '西夏攻取瓜州、沙州，控制河西走廊', 'The Tanguts take Guazhou and Shazhou and hold the whole Hexi corridor', site(['沙州（今甘肃敦煌）', 'Shazhou (Dunhuang, Gansu)', 94.66, 40.14]), true),

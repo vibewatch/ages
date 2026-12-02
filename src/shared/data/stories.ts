@@ -762,7 +762,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     banner(114.31, 34.8, '靖康之耻', 'The Jingkang humiliation', '#7b241c', lbl('徽钦二帝被掳', 'two emperors carried off')),
     year(1127), cap('1127年金军攻破开封，北宋灭亡。', '1127: the Jin sack Kaifeng; the Northern Song ends.'),
     { do: 'army', pts: [[115.6, 34.4], [117.5, 32.5], [118.78, 32.06], [120.16, 30.27]], color: '#2471a3', dur: 4, count: 14, retreat: true, label: lbl('宋室南渡', 'The court flees south') },
-    year(1142), { do: 'highlight', polity: 'nsong', dur: 3 },
+    year(1141), { do: 'highlight', polity: 'nsong', dur: 3 },
     cap('南宋定都临安，宋金以淮河—大散关为界。', 'The Southern Song settles at Lin’an; the Huai River becomes the border.'),
   ],
 

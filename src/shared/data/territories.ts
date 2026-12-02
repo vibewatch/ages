@@ -800,7 +800,7 @@ const CURATED: Snapshot[] = [
     R('gaoli', [KOREA], [127.5, 37.0]),
     R('liao', [LIAO], [116.0, 44.5]), R('xixia', [XIXIA], [104.0, 39.5]), R('dali', [DALI], [101.0, 25.3]), R('bsong', [BSONG], [113.0, 30.5]),
   ] },
-  { id: 'nsong', scope: 'china', year: 1127, title: { zh: '南宋、金、西夏对峙（1142年绍兴和议后）', en: 'Southern Song, Jin and Western Xia (after the 1142 treaty)' }, regions: [
+  { id: 'nsong', scope: 'china', year: 1127, title: { zh: '南宋、金、西夏对峙（1141年绍兴和议后）', en: 'Southern Song, Jin and Western Xia (after the 1141 treaty)' }, regions: [
     R('xiliao', [[[66, 37], [72, 37], [75.0, 38.0], [79.0, 36.2], [88.0, 37.0], [93.0, 38.5], [93.4, 40.4], [94.6, 41.2], [92.0, 44.0], [88.0, 46.0], [80.0, 47.5], [70.0, 46.0], [66, 44]]], [82.0, 40.0]),
     R('tubo_bu', [TIBET, QINGHAI.slice(0, -2)], [89.0, 32.0]),
     R('mongol', [[[96.0, 47.0], [100.0, 46.0], [104.0, 44.5], [108.0, 44.5], [112.0, 46.5], [116.0, 48.5], [120.0, 50.5], [112.0, 52], [100.0, 52.5]]], [107.0, 48.0]),

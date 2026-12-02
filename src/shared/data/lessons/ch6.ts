@@ -148,7 +148,7 @@ export const CH6: Lesson[] = [
       },
       {
         ev: 'yuefei', polity: 'nsong',
-        body: { zh: '1140年岳飞率岳家军在郾城大败金军，收复大片失地。宋高宗和秦桧却一心求和，以“莫须有”罪名杀害岳飞。1142年宋金议和，形成对峙。', en: 'In 1140 Yue Fei and his army crushed the Jin at Yancheng and won back much lost land. But Emperor Gaozong and Qin Hui wanted peace and put Yue Fei to death on a trumped-up charge. In 1142 Song and Jin made peace and settled into a standoff.' },
+        body: { zh: '1140年岳飞率岳家军在郾城大败金军，收复大片失地。宋高宗和秦桧却一心求和，1141年宋金议和，形成对峙；不久又以“莫须有”罪名杀害岳飞。', en: 'In 1140 Yue Fei and his army crushed the Jin at Yancheng and won back much lost land. But Emperor Gaozong and Qin Hui wanted peace: in 1141 Song and Jin made peace and settled into a standoff, and soon after Yue Fei was put to death on a trumped-up charge.' },
         src: { zh: '统编版七年级下册第二单元 · 《宋史·岳飞传》', en: 'PEP textbook, Grade 7 vol. 2, unit 2 · Songshi, Biography of Yue Fei' },
       },
       {
@@ -175,7 +175,7 @@ export const CH6: Lesson[] = [
     ],
     keys: [
       { zh: '1115年阿骨打建立金，1125年金灭辽；1127年靖康之变，北宋灭亡，同年南宋建立，后定都临安。', en: 'Aguda founded the Jin in 1115 and it destroyed the Liao in 1125; the Jingkang incident of 1127 ended the Northern Song, and the Southern Song began that year, later with its capital at Lin’an.' },
-      { zh: '岳飞抗金，郾城大捷；1142年宋金议和，形成对峙局面。', en: 'Yue Fei fought the Jin and won at Yancheng; the peace of 1142 left Song and Jin in a standoff.' },
+      { zh: '岳飞抗金，郾城大捷；1141年宋金议和，形成对峙局面。', en: 'Yue Fei fought the Jin and won at Yancheng; the peace of 1141 left Song and Jin in a standoff.' },
       { zh: '南宋时我国经济重心南移完成，“苏湖熟，天下足”。', en: 'By the Southern Song the economic centre had moved south: “when Suzhou and Huzhou ripen, the realm has enough”.' },
     ],
   },

@@ -164,7 +164,7 @@ export const HS1: Lesson[] = [
       },
       {
         ev: 'jingkang', polity: 'nsong',
-        body: { zh: '1127年金军攻破开封，北宋灭亡；赵构建立南宋，后定都临安。1142年宋金议和，形成南北对峙的局面。', en: 'In 1127 Jin troops took Kaifeng and the Northern Song fell; Zhao Gou founded the Southern Song with its capital later at Lin’an. The 1142 peace left Song and Jin facing each other across the Huai.' },
+        body: { zh: '1127年金军攻破开封，北宋灭亡；赵构建立南宋，后定都临安。1141年宋金议和，形成南北对峙的局面。', en: 'In 1127 Jin troops took Kaifeng and the Northern Song fell; Zhao Gou founded the Southern Song with its capital later at Lin’an. The 1141 peace left Song and Jin facing each other across the Huai.' },
       },
       {
         ev: 'south_shift',

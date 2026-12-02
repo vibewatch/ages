@@ -783,7 +783,7 @@ const L: Record<string, E[]> = {
     ['smx', '陕州', 'Shanzhou', 960, 1127, 'm'],
     ['qinyang', '怀州', 'Huaizhou', 960, 1127, 'm'],
     ['weihui', '卫州', 'Weizhou', 960, 1127, 'm'],
-    ['puyang', '澶州', 'Chanzhou', 960, 1104, '', '1004年宋辽在此订立澶渊之盟，此后百余年无大战。', 'The Song and Liao made the Chanyuan treaty here in 1004, followed by a century of peace.'],
+    ['puyang', '澶州', 'Chanzhou', 960, 1104, '', '1005年宋辽在此订立澶渊之盟，此后百余年无大战。', 'The Song and Liao made the Chanyuan treaty here in 1005, followed by a century of peace.'],
     ['puyang', '开德府', 'Kaide Prefecture', 1105, 1127, 'm'],
     ['ay', '相州', 'Xiangzhou', 960, 1127, 'm'],
     ['xt', '邢州', 'Xingzhou', 960, 1118, 'm'],
