@@ -122,40 +122,44 @@ export const G8A: Lesson[] = [
     // arts step to g8a-6. Renamed from g8a-8 (lesson ids start with book-unit).
     id: 'g8a-2b', book: 'g8a', unit: 2, minutes: 10,
     title: { zh: '实业救国与新式教育', en: 'Industry to save the nation, and new schools' },
-    blurb: { zh: '甲午战后的民族工业，京师大学堂、废科举与新式出版。', en: 'Chinese-owned industry after 1895, the Imperial University, the end of the examinations and new publishing.' },
+    blurb: { zh: '京师同文馆与新式出版，京师大学堂，甲午战后的民族工业，废科举。', en: 'The Tongwen Guan and new publishing, the Imperial University, Chinese-owned industry after 1895 and the end of the examinations.' },
     steps: [
       {
-        year: 1895, at: [117, 32, 50],
+        year: 1860, at: [117, 32, 50],
         title: { zh: '近代社会的变化', en: 'A changing society' },
         body: { zh: '鸦片战争后，西方的机器生产、交通工具和生活方式逐渐传入中国，中国近代经济、社会生活和教育文化发生了深刻变化。', en: 'After the Opium War Western machines, transport and ways of life gradually reached China, changing its economy, daily life, education and culture.' },
       },
-      {
-        ev: 'zhang_jian',
-        body: { zh: '甲午战争后，状元张謇在家乡江苏南通创办大生纱厂，走上“实业救国”的道路；他还兴办学校，推动了近代民族工业和教育的发展。', en: 'After the war of 1894 Zhang Jian, top scholar of the imperial examinations, founded the Dasheng cotton mill in his home town of Nantong to save the nation through industry, and opened schools as well.' },
-      },
-      { ev: 'jingshi_dxt' },
-      {
-        ev: 'keju_end',
-        body: { zh: '1862年清政府在北京设立京师同文馆；1898年创办京师大学堂；1905年清政府废除科举制度，新式学堂迅速发展起来。', en: 'The Qing opened the Tongwen Guan language school in Beijing in 1862 and the Imperial University of Peking in 1898; in 1905 it abolished the imperial examinations, and new-style schools spread fast.' },
-      },
+      { ev: 'ep-tongwenguan' },
       {
         ev: 'commercial_press',
         body: { zh: '1897年商务印书馆在上海创办，出版新式教科书、工具书和大量中外书籍；《申报》等近代报刊也在上海兴起，传播了新知识、新思想。', en: 'The Commercial Press was founded in Shanghai in 1897 and published new textbooks, reference works and many Chinese and foreign books; newspapers such as Shenbao also flourished in Shanghai, spreading new ideas.' },
       },
+      { ev: 'jingshi_dxt' },
+      {
+        ev: 'zhang_jian',
+        body: { zh: '甲午战争后，状元张謇在家乡江苏南通创办大生纱厂，走上“实业救国”的道路；他还兴办学校，推动了近代民族工业和教育的发展。', en: 'After the war of 1894 Zhang Jian, top scholar of the imperial examinations, founded the Dasheng cotton mill in his home town of Nantong to save the nation through industry, and opened schools as well.' },
+      },
+      { ev: 'keju_end' },
     ],
     checks: [
       {
         q: { zh: '张謇创办大生纱厂，体现的思想主张是？', en: 'What idea did Zhang Jian’s Dasheng cotton mill embody?' },
         options: [{ zh: '“师夷长技以制夷”', en: 'Learning from the foreigners to resist them' }, { zh: '“中体西用”', en: 'Chinese learning as the base, Western learning for use' }, { zh: '“实业救国”', en: 'Saving the nation through industry' }, { zh: '民主和科学', en: 'Democracy and science' }],
-        answer: 2,
+        answer: 2, ev: 'zhang_jian',
         why: { zh: '甲午战后张謇弃官从商，在南通创办大生纱厂，希望通过发展实业来救国，即“实业救国”。', en: 'After 1894 Zhang Jian left officialdom for business, hoping that building industry would save China.' },
       },
-      { order: ['yangwu', 'wuxu', 'zhang_jian', 'keju_end'] },
+      {
+        q: { zh: '戊戌变法期间创办、后来改名为北京大学的是？', en: 'Which school, founded during the 1898 reform, later became Peking University?' },
+        options: [{ zh: '京师同文馆', en: 'The Tongwen Guan' }, { zh: '京师大学堂', en: 'The Imperial University' }, { zh: '福州船政学堂', en: 'The Fuzhou Naval Academy' }, { zh: '商务印书馆', en: 'The Commercial Press' }],
+        answer: 1, ev: 'jingshi_dxt',
+        why: { zh: '京师大学堂创办于1898年戊戌变法期间，辛亥革命后改名为北京大学；京师同文馆（1862年）和福州船政学堂是洋务派办的学堂，商务印书馆是出版机构。', en: 'The Imperial University was founded during the 1898 reform and renamed Peking University after 1911; the Tongwen Guan (1862) and the Fuzhou naval school were Self-Strengthening schools, and the Commercial Press was a publisher.' },
+      },
+      { order: ['ep-tongwenguan', 'jiawu', 'jingshi_dxt', 'keju_end'] },
       { where: 'zhang_jian' },
     ],
     keys: [
       { zh: '甲午战后张謇在南通创办大生纱厂，走“实业救国”道路，民族资本主义初步发展。', en: 'After 1894 Zhang Jian founded the Dasheng mill in Nantong to save the nation through industry, and Chinese-owned capitalism began to grow.' },
-      { zh: '1862年设京师同文馆，1898年创办京师大学堂，1905年废除科举制度；1897年商务印书馆在上海创办。', en: 'The Tongwen Guan opened in 1862 and the Imperial University in 1898, the examinations ended in 1905, and the Commercial Press was founded in Shanghai in 1897.' },
+      { zh: '1862年设立京师同文馆，1897年商务印书馆在上海创办，1898年创办京师大学堂，1905年废除科举制度。', en: 'The Tongwen Guan opened in 1862, the Commercial Press was founded in Shanghai in 1897 and the Imperial University in 1898, and the examinations ended in 1905.' },
     ],
   },
   {
@@ -212,7 +216,7 @@ export const G8A: Lesson[] = [
         answer: 0, ev: 'wuchang',
         why: { zh: '辛亥革命推翻了清朝统治，结束了统治中国两千多年的君主专制制度，使民主共和观念深入人心；但没有改变中国半殖民地半封建社会的性质。', en: 'It ended the Qing and two thousand years of autocratic monarchy and spread the idea of a republic, but China remained semi-colonial and semi-feudal.' },
       },
-      { order: ['wuxu', 'tongmenghui', 'wuchang', 'roc_found'] },
+      { order: ['tongmenghui', 'jingzhang', 'wuchang', 'huguo'] },
       { where: 'wuchang' },
       {
         q: { zh: '中国人自行设计和建造的第一条铁路干线是？', en: 'Which was the first trunk railway designed and built by Chinese engineers?' },
@@ -220,7 +224,6 @@ export const G8A: Lesson[] = [
         answer: 0, ev: 'jingzhang',
         why: { zh: '1909年詹天佑主持修建的京张铁路通车，是中国人自行设计和建造的第一条铁路干线。', en: 'The Beijing–Zhangjiakou line, built under Zhan Tianyou and opened in 1909, was the first trunk line designed and built by Chinese.' },
       },
-      { order: ['yangwu', 'wuxu', 'jingzhang', 'xinwenhua'] },
       { where: 'jingzhang' },
     ],
     keys: [
@@ -353,7 +356,7 @@ export const G8A: Lesson[] = [
       {
         year: 1935, at: [116, 34, 50],
         title: { zh: '文学艺术', en: 'Literature and the arts' },
-        body: { zh: '鲁迅、茅盾、巴金、老舍、曹禺等创作了大量优秀作品。聂耳作曲的《义勇军进行曲》后来成为国歌，冼星海创作了《黄河大合唱》。', en: 'Lu Xun, Mao Dun, Ba Jin, Lao She and Cao Yu wrote many great works. Nie Er composed the March of the Volunteers, later the national anthem, and Xian Xinghai wrote the Yellow River Cantata.' },
+        body: { zh: '鲁迅、茅盾、巴金、老舍、曹禺等创作了大量优秀作品。民族危机日益加深，文艺工作者投身抗日救亡：1935年田汉作词、聂耳作曲的《义勇军进行曲》后来成为国歌；1939年冼星海在延安创作了《黄河大合唱》。', en: 'Lu Xun, Mao Dun, Ba Jin, Lao She and Cao Yu wrote many great works. As the national crisis deepened, artists joined the struggle to save the nation: the March of the Volunteers, written by Tian Han and set to music by Nie Er in 1935, later became the national anthem, and in 1939 Xian Xinghai composed the Yellow River Cantata in Yan’an.' },
       },
       {
         ev: 'xian_incident',
