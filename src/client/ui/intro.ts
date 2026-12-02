@@ -22,7 +22,6 @@ interface FloatingGlyph {
   x: number;
   y: number;
   vy: number;
-  alpha: number;
   maxAlpha: number;
   life: number;
   maxLife: number;
@@ -72,6 +71,22 @@ const BOOT_DYN: Record<string, string> = {
   wjin: 'jin', ejin: 'jin', nanbei: 'jin', wudai: 'song', bsong: 'song', nsong: 'song', liao: 'song', xixia: 'song', jin: 'song',
 };
 
+/** How many dust motes, river pulses and drifting inscriptions the boot canvas draws. */
+const MOTE_COUNT = 150;
+const PULSE_COUNT = 18;
+const GLYPH_COUNT = 14;
+const MOTE_HUES: DustMote['hue'][] = ['gold', 'gold', 'amber', 'amber', 'ivory', 'zhu'];
+const PULSE_HUES: RiverPulse['hue'][] = ['gold', 'gold', 'zhu', 'ivory'];
+/** The loading bar (%): where it stands before the first era is built, and the span the eras fill after that. */
+const BAR_INITIAL = 32;
+const BAR_START = 36;
+const BAR_SPAN = 100 - BAR_START;
+/** Where the dust of ages rises when the year has no capital: Xi'an (长安). */
+const DUST_FALLBACK = { lon: 108.9, lat: 34.26 };
+/** How long (ms) the boot screen stays in the DOM after finish(), so its fade and scatter can play out. */
+const REMOVE_DELAY = 1350;
+const REMOVE_DELAY_LOWFX = 300;
+
 const COLORS: Record<DustMote['hue'], [number, number, number]> = {
   gold: [246, 208, 118],
   amber: [214, 162, 82],
@@ -94,6 +109,16 @@ function sampleRiver(river: 0 | 1, u: number, w: number, h: number, t: number): 
   const bend = Math.sin((u - 0.12) * Math.PI * 2.1) * (h * 0.065);
   const base = h * (0.64 - u * 0.08);
   return { x, y: base + bend - wave * 0.9 };
+}
+
+/** Opens a path along points f(0..n) (a polyline of n segments); the caller closes, strokes or fills it. */
+function trace(ctx: CanvasRenderingContext2D, n: number, f: (i: number) => { x: number; y: number }): void {
+  ctx.beginPath();
+  for (let i = 0; i <= n; i++) {
+    const pt = f(i);
+    if (i === 0) ctx.moveTo(pt.x, pt.y);
+    else ctx.lineTo(pt.x, pt.y);
+  }
 }
 
 /**
@@ -125,20 +150,21 @@ export class BootIntro {
   constructor(private year: Year, private lang: Lang, private lowfx: boolean) {
     this.boot = document.getElementById('boot');
     this.canvas = document.getElementById('boot-dust') as HTMLCanvasElement | null;
-    this.statusEl = this.boot?.querySelector<HTMLElement>('.boot-status') ?? null;
-    this.verseEl = this.boot?.querySelector<HTMLElement>('.boot-verse') ?? null;
-    this.barFill = this.boot?.querySelector<HTMLElement>('.boot-bar i') ?? null;
-    this.bcEraEl = this.boot?.querySelector<HTMLElement>('.bc-era') ?? null;
-    this.bcYearEl = this.boot?.querySelector<HTMLElement>('.bc-year') ?? null;
-    this.bcCapEl = this.boot?.querySelector<HTMLElement>('.bc-cap') ?? null;
+    const q = (sel: string) => this.boot?.querySelector<HTMLElement>(sel) ?? null;
+    this.statusEl = q('.boot-status');
+    this.verseEl = q('.boot-verse');
+    this.barFill = q('.boot-bar i');
+    this.bcEraEl = q('.bc-era');
+    this.bcYearEl = q('.bc-year');
+    this.bcCapEl = q('.bc-cap');
     this.dynSpans = [...(this.boot?.querySelectorAll<HTMLElement>('.boot-dynasties span[data-era]') ?? [])];
 
     if (lang === 'en') {
       if (this.boot) this.boot.lang = 'en';
       for (const el of [this.verseEl, this.statusEl]) if (el) el.lang = 'en';
-      const markTitle = this.boot?.querySelector<HTMLElement>('.boot-mark-title');
-      const markSub = this.boot?.querySelector<HTMLElement>('.boot-mark-sub');
-      const kicker = this.boot?.querySelector<HTMLElement>('.boot-kicker');
+      const markTitle = q('.boot-mark-title');
+      const markSub = q('.boot-mark-sub');
+      const kicker = q('.boot-kicker');
       if (markTitle) markTitle.textContent = 'AGES';
       if (markSub) markSub.textContent = '3D ATLAS';
       if (kicker) kicker.innerHTML = '<span>HISTORICAL ATLAS</span><i>·</i><span>3D CHRONICLE SCROLL</span>';
@@ -153,10 +179,8 @@ export class BootIntro {
       }
     }
 
-    const era = eraAt(year) ?? ERAS.find(e => e.id === 'qin')!;
-    this.highlightDynasty(era);
-    this.updateChronicleBadge(era, this.year);
-    this.setProgress(era, 0, 1, true);
+    // (setProgress also lights the era's span and fills the chronicle badge)
+    this.setProgress(eraAt(year) ?? ERAS.find(e => e.id === 'qin')!, 0, 1, true);
 
     if (!lowfx && this.canvas && this.boot) {
       this.initCanvas();
@@ -168,9 +192,9 @@ export class BootIntro {
     for (const s of this.dynSpans) s.classList.toggle('hi', s.dataset.era === k);
   }
 
-  private updateChronicleBadge(era: Era, displayYear: Year): void {
+  private updateChronicleBadge(era: Era): void {
     if (this.bcEraEl) this.bcEraEl.textContent = tr(era.name, this.lang);
-    if (this.bcYearEl) this.bcYearEl.textContent = formatYear(displayYear, this.lang);
+    if (this.bcYearEl) this.bcYearEl.textContent = formatYear(this.year, this.lang);
     if (this.bcCapEl) {
       const cap = era.capital ? PLACE.get(era.capital) : undefined;
       const capName = cap ? tr(cap.modern, this.lang) : '';
@@ -183,8 +207,8 @@ export class BootIntro {
   /** Updates the dynasty-by-dynasty loading status on the opening screen. */
   setProgress(era: Era, done: number, total: number, initial = false): void {
     this.highlightDynasty(era);
-    this.updateChronicleBadge(era, this.year);
-    const pct = initial ? 32 : Math.min(100, Math.round(36 + (done / Math.max(1, total)) * 64));
+    this.updateChronicleBadge(era);
+    const pct = initial ? BAR_INITIAL : Math.min(100, Math.round(BAR_START + (done / Math.max(1, total)) * BAR_SPAN));
     if (this.barFill) {
       this.barFill.style.width = `${pct}%`;
       this.barFill.style.animation = 'none';
@@ -224,9 +248,8 @@ export class BootIntro {
 
     const W = () => window.innerWidth;
     const H = () => window.innerHeight;
-    const hues: DustMote['hue'][] = ['gold', 'gold', 'amber', 'amber', 'ivory', 'zhu'];
 
-    for (let i = 0; i < 150; i++) {
+    for (let i = 0; i < MOTE_COUNT; i++) {
       const z = 0.25 + Math.random() * 0.75;
       this.motes.push({
         x: Math.random() * W(),
@@ -237,19 +260,18 @@ export class BootIntro {
         r: (0.85 + Math.random() * 2.2) * z,
         alpha: 0.22 + Math.random() * 0.62,
         phase: Math.random() * Math.PI * 2,
-        hue: hues[i % hues.length],
+        hue: MOTE_HUES[i % MOTE_HUES.length],
       });
     }
 
-    for (let i = 0; i < 18; i++) {
-      const pulseHues: RiverPulse['hue'][] = ['gold', 'gold', 'zhu', 'ivory'];
+    for (let i = 0; i < PULSE_COUNT; i++) {
       this.pulses.push({
         river: (i % 2) as 0 | 1,
         u: Math.random(),
         speed: 0.08 + Math.random() * 0.09,
         len: 0.08 + Math.random() * 0.09,
         width: 1.4 + Math.random() * 1.8,
-        hue: pulseHues[i % pulseHues.length],
+        hue: PULSE_HUES[i % PULSE_HUES.length],
       });
     }
 
@@ -266,7 +288,7 @@ export class BootIntro {
       });
     }
 
-    for (let i = 0; i < 14; i++) {
+    for (let i = 0; i < GLYPH_COUNT; i++) {
       this.glyphs.push(this.spawnGlyph(W(), H(), true));
     }
 
@@ -299,19 +321,15 @@ export class BootIntro {
           const scale = 0.55 + r * 0.26 + (this.scattering ? this.scatterT * 0.45 : 0);
           const alpha = (0.11 - r * 0.011) * scatterFade;
           if (alpha <= 0.005) continue;
-          ctx.beginPath();
           const steps = 64;
-          for (let s = 0; s <= steps; s++) {
+          trace(ctx, steps, s => {
             const a = (s / steps) * Math.PI * 2;
             const warp =
               1 +
               0.08 * Math.sin(a * 3 + t * 0.35 + r * 0.6) +
               0.05 * Math.cos(a * 5 - t * 0.28 + r);
-            const x = cc.x + Math.cos(a) * cc.rx * scale * warp;
-            const y = cc.y + Math.sin(a) * cc.ry * scale * warp;
-            if (s === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-          }
+            return { x: cc.x + Math.cos(a) * cc.rx * scale * warp, y: cc.y + Math.sin(a) * cc.ry * scale * warp };
+          });
           ctx.closePath();
           ctx.strokeStyle = r % 2 === 0
             ? `rgba(218, 174, 92, ${alpha.toFixed(3)})`
@@ -348,14 +366,8 @@ export class BootIntro {
       ctx.save();
       for (const river of [0, 1] as const) {
         // Base luminous river bed
-        ctx.beginPath();
         const segs = 72;
-        for (let i = 0; i <= segs; i++) {
-          const u = i / segs;
-          const pt = sampleRiver(river, u, w, h, t);
-          if (i === 0) ctx.moveTo(pt.x, pt.y);
-          else ctx.lineTo(pt.x, pt.y);
-        }
+        trace(ctx, segs, i => sampleRiver(river, i / segs, w, h, t));
         ctx.strokeStyle = river === 0
           ? `rgba(232, 178, 78, ${(0.18 * scatterFade).toFixed(3)})`
           : `rgba(138, 196, 224, ${(0.15 * scatterFade).toFixed(3)})`;
@@ -374,13 +386,7 @@ export class BootIntro {
       for (const p of this.pulses) {
         p.u = (p.u + p.speed * dt * (this.scattering ? 2.8 : 1)) % 1;
         const steps = 14;
-        ctx.beginPath();
-        for (let s = 0; s <= steps; s++) {
-          const u = Math.max(0, Math.min(1, p.u - (1 - s / steps) * p.len));
-          const pt = sampleRiver(p.river, u, w, h, t);
-          if (s === 0) ctx.moveTo(pt.x, pt.y);
-          else ctx.lineTo(pt.x, pt.y);
-        }
+        trace(ctx, steps, s => sampleRiver(p.river, Math.max(0, Math.min(1, p.u - (1 - s / steps) * p.len)), w, h, t));
         const [r, g, b] = COLORS[p.hue];
         ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${(0.52 * scatterFade).toFixed(3)})`;
         ctx.lineWidth = p.width;
@@ -473,7 +479,6 @@ export class BootIntro {
       x: w * (0.1 + Math.random() * 0.8),
       y: h * (0.12 + Math.random() * 0.76),
       vy: -6 - Math.random() * 10,
-      alpha: 0,
       maxAlpha: 0.06 + Math.random() * 0.11,
       life: initial ? Math.random() * maxLife : 0,
       maxLife,
@@ -488,14 +493,14 @@ export class BootIntro {
   finish(atlas: Atlas, hasDeepLink: boolean): void {
     const boot = this.boot;
     if (!boot) return;
-    if ( this.barFill ) this.barFill.style.width = '100%';
+    if (this.barFill) this.barFill.style.width = '100%';
     this.scattering = true;
     boot.classList.add('gone');
 
     const era = eraAt(this.year);
     const cap = era?.capital ? PLACE.get(era.capital) : undefined;
     if (!this.lowfx) {
-      const lon = cap?.lon ?? 108.9, lat = cap?.lat ?? 34.26;
+      const lon = cap?.lon ?? DUST_FALLBACK.lon, lat = cap?.lat ?? DUST_FALLBACK.lat;
       atlas.fx.dustOfAges(lon, lat, 22, 1.35);
       if (!hasDeepLink) {
         const home = atlas.geo.stage.home;
@@ -510,11 +515,10 @@ export class BootIntro {
       }
     }
 
-    const removeDelay = this.lowfx ? 300 : 1350;
     setTimeout(() => {
       if (this.raf) cancelAnimationFrame(this.raf);
       this.unlisten.abort();
       boot.remove();
-    }, removeDelay);
+    }, this.lowfx ? REMOVE_DELAY_LOWFX : REMOVE_DELAY);
   }
 }

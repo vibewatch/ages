@@ -13,6 +13,13 @@ import type { TrailBar } from '../ui/trail.ts';
 
 export type Popover = 'details' | 'hub' | 'settings';
 
+/** A pointer moving less than this (px) on the sheet's grip is a tap, not a swipe. */
+const TAP_SLOP = 8;
+/** On phones the camera keeps its subject above at most this share of the screen's height, however tall the sheet. */
+const MAX_BOTTOM_INSET = 0.7;
+/** The language the 中/EN button switches to (its own text is in that language). */
+const otherLang = () => (lang === 'zh' ? 'en' : 'zh-CN');
+
 export interface ShellParts {
   atlas: Atlas;
   timeline: Annals;
@@ -51,9 +58,6 @@ export class Shell {
   readonly tools: HTMLElement;
   readonly col: HTMLElement;
   private pops: HTMLElement[];
-  private tabs: HTMLElement;
-  private hudBl: HTMLElement;
-  private hudBc: HTMLElement;
   private brand: HTMLElement;
 
   constructor(private root: HTMLElement, private p: ShellParts, actions: ShellActions) {
@@ -72,7 +76,7 @@ export class Shell {
     const setBtn = iconBtn('sliders', t('settings'), () => this.pop(settings.el.hidden ? 'settings' : null), 'b-settings');
     const langBtn = h('button', {
       // its name is in the language it switches to, so a screen reader reads it with that voice
-      type: 'button', class: 'ib lang b-lang', title: t('langTitle'), 'aria-label': t('langTitle'), text: t('lang'), lang: lang === 'zh' ? 'en' : 'zh-CN',
+      type: 'button', class: 'ib lang b-lang', title: t('langTitle'), 'aria-label': t('langTitle'), text: t('lang'), lang: otherLang(),
       onclick: () => setLang(lang === 'zh' ? 'en' : 'zh'),
     });
     const fullBtn = iconBtn('full', t('fullscreen'), () => { if (document.fullscreenElement) void document.exitFullscreen(); else void document.documentElement.requestFullscreen?.().catch(() => {}); }, 'b-full');
@@ -92,7 +96,6 @@ export class Shell {
 
     this.brand = h('div', { class: 'brand' }, h('span', { class: 'logo', 'aria-hidden': 'true' }), h('b', { text: 'Ages' }), h('span', { class: 'brand-k' }));
     this.tools = h('div', { class: 'tools' }, search.el, setBtn, langBtn);
-    this.tabs = h('nav', { class: 'col-tabs' }, annalsBtn, pathBtn, hubBtn, period.btn);
     this.pops = [period.view, hub.el, settings.el];
     for (const x of this.pops) x.classList.add('page');
     this.panel = new Panel(p.views);
@@ -101,15 +104,14 @@ export class Shell {
       grip,
       h('header', { class: 'col-head' }, this.brand, this.tools),
       h('div', { class: 'col-now' }, timeline.head, period.stats),
-      this.tabs,
+      h('nav', { class: 'col-tabs' }, annalsBtn, pathBtn, hubBtn, period.btn),
       h('div', { class: 'col-body' }, timeline.el, this.panel.el, ...this.pops));
     this.bindSheet(grip);
 
-    this.hudBl = h('div', { class: 'hud-bl' }, period.key);
-    this.hudBc = h('div', { class: 'hud-bc' }, trail.el, caption.el);
     // (the phase line is folded into the "now"; kept in the DOM for the period's own wiring)
     period.line.hidden = true;
-    const hud = h('div', { class: 'hud' }, h('div', { class: 'hud-bot' }, this.hudBl, this.hudBc));
+    const hud = h('div', { class: 'hud' }, h('div', { class: 'hud-bot' },
+      h('div', { class: 'hud-bl' }, period.key), h('div', { class: 'hud-bc' }, trail.el, caption.el)));
 
     this.panel.onChange = () => {
       this.paintTabs();
@@ -131,11 +133,22 @@ export class Shell {
   /** Whether a page (本期, 专题, settings) is open over the stream. */
   get popOpen(): boolean { return this.pops.some(x => !x.hidden); }
 
+  /** Each page's element; its tab is `.b-<page>`. */
+  private page(which: Popover): HTMLElement {
+    const { hub, settings, period } = this.p;
+    return which === 'hub' ? hub.el : which === 'settings' ? settings.el : period.view;
+  }
+
+  /** The page open over the stream, if any (pop() keeps them mutually exclusive). */
+  private openPage(): Popover | null {
+    return (['details', 'hub', 'settings'] as const).find(k => !this.page(k).hidden) ?? null;
+  }
+
   /** Opens one page over the stream (or none): 本期, 专题 and settings are mutually exclusive. */
   pop(which: Popover | null): void {
     const { hub, settings, period } = this.p;
-    const was = !hub.el.hidden ? 'hub' : !settings.el.hidden ? 'settings' : !period.view.hidden ? 'details' : null;
-    const inside = was && (was === 'hub' ? hub.el : was === 'settings' ? settings.el : period.view).contains(document.activeElement);
+    const was = this.openPage();
+    const inside = was && this.page(was).contains(document.activeElement);
     period.view.hidden = which !== 'details';
     period.pressed(which === 'details');
     if (which === 'hub') hub.show(); else hub.toggle(false);
@@ -145,7 +158,7 @@ export class Shell {
       b?.setAttribute('aria-expanded', String(which === k));
     }
     if (which === 'hub' || which === 'settings') {
-      const menu = which === 'hub' ? hub.el : settings.el;
+      const menu = this.page(which);
       if (!menu.contains(document.activeElement)) [...menu.querySelectorAll<HTMLElement>('button, input')].find(x => x.tabIndex >= 0)?.focus({ preventScroll: true });
     } else if (inside && which === null) this.root.querySelector<HTMLElement>(`.b-${was}`)?.focus({ preventScroll: true });
     // a page needs room: a peeking phone sheet opens
@@ -155,9 +168,9 @@ export class Shell {
 
   /** The tab of what is in front: a page, the learning path, or the annals (nothing over the stream). */
   private paintTabs(): void {
-    const { hub, settings, period } = this.p;
     this.p.timeline.covered = this.popOpen || this.panel.open;
-    const front = !period.view.hidden ? 'b-details' : !hub.el.hidden ? 'b-hub' : !settings.el.hidden ? 'b-settings'
+    const open = this.openPage();
+    const front = open ? `b-${open}`
       : this.panel.top === this.p.views[0].el ? 'b-path' : this.panel.top?.classList.contains('episode') ? 'b-annals' : this.panel.open ? '' : 'b-annals';
     for (const b of this.root.querySelectorAll<HTMLElement>('.col-tabs .tab, .b-settings')) {
       const on = b.classList.contains(front);
@@ -172,12 +185,12 @@ export class Shell {
     let y0 = 0;
     const step = (d: number) => {
       const i = order.indexOf(this.col.dataset.sheet as typeof order[number]);
-      this.col.dataset.sheet = order[Math.max(0, Math.min(2, (i < 0 ? 1 : i) + d))];
+      this.col.dataset.sheet = order[Math.max(0, Math.min(order.length - 1, (i < 0 ? 1 : i) + d))];
     };
     grip.addEventListener('pointerdown', e => { y0 = e.clientY; grip.setPointerCapture(e.pointerId); });
     grip.addEventListener('pointerup', e => {
       const dy = e.clientY - y0;
-      if (Math.abs(dy) < 8) step(this.col.dataset.sheet === 'full' ? -1 : 1); else step(dy < 0 ? 1 : -1);
+      if (Math.abs(dy) < TAP_SLOP) step(this.col.dataset.sheet === 'full' ? -1 : 1); else step(dy < 0 ? 1 : -1);
     });
     grip.addEventListener('keydown', e => {
       if (e.key === 'ArrowUp') { step(1); e.preventDefault(); }
@@ -199,7 +212,7 @@ export class Shell {
     this.root.style.setProperty('--col-r', `${Math.round(right)}px`);
     this.root.style.setProperty('--col-b', `${Math.round(bottom)}px`);
     if (this.root.classList.contains('story-on') && !phone) return atlas.view.setInset(0, right, 0);
-    atlas.view.setInset(0, right, Math.min(box.height * 0.7, bottom));
+    atlas.view.setInset(0, right, Math.min(box.height * MAX_BOTTOM_INSET, bottom));
   }
 
   relabel(): void {
@@ -211,7 +224,7 @@ export class Shell {
     word('.b-annals', 'annalsBtn'); word('.b-path', 'textbookBtn'); word('.b-details', 'periodBtn'); word('.b-hub', 'themesBtn');
     set('.b-full', 'fullscreen'); set('.b-lang', 'langTitle');
     const lb = this.root.querySelector<HTMLElement>('.b-lang');
-    if (lb) { lb.textContent = t('lang'); lb.lang = lang === 'zh' ? 'en' : 'zh-CN'; }
+    if (lb) { lb.textContent = t('lang'); lb.lang = otherLang(); }
     document.title = lang === 'zh' ? '长河 · 3D 中国历史地图' : 'Ages · 3D Atlas of Chinese History';
   }
 }

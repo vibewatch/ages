@@ -10,7 +10,11 @@ import { kindName, lang, t, type Key } from '../lib/i18n.ts';
 import { load, save } from '../lib/storage.ts';
 import { ModalFocus, arrowGroup, h, icon, iconBtn } from './dom.ts';
 
-const sec = (n: number, title: string) => h('h3', {}, h('i', { text: String(n).padStart(2, '0') }), h('span', { text: title }));
+/** A list or section number, two digits (01, 02, …). */
+const num = (n: number) => h('i', { text: String(n).padStart(2, '0') });
+const sec = (n: number, title: string) => h('h3', {}, num(n), h('span', { text: title }));
+/** An era's short name (秦, 西汉, …), or '' if the id is unknown. */
+const eraShort = (id: string) => { const e = ERAS.find(x => x.id === id); return e ? tr(e.short, lang) : ''; };
 
 /** Settings popover, in numbered sections: 01 map style, 02 layers, 03 sound & display; help at the foot. */
 export class SettingsMenu {
@@ -78,11 +82,11 @@ export class HubMenu {
         ? h('div', { class: 'hub-list journeys' }, ...JOURNEYS.map((j, i) => h('button', {
           type: 'button', class: 'jn', 'data-journey': j.id, style: `--c:${j.color}`,
           onclick: () => { this.toggle(false); this.onPlay(j); },
-        }, h('i', { text: String(i + 1).padStart(2, '0') }), h('b', { text: tr(j.title, lang) }), h('small', { text: this.era(j) + tr(j.span, lang).replace(/（.*）|\(.*\)/, '') }))))
+        }, num(i + 1), h('b', { text: tr(j.title, lang) }), h('small', { text: this.era(j) + tr(j.span, lang).replace(/（.*）|\(.*\)/, '') }))))
         : h('div', { class: 'hub-list trails', 'data-testid': 'hub-trails' }, ...TRAILS.map((tl, i) => h('button', {
           type: 'button', class: 'jn tr-item', 'data-trail': tl.id, style: `--c:${tl.color}`,
           onclick: () => { this.toggle(false); this.onTrail(tl); },
-        }, h('i', { text: String(i + 1).padStart(2, '0') }),
+        }, num(i + 1),
           h('div', { class: 'tr-item-body' },
             h('b', { text: tr(tl.title, lang) }),
             h('small', { text: tr(tl.subtitle, lang) })),
@@ -97,20 +101,19 @@ export class HubMenu {
         h('button', {
           type: 'button', class: 'jn', 'data-theme': th.id, 'aria-expanded': String(open),
           onclick: () => { this.theme = open ? null : th.id; this.render(); },
-        }, h('i', { text: String(i + 1).padStart(2, '0') }), h('b', { text: tr(th.name, lang) }), h('em', { class: 'tr-cnt', text: t('epThemeN', { n: eps.length }) })),
+        }, num(i + 1), h('b', { text: tr(th.name, lang) }), h('em', { class: 'tr-cnt', text: t('epThemeN', { n: eps.length }) })),
         open ? h('ol', { class: 'th-eps' }, ...eps.map(ep => h('li', {}, h('button', {
           type: 'button', class: 'th-ep', 'data-ep': ep.id,
           onclick: () => { this.toggle(false); this.onEpisode(ep); },
-        }, h('small', { text: this.epEra(ep) }), h('span', { text: tr(ep.title, lang) }))))) : null);
+        }, h('small', { text: eraShort(ep.era) }), h('span', { text: tr(ep.title, lang) }))))) : null);
     }));
   }
-  private epEra(ep: Episode): string { const e = ERAS.find(x => x.id === ep.era); return e ? tr(e.short, lang) : ''; }
   private era(j: Journey): string {
-    const e = ERAS.find(x => x.id === eraIdOfDyn(j.dyn));
-    return e ? tr(e.short, lang) + ' · ' : '';
+    const e = eraShort(eraIdOfDyn(j.dyn));
+    return e ? e + ' · ' : '';
   }
-  /** Shows the tab (and re-reads the course's progress). */
-  show(tab?: HubTab): void { if (tab) this.tab = tab; this.render(); this.toggle(true); }
+  /** Shows the popover, re-rendered. */
+  show(): void { this.render(); this.toggle(true); }
   toggle(on = this.el.hidden): void { this.el.hidden = !on; }
 }
 
