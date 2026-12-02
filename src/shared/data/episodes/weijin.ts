@@ -670,14 +670,14 @@ export const WEIJIN: Episode[] = [
       en: 'To rule the farming heartland, the Northern Wei found both old Xianbei customs and its far-northern capital at Pingcheng unsuited. Emperor Xiaowen moved to Luoyang and changed customs and institutions to secure his rule. The reforms sped the merging of Xianbei and Han and carried the blending of northern peoples to a new stage.',
     },
     maps: [
-      { year: 439, label: { zh: '439年 · 北魏统一北方', en: '439 CE · Wei unites the north' } },
+      { year: 440, label: { zh: '440年 · 北魏已统一北方', en: '440 CE · Wei has united the north' } },
       { year: 494, label: { zh: '494年 · 迁都洛阳', en: '494 CE · capital moved to Luoyang' } },
       { year: 535, label: { zh: '535年 · 东西魏分立', en: '535 CE · Eastern and Western Wei' } },
     ],
     at: [111, 38, 40],
     background: [
       {
-        year: 439,
+        year: 440,
         text: {
           zh: '鲜卑拓跋部建立的北魏[[m-dongjin-398|迁都平城]]后逐渐强大，又多次[[l-nanbei-1|北伐柔然]]，保障北部边境。439年，北魏太武帝[[m-nanbei-439|攻灭北凉]]，统一了北方，结束了十六国以来北方长期分裂的局面。',
           en: 'The Northern Wei, founded by the Tuoba Xianbei, grew strong after [[m-dongjin-398|moving its capital to Pingcheng]] and [[l-nanbei-1|campaigned repeatedly against the Rouran]] to secure its northern border. In 439 Emperor Taiwu [[m-nanbei-439|conquered Northern Liang]] and united the north, ending the long division of the Sixteen Kingdoms.',
@@ -990,7 +990,7 @@ export const WEIJIN: Episode[] = [
     ],
     terms: [
       { term: { zh: '圆周率', en: 'Pi (π)' }, def: { zh: '圆的周长与直径的比值。祖冲之算出的数值精确到小数点后第七位。', en: 'The ratio of a circle’s circumference to its diameter; Zu Chongzhi’s value was correct to seven decimal places.' } },
-      { term: { zh: '《齐民要术》', en: 'Essential Arts for the People' }, def: { zh: '贾思勰所著农书，是我国现存最早、最完整的农书。', en: 'Jia Sixie’s book on farming, the oldest and most complete agricultural treatise surviving in China.' } },
+      { term: { zh: '《齐民要术》', en: 'Essential Arts for the People' }, def: { zh: '贾思勰所著农书，是我国现存最早的一部完整农书。', en: 'Jia Sixie’s book on farming, the oldest complete farming treatise that survives in China.' } },
       { term: { zh: '石窟艺术', en: 'Cave-temple art' }, def: { zh: '在山崖上开凿洞窟，并在其中雕塑佛像、绘制壁画的佛教艺术。', en: 'Buddhist art of caves cut into cliffs and filled with carved statues and wall paintings.' } },
     ],
     sources: [

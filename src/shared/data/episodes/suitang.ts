@@ -1053,7 +1053,7 @@ export const SUITANG: Episode[] = [
     },
     maps: [
       { year: 923, label: { zh: '923年 · 五代十国并立', en: '923 · Five Dynasties and Ten Kingdoms' } },
-      { year: 936, label: { zh: '936年 · 燕云十六州入契丹', en: '936 · the Sixteen Prefectures go to the Khitan' } },
+      { year: 937, label: { zh: '937年 · 燕云十六州已归契丹', en: '937 · the Sixteen Prefectures now Khitan' } },
       { year: 959, label: { zh: '959年 · 后周北伐', en: '959 · the Later Zhou marches north' } },
     ],
     at: [114, 34, 50],
@@ -1081,7 +1081,7 @@ export const SUITANG: Episode[] = [
         },
       },
       {
-        year: 936,
+        year: 937,
         text: {
           zh: '936年，河东节度使石敬瑭为了当皇帝，向契丹称臣借兵，灭后唐建立后晋，把[[yanyun_sixteen|燕云十六州割让给契丹]]。中原从此失去了北方的天然屏障，契丹骑兵可以长驱南下，947年契丹[[m-wudai-947|攻入开封灭后晋]]。',
           en: 'In 936 Shi Jingtang, governor of Hedong, declared himself the Khitan ruler’s vassal to borrow troops, destroyed the Later Tang and founded the Later Jin, and [[yanyun_sixteen|handed the Sixteen Prefectures of Yan and Yun to the Khitan]]. The heartland lost its natural northern barrier: Khitan cavalry could ride south at will, and in 947 they [[m-wudai-947|took Kaifeng and destroyed the Later Jin]].',

@@ -787,7 +787,7 @@ export const PRC: Episode[] = [
         },
       },
       {
-        year: 1997,
+        year: 1999,
         text: {
           zh: '邓小平提出“一国两制”构想：在一个中国的前提下，国家主体实行社会主义制度，港澳台保持原有的资本主义制度长期不变。1984年[[l-prc-13|中英两国签署联合声明]]，1997年7月1日[[hk_return|香港回归]]；1999年12月20日，[[macao_return|澳门回归]]。',
           en: 'Deng Xiaoping proposed “one country, two systems”: within one China the mainland keeps socialism while Hong Kong, Macao and Taiwan keep their capitalist systems unchanged for a long time. In 1984 [[l-prc-13|China and Britain signed the Joint Declaration]], and on 1 July 1997 [[hk_return|Hong Kong returned]]; on 20 December 1999 [[macao_return|Macao returned]].',

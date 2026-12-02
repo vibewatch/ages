@@ -344,7 +344,7 @@ export const LATEQING: Episode[] = [
       { name: { zh: '雨果', en: 'Victor Hugo' }, role: { zh: '法国作家，谴责英法联军焚毁圆明园', en: 'French writer who condemned the burning of the palace' } },
     ],
     terms: [
-      { term: { zh: '修约', en: 'Treaty revision' }, def: { zh: '列强要求修改已签条约、扩大在华特权，是发动第二次鸦片战争的根本原因。', en: 'The powers’ demand to rewrite the treaties for more privileges — the root cause of the second war.' } },
+      { term: { zh: '修约', en: 'Treaty revision' }, def: { zh: '鸦片战争后列强要求修改已签条约、扩大在华特权；清政府拒绝后，英法借故发动了第二次鸦片战争。', en: 'The powers’ demand after the first war to rewrite the treaties for more privileges; when the Qing refused, Britain and France found pretexts for a second war.' } },
       { term: { zh: '圆明园', en: 'Yuanmingyuan' }, def: { zh: '清朝皇家园林，汇集中外建筑艺术和大量珍宝，1860年被英法联军洗劫焚毁。', en: 'The Qing imperial gardens, rich in Chinese and European-style architecture and treasures, looted and burned in 1860.' } },
       { term: { zh: '总理衙门', en: 'Zongli Yamen' }, def: { zh: '1861年设立的总理各国事务衙门，主管外交和洋务。', en: 'The office set up in 1861 to manage foreign affairs and Western-style enterprises.' } },
     ],

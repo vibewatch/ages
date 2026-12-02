@@ -18,7 +18,7 @@ export const ROC: Episode[] = [
     },
     maps: [
       { year: 1912, label: { zh: '1912年 · 民国初建', en: '1912 · the new Republic' } },
-      { year: 1916, label: { zh: '1916年 · 军阀割据', en: '1916 · the warlords' } },
+      { year: 1917, label: { zh: '1917年 · 军阀割据', en: '1917 · the warlords' } },
     ],
     at: [112, 32, 48],
     background: [
@@ -45,7 +45,7 @@ export const ROC: Episode[] = [
         },
       },
       {
-        year: 1916,
+        year: 1917,
         text: {
           zh: '众叛亲离之下，袁世凯被迫取消帝制，[[m-roc-1916|不久病死]]。北洋军阀失去了统一的首领，分裂为皖系、直系、奉系等派系。1917年张勋拥溥仪复辟，十二天就失败了；孙中山在广州发起[[l-roc-6|护法运动]]，也没有成功。',
           en: 'Deserted on all sides, Yuan had to abandon the monarchy and [[m-roc-1916|died soon after]]. Without a single leader the Beiyang army split into the Anhui, Zhili and Fengtian cliques. In 1917 Zhang Xun put Puyi back on the throne, and the restoration collapsed in twelve days; Sun Yat-sen’s [[l-roc-6|Constitution Protection Movement]] in Guangzhou also failed.',
@@ -704,7 +704,7 @@ export const ROC: Episode[] = [
         year: 1932,
         text: {
           zh: '东北人民没有屈服，东北义勇军和后来杨靖宇等领导的东北抗日联军在白山黑水间坚持斗争，中国的局部抗战从九一八事变开始。1932年日军又进攻上海，十九路军奋起抵抗，这就是[[l-roc-16|一·二八事变]]。',
-          en: 'The people of the Northeast did not give in: volunteer armies and later the Northeast Anti-Japanese United Army under Yang Jingyu and others fought on in the mountains and forests. China’s partial resistance had begun with the Mukden Incident. In 1932 Japanese forces attacked Shanghai and the Nineteenth Route Army fought back: [[l-roc-16|the January 28 Incident]].',
+          en: 'The people of the Northeast did not give in: volunteer armies and later the Northeast Anti-Japanese United Army under Yang Jingyu and others fought on in the mountains and forests. China’s regional resistance had begun with the Mukden Incident. In 1932 Japanese forces attacked Shanghai and the Nineteenth Route Army fought back: [[l-roc-16|the January 28 Incident]].',
         },
       },
       {
@@ -745,7 +745,7 @@ export const ROC: Episode[] = [
       { name: { zh: '周恩来', en: 'Zhou Enlai' }, role: { zh: '赴西安调停，促成西安事变和平解决', en: 'Went to Xi’an and helped settle the incident peacefully' }, person: 'zhouenlai' },
     ],
     terms: [
-      { term: { zh: '局部抗战', en: 'Partial resistance' }, def: { zh: '从1931年九一八事变到1937年七七事变之间，中国军民在东北、上海、华北等局部地区进行的抗日斗争。', en: 'Chinese resistance in the Northeast, Shanghai, North China and elsewhere between the 1931 Mukden Incident and the 1937 July 7 Incident.' } },
+      { term: { zh: '局部抗战', en: 'Regional resistance' }, def: { zh: '从1931年九一八事变到1937年七七事变之间，中国军民在东北、上海、华北等局部地区进行的抗日斗争。', en: 'Chinese resistance in the Northeast, Shanghai, North China and elsewhere between the 1931 Mukden Incident and the 1937 July 7 Incident.' } },
       { term: { zh: '华北事变', en: 'North China Incident' }, def: { zh: '1935年日本策动华北脱离中国中央政府、企图独占华北的一系列事件。', en: 'Japan’s moves of 1935 to detach North China from the central government and take it for itself.' } },
       { term: { zh: '抗日民族统一战线', en: 'Anti-Japanese national united front' }, def: { zh: '以国共合作为基础、联合各阶级各党派共同抗日的统一战线。', en: 'The alliance of all classes and parties against Japan, built on KMT–CPC cooperation.' } },
     ],
@@ -762,7 +762,7 @@ export const ROC: Episode[] = [
     themes: ['unity'],
     checks: [
       {
-        q: { zh: '中国局部抗战开始的标志是什么？', en: 'What marks the start of China’s partial resistance?' },
+        q: { zh: '中国局部抗战开始的标志是什么？', en: 'What marks the start of China’s regional resistance?' },
         options: [
           { zh: '七七事变', en: 'The July 7 Incident' },
           { zh: '一·二八事变', en: 'The January 28 Incident' },
