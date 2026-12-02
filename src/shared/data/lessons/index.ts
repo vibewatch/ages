@@ -21,6 +21,9 @@ export const LESSONS: Lesson[] = [...G7A, ...G7B, ...G8A, ...G8B, ...HS1];
 export const PATH_LESSONS: Lesson[] = [...CH2, ...CH3, ...CH4, ...CH5, ...CH6, ...CH7];
 /** every lesson, textbook and path */
 const ALL_LESSONS: Lesson[] = [...LESSONS, ...PATH_LESSONS];
+/** retired lesson ids that old links (#lesson=…) may still carry → the lesson that took over their material */
+const RENAMED: Record<string, string> = { 'g8a-8': 'g8a-2b' };
 export const LESSON = new Map(ALL_LESSONS.map(l => [l.id, l]));
+for (const [from, to] of Object.entries(RENAMED)) LESSON.set(from, LESSON.get(to)!);
 /** the lessons of a unit, in order */
 export const unitLessons = (book: Book, unit: number): Lesson[] => LESSONS.filter(l => l.book === book && l.unit === unit);

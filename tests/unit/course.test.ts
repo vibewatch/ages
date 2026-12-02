@@ -135,3 +135,10 @@ describe('course engine', () => {
     }
   });
 });
+
+describe('renamed lessons', () => {
+  it('an old #lesson=g8a-8 link opens the lesson that took over 八上 unit 8', async () => {
+    const { LESSON } = await import('../../src/shared/data/lessons/index.ts');
+    expect(LESSON.get('g8a-8')?.id).toBe('g8a-2b');
+  });
+});
