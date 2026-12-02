@@ -10,7 +10,7 @@ import { PLACE } from '../data/places.ts';
 import { SNAPSHOTS } from '../data/territories.ts';
 import type { Book, Check, I18n, Lesson } from '../data/types.ts';
 import { periodQuestion, rng, titleGivesYear } from './quiz.ts';
-import { formatYear } from './timeline.ts';
+import { formatYear, YEAR_MAX } from './timeline.ts';
 
 export type Asked =
   | { kind: 'choice'; key?: string; prompt: I18n; options: I18n[]; answer: number; why: I18n; ev?: string }
@@ -59,14 +59,14 @@ export const lessonQuestions = (lesson: Lesson, seed = Date.now()): Asked[] => {
   return lesson.checks.map((c, idx) => ask(c, r, `${lesson.id}:${idx}`));
 };
 
-/** Four year options around `y`, the same side of the BCE/CE line. */
+/** Four year options around `y`, the same side of the BCE/CE line and not past the end of the timeline. */
 export function years(y: number, r: () => number): number[] {
   const span = y < -1000 ? 200 : y < 0 ? 60 : y < 1800 ? 50 : 8;
   const out = new Set([y]);
   for (let guard = 0; out.size < 4 && guard < 200; guard++) {
     const d = Math.round((r() * 2 - 1) * span);
     const c = y + (span > 30 ? Math.round(d / 5) * 5 : d);
-    if (c !== 0 && (y < 0) === (c < 0) && Math.abs(c - y) >= Math.max(2, span / 10)) out.add(c);
+    if (c !== 0 && c <= YEAR_MAX && (y < 0) === (c < 0) && Math.abs(c - y) >= Math.max(2, span / 10)) out.add(c);
   }
   return shuffle([...out], r);
 }

@@ -76,7 +76,7 @@ export function formatYear(y: Year, lang: Lang, opts: { short?: boolean } = {}):
   if (y < -10_000) {
     const ago = -y;
     if (lang === 'zh') return ago >= 10_000 ? `约${+(ago / 10_000).toFixed(1)}万年前` : `约${ago}年前`;
-    return ago >= 1_000_000 ? `c. ${+(ago / 1_000_000).toFixed(2)} million years ago` : `c. ${Math.round(ago / 1000)},000 years ago`;
+    return ago >= 999_500 ? `c. ${+(ago / 1_000_000).toFixed(2)} million years ago` : `c. ${Math.round(ago / 1000)},000 years ago`;
   }
   if (y < 0) return lang === 'zh' ? `前${-y}${opts.short ? '' : '年'}` : `${-y} BCE`;
   return lang === 'zh' ? `${y}${opts.short ? '' : '年'}` : opts.short || y >= 1000 ? `${y}` : `${y} CE`;
