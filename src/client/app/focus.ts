@@ -29,7 +29,7 @@ export interface LearnFocus {
 export interface FocusInput {
   /** the learning path is shown (anywhere in the panel stack) with this chapter open */
   path: { open: boolean; chapter: string | null };
-  /** the running lesson (not a unit test) */
+  /** the running lesson, or a unit test (`test:<book>-<unit>`, always a check) */
   lesson: { id: string; phase: 'steps' | 'check' | 'done'; step: number } | null;
   /** an open chapter check */
   check: string | null;
@@ -51,6 +51,8 @@ export function learnFocus(i: FocusInput): LearnFocus | null {
     const current = i.lesson.phase === 'steps' ? l.steps[i.lesson.step]?.ev ?? null : null;
     return { mode: 'lesson', chapter, lesson: l, events: stepEvents(l), current };
   }
+  // a unit test is a check too: the open chapter's events are not numbered under it
+  if (i.lesson?.phase === 'check') return { mode: 'check', chapter: null, lesson: null, events: [], current: null };
   if (i.episode) return { mode: 'episode', chapter: null, lesson: null, events: i.episode.events.slice(), current: i.episode.current };
   const c = i.path.open && i.path.chapter ? CHAPTER.get(i.path.chapter) : undefined;
   return c ? { mode: 'chapter', chapter: c, lesson: null, events: c.keys.slice(), current: null } : null;

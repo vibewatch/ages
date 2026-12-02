@@ -65,9 +65,9 @@ export class LessonView {
 
   get open(): boolean { return !this.el.hidden; }
   get id(): string | null { return this.lesson?.id ?? (this.test ? `test:${this.test.book}-${this.test.unit}` : null); }
-  /** where the running lesson (not a unit test) is: for the learning focus */
+  /** where the running lesson or unit test is: for the learning focus */
   get where(): { id: string; phase: 'steps' | 'check' | 'done'; step: number } | null {
-    return this.open && this.lesson ? { id: this.lesson.id, phase: this.phase, step: this.recall ? this.recall.after : this.i } : null;
+    return this.open && this.id ? { id: this.id, phase: this.phase, step: this.recall ? this.recall.after : this.i } : null;
   }
 
   start(l: Lesson, resume = false): void {
@@ -342,6 +342,7 @@ export class LessonView {
     } else {
       nodes.push(h('p', { class: 'ls-hint', text: t('lsPick') }));
       if (move) void this.atlas.home();
+      // a place to find (not an event) has the map's names hidden: its own label would be the answer
       this.atlas.setPickMode((lon, lat) => {
         this.atlas.setPickMode(null);
         const km = Math.round(distKm([lon, lat], [q.lon, q.lat]));
@@ -354,7 +355,7 @@ export class LessonView {
         this.atlas.flyTo({ lon: q.lon, lat: q.lat - 1.5, dist: 34, tilt: 0.85 }, 1.4);
         out.replaceChildren(h('p', { class: 'ls-km', text: t('lsKm', { n: km }) }), this.why(q, right));
         this.answered(right);
-      });
+      }, !q.ev);
     }
     nodes.push(out);
     fill(this.body, ...nodes);

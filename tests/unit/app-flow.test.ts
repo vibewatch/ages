@@ -38,6 +38,11 @@ describe('learning focus', () => {
     const l = LESSON.get(CHAPTER.get('sui-tang')!.lessons[0])!;
     expect(learnFocus({ ...none, lesson: { id: l.id, phase: 'check', step: 0 } })).toMatchObject({ mode: 'check', events: [] });
     expect(learnFocus({ ...none, path: { open: true, chapter: 'qin-han' }, check: 'sui-tang' })).toMatchObject({ mode: 'check', chapter: CHAPTER.get('sui-tang'), events: [] });
+    // a unit test (started from the course picker over the path) hides the open chapter's numbered events too
+    const test = { id: 'test:g7a-3', phase: 'check' as const, step: 0 };
+    expect(learnFocus({ ...none, path: { open: true, chapter: 'qin-han' }, lesson: test })).toMatchObject({ mode: 'check', chapter: null, events: [] });
+    // its results screen gives the map back to the chapter
+    expect(learnFocus({ ...none, path: { open: true, chapter: 'qin-han' }, lesson: { ...test, phase: 'done' } })).toMatchObject({ mode: 'chapter' });
   });
 
   it('compares by content', () => {
