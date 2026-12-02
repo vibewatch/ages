@@ -117,7 +117,7 @@ export const G7A: Lesson[] = [
   },
   {
     id: 'g7a-3', book: 'g7a', unit: 3, minutes: 12,
-    title: { zh: '秦汉：统一多民族封建国家的建立和巩固', en: 'Qin and Han: building and securing a unified multi-ethnic state' },
+    title: { zh: '秦汉：统一多民族封建国家的建立和巩固', en: 'Qin and Han: founding and consolidating a unified multi-ethnic feudal state' },
     blurb: { zh: '秦统一六国，汉朝巩固大一统，张骞打通西域。', en: 'Qin unites the Warring States, Han secures the empire and Zhang Qian opens the Western Regions.' },
     steps: [
       {
