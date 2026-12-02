@@ -24,8 +24,11 @@ const SKIP = new Set([
   '参见', '参考文献', '外部链接', '注释', '延伸阅读', '参考资料', '参考', '注释和参考文献', '脚注', '相关条目', '外部連結', '參見', '參考文獻', '註釋', '图集', '画廊', '参考来源', '注解', '腳註', '扩展阅读',
 ]);
 
+/** Article titles use the straight apostrophe; the data's prose style writes curly ones (Xi’an Incident). */
+export const wikiTitle = (t: string): string => t.replace(/[’‘]/g, "'");
+
 export function articleUrl(l: Lang, title: string): string {
-  return `https://${HOST[l]}/wiki/${encodeURIComponent(title.replace(/ /g, '_'))}${l === 'zh' ? '?variant=zh-cn' : ''}`;
+  return `https://${HOST[l]}/wiki/${encodeURIComponent(wikiTitle(title).replace(/ /g, '_'))}${l === 'zh' ? '?variant=zh-cn' : ''}`;
 }
 
 /** Splits an `exsectionformat=wiki` extract into lead paragraphs and sections, dropping reference-style sections. */
@@ -71,7 +74,7 @@ interface Page { title: string; missing?: boolean; extract?: string; description
 async function load(l: Lang, title: string): Promise<WikiArticle | null> {
   const j = await api(l, {
     prop: 'extracts|pageimages|description|info', inprop: 'varianttitles', explaintext: '1', exsectionformat: 'wiki',
-    piprop: 'thumbnail', pithumbsize: '800', titles: title,
+    piprop: 'thumbnail', pithumbsize: '800', titles: wikiTitle(title),
   }) as { query?: { pages?: Page[] } };
   const p = j.query?.pages?.[0];
   if (!p || p.missing || !p.extract) return null;
@@ -91,7 +94,7 @@ async function load(l: Lang, title: string): Promise<WikiArticle | null> {
 
 /** The title of `title` (in `from`) on the `to` wiki, via interlanguage links. */
 async function translateTitle(from: Lang, title: string, to: Lang): Promise<string | null> {
-  const j = await api(from, { prop: 'langlinks', lllang: to, titles: title }) as { query?: { pages?: Page[] } };
+  const j = await api(from, { prop: 'langlinks', lllang: to, titles: wikiTitle(title) }) as { query?: { pages?: Page[] } };
   return j.query?.pages?.[0]?.langlinks?.[0]?.title ?? null;
 }
 

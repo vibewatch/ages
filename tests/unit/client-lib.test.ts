@@ -393,3 +393,9 @@ describe('narration', () => {
     expect(synth.cancel).toHaveBeenCalledOnce();
   });
 });
+
+describe('wikipedia titles', () => {
+  it('turns the data’s curly apostrophes into the straight one article titles use', () => {
+    expect(articleUrl('en', 'Xi’an Incident')).toBe('https://en.wikipedia.org/wiki/Xi\'an_Incident');
+  });
+});

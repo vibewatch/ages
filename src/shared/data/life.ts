@@ -214,7 +214,7 @@ C('lulin', ['绿林赤眉起义', 'Lülin and Red Eyebrows'], [112.6, 31.0], { k
 era('ehan');
 P('张衡', [111.0, 33.4], { year: 132, en: 'Zhang Heng', desc: ['东汉科学家、文学家，造浑天仪与候风地动仪。', 'Eastern Han polymath who built the water-powered armillary sphere and the first seismoscope.'] });
 C('didongyi', ['候风地动仪', 'Zhang Heng\'s seismoscope'], [112.6, 36.2], { kind: 'seismoscope' },
-  ['张衡于132年发明的测震仪器，八龙衔珠、下对八蟾，为世界最早的地震仪。', 'Invented by Zhang Heng in 132 AD: eight bronze dragons drop a ball into a toad\'s mouth in the direction of a distant earthquake.'], { wiki: ['候风地动仪', 'Zhang Heng\'s seismoscope'] });
+  ['张衡于132年发明的测震仪器，八龙衔珠、下对八蟾，为世界最早的地震仪。', 'Invented by Zhang Heng in 132 AD: eight bronze dragons drop a ball into a toad\'s mouth in the direction of a distant earthquake.'], { wiki: ['地动仪', 'Zhang Heng\'s seismoscope'] });
 P('张仲景', [112.53, 32.99], { prop: 'herbs', year: 180, en: 'Zhang Zhongjing',
   desc: ['“医圣”，著《伤寒杂病论》，相传冬至做“娇耳”为百姓治冻耳。', 'The Sage of Medicine who wrote the Treatise on Cold Damage; he is said to have made "tender ears" dumplings for frostbite.'] });
 P('蔡伦', [107.4, 33.3], { desc: ['改进造纸术，用树皮、麻头、破布、渔网造出“蔡侯纸”。', 'Improved papermaking with bark, hemp, rags and fishnets.'], en: 'Cai Lun' });
