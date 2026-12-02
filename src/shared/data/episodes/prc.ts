@@ -217,7 +217,7 @@ export const PRC: Episode[] = [
           { zh: '为了夺取朝鲜的领土', en: 'To take Korean territory' },
           { zh: '美军越过三八线，战火烧到鸭绿江边，威胁中国安全', en: 'US forces crossed the 38th parallel and the war reached the Yalu, threatening China' },
           { zh: '为了支持土地改革', en: 'To support land reform' },
-          { zh: '苏联要求中国出兵', en: 'The Soviet Union ordered China to send troops' },
+          { zh: '苏联要求中国出兵', en: 'The Soviet Union demanded that China send troops' },
         ],
         answer: 1,
         why: { zh: '美国武装干涉朝鲜内战，战火烧到中国边境，中国应朝鲜请求出兵，是为了保家卫国。', en: 'US intervention brought the war to China’s border; China sent troops at Korea’s request to defend itself.' },
