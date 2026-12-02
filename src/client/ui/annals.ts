@@ -13,6 +13,17 @@ import { h, iconBtn, setIcon } from './dom.ts';
 /** one row of the stream: an era's opening (a chapter of history) or an entry */
 interface Row { year: Year; el: HTMLElement; e?: HistEvent; era?: Era; top: number }
 
+/** the reader's pause on a row (ms) before the year is final and the entry "settled" */
+const SETTLE_MS = 420;
+/** play's scroll speed at 1× (px per second), and the longest frame it steps (s: a stalled tab does not leap) */
+const PLAY_PX_S = 42, PLAY_MAX_DT = 0.1;
+/** a row brought to the "now" line sits this many px above it (so the line crosses it) */
+const LINE_NUDGE = 4;
+/** the "now" line's height (% of the stream) when `--line-n` is unset */
+const LINE_N_DEFAULT = 30;
+const SPEEDS = [0.5, 1, 2];
+const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
+
 /**
  * The annals (docs/design/annals.md): time as a chronicle to read. `head` is the "now" readout at the top of the
  * column — the era (click for its card), the year, the reign, play; `el` is the column's body — a slim dynasty ruler (the
@@ -46,14 +57,21 @@ export class Annals {
   private marked: string | null = null;
   private open = new Set<string>();
   private chapter: Chapter | null = null;
-  /** a scroll position set by the app (not the reader): its scroll event must not move the year again */
-  private expect = NaN;
-  private settle = 0;
+  /** play's speed (e2e sets it) */
   private speed = 1;
+  /** the era last shown in the readout ('__init__': repaint it) */
+  private lastEraId: string | undefined = '__init__';
   year: Year = 0;
   playing = false;
   /** a view or page lies over the stream (set by the shell): its scrolling then is layout, not reading */
   covered = false;
+  // scrolling: who moved the stream, and what waits on it
+  /** a scroll position set by the app (not the reader): its scroll event must not move the year again */
+  private expect = NaN;
+  /** the frame a scroll waits for (0: none queued) */
+  private raf = 0;
+  /** the timer of the reader's pause (SETTLE_MS) */
+  private settle = 0;
   /** the reader moved the stream (wheel, touch, keys, the ruler, an entry): the map follows what they read. A year set
    * by the app (a card, a lesson, a story) ends it, so the camera is not pulled away from what the app shows. */
   private reading = false;
@@ -80,14 +98,10 @@ export class Annals {
     this.rulerEl = h('div', { class: 'tl-ruler' });
     this.playBtn = iconBtn('play', t('play'), () => this.setPlaying(!this.playing), 'tl-play');
     this.speedBtn = h('button', {
-      type: 'button', class: 'ib tl-speed', title: t('speed'), 'aria-label': `${t('speed')} 1×`, text: '1×',
-      onclick: () => {
-        const sp = [0.5, 1, 2];
-        this.speed = sp[(sp.indexOf(this.speed) + 1) % sp.length];
-        this.speedBtn.textContent = `${this.speed}×`;
-        this.speedBtn.setAttribute('aria-label', `${t('speed')} ${this.speed}×`);
-      },
+      type: 'button', class: 'ib tl-speed',
+      onclick: () => { this.speed = SPEEDS[(SPEEDS.indexOf(this.speed) + 1) % SPEEDS.length]; this.labelSpeed(); },
     });
+    this.labelSpeed();
     this.detailBtn = h('button', { type: 'button', class: 'ib tl-detail', 'aria-pressed': 'false', onclick: () => this.setDetail(!this.detail, true) });
     this.head = h('div', { class: 'tl-head' },
       h('div', { class: 'tl-now' }, this.eraEl, this.yearEl),
@@ -217,21 +231,21 @@ export class Annals {
       const c = CHAPTERS.find(x => x.id === b.dataset.tlChapter)!;
       b.style.top = `${(this.topOf(c.span[0]) / H) * 100}%`;
     }
-    if (keep) this.scrollTo(this.year);
-    this.paintRuler();
+    // (scrollTo paints the ruler too)
+    if (keep) this.scrollTo(this.year); else this.paintRuler();
   }
 
   /** where on the stream the "now" line sits (px from its top) */
   private lineAt(): number {
-    return (this.stream.clientHeight * (parseFloat(getComputedStyle(this.el).getPropertyValue('--line-n')) || 30)) / 100;
+    return (this.stream.clientHeight * (parseFloat(getComputedStyle(this.el).getPropertyValue('--line-n')) || LINE_N_DEFAULT)) / 100;
   }
 
   /** The stream position of a year: the selected entry's own row when it is of that year, else between two rows. */
   private topOf(y: Year): number {
+    if (!this.rows.length) return 0;
     const sel = this.selected ? this.rows.find(r => r.e?.id === this.selected) : undefined;
     if (sel && sel.year === y) return sel.top;
     let lo = 0, hi = this.rows.length - 1;
-    if (!this.rows.length) return 0;
     if (y <= this.rows[0].year) return this.rows[0].top;
     while (lo < hi) { const m = (lo + hi + 1) >> 1; if (this.rows[m].year <= y) lo = m; else hi = m - 1; }
     // the first row of the year itself
@@ -242,7 +256,7 @@ export class Annals {
   }
 
   private scrollTo(y: Year): void {
-    const top = Math.max(0, Math.round(this.topOf(y) - this.lineAt() + 4));
+    const top = Math.max(0, Math.round(this.topOf(y) - this.lineAt() + LINE_NUDGE));
     if (Math.abs(top - this.stream.scrollTop) >= 1) {
       this.expect = top;
       this.stream.scrollTop = top;
@@ -279,21 +293,21 @@ export class Annals {
 
   // ------------------------------------------------------------------------------------------------ reading moves time
 
-  private raf = 0;
   private onScroll(): void {
     if (this.raf) return;
     this.raf = requestAnimationFrame(() => {
       this.raf = 0;
       this.paintRuler();
       // the app's own scroll (set, a resize) has already set the year; so has whatever covers the stream (a card, a page)
-      if (Math.abs(this.stream.scrollTop - this.expect) < 2 || this.covered) { this.expect = NaN; return; }
+      const ours = Math.abs(this.stream.scrollTop - this.expect) < 2 || this.covered;
       this.expect = NaN;
+      if (ours) return;
       const before = this.active;
       const i = this.markActive();
       const line = this.stream.scrollTop + this.lineAt();
       const a = this.rows[i], b = this.rows.slice(i + 1).find(r => r.top > a.top);
       // between two rows the year runs on, so the borders change as you read and not only at the entries
-      const f = b ? Math.min(1, Math.max(0, (line - a.top) / Math.max(1, b.top - a.top))) : 0;
+      const f = b ? clamp01((line - a.top) / Math.max(1, b.top - a.top)) : 0;
       const y = clampYear(b ? a.year + (b.year - a.year) * f : a.year);
       if (y !== this.year) { this.year = y; this.render(); this.onYear(y, false); }
       const follow = this.reading || this.playing;
@@ -302,7 +316,7 @@ export class Annals {
       this.settle = window.setTimeout(() => {
         this.onYear(this.year, true);
         if (follow) this.reach(this.rows[this.active]?.e ?? null, true);
-      }, this.playing ? 0 : 420);
+      }, this.playing ? 0 : SETTLE_MS);
     });
   }
 
@@ -323,7 +337,7 @@ export class Annals {
     this.render();
     if (r) {
       this.expect = NaN;
-      this.stream.scrollTo({ top: Math.max(0, r.top - this.lineAt() + 4), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      this.stream.scrollTo({ top: Math.max(0, r.top - this.lineAt() + LINE_NUDGE), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }
     if (emit) this.onYear(this.year, true);
   }
@@ -363,19 +377,19 @@ export class Annals {
     if (on === this.playing) return;
     this.playing = on;
     setIcon(this.playBtn, on ? 'pause' : 'play');
-    this.playBtn.title = this.playBtn.ariaLabel = t(on ? 'pause' : 'play');
+    this.labelPlay();
     this.el.classList.toggle('playing', on);
     this.onPlay(on);
     if (!on) { clearTimeout(this.settle); this.onYear(this.year, true); return; }
     let last = 0, pos = NaN, at = NaN;
     const tick = (now: number) => {
       if (!this.playing) return;
-      const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
+      const dt = last ? Math.min(PLAY_MAX_DT, (now - last) / 1000) : 0;
       last = now;
       // (the browser snaps scrollTop to whole pixels, and a frame's step is under one at 0.5× or on a 120 Hz screen: the
       // position runs on in `pos`, and starts again from wherever the reader moved the stream)
       if (this.stream.scrollTop !== at) pos = this.stream.scrollTop;
-      pos += dt * 42 * this.speed;
+      pos += dt * PLAY_PX_S * this.speed;
       this.stream.scrollTop = Math.round(pos);
       at = this.stream.scrollTop;
       // the end of the stream: it no longer follows
@@ -388,7 +402,7 @@ export class Annals {
   /** Simple: key events and map changes; detailed: every chronicle entry. */
   setDetail(on: boolean, remember = false): void {
     this.detail = on;
-    this.el?.classList.toggle('detail', on);
+    this.el.classList.toggle('detail', on);
     this.detailBtn.setAttribute('aria-pressed', String(on));
     this.detailBtn.classList.toggle('on', on);
     this.detailBtn.textContent = t(on ? 'anAll' : 'anKey');
@@ -405,7 +419,6 @@ export class Annals {
     for (const b of this.chaps.children as HTMLCollectionOf<HTMLElement>) b.classList.toggle('cur', b.dataset.tlChapter === c?.id);
   }
 
-  private lastEraId: string | undefined = '__init__';
   private render(): void {
     const y = this.year;
     this.yearEl.textContent = formatYear(y, lang);
@@ -431,11 +444,18 @@ export class Annals {
     this.lastEraId = '__init__';
     this.ruler.setAttribute('aria-label', t('era'));
     for (const [c, k] of [['.tl-prev', 'prevStop'], ['.tl-next', 'nextStop']] as const) { const b = this.head.querySelector<HTMLElement>(c)!; b.title = t(k); b.setAttribute('aria-label', t(k)); }
-    this.playBtn.title = this.playBtn.ariaLabel = t(this.playing ? 'pause' : 'play');
-    this.speedBtn.title = t('speed');
-    this.speedBtn.setAttribute('aria-label', `${t('speed')} ${this.speed}×`);
+    this.labelPlay();
+    this.labelSpeed();
     this.setDetail(this.detail);
     this.render();
+  }
+
+  private labelPlay(): void { this.playBtn.title = this.playBtn.ariaLabel = t(this.playing ? 'pause' : 'play'); }
+
+  private labelSpeed(): void {
+    this.speedBtn.textContent = `${this.speed}×`;
+    this.speedBtn.title = t('speed');
+    this.speedBtn.setAttribute('aria-label', `${t('speed')} ${this.speed}×`);
   }
 
   // ------------------------------------------------------------------------------------------------ the ruler
@@ -444,8 +464,7 @@ export class Annals {
     let drag = false;
     const to = (cy: number) => {
       const r = this.ruler.getBoundingClientRect();
-      const f = Math.min(1, Math.max(0, (cy - r.top) / r.height));
-      this.stream.scrollTop = f * this.stream.scrollHeight - this.lineAt();
+      this.stream.scrollTop = clamp01((cy - r.top) / r.height) * this.stream.scrollHeight - this.lineAt();
     };
     this.ruler.addEventListener('pointerdown', e => { drag = true; this.reading = true; this.setPlaying(false); this.ruler.setPointerCapture(e.pointerId); to(e.clientY); });
     this.ruler.addEventListener('pointermove', e => { if (drag) to(e.clientY); });

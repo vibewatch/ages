@@ -4,7 +4,7 @@ import { EVENT, hasStory } from '../../shared/data/events.ts';
 import { tr } from '../../shared/data/i18n.ts';
 import type { Episode, EpisodeBeat, HistEvent, Year } from '../../shared/data/types.ts';
 import { formatYear } from '../../shared/lib/timeline.ts';
-import { lang, t } from '../lib/i18n.ts';
+import { lang, t, type Key } from '../lib/i18n.ts';
 import { fill, h, iconBtn } from './dom.ts';
 import { bookShort } from './lesson.ts';
 
@@ -24,6 +24,15 @@ export interface EpisodeHooks {
 
 const SPAN = (s: [Year, Year]) => s[0] === s[1] ? formatYear(s[0], lang) : `${formatYear(s[0], lang)} – ${formatYear(s[1], lang)}`;
 
+/** a reader scrolling past several paragraphs does not flick the borders at each: the map's year waits this long (ms) */
+const YEAR_DELAY = 260;
+/** after a language switch, the scroll it causes settles for this long (ms) without marking a new event */
+const RELABEL_HOLD = 500;
+/** the reading line: this share of the text's height down, at most READ_MAX px */
+const READ_AT = 0.34, READ_MAX = 220;
+/** within this many px of the bottom, the last paragraph is the one being read */
+const END_SLACK = 4;
+
 /**
  * The episode page (docs/design/episodes.md), a view of the column: one question, read as background → course →
  * impact, on a map that holds still. Its events are numbered on the map in teaching order and in the text; the paragraph
@@ -36,16 +45,21 @@ export class EpisodeView {
   private body: HTMLElement;
   private nav: HTMLElement;
   private ep: Episode | null = null;
+  /** the answer picked for each check (by its index) */
+  private picked = new Map<number, number>();
+  // reading: which paragraph is read, the event it marks, and the map's year it sets
   /** the event being read (marked on the map) */
   current: string | null = null;
-  private mapYear: Year | null = null;
-  private yearTimer = 0;
-  private scrollQ = 0;
-  private picked = new Map<number, number>();
   /** the paragraph last marked as read (-1: none yet) */
   private lastP = -1;
   /** until this time a paragraph change does not mark its first event (the scroll a re-render causes settles) */
   private holdMark = 0;
+  /** the map's year the reading asked for (null: none yet) */
+  private mapYear: Year | null = null;
+  /** a year change waiting out YEAR_DELAY */
+  private yearTimer = 0;
+  /** the frame a scroll's `track` waits for (0: none queued) */
+  private scrollQ = 0;
 
   constructor(private hooks: EpisodeHooks) {
     this.head = h('header', { class: 'view-head ep-head' });
@@ -102,11 +116,12 @@ export class EpisodeView {
   relabel(): void {
     if (!this.open) return;
     const top = this.body.scrollTop;
-    // (only focus inside the page is put back, on the same kind of control: a text link and the events list share `data-ev`)
+    // (only focus inside the page is put back, on the same kind of control: a text link and the events list share
+    // `data-ev`, a map button has `data-i`)
     const f = document.activeElement as HTMLElement | null;
-    const mine = !!f && this.el.contains(f);
-    const ev = mine ? f.dataset.ev : undefined, evCls = f?.classList.contains('ep-ev') ? 'ep-ev' : 'ep-ref';
-    const sel = mine && f.classList.contains('ep-map') ? f.dataset.i : undefined;
+    const refocus = !f || !this.el.contains(f) ? null
+      : f.dataset.ev ? `.${f.classList.contains('ep-ev') ? 'ep-ev' : 'ep-ref'}[data-ev="${f.dataset.ev}"]`
+      : f.classList.contains('ep-map') && f.dataset.i != null ? `.ep-map[data-i="${f.dataset.i}"]` : null;
     const at = this.lastP, marked = this.current;
     const answered = !!this.body.querySelector<HTMLDetailsElement>('.ep-ans')?.open;
     this.render();
@@ -124,9 +139,8 @@ export class EpisodeView {
     if (marked) this.mark(marked);
     // (setting scrollTop fires a scroll a frame later, and the new language's text may still reflow: that is the
     // reader's place settling, not reading on, so it keeps the marked event)
-    this.holdMark = performance.now() + 500;
-    if (ev) this.el.querySelector<HTMLElement>(`.${evCls}[data-ev="${ev}"]`)?.focus({ preventScroll: true });
-    else if (sel != null) this.head.querySelector<HTMLElement>(`.ep-map[data-i="${sel}"]`)?.focus({ preventScroll: true });
+    this.holdMark = performance.now() + RELABEL_HOLD;
+    if (refocus) this.el.querySelector<HTMLElement>(refocus)?.focus({ preventScroll: true });
   }
 
   // ------------------------------------------------------------------------------------------------ reading
@@ -143,8 +157,7 @@ export class EpisodeView {
     this.mapYear = y;
     clearTimeout(this.yearTimer);
     const go = () => { this.hooks.year(y); this.paintMaps(); };
-    // (a reader scrolling past several paragraphs does not flick the borders at each)
-    if (now) go(); else this.yearTimer = window.setTimeout(go, 260);
+    if (now) go(); else this.yearTimer = window.setTimeout(go, YEAR_DELAY);
   }
 
   /**
@@ -160,7 +173,7 @@ export class EpisodeView {
     let at = 0;
     for (const [i, p] of ps.entries()) if (p.getBoundingClientRect().top <= line) at = i;
     // at the very end, the last paragraph
-    if (this.body.scrollTop + this.body.clientHeight >= this.body.scrollHeight - 4) at = Math.max(at, ps.length - 1);
+    if (this.body.scrollTop + this.body.clientHeight >= this.body.scrollHeight - END_SLACK) at = Math.max(at, ps.length - 1);
     // past the reading into the sources and checks: the last paragraph stays the one read
     const was = this.body.querySelector('.ep-p.cur');
     if (was !== ps[at]) {
@@ -174,8 +187,8 @@ export class EpisodeView {
     this.setYear(this.yearAt(at));
   }
 
-  /** The reading line, from the top of the text: a third down, at most 220 px. */
-  private readingLine(box: DOMRect): number { return Math.min(box.height * 0.34, 220); }
+  /** The reading line, from the top of the text: a third down, at most READ_MAX px. */
+  private readingLine(box: DOMRect): number { return Math.min(box.height * READ_AT, READ_MAX); }
 
   private mark(id: string | null): void {
     const changed = id !== this.current;
@@ -245,34 +258,35 @@ export class EpisodeView {
         onclick: () => this.setYear(m.year, true),
       }))) : null);
 
+    // every part and section opens with its heading
+    const hd = (key: Key) => h('h3', { class: 'ep-h', text: t(key) });
+    const sec = (cls: string, key: Key, ...kids: (HTMLElement | null)[]) => h('section', { class: cls }, hd(key), ...kids);
     let i = 0;
-    const part = (key: 'epBackground' | 'epCourse' | 'epImpact', list: EpisodeBeat[]) => list.length ? h('section', { class: 'ep-part' },
-      h('h3', { class: 'ep-h', text: t(key) }), ...list.map(b => this.prose(b, i++))) : null;
+    const part = (key: 'epBackground' | 'epCourse' | 'epImpact', list: EpisodeBeat[]) => list.length ? sec('ep-part', key, ...list.map(b => this.prose(b, i++))) : null;
 
-    const people = ep.people.length ? h('section', { class: 'ep-sec ep-ppl' }, h('h3', { class: 'ep-h', text: t('epPeople') }),
+    const people = ep.people.length ? sec('ep-sec ep-ppl', 'epPeople',
       h('ul', {}, ...ep.people.map(p => h('li', {},
         p.person ? h('button', { type: 'button', class: 'ep-who', text: tr(p.name, L), onclick: () => this.hooks.person(p.person!) }) : h('b', { text: tr(p.name, L) }),
         h('span', { text: tr(p.role, L) }))))) : null;
-    const terms = ep.terms.length ? h('section', { class: 'ep-sec ep-terms' }, h('h3', { class: 'ep-h', text: t('epTerms') }),
+    const terms = ep.terms.length ? sec('ep-sec ep-terms', 'epTerms',
       h('dl', {}, ...ep.terms.flatMap(x => [h('dt', { text: tr(x.term, L) }), h('dd', { text: tr(x.def, L) })]))) : null;
-    const sources = ep.sources.length ? h('section', { class: 'ep-sec ep-srcs' }, h('h3', { class: 'ep-h', text: t('epSources') }),
+    const sources = ep.sources.length ? sec('ep-sec ep-srcs', 'epSources',
       ...ep.sources.map(s => h('figure', { class: 'ep-src' },
         h('blockquote', { lang: L === 'zh' ? 'zh-CN' : 'en', text: tr(s.quote, L) }),
         h('figcaption', { text: `— ${tr(s.cite, L)}` }),
         h('p', { text: tr(s.gloss, L) })))) : null;
-    const events = h('section', { class: 'ep-sec' }, h('h3', { class: 'ep-h', text: t('epEvents') }),
+    const events = sec('ep-sec', 'epEvents',
       h('ol', { class: 'ep-evs' }, ...ep.events.map(id => EVENT.get(id)).filter((e): e is HistEvent => !!e).map(e => h('li', {},
         h('button', { type: 'button', class: 'ep-ev', 'data-ev': e.id, onclick: () => this.hooks.open(e) },
           h('b', { class: 'ep-n', text: String(this.num(e.id)) }),
           h('time', { text: formatYear(e.year, L, { short: true }) }),
           h('span', { text: tr(e.title, L) })),
         hasStory(e) ? iconBtn('play', t('lsWatch'), () => this.hooks.play(e), 'ep-play') : null))));
-    const checks = h('section', { class: 'ep-sec ep-checks' }, h('h3', { class: 'ep-h', text: t('epCheck') }),
-      ...ep.checks.map((c, qi) => this.check(c, qi)));
+    const checks = sec('ep-sec ep-checks', 'epCheck', ...ep.checks.map((c, qi) => this.check(c, qi)));
     const link = (id: string) => { const x = EPISODE.get(id); return x ? h('button', { type: 'button', class: 'ep-link', onclick: () => this.start(x) }, h('small', { text: SPAN(x.span) }), h('span', { text: tr(x.title, L) })) : null; };
     const rel = (ep.causes.length || ep.leads.length) ? h('section', { class: 'ep-sec ep-rel' },
-      ep.causes.length ? h('div', {}, h('h3', { class: 'ep-h', text: t('epCauses') }), ...ep.causes.map(link)) : null,
-      ep.leads.length ? h('div', {}, h('h3', { class: 'ep-h', text: t('epLeads') }), ...ep.leads.map(link)) : null) : null;
+      ep.causes.length ? h('div', {}, hd('epCauses'), ...ep.causes.map(link)) : null,
+      ep.leads.length ? h('div', {}, hd('epLeads'), ...ep.leads.map(link)) : null) : null;
     const tags = h('p', { class: 'ep-tags' },
       ...ep.textbook.map(b => h('span', { class: 'ep-tag', text: `${t('epTextbook')} · ${bookShort(b.book)} ${t('lsUnit', { n: b.unit })}` })),
       ...ep.themes.map(id => THEME.get(id)).filter(Boolean).map(x => h('span', { class: 'ep-tag th', text: tr(x!.name, L) })));
@@ -285,12 +299,9 @@ export class EpisodeView {
       people, terms, events, checks, rel, tags);
 
     const at = EPISODES.indexOf(ep);
-    const prev = EPISODES[at - 1], next = EPISODES[at + 1];
-    fill(this.nav,
-      h('button', { type: 'button', class: 'btn ep-prev', disabled: !prev, onclick: () => prev && this.start(prev) },
-        h('small', { text: `← ${t('epPrev')}` }), h('span', { text: prev ? tr(prev.title, L) : '' })),
-      h('button', { type: 'button', class: 'btn ep-next', disabled: !next, onclick: () => next && this.start(next) },
-        h('small', { text: `${t('epNext')} →` }), h('span', { text: next ? tr(next.title, L) : '' })));
+    const step = (to: Episode | undefined, cls: string, label: string) => h('button', { type: 'button', class: `btn ${cls}`, disabled: !to, onclick: () => to && this.start(to) },
+      h('small', { text: label }), h('span', { text: to ? tr(to.title, L) : '' }));
+    fill(this.nav, step(EPISODES[at - 1], 'ep-prev', `← ${t('epPrev')}`), step(EPISODES[at + 1], 'ep-next', `${t('epNext')} →`));
     this.paintMaps();
     this.paintMark();
   }
