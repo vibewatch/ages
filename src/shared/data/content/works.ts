@@ -537,8 +537,8 @@ export const DYNASTIES: Content['dynasties'] = [
     id: 'beisong', name: { zh: '北宋', en: 'Northern Song' }, short: { zh: '北宋', en: 'N. Song' }, start: 960, end: 1127, color: '#5f8a4e',
     seat: { zh: '东京开封府', en: 'Kaifeng (Dongjing)' },
     summary: {
-      zh: '赵匡胤陈桥兵变建立宋朝，收回藩镇兵权，以文臣治国。宋与辽订立澶渊之盟，与西夏也时战时和，以岁币换取边境安宁。开封商业繁荣，活字印刷、火药和指南针得到广泛应用，王安石变法试图扭转积贫积弱。1127年金兵攻破开封，北宋灭亡。',
-      en: 'Zhao Kuangyin took power in the Chenqiao mutiny, stripped the generals of their armies and governed through civil officials. Song made the Chanyuan peace with Liao and alternated war and truce with Western Xia, paying yearly sums for quiet borders. Kaifeng thrived on trade, movable type, gunpowder and the compass came into wide use, and Wang Anshi\'s reforms tried to cure the state\'s weakness. In 1127 Jin armies took Kaifeng and the Northern Song fell.',
+      zh: '赵匡胤陈桥兵变建立宋朝，收回藩镇兵权，以文臣治国。宋与辽订立澶渊之盟，与西夏也时战时和，以岁币换取边境安宁。开封商业繁荣，毕昇发明活字印刷，火药和指南针得到广泛应用，王安石变法试图扭转积贫积弱。1127年金兵攻破开封，北宋灭亡。',
+      en: 'Zhao Kuangyin took power in the Chenqiao mutiny, stripped the generals of their armies and governed through civil officials. Song made the Chanyuan peace with Liao and alternated war and truce with Western Xia, paying yearly sums for quiet borders. Kaifeng thrived on trade, Bi Sheng invented movable type, gunpowder and the compass came into wide use, and Wang Anshi\'s reforms tried to cure the state\'s weakness. In 1127 Jin armies took Kaifeng and the Northern Song fell.',
     },
   },
   {

@@ -18,7 +18,7 @@ export interface SnapshotSourceInfo {
 const PILOT_EVENT_CLASSICS: Record<string, I18n[]> = {
   yuanmou: [
     { zh: '中国社会科学院考古研究所《中国考古学·旧石器时代卷》', en: 'CASS Institute of Archaeology, Chinese Archaeology: Paleolithic Volume' },
-    { zh: '钱方等《元谋人牙齿化石地层古地磁测年》与元谋盆地发掘报告', en: 'Paleomagnetic stratigraphy & excavation reports of the Yuanmou hominin site' },
+    { zh: '李普、钱方等《用古地磁方法对元谋人化石年代的初步研究》（1976）与元谋盆地发掘报告', en: 'Li Pu, Qian Fang et al., preliminary paleomagnetic dating of the Yuanmou hominin fossils (1976) & Yuanmou basin excavation reports' },
   ],
   peking_man: [
     { zh: '裴文中、贾兰坡《周口店发掘记》 · 《中国考古学·旧石器时代卷》', en: 'Pei Wenzhong & Jia Lanpo, Zhoukoudian Excavation Reports · Chinese Archaeology: Paleolithic Volume' },
@@ -77,7 +77,7 @@ const PILOT_EVENT_UNCERTAINTY: Record<string, I18n> = {
   },
   kaiyuan: {
     zh: '统计说明：盛唐户籍人口（约5290万）见载于《通典》，因隐漏户、羁縻州及不课户未全计入，现代学者估算实际人口约7000万至8000万。',
-    en: 'Demographic note: Registered Tang households peaked near 52.9 million in the Tongdian; accounting for unregistered households and jimi prefectures, modern historians estimate 70–80 million people.',
+    en: 'Demographic note: The Tongdian records a registered Tang population of about 52.9 million; accounting for unregistered households and jimi prefectures, modern historians estimate 70–80 million people.',
   },
 };
 
@@ -133,13 +133,13 @@ function defaultClassics(year: number): I18n[] {
   if (year < 1271) {
     return [
       { zh: '《宋史》 · 《辽史》 · 《金史》', en: 'History of Song · History of Liao · History of Jin' },
-      { zh: '李焘《续资治通鉴长编》 · 徐梦莘《三朝北盟会编》', en: 'Li Tao, Long Draft of the Continuation of Zizhi Tongjian' },
+      { zh: '李焘《续资治通鉴长编》 · 徐梦莘《三朝北盟会编》', en: 'Li Tao, Long Draft of the Continuation of Zizhi Tongjian · Xu Mengxin, Compendium on the Northern Alliance of Three Reigns' },
     ];
   }
   if (year < 1368) {
     return [
       { zh: '《元史》 · 《元朝秘史》', en: 'History of Yuan (Yuanshi) · Secret History of the Mongols' },
-      { zh: '《大元一统志》 · 《经世大典》辑佚', en: 'Comprehensive Gazetteer of the Great Yuan (Dayuan Yitongzhi)' },
+      { zh: '《大元一统志》 · 《经世大典》辑佚', en: 'Comprehensive Gazetteer of the Great Yuan (Dayuan Yitongzhi) · recovered fragments of the Jingshi Dadian' },
     ];
   }
   if (year < 1644) {
@@ -151,7 +151,7 @@ function defaultClassics(year: number): I18n[] {
   if (year <= 1911) {
     return [
       { zh: '《清史稿》 · 《清实录》', en: 'Draft History of Qing (Qingshigao) · Qing Veritable Records' },
-      { zh: '中国第一历史档案馆明清档案 · 《筹办夷务始末》', en: 'First Historical Archives of China (Qing palace memorials & treaties)' },
+      { zh: '中国第一历史档案馆明清档案 · 《筹办夷务始末》', en: 'Ming–Qing archives of the First Historical Archives of China · Complete Account of the Management of Barbarian Affairs (Chouban Yiwu Shimo)' },
     ];
   }
   return [

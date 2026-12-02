@@ -14,7 +14,7 @@ export const CITIES_EXTRA: Content['cities'] = [
     modern: { zh: '吐鲁番', en: 'Turpan' }, lon: 89.19, lat: 42.95,
     tag: { zh: '高昌故地 · 丝路绿洲', en: 'Old Gaochang · Silk Road oasis' },
     desc: {
-      zh: '天山南麓的盆地绿洲，汉代车师、魏晋高昌都在这里。唐灭高昌后设西州，交河、高昌两座故城至今留存。',
+      zh: '天山南麓的盆地绿洲，汉代的车师、南北朝至唐初的高昌国都在这里。唐灭高昌后设西州，交河、高昌两座故城至今留存。',
       en: 'A basin oasis below the Tianshan, home to Jushi in the Han and to the kingdom of Gaochang. After the Tang conquered Gaochang it became Xi Prefecture; the ruined cities of Jiaohe and Gaochang still stand.',
     },
   },
@@ -22,8 +22,8 @@ export const CITIES_EXTRA: Content['cities'] = [
     modern: { zh: '长春', en: 'Changchun' }, lon: 125.32, lat: 43.82,
     tag: { zh: '近代新城 · 伪满“新京”', en: 'A modern city · Manchukuo’s “Xinjing”' },
     desc: {
-      zh: '清末因放垦和中东铁路兴起的城市。九一八事变后日本扶植伪满洲国，以此为“新京”；抗战胜利后回到中国。',
-      en: 'A city that grew with late-Qing settlement and the Chinese Eastern Railway. After the September 18 Incident Japan made it “Xinjing”, capital of its puppet Manchukuo; it returned to China after the war.',
+      zh: '清代中期因蒙地放垦设长春厅，清末随中东铁路兴起成为城市。九一八事变后日本扶植伪满洲国，以此为“新京”；抗战胜利后回到中国。',
+      en: 'Settled under the Qing (a sub-prefecture from 1800), it grew into a city with the Chinese Eastern Railway in the last Qing years. After the September 18 Incident Japan made it “Xinjing”, capital of its puppet Manchukuo; it returned to China after the war.',
     },
   },
   {
