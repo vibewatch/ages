@@ -51,7 +51,7 @@ export const ADDED_PREHISTORY_ZHOU: HistEvent[] = [
     s: ['战国初期，魏文侯任用李悝变法：取消贵族世代享有的俸禄，按功劳和才能选用官吏；鼓励农民尽力耕作，由国家平抑粮价。魏国因此成为战国初期最强大的国家。',
       'Early in the Warring States, Marquis Wen of Wei had Li Kui reform the state: hereditary stipends were ended and officials chosen for merit and ability; farmers were urged to work the land to the full and the state steadied grain prices. Wei became the strongest state of the early period.'],
     p: [['按功劳和才能选官', 'office by merit and ability'], ['尽地力', 'farm the land to the full'], ['魏国强盛', 'Wei grows strong']],
-    wiki: ['李悝变法', 'Li Kui'] }),
+    wiki: ['李悝变法', 'Li Kui (legalist)'] }),
   ev({ id: 'ep-laozi', y: -500, k: 'culture', at: [112.45, 34.62], w: 2, m: 'scroll', c: 'g7a.2 hs1.1',
     t: ['老子与道家', 'Laozi and Daoism'],
     s: ['老子是春秋晚期人，道家学派的创始人，相传曾在东周王室管理藏书。他的思想保存在《老子》（又称《道德经》）中：事物都有对立面，对立的双方会相互转化；治国应当“无为”。',

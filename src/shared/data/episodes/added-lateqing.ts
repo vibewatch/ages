@@ -8,7 +8,7 @@ export const ADDED_LATEQING: HistEvent[] = [
     s: ['1859年，洪仁玕到天京后提出《资政新篇》，主张学习西方，兴办铁路、轮船、银行和工矿企业。这是近代中国第一个发展资本主义的方案，但因战事紧迫，没有能够实施。',
       'In 1859 Hong Rengan, newly arrived in Tianjing, put forward the New Treatise on Government: learn from the West and build railways, steamships, banks, mines and factories. It was modern China’s first plan for capitalist development, but war kept it from being carried out.'],
     p: [['1859年 · 天京', '1859 · Tianjing'], ['主张学习西方、发展资本主义', 'learn from the West, develop capitalism'], ['未能实施', 'never carried out']],
-    wiki: ['资政新篇', 'Zizheng Xinpian'] }),
+    wiki: ['资政新篇', 'A New Treatise on Aids to Administration'] }),
   ev({ id: 'ep-tongwenguan', y: 1862, k: 'culture', at: [116.4, 39.91], w: 2, m: 'scroll', c: 'g8a.2 hs1.5',
     t: ['京师同文馆创办', 'The Tongwen Guan school founded'],
     s: ['1862年，清政府在北京设立京师同文馆，起初培养外语翻译人才，后来又增设天文、算学等课程。它是洋务派创办的第一所新式学堂。',

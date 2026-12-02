@@ -50,7 +50,8 @@ export function ev(e: EvIn): HistEvent {
     id: e.id, scope: 'china', year: e.y, end: e.end, kind: e.k, lon, lat, place, weight: e.w,
     title: i18(e.t), summary: i18(e.s), points: e.p.map(i18), curriculum: parseCurriculum(e.c),
     model: typeof e.m === 'string' ? { kind: e.m, year: e.y } : e.m ? { year: e.y, ...e.m } : undefined,
-    wiki: e.wiki ? { zh: e.wiki[0], en: e.wiki[1] } : undefined,
+    // an empty title: Wikipedia has no article in that language
+    wiki: e.wiki ? { zh: e.wiki[0] || undefined, en: e.wiki[1] || undefined } : undefined,
     people: e.who?.map(i18),
     story: e.story,
   };

@@ -4,7 +4,7 @@ import { formatArea, polityArea, realmArea } from '../../shared/data/areas.ts';
 import { ERAS, RULERS } from '../../shared/data/eras.ts';
 import { EVENT, EVENTS, hasStory } from '../../shared/data/events.ts';
 import { tr } from '../../shared/data/i18n.ts';
-import { JOURNEYS, PEOPLE, dynastyOfEra, eraIdOfDyn, journeysOf, personNamed, type Journey, type Person } from '../../shared/data/corpus.ts';
+import { JOURNEYS, PEOPLE, dynastyOfEra, eraIdOfDyn, journeysOf, personNamed, personWiki, type Journey, type Person } from '../../shared/data/corpus.ts';
 import { episodesOf, personEpisodes } from '../../shared/data/episodes/index.ts';
 import { LESSON } from '../../shared/data/lessons/index.ts';
 import { PLACE, isCapital, placeName } from '../../shared/data/places.ts';
@@ -24,6 +24,7 @@ import { LIFE, lifeOf, type LifeItem, type LifeKind } from '../../shared/data/li
 import { lifeEvent, lifePlace } from '../../shared/data/scenery.ts';
 import { eventSources } from '../../shared/data/sources.ts';
 import { eventWorldLink, worldForRange } from '../../shared/data/world-sync.ts';
+import { placeWiki } from '../../shared/data/wiki-titles.ts';
 
 export interface CardHooks {
   play(e: HistEvent): void;
@@ -354,7 +355,6 @@ export class Card {
     const twin = life ? lifeEvent(life) : undefined;
     if (twin && !evs.includes(twin)) evs.unshift(twin);
     const modern = p.modern && p.modern.zh !== now.zh ? p.modern : now.zh !== p.name.zh ? p.name : undefined;
-    const wikiName = p.tier > 3 && p.modern?.zh && !p.modern.zh.includes('·') ? p.modern : p.name;
     const capYears = (p.capital ?? []).reduce((s, [a, b]) => s + Math.max(1, Math.min(b, 1949) - a), 0);
     this.setHero(placeModel(p, year), t(p.kind === 'pass' ? 'pass' : 'place'), '#c9a45c', null);
     const showNames = names.length > 1 || (names.length === 1 && names[0].name.zh !== now.zh);
@@ -365,7 +365,7 @@ export class Card {
       p.lore ? h('p', { class: 'sum' }, h('b', { text: tr(p.lore.tag, L) + ' · ' }), tr(p.lore.desc, L)) : null,
       life ? h('p', { class: 'sum', text: tr(life.desc, L) }) : null,
       h('div', { class: 'acts' },
-        this.wikiBtn(life?.wiki ?? { zh: wikiName.zh, en: wikiName.en }, tr(wikiName, L))),
+        this.wikiBtn(life?.wiki ?? placeWiki(p.name.zh) ?? { zh: p.name.zh, en: p.name.en }, tr(p.name, L))),
       showNames ? this.sec(t('namesThrough'), true, this.yearRows(names.map(n => ({
         y: this.span(n.from, n.to), to: mid(n.from, n.to), label: h('b', { text: tr(n.name, L) }), cls: year >= n.from && year <= n.to ? 'cur' : '',
       })))) : null,
@@ -434,7 +434,7 @@ export class Card {
       p.aliases.length && L === 'zh' ? h('p', { class: 'sum', text: '又称 ' + p.aliases.join('、') }) : null,
       h('div', { class: 'acts' },
         ...this.journeyBtn(p),
-        this.wikiBtn({ zh: p.name.zh, en: p.name.en }, tr(p.name, L))),
+        this.wikiBtn(personWiki(p), tr(p.name, L))),
       jStops.length ? this.sec(t('journey'), true, this.yearRows(jStops.map(s => ({
         y: formatYear(s.year, L, { short: true }), to: s.year,
         label: h('span', { text: `${tr(s.name, L)}${s.title.zh && s.title.zh !== s.name.zh ? ' · ' + tr(s.title, L) : ''}` }),

@@ -8,7 +8,7 @@ export const ADDED_ROC: HistEvent[] = [
     s: ['1918年，鲁迅在《新青年》上发表《狂人日记》，这是我国第一篇现代白话小说，借“狂人”之口揭露旧礼教“吃人”的本质。',
       'In 1918 Lu Xun published A Madman’s Diary in New Youth, China’s first modern vernacular short story, exposing the old ritual code as something that “ate people”.'],
     p: [['《新青年》', 'New Youth'], ['第一篇现代白话小说', 'first modern vernacular story'], ['批判旧礼教', 'attacks the old ritual code']],
-    who: [['鲁迅', 'Lu Xun']], wiki: ['狂人日记', 'A Madman\'s Diary'] }),
+    who: [['鲁迅', 'Lu Xun']], wiki: ['狂人日记', 'Diary of a Madman (Lu Xun short story)'] }),
   ev({ id: 'ep-marxism', y: 1918, k: 'culture', at: [116.39, 39.92], w: 2, m: 'scroll', c: 'g8a.4 hs1.7',
     t: ['李大钊宣传十月革命和马克思主义', 'Li Dazhao champions the October Revolution and Marxism'],
     s: ['俄国十月革命胜利后，李大钊在1918年发表《庶民的胜利》《布尔什维主义的胜利》等文章，热情宣传十月革命，成为我国最早传播马克思主义的先驱。',
@@ -45,5 +45,5 @@ export const ADDED_ROC: HistEvent[] = [
     s: ['1927年8月7日，中共中央在汉口召开紧急会议，确定了实行土地革命和武装反抗国民党反动派的总方针。毛泽东在会上提出“须知政权是由枪杆子中取得的”。',
       'On 7 August 1927 the CPC Central Committee held an emergency meeting in Hankou and adopted the line of land revolution and armed resistance to the KMT reactionaries. There Mao Zedong said that political power is obtained from the barrel of a gun.'],
     p: [['1927年8月7日汉口', 'Hankou, 7 August 1927'], ['土地革命', 'land revolution'], ['武装反抗国民党反动派', 'armed resistance']],
-    who: [['毛泽东', 'Mao Zedong']], wiki: ['八七会议', 'August 7 Emergency Conference'] }),
+    who: [['毛泽东', 'Mao Zedong']], wiki: ['八七会议', ''] }),
 ];

@@ -1,8 +1,9 @@
-import type { EventKind, HistEvent, I18n, LonLat, ModelRecipe, Place, Polity, Snapshot, Year } from './types.ts';
+import type { EventKind, HistEvent, I18n, LonLat, ModelRecipe, Place, Polity, Snapshot, Wiki, Year } from './types.ts';
 import { EXTRA_JOURNEYS, EXTRA_PEOPLE } from './journeys.ts';
 import { FIGURES } from './figures.ts';
 import { OWN_REPLACES } from './own.ts';
 import { OWN_CONTENT } from './content/index.ts';
+import { chronicleWiki } from './wiki-titles.ts';
 
 /**
  * The chronicle content (src/shared/data/content/, our own; see docs/data/content.md): chronicle events, settlements
@@ -61,6 +62,30 @@ export const RIVER_LABELS: RiverLabel[] = J.rivers;
 export const MUSIC = J.music;
 export const GAZETTEER = J.gazetteer;
 export const PERSON = new Map(PEOPLE.map(p => [p.id, p]));
+/**
+ * Wikipedia titles for people whose bare name is a disambiguation page (or no page) there; null: no article in that
+ * language (the reader then finds one through the other language's interlanguage link, if any).
+ */
+const PERSON_WIKI: Record<string, { zh?: string; en?: string | null }> = {
+  pekingman: { zh: '北京猿人' }, yao: { en: 'Emperor Yao' }, shun: { en: 'Emperor Shun' }, houji: { zh: '后稷 (人物)' },
+  likui: { en: 'Li Kui (legalist)' }, zhuangzi: { en: 'Zhuang Zhou' }, xunzi: { en: 'Xunzi (philosopher)' },
+  libing: { en: 'Li Bing (Qin)' }, wangjian: { en: 'Wang Jian (Qin)' }, zhangliang: { en: 'Zhang Liang (Western Han)' },
+  huhanye: { en: 'Huhanye' }, mayuan: { en: 'Ma Yuan (Han dynasty)' }, wangjun: { en: 'Wang Jun (Jin dynasty)' },
+  liuyuan: { en: 'Liu Yuan (Han-Zhao)' }, wangmeng: { en: 'Wang Meng (Former Qin)' }, fujian: { en: 'Fu Jian (337–385)' },
+  liuyu: { en: 'Emperor Wu of Song' }, yangjian: { en: 'Emperor Wen of Sui' }, lichun: { zh: '李春 (隋朝)', en: null },
+  'wangbo-sui': { en: null }, limi: { zh: '李密 (隋朝)', en: 'Li Mi (Sui dynasty)' }, lijing: { en: 'Li Jing (Tang dynasty)' },
+  wangbo: { en: 'Wang Bo (poet)' }, jianzhen: { en: 'Jianzhen' }, liyu_nt: { en: 'Li Yu (Southern Tang)' },
+  liuyong: { en: 'Liu Yong (Song dynasty)' }, zhangzai: { zh: '张载 (北宋)' }, chengyi: { en: 'Cheng Yi (philosopher)' },
+  ligang: { en: 'Li Gang (Song dynasty)' }, mengyuanlao: { en: 'Dongjing Meng Hua Lu' }, sabanzhida: { zh: '萨迦·班智达' },
+  tuotuo: { en: "Toqto'a (Yuan dynasty)" }, liuji: { zh: '刘伯温', en: 'Liu Bowen' }, songli: { zh: '宋礼 (尚书)', en: null },
+  lizhi: { en: 'Li Zhi (philosopher)' }, yixin: { en: 'Prince Gong' }, zhangjian: { en: 'Zhang Jian (businessman)' },
+};
+/** The Wikipedia article on a person: their name, unless that is ambiguous there. */
+export function personWiki(p: Person): Wiki {
+  const o = PERSON_WIKI[p.id];
+  const pick = (v: string | null | undefined, name: string) => v === null ? undefined : v ?? name;
+  return { zh: pick(o?.zh, p.name.zh), en: pick(o?.en, p.name.en) };
+}
 const BY_NAME = new Map<string, Person>();
 for (const p of PEOPLE) BY_NAME.set(p.name.zh, p);
 for (const p of PEOPLE) for (const a of p.aliases) if (!BY_NAME.has(a)) BY_NAME.set(a, p);
@@ -182,14 +207,14 @@ export function shortTitle(s: I18n): I18n {
 let tokensByChar: Map<string, { t: string; i: number }[]> | undefined;
 /** People whose tokens the headline names, in PEOPLE order (at most 4); nobody born after the event counts (永乐城 in 1082
  * is not 朱棣's 永乐). */
-function peopleIn(zh: string, year: Year): I18n[] | undefined {
+function peopleIn(zh: string, year: Year): Person[] | undefined {
   if (!tokensByChar) {
     tokensByChar = new Map();
     PEOPLE.forEach((p, i) => { for (const t of p.tokens) if (t.length > 1) { const l = tokensByChar!.get(t[0]); if (l) l.push({ t, i }); else tokensByChar!.set(t[0], [{ t, i }]); } });
   }
   const hit = new Set<number>();
   for (let k = 0; k < zh.length; k++) for (const x of tokensByChar.get(zh[k]) ?? []) if (zh.startsWith(x.t, k) && year >= PEOPLE[x.i].span[0] - (PEOPLE[x.i].fl ? 40 : 0)) hit.add(x.i);
-  return hit.size ? [...hit].sort((a, b) => a - b).slice(0, 4).map(i => PEOPLE[i].name) : undefined;
+  return hit.size ? [...hit].sort((a, b) => a - b).slice(0, 4).map(i => PEOPLE[i]) : undefined;
 }
 
 /** Chronicle milestones and landmark events, minus those already told by a curated event (same year ±1, nearby). */
@@ -215,8 +240,10 @@ export function importedEvents(curated: HistEvent[]): HistEvent[] {
     const kind = kindOf(m.title.zh, m.year);
     const site = m.site.zh ? m.site : undefined;
     const title = shortTitle(m.title);
-    const people = peopleIn(m.title.zh, m.year);
-    const wiki = people?.[0] ?? (!title.zh.endsWith('…') ? title : undefined);
+    const who = peopleIn(m.title.zh, m.year);
+    const people = who?.map(p => p.name);
+    // the first person named, else an article on the event itself where Wikipedia has one (a headline is rarely a title)
+    const wiki = who ? personWiki(who[0]) : chronicleWiki(m.title.zh);
     return {
       id: m.id, scope: 'china', year: m.year, kind, lon: m.lon, lat: m.lat, weight: 3,
       title,

@@ -1,5 +1,5 @@
 import { personModel } from './heroes.ts';
-import { personNamed, type Person } from './corpus.ts';
+import { personNamed, personWiki, type Person } from './corpus.ts';
 import type { I18n, ModelRecipe, Wiki } from './types.ts';
 
 /**
@@ -57,7 +57,7 @@ function P(zh: string, at: At, o: WhoOpt = {}): void {
   const desc = o.desc ? { zh: o.desc[0], en: o.desc[1] } : p ? p.title : { zh: '', en: '' };
   LIFE_LIST.push({
     id: 'p-' + (p?.id ?? zh), era: cur, kind: 'person', name, desc, lon: at[0], lat: at[1], model,
-    wiki: o.wiki ? { zh: o.wiki[0], en: o.wiki[1] } : { zh: name.zh, en: name.en }, ...(p ? { person: p } : {}), tier: o.tier ?? 1,
+    wiki: o.wiki ? { zh: o.wiki[0], en: o.wiki[1] } : p ? personWiki(p) : { zh: name.zh, en: name.en }, ...(p ? { person: p } : {}), tier: o.tier ?? 1,
   });
 }
 
@@ -321,7 +321,7 @@ C('polo', ['马球', 'Polo'], [107.8, 33.9], hero(C2 + 'lf_polo', 'rider'),
 C('tea', ['陆羽煎茶', 'Tea of Lu Yu'], [119.9, 30.9], hero(FD + 'lf_tea', 'ding', { style: 'tang' }),
   ['陆羽著《茶经》，饮茶之风遍及全国，茶圣之名由此而来。', 'Lu Yu wrote The Classic of Tea and tea drinking spread across the empire.'], { wiki: ['茶经', 'The Classic of Tea'] });
 F('hubing', ['胡饼', 'Hu flatbread'], [103.8, 36.06], hero(FD + 'lf_hubing', 'ding'),
-  ['从西域传入的芝麻烤饼，长安街头胡饼店随处可见。', 'Sesame flatbread from the Western Regions, baked in clay ovens all over Chang\'an.'], { wiki: ['胡饼', 'Shaobing'], tier: 2 });
+  ['从西域传入的芝麻烤饼，长安街头胡饼店随处可见。', 'Sesame flatbread from the Western Regions, baked in clay ovens all over Chang\'an.'], { wiki: ['烧饼', 'Shaobing'], tier: 2 });
 C('sancai', ['唐三彩', 'Sancai pottery'], [113.0, 34.75], hero(C2 + 'lf_sancai', 'camel'),
   ['以黄、绿、白为主的低温釉陶，骆驼载乐俑最为著名。', 'Low-fired amber, green and cream glazed pottery; the camel carrying musicians is the most famous.'], { wiki: ['唐三彩', 'Tang dynasty tomb figures'], tier: 2 });
 C('lantern', ['上元灯会', 'Lantern Festival'], [108.1, 34.8], hero('festivals/fs_lantern', 'monument'),
@@ -355,7 +355,7 @@ F('dongpo', ['东坡肉', 'Dongpo pork'], [120.15, 30.25], hero(FD + 'lf_dongpo'
 C('jiaozi-note', ['交子', 'Jiaozi paper money'], [104.07, 30.67], hero(C1 + 'lf_coins', 'scroll', { style: 'jiaozi' }),
   ['北宋成都发行的交子是世界上最早的纸币。', 'Jiaozi notes issued in Chengdu were the world\'s first paper money.'], { wiki: ['交子', 'Jiaozi (currency)'] });
 C('diancha', ['点茶斗茶', 'Whisked tea'], [118.3, 27.0], hero(FD + 'lf_tea', 'ding', { style: 'song' }),
-  ['宋人用建盏点茶，比拼茶汤白沫，宋徽宗亦精于此道。', 'Song people whisked powdered tea in black Jian bowls and competed over the white froth.'], { wiki: ['点茶', 'Chinese tea culture'], tier: 2 });
+  ['宋人用建盏点茶，比拼茶汤白沫，宋徽宗亦精于此道。', 'Song people whisked powdered tea in black Jian bowls and competed over the white froth.'], { wiki: ['点茶', 'Dian cha'], tier: 2 });
 C('midautumn', ['中秋赏月', 'Mid-Autumn'], [116.6, 33.0], hero('festivals/fs_midautumn', 'monument'),
   ['宋代中秋成为正式节日，赏月、吃月饼。', 'Mid-Autumn became a full festival in the Song: moon-viewing and mooncakes.'], { wiki: ['中秋节', 'Mid-Autumn Festival'], tier: 2 });
 P('包拯', [117.27, 31.86], { tier: 2 });
