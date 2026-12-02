@@ -232,7 +232,7 @@ export const LATEQING: Episode[] = [
       },
     ],
     causes: ['opium-war'],
-    leads: [],
+    leads: ['self-strengthening'],
     textbook: [{ book: 'g8a', unit: 1 }, { book: 'hs1', unit: 5 }],
     themes: ['change', 'society'],
     checks: [
@@ -482,7 +482,7 @@ export const LATEQING: Episode[] = [
         gloss: { zh: '这句话概括了洋务思想：制度和伦理不动，只学西方的“术”。', en: 'This sums up the Westernisers’ thinking: leave institutions and ethics alone, and borrow only Western methods.' },
       },
     ],
-    causes: ['second-opium'],
+    causes: ['second-opium', 'taiping'],
     leads: ['frontier-crisis', 'sino-japanese', 'modern-society'],
     textbook: [{ book: 'g8a', unit: 2 }, { book: 'hs1', unit: 5 }],
     themes: ['change', 'society', 'exchange'],

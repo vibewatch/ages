@@ -485,7 +485,7 @@ export const SONGYUAN: Episode[] = [
     causes: ['song-founding', 'liao-song'],
     leads: ['jin-rise'],
     textbook: [{ book: 'g7b', unit: 2 }, { book: 'hs1', unit: 3 }],
-    themes: ['unity', 'society'],
+    themes: ['change', 'unity', 'society'],
     checks: [
       {
         q: { zh: '王安石变法的主要目的是什么？', en: 'What was the main aim of Wang Anshi’s reforms?' },

@@ -96,7 +96,7 @@ export const QINHAN_B: Episode[] = [
         gloss: { zh: '董仲舒把“大一统”说成天经地义，为统一思想、加强中央提供了理论。', en: 'Dong Zhongshu makes “great unity” a law of nature, giving a reason to unite thought and strengthen the centre.' },
       },
     ],
-    causes: ['han-recovery'],
+    causes: ['han-recovery', 'hundred-schools'],
     leads: ['silk-road', 'han-decline', 'han-culture'],
     textbook: [{ book: 'g7a', unit: 3 }, { book: 'hs1', unit: 1 }],
     themes: ['unity', 'frontier'],

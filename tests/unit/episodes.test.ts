@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { PERSON } from '../../src/shared/data/corpus.ts';
 import { EPISODE, EPISODES, THEME, beatsOf, refsOf } from '../../src/shared/data/episodes/index.ts';
+import { CHAPTERS } from '../../src/shared/data/chapters.ts';
 import { ERAS } from '../../src/shared/data/eras.ts';
 import { EVENT } from '../../src/shared/data/events.ts';
 import type { I18n } from '../../src/shared/data/types.ts';
@@ -54,6 +55,31 @@ describe('episodes', () => {
       for (const id of e.leads) { expect(EPISODE.has(id), `${e.id} → ${id}`).toBe(true); expect(EPISODE.get(id)!.causes, `${id} ← ${e.id}`).toContain(e.id); }
       for (const id of e.causes) { expect(EPISODE.has(id), `${e.id} ← ${id}`).toBe(true); expect(EPISODE.get(id)!.leads, `${id} → ${e.id}`).toContain(e.id); }
     }
+  });
+
+  // a lead starts or ends later than its cause (a long thematic episode may begin before it), and never ends before it starts
+  it('lead forward in time, never back', () => {
+    for (const e of EPISODES) for (const id of e.leads) {
+      const b = EPISODE.get(id)!;
+      expect((b.span[0] >= e.span[0] || b.span[1] >= e.span[1]) && b.span[1] > e.span[0], `${e.id} ${e.span} → ${id} ${b.span}`).toBe(true);
+    }
+  });
+
+  it('tell their course inside their span, and sit in an era their span touches', () => {
+    for (const e of EPISODES) {
+      // background may reach back and impact forward; what happens in the course is within the episode's years
+      for (const b of beatsOf(e)) if (b.part === 'course') for (const r of refsOf(b.text.zh)) {
+        const y = EVENT.get(r.id)!.year;
+        expect(y >= e.span[0] && y <= e.span[1], `${e.id} ${e.span}: ${r.id} ${y}`).toBe(true);
+      }
+      const era = ERAS.find(x => x.id === e.era)!;
+      expect(e.span[1] >= era.start && e.span[0] <= era.end, `${e.id} ${e.span} in ${era.id}`).toBe(true);
+    }
+  });
+
+  it('are reachable from the 课本 chapters, each chapter opening onto some', () => {
+    for (const e of EPISODES) expect(CHAPTERS.some(c => c.eras.includes(e.era)), `${e.id}: ${e.era}`).toBe(true);
+    for (const c of CHAPTERS) expect(EPISODES.some(e => c.eras.includes(e.era)), c.id).toBe(true);
   });
 
   it('cover every era of the history (the short Xin dynasty is told within the Han)', () => {

@@ -941,7 +941,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
     id: 'zhanguo-change',
     era: 'zhanguo',
     title: { zh: '战国的社会变革', en: 'Change in the Warring States' },
-    span: [-475, -356],
+    span: [-475, -355],
     question: {
       zh: '战国时期各国为什么纷纷变法？铁农具和牛耕与这场变革有什么关系？',
       en: 'Why did the Warring States one after another reform themselves? What did iron tools and the ox-drawn plough have to do with it?',
@@ -1170,7 +1170,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
       },
     ],
     causes: ['zhanguo-change'],
-    leads: [],
+    leads: ['qin-unify', 'han-wudi'],
     textbook: [{ book: 'g7a', unit: 2 }, { book: 'hs1', unit: 1 }],
     themes: ['culture'],
     checks: [

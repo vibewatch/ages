@@ -95,7 +95,7 @@ export const QIN_UNIFY: Episode = {
       gloss: { zh: '李斯用山海作比：秦要成就大业，就必须广纳各国人才。', en: 'Li Si’s image of mountain and sea: to do great things Qin had to welcome talent from everywhere.' },
     },
   ],
-  causes: ['zhanguo-change'],
+  causes: ['zhanguo-change', 'hundred-schools'],
   leads: ['qin-rule'],
   textbook: [{ book: 'g7a', unit: 3 }, { book: 'hs1', unit: 1 }],
   themes: ['unity'],

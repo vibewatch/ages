@@ -787,7 +787,7 @@ export const MINGQING: Episode[] = [
     id: 'qing-frontier',
     era: 'qing',
     title: { zh: '清朝巩固统一多民族国家', en: 'Qing secures the unified multi-ethnic state' },
-    span: [1685, 1771],
+    span: [1685, 1793],
     question: {
       zh: '面对沙俄的扩张和准噶尔等势力的叛乱，清朝用了哪些办法巩固了东北、西北和西藏的边疆？',
       en: 'Facing Russian expansion and rebellions such as the Dzungars’, how did the Qing secure its frontiers in the northeast, the northwest and Tibet?',
@@ -1013,7 +1013,7 @@ export const MINGQING: Episode[] = [
     causes: ['qing-frontier'],
     leads: ['opium-war'],
     textbook: [{ book: 'g7b', unit: 3 }, { book: 'hs1', unit: 4 }],
-    themes: ['change', 'exchange', 'society'],
+    themes: ['unity', 'exchange', 'society'],
     checks: [
       {
         q: { zh: '军机处的设立标志着', en: 'The creation of the Grand Council marked' },

@@ -517,7 +517,7 @@ export const SUITANG: Episode[] = [
     id: 'tang-ethnic',
     era: 'tang',
     title: { zh: '唐与周边民族', en: 'The Tang and its neighbouring peoples' },
-    span: [630, 800],
+    span: [630, 821],
     question: {
       zh: '唐朝周边有突厥、吐蕃、回纥、靺鞨、南诏等许多民族政权，唐朝是怎样与它们相处的？',
       en: 'Around the Tang lay the Turks, Tibet, the Uyghurs, the Mohe, Nanzhao and many other peoples and states. How did the Tang deal with them?',
@@ -641,7 +641,7 @@ export const SUITANG: Episode[] = [
     id: 'tang-open',
     era: 'tang',
     title: { zh: '开放的唐朝', en: 'The open Tang' },
-    span: [629, 763],
+    span: [627, 763],
     question: {
       zh: '唐朝为什么能吸引四方的使节、商人和留学生？中外交流又给唐朝和世界带来了什么？',
       en: 'Why did the Tang draw envoys, merchants and students from every direction, and what did these exchanges bring to the Tang and the world?',

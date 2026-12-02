@@ -743,7 +743,7 @@ export const WEIJIN: Episode[] = [
     causes: ['feishui'],
     leads: ['sui-unify'],
     textbook: [{ book: 'g7a', unit: 4 }, { book: 'hs1', unit: 2 }],
-    themes: ['frontier', 'society'],
+    themes: ['change', 'frontier', 'society'],
     checks: [
       {
         q: { zh: '下列哪一项不是孝文帝迁都洛阳的原因？', en: 'Which of these was NOT a reason Emperor Xiaowen moved the capital to Luoyang?' },
