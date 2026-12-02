@@ -9,9 +9,11 @@ on:
 permissions:
   contents: read
 
+# Pull requests cancel their superseded runs; every push to main runs to the end, because Pages deploys only a commit
+# whose CI finished green.
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.ref }}-${{ github.event_name == 'pull_request' && 'pr' || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:

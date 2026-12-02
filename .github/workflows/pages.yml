@@ -19,13 +19,30 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  # A slower CI run for an older commit must not deploy over a newer one: deploy only the current tip of main.
+  gate:
     if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.tip.outputs.sha }}
+    steps:
+      - id: tip
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TESTED: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          tip=$(gh api repos/${{ github.repository }}/commits/main --jq .sha)
+          if [ -z "$TESTED" ] || [ "$TESTED" = "$tip" ]; then echo "sha=$tip" >> "$GITHUB_OUTPUT"
+          else echo "main has moved on from $TESTED to $tip; that commit's own CI run will deploy it"; fi
+
+  build:
+    needs: gate
+    if: needs.gate.outputs.sha != ''
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          ref: ${{ needs.gate.outputs.sha }}
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
