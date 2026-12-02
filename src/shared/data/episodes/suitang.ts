@@ -610,13 +610,13 @@ export const SUITANG: Episode[] = [
       {
         q: { zh: '文成公主入藏的主要意义是？', en: 'What was the chief significance of Princess Wencheng’s marriage into Tibet?' },
         options: [
-          { zh: '使吐蕃归入唐朝版图，成为一个州', en: 'It brought Tibet into the empire as a Tang prefecture' },
+          { zh: '使吐蕃归入唐朝版图，成为一个州', en: 'It made the Tibetan Empire a prefecture of the Tang' },
           { zh: '促进唐蕃友好和吐蕃经济文化发展', en: 'It furthered Tang–Tibet friendship and Tibet’s development' },
           { zh: '结束了唐与突厥的战争', en: 'It ended the Tang’s war with the Turks' },
           { zh: '使佛教第一次传入中国', en: 'It brought Buddhism to China for the first time' },
         ],
         answer: 1,
-        why: { zh: '文成公主带去了中原的种子、工艺和书籍，唐蕃关系从此密切。吐蕃仍是独立的政权。', en: 'She brought seeds, crafts and books, and Tang–Tibet ties grew close; Tibet remained its own state.' },
+        why: { zh: '文成公主带去了中原的种子、工艺和书籍，唐蕃关系从此密切。吐蕃仍是独立的政权。', en: 'She brought seeds, crafts and books, and Tang–Tibet ties grew close; the Tibetan Empire (Tubo) remained a separate state.' },
       },
       {
         q: { zh: '唐朝封大祚荣为渤海郡王、封皮逻阁为云南王，说明唐朝处理民族关系的一种方式是？', en: 'The Tang named Da Zuorong Prince of Bohai and Piluoge Prince of Yunnan. Which method does this show?' },
