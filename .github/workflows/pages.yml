@@ -33,11 +33,10 @@ jobs:
           REPO: ${{ github.repository }}
           TESTED: ${{ github.event.workflow_run.head_sha || github.sha }}
         run: |
-          live=$(gh api "repos/$REPO/deployments?environment=github-pages&per_page=20" \
-            --jq '.[] | "\(.id) \(.sha)"' | while read -r id sha; do
-              state=$(gh api "repos/$REPO/deployments/$id/statuses" --jq '.[0].state' 2>/dev/null || true)
-              [ "$state" = success ] && { echo "$sha"; break; }
-            done)
+          # the commit the live site was built from (commit.txt, written by the build job below); the deployment
+          # records carry the workflow's own sha, which for workflow_run is main's tip, not the tested commit
+          url=$(gh api "repos/$REPO/pages" --jq .html_url)
+          live=$(curl -fsSL "${url%/}/commit.txt" 2>/dev/null | tr -dc 0-9a-f || true)
           if [ -z "$live" ] || [ "$live" = "$TESTED" ]; then echo "sha=$TESTED" >> "$GITHUB_OUTPUT"; exit 0; fi
           rel=$(gh api "repos/$REPO/compare/$live...$TESTED" --jq .status)
           if [ "$rel" = ahead ]; then echo "sha=$TESTED" >> "$GITHUB_OUTPUT"
@@ -61,6 +60,7 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+      - run: echo "${{ needs.gate.outputs.sha }}" > dist/commit.txt
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
