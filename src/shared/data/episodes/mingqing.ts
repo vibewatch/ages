@@ -14,7 +14,7 @@ export const MINGQING: Episode[] = [
     },
     answer: {
       zh: '朱元璋看到元末朝政混乱、权臣专横，一心要让朱家江山长久。他废行省、废丞相，让六部和地方三司直接听命于皇帝，又用锦衣卫监视官民、用八股取士控制读书人。君主专制由此空前加强，但也让皇帝负担沉重、思想受到束缚。',
-      en: 'Zhu had watched late-Yuan government fall into disorder under overmighty ministers, and he meant his family’s rule to last. He abolished the provincial secretariats and the chancellor so that the Six Ministries and the provincial offices answered to the emperor alone, watched officials and people through the Embroidered Uniform Guard, and controlled scholars through the eight-legged examination essay. Imperial autocracy grew stronger than ever, but the emperor was overloaded and thought was confined.',
+      en: 'Zhu had watched late-Yuan government fall into disorder under overmighty ministers, and he meant his family’s rule to last. He abolished the branch secretariats and the chancellor so that the Six Ministries and the provincial offices answered to the emperor alone, watched officials and people through the Embroidered Uniform Guard, and controlled scholars through the eight-legged examination essay. Imperial autocracy grew stronger than ever, but the emperor was overloaded and thought was confined.',
     },
     maps: [
       { year: 1363, label: { zh: '1363年 · 元末群雄', en: '1363 · rivals of late Yuan' } },
@@ -185,7 +185,7 @@ export const MINGQING: Episode[] = [
         year: 1405,
         text: {
           zh: '1405年，明成祖派郑和率领庞大的船队[[m-ming-1405|从刘家港出发]]，开始[[zhenghe|下西洋]]。到1433年，郑和先后七次远航，访问了亚非三十多个国家和地区，最远到达非洲东海岸和红海沿岸；[[l-ming-14|最后一次]]出航在1431年。船队带去丝绸、瓷器，换回各地特产，许多国家派使者随船来访。',
-          en: 'In 1405 Yongle sent Zheng He with a great fleet [[m-ming-1405|out from Liujiagang]] on the first of the [[zhenghe|voyages to the Western Ocean]]. By 1433 Zheng He had sailed seven times, visiting more than thirty lands in Asia and Africa and reaching as far as the east coast of Africa and the Red Sea; the [[l-ming-14|last voyage]] set out in 1431. The fleets carried silk and porcelain, brought back local goods, and many states sent envoys home with them.',
+          en: 'In 1405 Yongle sent Zheng He with a great fleet [[m-ming-1405|out from Liujiagang]] on the first of the [[zhenghe|voyages to the Western Ocean]]. By 1433 Zheng He had sailed seven times, visiting more than thirty lands in Asia and Africa and reaching as far as the east coast of Africa and the Red Sea; the [[l-ming-14|last voyage]] set out in 1431. The fleets carried silk and porcelain, brought back local goods, and many states sent envoys back to China with them.',
         },
       },
     ],
@@ -275,7 +275,7 @@ export const MINGQING: Episode[] = [
     },
     answer: {
       zh: '在北方，明朝经历土木之变后大规模修筑长城，最终又以俺答封贡、开放互市换来了长期和平；在东南，戚继光等将领训练新军平定了倭患，放宽海禁也减少了走私和海盗。军事防御与和平交往相结合，边防才稳定下来，但长期用兵耗费巨大。',
-      en: 'In the north, after the Tumu disaster Ming rebuilt the Great Wall on a vast scale, and in the end bought a long peace by granting Altan Khan a title and opening border markets. In the southeast, Qi Jiguang and other generals trained new armies and ended the pirate raids, and easing the sea ban cut smuggling and piracy. Defence combined with peaceful exchange steadied the frontiers, but the long wars cost enormous sums.',
+      en: 'In the north, after the Tumu crisis Ming rebuilt the Great Wall on a vast scale, and in the end bought a long peace by granting Altan Khan a title and opening border markets. In the southeast, Qi Jiguang and other generals trained new armies and ended the pirate raids, and easing the sea ban cut smuggling and piracy. Defence combined with peaceful exchange steadied the frontiers, but the long wars cost enormous sums.',
     },
     maps: [
       { year: 1449, label: { zh: '1449年 · 土木之变', en: '1449 · the Tumu crisis' } },
@@ -315,7 +315,7 @@ export const MINGQING: Episode[] = [
         year: 1571,
         text: {
           zh: '北方的蒙古俺答汗要求通贡互市不成，1550年率兵[[m-ming-1550|围攻北京]]。几经交涉，1571年明朝[[m-ming-1571|册封俺答为顺义王]]，在边境开放互市。蒙古的马匹、皮毛换来汉族的粮食、布匹和铁锅，此后北方边境几十年大体安宁。',
-          en: 'In the north, Altan Khan of the Mongols, refused tribute trade and markets, [[m-ming-1550|besieged Beijing]] in 1550. After long negotiation, in 1571 the Ming [[m-ming-1571|made Altan Prince Shunyi]] and opened markets along the border. Mongol horses and furs were traded for Han grain, cloth and iron pots, and for decades afterwards the northern frontier was largely at peace.',
+          en: 'In the north, Altan Khan of the Mongols, refused the tribute trade and border markets he asked for, [[m-ming-1550|besieged Beijing]] in 1550. After long negotiation, in 1571 the Ming [[m-ming-1571|made Altan Prince Shunyi]] and opened markets along the border. Mongol horses and furs were traded for Han grain, cloth and iron pots, and for decades afterwards the northern frontier was largely at peace.',
         },
       },
     ],
@@ -521,7 +521,7 @@ export const MINGQING: Episode[] = [
           { zh: '都是西方传教士', en: 'Both were Western missionaries' },
         ],
         answer: 1,
-        why: { zh: '他们都反对死守教条，强调人自己的判断，对八股取士下僵化的思想是一种冲击。', en: 'Both rejected clinging to dogma and stressed one’s own judgment, a challenge to the rigid thinking of the examination culture.' },
+        why: { zh: '他们都反对死守教条，强调人自己的判断，对八股取士下僵化的思想是一种冲击。', en: 'Both rejected clinging to dogma and stressed one’s own judgement, a challenge to the rigid thinking of the examination culture.' },
       },
     ],
   },
@@ -906,7 +906,7 @@ export const MINGQING: Episode[] = [
         options: [
           { zh: '清朝出兵把他们强行迁回', en: 'that the Qing forced them back by arms' },
           { zh: '沙俄主动送他们回国', en: 'that Russia sent them home of its own accord' },
-          { zh: '他们对祖国的认同和清朝民族政策的吸引力', en: 'their attachment to their homeland and the pull of Qing policy toward its peoples' },
+          { zh: '他们对祖国的认同和清朝民族政策的吸引力', en: 'their attachment to their homeland and the pull of Qing policy towards its peoples' },
           { zh: '清朝与俄国划定了西段边界', en: 'that the Qing and Russia fixed the western border' },
         ],
         answer: 2,

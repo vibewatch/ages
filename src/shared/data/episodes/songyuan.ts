@@ -562,7 +562,7 @@ export const SONGYUAN: Episode[] = [
         year: 1120,
         text: {
           zh: '宋朝看到辽衰败，想趁机收复燕云。1120年，宋与金派使者渡海往来，[[m-beisong-1120|订立“海上之盟”]]：双方夹攻辽，事成后燕京等地归宋，宋把给辽的岁币转给金。同年江南爆发[[l-beisong-44|方腊起义]]，宋调兵镇压，攻辽一再拖延；金军则[[l-beisong-45|攻破了辽上京]]。',
-          en: 'Seeing Liao collapse, Song saw a chance to win back the Sixteen Prefectures. In 1120 envoys crossed the sea between Song and Jin and [[m-beisong-1120|made the “Alliance at Sea”]]: the two would attack Liao together, Yanjing and its lands would go to Song, and Song would pay Jin what it had paid Liao. That year [[l-beisong-44|Fang La rose in revolt]] in the south; Song sent troops to crush him and kept putting off its attack, while Jin [[l-beisong-45|took the Liao Supreme Capital]].',
+          en: 'With Liao collapsing, Song saw a chance to win back the Sixteen Prefectures. In 1120 envoys crossed the sea between Song and Jin and [[m-beisong-1120|made the “Alliance at Sea”]]: the two would attack Liao together, Yanjing and its lands would go to Song, and Song would pay Jin what it had paid Liao. That year [[l-beisong-44|Fang La rose in revolt]] in the south; Song sent troops to crush him and kept putting off its attack, while Jin [[l-beisong-45|took the Liao Supreme Capital]].',
         },
       },
       {

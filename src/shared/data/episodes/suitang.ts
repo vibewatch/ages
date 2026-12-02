@@ -557,7 +557,7 @@ export const SUITANG: Episode[] = [
       {
         text: {
           zh: '对北方和东北，唐朝多用册封。744年[[m-tang-744|回纥统一各部]]，唐玄宗封其首领为怀仁可汗；回纥后来出兵帮助唐朝平定安史之乱，788年[[l-tang-59|请求改称回鹘]]。靺鞨首领大祚荣[[m-tang-698|建立政权]]，713年[[l-tang-31|被唐朝封为渤海郡王]]，渤海仿照唐朝制度，被称为“海东盛国”。',
-          en: 'To the north and north-east the Tang mostly granted titles. When [[m-tang-744|the Uyghurs united their tribes]] in 744, Xuanzong named their leader the Huairen Qaghan; Uyghur troops later helped the Tang put down the An Lushan rebellion, and in 788 [[l-tang-59|they asked to be called Huihu]]. The Mohe leader Da Zuorong [[m-tang-698|founded a state]] and in 713 [[l-tang-31|was made Prince of Bohai by the Tang]]; Bohai copied Tang institutions and was called “the flourishing state east of the sea”.',
+          en: 'To the north and north-east the Tang mostly granted titles. When [[m-tang-744|the Uyghurs united their tribes]] in 744, Xuanzong named their leader the Huairen Qaghan; Uyghur troops later helped the Tang put down the An Lushan rebellion, and in 788 [[l-tang-59|they asked that their name be written Huihu instead of Huihe]]. The Mohe leader Da Zuorong [[m-tang-698|founded a state]] and in 713 [[l-tang-31|was made Prince of Bohai by the Tang]]; Bohai copied Tang institutions and was called “the flourishing state east of the sea”.',
         },
       },
       {
@@ -955,7 +955,7 @@ export const SUITANG: Episode[] = [
         year: 880,
         text: {
           zh: '赋税越来越重，又连年灾荒，875年王仙芝、[[huangchao|黄巢起义]]爆发。起义军转战南北，880年[[m-tang-880|攻入长安]]。黄巢部将[[l-tang-78|朱温投降唐朝]]，[[m-tang-884|起义最终失败]]，但唐朝的统治已被沉重打击。907年，朱温[[tang_fall|废唐称帝]]，唐朝灭亡。',
-          en: 'Taxes grew heavier and famine struck year after year, and in 875 the rising of Wang Xianzhi and [[huangchao|Huang Chao]] broke out. The rebels fought their way across the country and in 880 [[m-tang-880|entered Chang’an]]. Huang Chao’s general [[l-tang-78|Zhu Wen went over to the Tang]] and [[m-tang-884|the rising was finally defeated]], but Tang rule had been shattered. In 907 Zhu Wen [[tang_fall|deposed the Tang and took the throne himself]], and the Tang was over.',
+          en: 'Taxes grew heavier and famine struck year after year, and in 875 the rising of Wang Xianzhi and [[huangchao|Huang Chao]] broke out. The rebels fought their way across the country and in 880 [[m-tang-880|entered Chang’an]]. Huang Chao’s general [[l-tang-78|Zhu Wen went over to the Tang]] and [[m-tang-884|the rising was finally defeated]], but Tang rule had been dealt a heavy blow. In 907 Zhu Wen [[tang_fall|deposed the Tang and took the throne himself]], and the Tang was over.',
         },
       },
     ],
