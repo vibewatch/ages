@@ -20,7 +20,7 @@ export const CH5: Lesson[] = [
       },
       {
         ev: 'keju',
-        body: { zh: '隋文帝开始用分科考试的办法选拔官员，隋炀帝设置进士科，标志着科举制正式诞生。从此读书人可以凭才学做官，打破了士族对官职的垄断。', en: 'Emperor Wen began choosing officials through examinations in several subjects, and Emperor Yang’s jinshi degree marks the birth of the imperial examinations. Scholars could now win office by learning, breaking the great clans’ monopoly.' },
+        body: { zh: '隋文帝开始用分科考试的办法选拔官员，隋炀帝设置进士科，标志着科举制正式诞生。从此读书人可以凭才学做官，打破了士族对官职的垄断。', en: 'Emperor Wen began choosing officials through examinations in several subjects, and Emperor Yang’s jinshi (presented scholar) degree marks the birth of the imperial examinations. Scholars could now win office by learning, breaking the great clans’ hold on office.' },
         src: { zh: '统编版七年级下册第一单元 · 《隋书》 · 《通典·选举》', en: 'PEP textbook, Grade 7 vol. 2, unit 1 · Suishu · Tongdian, Selection of Officials' },
       },
       {
@@ -128,7 +128,7 @@ export const CH5: Lesson[] = [
   {
     id: 'ch5-3', book: 'g7b', unit: 1, minutes: 8,
     title: { zh: '开放的大唐', en: 'An open Tang' },
-    blurb: { zh: '玄奘西行、遣唐使来华、文成公主入藏、鉴真东渡，唐诗与艺术灿烂辉煌，展现了开放包容的盛唐气象。', en: 'Xuanzang’s journey, Japan’s envoys, Princess Wencheng, Jianzhen’s voyage and the art of Tang poetry show an open, confident age.' },
+    blurb: { zh: '玄奘西行、遣唐使来华、文成公主入藏、鉴真东渡，唐诗与艺术灿烂辉煌，展现了开放包容的盛唐气象。', en: 'Xuanzang’s journey west, Japan’s envoys, Princess Wencheng’s move to Tibet, Jianzhen’s voyage east and brilliant Tang poetry and art show an open, tolerant age.' },
     steps: [
       {
         year: 627, at: [108.9, 34.3, 80],
@@ -143,7 +143,7 @@ export const CH5: Lesson[] = [
       },
       {
         ev: 'kentoshi',
-        body: { zh: '日本先后十几次派遣唐使来华，学习唐朝的制度和文化。日本的大化改新以唐朝制度为蓝本，都城平城京也仿照长安城布局。', en: 'Japan sent envoys to the Tang more than ten times to study its government and culture. Japan’s Taika Reform took Tang institutions as its model, and its capital Heijo-kyo was laid out like Chang’an.' },
+        body: { zh: '日本先后十几次派遣唐使来华，学习唐朝的制度和文化。日本的大化改新以唐朝制度为蓝本，都城平城京也仿照长安城布局。', en: 'Japan sent envoys to the Tang more than ten times to study its government and culture. Japan’s Taika Reform took Tang institutions as its model, and its capital Heijō-kyō was laid out like Chang’an.' },
         src: { zh: '统编版七年级下册第一单元 · 《旧唐书·日本传》 · 《日本书纪》', en: 'PEP textbook, Grade 7 vol. 2, unit 1 · Old Book of Tang, Account of Japan · Nihon Shoki' },
       },
       {
@@ -158,8 +158,8 @@ export const CH5: Lesson[] = [
       },
       {
         ev: 'jianzhen',
-        body: { zh: '唐朝高僧鉴真应邀东渡日本，前五次都失败了，双目失明仍不放弃，753年第六次终于成功。他在日本传播佛教和唐文化，设计建造了唐招提寺。', en: 'Invited to Japan, the Tang monk Jianzhen failed five times and lost his sight, yet kept trying and arrived on his sixth attempt in 753. He spread Buddhism and Tang culture there and designed the Toshodai-ji temple.' },
-        src: { zh: '统编版七年级下册第一单元 · 真人元开《唐大和上东征传》', en: 'PEP textbook, Grade 7 vol. 2, unit 1 · Omi no Mifune, Voyage East of the Tang Master' },
+        body: { zh: '唐朝高僧鉴真应邀东渡日本，前五次都失败了，双目失明仍不放弃，753年第六次终于成功。他在日本传播佛教和唐文化，设计建造了唐招提寺。', en: 'Invited to Japan, the Tang monk Jianzhen failed five times and lost his sight, yet kept trying and arrived on his sixth attempt in 753. He spread Buddhism and Tang culture there and designed the Tōshōdai-ji temple.' },
+        src: { zh: '统编版七年级下册第一单元 · 真人元开《唐大和上东征传》', en: 'PEP textbook, Grade 7 vol. 2, unit 1 · Ōmi no Mifune, Voyage East of the Tang Master' },
       },
     ],
     checks: [
@@ -197,7 +197,7 @@ export const CH5: Lesson[] = [
       },
       {
         ev: 'anshi',
-        body: { zh: '755年节度使安禄山和史思明从范阳起兵叛乱，先后攻占洛阳、长安，史称“安史之乱”。', en: 'In 755 the military governor An Lushan and his ally Shi Siming rebelled at Fanyang and captured Luoyang and then Chang’an: the An–Shi Rebellion.' },
+        body: { zh: '755年节度使安禄山和史思明从范阳起兵叛乱，先后攻占洛阳、长安，史称“安史之乱”。', en: 'In 755 the military governor An Lushan and his ally Shi Siming rebelled at Fanyang and captured Luoyang and then Chang’an: the An–Shi rebellion, named after its two leaders.' },
         src: { zh: '统编版七年级下册第一单元 · 《旧唐书·安禄山传》', en: 'PEP textbook, Grade 7 vol. 2, unit 1 · Old Book of Tang, Biography of An Lushan' },
       },
       {

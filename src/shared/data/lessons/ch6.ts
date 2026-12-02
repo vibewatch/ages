@@ -5,7 +5,7 @@ export const CH6: Lesson[] = [
   {
     id: 'ch6-1', book: 'g7b', unit: 2, minutes: 7,
     title: { zh: '五代十国与北宋、辽、西夏并立', en: 'Five Dynasties, then Song beside Liao and Xia' },
-    blurb: { zh: '唐亡后中原五代更替，契丹建辽、取得燕云十六州；赵匡胤建立北宋，与辽订立澶渊之盟，党项建立西夏。', en: 'After the Tang, five dynasties follow in the north and the Khitan Liao gains the Sixteen Prefectures; Zhao Kuangyin founds the Song, makes peace with the Liao at Chanyuan, and the Tangut found Western Xia.' },
+    blurb: { zh: '唐亡后中原五代更替，契丹建辽、取得燕云十六州；赵匡胤建立北宋，与辽订立澶渊之盟，党项建立西夏。', en: 'After the Tang, five dynasties follow in the north and the Khitan Liao gains the Sixteen Prefectures; Zhao Kuangyin founds the Song, makes peace with the Liao at Chanyuan, and the Tangut set up Western Xia.' },
     steps: [
       {
         year: 907, at: [113, 36, 60],
@@ -20,7 +20,7 @@ export const CH6: Lesson[] = [
       },
       {
         ev: 'yanyun_sixteen',
-        body: { zh: '936年石敬瑭借契丹兵建立后晋，把燕云十六州割给契丹。中原王朝从此失去北方的险要屏障，这成为后来宋辽对峙的重要背景。', en: 'In 936 Shi Jingtang founded the Later Jin with Khitan help and handed the Sixteen Prefectures of Yanyun to the Khitan. The northern dynasties lost their mountain barrier, which shaped the later standoff between Song and Liao.' },
+        body: { zh: '936年石敬瑭借契丹兵建立后晋，把燕云十六州割给契丹。中原王朝从此失去北方的险要屏障，这成为后来宋辽对峙的重要背景。', en: 'In 936 Shi Jingtang founded the Later Jin with Khitan help and handed the Sixteen Prefectures of Yanyun to the Khitan. The Central Plains dynasties lost their mountain barrier in the north, which shaped the later standoff between Song and Liao.' },
         src: { zh: '统编版七年级下册第二单元 · 《旧五代史·晋高祖纪》', en: 'PEP textbook, Grade 7 vol. 2, unit 2 · Old History of the Five Dynasties, Jin Gaozu' },
       },
       {
@@ -64,7 +64,7 @@ export const CH6: Lesson[] = [
   {
     id: 'ch6-2', book: 'g7b', unit: 2, minutes: 7,
     title: { zh: '北宋的经济、科技与文化', en: 'Northern Song economy, inventions and culture' },
-    blurb: { zh: '宋代农业、商业繁荣，四川出现交子；指南针用于航海，毕昇发明活字印刷；王安石变法，宋词兴盛，《清明上河图》描绘开封繁华。', en: 'Song farming and trade flourish and Sichuan issues jiaozi; the compass goes to sea and Bi Sheng invents movable type; Wang Anshi reforms, Song lyrics bloom and a great scroll paints Kaifeng.' },
+    blurb: { zh: '宋代农业、商业繁荣，四川出现交子；指南针用于航海，毕昇发明活字印刷；王安石变法，宋词兴盛，《清明上河图》描绘开封繁华。', en: 'Song farming and trade flourish and Sichuan issues jiaozi, the first paper money; the compass goes to sea and Bi Sheng invents movable type; Wang Anshi brings in reforms, Song lyrics bloom and the Qingming scroll pictures busy Kaifeng.' },
     steps: [
       {
         year: 1012, at: [114, 31, 45],
@@ -74,7 +74,7 @@ export const CH6: Lesson[] = [
       },
       {
         ev: 'jiaozi',
-        body: { zh: '商业繁荣，铜钱、铁钱携带不便。北宋前期四川地区出现了“交子”，这是世界上最早的纸币。东京开封打破了坊和市的界限，还出现了娱乐场所“瓦子”。', en: 'Trade boomed and heavy copper and iron coins were awkward to carry, so early in the Northern Song Sichuan began to use jiaozi, the world’s first paper money. In Kaifeng shops spread beyond the old walled markets, and entertainment quarters called wazi appeared.' },
+        body: { zh: '商业繁荣，铜钱、铁钱携带不便。北宋前期四川地区出现了“交子”，这是世界上最早的纸币。东京开封打破了坊和市的界限，还出现了娱乐场所“瓦子”。', en: 'Trade boomed and heavy copper and iron coins were awkward to carry, so early in the Northern Song Sichuan began to use jiaozi, the world’s first paper money. In Kaifeng trade was no longer shut inside set markets apart from the residential wards, and entertainment quarters called wazi appeared.' },
         src: { zh: '统编版七年级下册第二单元 · 《宋史·食货志》 · 《东京梦华录》', en: 'PEP textbook, Grade 7 vol. 2, unit 2 · Songshi, Food and Money · Dongjing Meng Hua Lu' },
       },
       {
@@ -84,7 +84,7 @@ export const CH6: Lesson[] = [
       },
       {
         ev: 'bisheng',
-        body: { zh: '北宋平民毕昇发明了泥活字印刷术，比雕版印刷更省时省力。沈括在《梦溪笔谈》中记载了这项发明。', en: 'Bi Sheng, a commoner of the Northern Song, invented printing with movable clay type, faster and cheaper than carving whole blocks. Shen Kuo described the invention in his Dream Pool Essays.' },
+        body: { zh: '北宋平民毕昇发明了泥活字印刷术，比雕版印刷更省时省力。沈括在《梦溪笔谈》中记载了这项发明。', en: 'Bi Sheng, a commoner of the Northern Song, invented printing with movable clay type, faster and less laborious than carving whole blocks. Shen Kuo described the invention in his Dream Pool Essays.' },
         src: { zh: '统编版七年级下册第二单元 · 沈括《梦溪笔谈》卷十八', en: 'PEP textbook, Grade 7 vol. 2, unit 2 · Shen Kuo, Dream Pool Essays, ch. 18' },
       },
       {
@@ -128,7 +128,7 @@ export const CH6: Lesson[] = [
   {
     id: 'ch6-3', book: 'g7b', unit: 2, minutes: 6,
     title: { zh: '金的兴起、南宋与经济重心南移', en: 'The Jin, the Southern Song and the shift south' },
-    blurb: { zh: '女真建金，先灭辽后灭北宋；南宋建立，岳飞抗金，宋金对峙；南宋时我国经济重心南移完成。', en: 'The Jurchen Jin destroys the Liao and then the Northern Song; the Southern Song begins, Yue Fei fights back, and by the Southern Song the centre of the economy has moved south.' },
+    blurb: { zh: '女真建金，先灭辽后灭北宋；南宋建立，岳飞抗金，宋金对峙；南宋时我国经济重心南移完成。', en: 'The Jurchen Jin destroys the Liao and then the Northern Song; the Southern Song begins, Yue Fei resists the Jin and Song and Jin face off, and by the Southern Song the centre of the economy has moved south.' },
     steps: [
       {
         year: 1100, at: [124, 44, 50],
@@ -168,7 +168,7 @@ export const CH6: Lesson[] = [
         q: { zh: '“苏湖熟，天下足”反映了什么？', en: 'What does “when Suzhou and Huzhou ripen, the realm has enough” show?' },
         options: [{ zh: '南方成为全国经济重心', en: 'The south had become the centre of the economy' }, { zh: '北方农业恢复发展', en: 'Farming in the north had recovered' }, { zh: '海外贸易超过农业', en: 'Overseas trade had overtaken farming' }, { zh: '南宋定都苏州', en: 'The Southern Song had its capital at Suzhou' }],
         answer: 0, ev: 'south_shift',
-        why: { zh: '这句谚语说明太湖流域已成为全国重要的粮仓，南宋时经济重心南移完成；南宋的都城是临安。', en: 'The saying shows the Lake Tai region had become the realm’s granary as the economy’s centre finished moving south; the Southern Song capital was Lin’an.' },
+        why: { zh: '这句谚语说明太湖流域已成为全国重要的粮仓，南宋时经济重心南移完成；南宋的都城是临安。', en: 'The saying shows the Lake Tai region had become a major granary of the realm as the economy’s centre finished moving south; the Southern Song capital was Lin’an.' },
       },
       { order: ['jin_found', 'jingkang', 'yuefei', 'south_shift'] },
       { where: 'yuefei', tol: 400 },
@@ -187,7 +187,7 @@ export const CH6: Lesson[] = [
       {
         year: 1190, at: [110, 47, 60],
         title: { zh: '草原上的蒙古族', en: 'The Mongols of the steppe' },
-        body: { zh: '蒙古族很早就生活在额尔古纳河一带，后来向西迁徙到蒙古高原。12世纪时，蒙古各部互相争斗，长期处于分裂状态。', en: 'The Mongols lived early on around the Ergune river and later moved west onto the Mongolian plateau. In the 12th century the Mongol tribes fought one another and stayed divided.' },
+        body: { zh: '蒙古族很早就生活在额尔古纳河一带，后来向西迁徙到蒙古高原。12世纪时，蒙古各部互相争斗，长期处于分裂状态。', en: 'The Mongols long lived around the Ergune river and later moved west onto the Mongolian plateau. In the 12th century the Mongol tribes fought one another and stayed divided.' },
         src: { zh: '统编版七年级下册第二单元 · 《蒙古秘史》 · 《旧唐书·室韦传》', en: 'PEP textbook, Grade 7 vol. 2, unit 2 · Secret History of the Mongols · Old Book of Tang, Shiwei' },
       },
       {
@@ -207,7 +207,7 @@ export const CH6: Lesson[] = [
       },
       {
         ev: 'guoshoujing',
-        body: { zh: '元朝郭守敬主持全国天文测量，编成《授时历》。它以365.2425日为一年，与现行公历相同，但比公历早约300年。', en: 'Guo Shoujing led astronomical surveys across the Yuan realm and produced the Shoushi calendar. Its year of 365.2425 days matches today’s Gregorian calendar, about 300 years earlier.' },
+        body: { zh: '元朝郭守敬主持全国天文测量，编成《授时历》。它以365.2425日为一年，与现行公历相同，但比公历早约300年。', en: 'Guo Shoujing led astronomical surveys across the Yuan realm and produced the Shoushi calendar. Its year of 365.2425 days matches today’s Gregorian calendar, which came about 300 years later.' },
         src: { zh: '统编版七年级下册第二单元 · 《元史·郭守敬传》《历志》', en: 'PEP textbook, Grade 7 vol. 2, unit 2 · Yuanshi, Guo Shoujing · Treatise on the Calendar' },
       },
     ],

@@ -5,12 +5,12 @@ export const CH4: Lesson[] = [
   {
     id: 'ch4-1', book: 'g7a', unit: 4, minutes: 7,
     title: { zh: '三国鼎立', en: 'The Three Kingdoms' },
-    blurb: { zh: '赤壁之战后魏、蜀、吴三分天下，各自经营一方，最终由西晋重新统一。', en: 'After the Red Cliffs, Wei, Shu and Wu split the land and each built up its own region, until the Western Jin reunited China.' },
+    blurb: { zh: '赤壁之战后魏、蜀、吴三分天下，各自经营一方，最终由西晋重新统一。', en: 'After the battle of the Red Cliffs, Wei, Shu and Wu split the land and each built up its own region, until the Western Jin reunited China.' },
     steps: [
       {
         year: 208, at: [113, 31, 45],
         title: { zh: '赤壁之后', en: 'After the Red Cliffs' },
-        body: { zh: '东汉末年群雄割据。曹操在官渡之战后统一北方，208年在赤壁被孙权、刘备联军打败，退回北方，三分天下的格局由此奠定。', en: 'Warlords carved up the late Eastern Han. Cao Cao won the north at Guandu, but in 208 Sun Quan and Liu Bei beat him at the Red Cliffs and he fell back north, setting up a three-way split.' },
+        body: { zh: '东汉末年群雄割据。曹操在官渡之战后统一北方，208年在赤壁被孙权、刘备联军打败，退回北方，三分天下的格局由此奠定。', en: 'Warlords carved up the late Eastern Han. After the battle of Guandu Cao Cao united the north, but in 208 Sun Quan and Liu Bei beat him at the Red Cliffs and he fell back north, setting up a three-way split.' },
         src: { zh: '统编版七年级上册第四单元 · 《三国志·武帝纪》《周瑜传》', en: 'PEP textbook, Grade 7 vol. 1, unit 4 · Sanguozhi, Annals of Cao Cao · Biography of Zhou Yu' },
       },
       {
@@ -20,12 +20,12 @@ export const CH4: Lesson[] = [
       },
       {
         ev: 'zhugeliang_beifa',
-        body: { zh: '刘备死后，丞相诸葛亮辅佐刘禅，发展蜀地经济，改善与西南各族的关系。他上《出师表》，多次率军北伐曹魏，最终病逝于五丈原。', en: 'After Liu Bei died, the chancellor Zhuge Liang served his son Liu Shan, built up Shu’s economy and improved relations with the south-western peoples. He presented his Memorial on Sending Out the Army and led repeated campaigns against Wei, dying in camp at Wuzhang Plain.' },
+        body: { zh: '刘备死后，丞相诸葛亮辅佐刘禅，发展蜀地经济，改善与西南各族的关系。他上《出师表》，多次率军北伐曹魏，最终病逝于五丈原。', en: 'After Liu Bei died, the chancellor Zhuge Liang served his son Liu Shan, built up Shu’s economy and improved relations with the south-western peoples. He presented his Memorial on Sending Out the Army and led repeated campaigns against Wei, dying of illness at Wuzhang Plain.' },
         src: { zh: '统编版七年级上册第四单元 · 《三国志·诸葛亮传》', en: 'PEP textbook, Grade 7 vol. 1, unit 4 · Sanguozhi, Biography of Zhuge Liang' },
       },
       {
         ev: 'weiwen_yizhou',
-        body: { zh: '孙吴兴修水利、发展造船业，开发江南。230年孙权派卫温率船队到达夷洲（今台湾），加强了大陆与台湾地区的联系。', en: 'Wu built waterworks and ships and opened up the lower Yangtze. In 230 Sun Quan sent Wei Wen with a fleet to Yizhou, today’s Taiwan, strengthening the mainland’s early ties with the island.' },
+        body: { zh: '孙吴兴修水利、发展造船业，开发江南。230年孙权派卫温率船队到达夷洲（今台湾），加强了大陆与台湾地区的联系。', en: 'Wu built waterworks and ships and opened up the lower Yangtze. In 230 Sun Quan sent Wei Wen with a fleet to Yizhou, today’s Taiwan, strengthening the mainland’s ties with the island.' },
         src: { zh: '统编版七年级上册第四单元 · 《三国志·吴主传》', en: 'PEP textbook, Grade 7 vol. 1, unit 4 · Sanguozhi, Biography of Sun Quan' },
       },
       {
@@ -123,7 +123,7 @@ export const CH4: Lesson[] = [
   {
     id: 'ch4-3', book: 'g7a', unit: 4, minutes: 8,
     title: { zh: '北魏孝文帝改革与民族交融', en: 'Emperor Xiaowen and the blending of peoples' },
-    blurb: { zh: '鲜卑族建立的北魏统一北方，孝文帝迁都洛阳、推行汉化；南北两地的科技与文化也各有成就。', en: 'The Xianbei Northern Wei united the north and Emperor Xiaowen moved to Luoyang and adopted Han ways; north and south both made great advances in science and culture.' },
+    blurb: { zh: '鲜卑族建立的北魏统一北方，孝文帝迁都洛阳、推行汉化；南北两地的科技与文化也各有成就。', en: 'The Xianbei Northern Wei unites the north and Emperor Xiaowen moves to Luoyang and adopts Han ways; north and south each have their achievements in science and culture.' },
     steps: [
       {
         year: 420, at: [112, 35, 55],
@@ -158,7 +158,7 @@ export const CH4: Lesson[] = [
       },
       {
         ev: 'qimin',
-        body: { zh: '北魏贾思勰总结黄河中下游地区的农牧业生产经验，写成《齐民要术》，这是我国现存最早、最完整的农书。', en: 'Jia Sixie of the Northern Wei gathered the farming and herding know-how of the middle and lower Yellow River into the Qimin Yaoshu, China’s oldest complete surviving book on agriculture.' },
+        body: { zh: '北魏贾思勰总结黄河中下游地区的农牧业生产经验，写成《齐民要术》，这是我国现存最早、最完整的农书。', en: 'Jia Sixie of the Northern Wei gathered the farming and herding know-how of the middle and lower Yellow River into the Qimin Yaoshu, China’s oldest and most complete surviving book on agriculture.' },
         src: { zh: '统编版七年级上册第四单元 · 贾思勰《齐民要术》', en: 'PEP textbook, Grade 7 vol. 1, unit 4 · Jia Sixie, Qimin Yaoshu' },
       },
       {
@@ -172,7 +172,7 @@ export const CH4: Lesson[] = [
         q: { zh: '孝文帝改革时，北魏把都城迁到了？', en: 'Where did Emperor Xiaowen move the Northern Wei capital?' },
         options: [{ zh: '长安', en: 'Chang’an' }, { zh: '洛阳', en: 'Luoyang' }, { zh: '平城', en: 'Pingcheng' }, { zh: '建康', en: 'Jiankang' }],
         answer: 1, ev: 'xiaowendi',
-        why: { zh: '494年孝文帝从平城（今大同）迁都洛阳，以便接受中原文化、加强对黄河流域的统治；建康是南朝的都城。', en: 'In 494 Xiaowen moved from Pingcheng (today’s Datong) to Luoyang, the better to take up Central Plains culture and rule the Yellow River basin; Jiankang was the southern capital.' },
+        why: { zh: '494年孝文帝从平城（今大同）迁都洛阳，以便接受中原文化、加强对黄河流域的统治；建康是南朝的都城。', en: 'In 494 Xiaowen moved from Pingcheng (today’s Datong) to Luoyang, the better to take up Central Plains culture and rule the Yellow River basin; Jiankang was the capital of the Southern Dynasties.' },
       },
       {
         q: { zh: '把圆周率精确到小数点后第七位的科学家是？', en: 'Which scientist worked out pi to seven decimal places?' },

@@ -10,7 +10,7 @@ export const CH2: Lesson[] = [
       {
         year: -2100, at: [113, 35, 30],
         title: { zh: '黄河岸边的部落联盟', en: 'Tribal alliances on the Yellow River' },
-        body: { zh: '传说尧、舜、禹时期，部落联盟首领由推举产生，称为“禅让”。禹因治水有功受到拥戴，中原地区正在走向国家。', en: 'In the age of the legendary Yao, Shun and Yu, leaders of the tribal alliance were chosen and the post was handed on to the worthy. Yu, honoured for taming the floods, led the Central Plains towards statehood.' },
+        body: { zh: '传说尧、舜、禹时期，部落联盟首领由推举产生，称为“禅让”。禹因治水有功受到拥戴，中原地区正在走向国家。', en: 'In the age of the legendary Yao, Shun and Yu, leaders of the tribal alliance were chosen by recommendation, a practice called shanrang, or abdication to the worthy. Yu won support for taming the floods, and the Central Plains were moving towards statehood.' },
         src: { zh: '统编版七年级上册第二单元 · 《史记·夏本纪》', en: 'PEP textbook, Grade 7 vol. 1, unit 2 · Shiji, Annals of Xia' },
       },
       {
@@ -59,7 +59,7 @@ export const CH2: Lesson[] = [
   {
     id: 'ch2-2', book: 'g7a', unit: 2, minutes: 7,
     title: { zh: '周朝：分封天下与诸侯争霸', en: 'Zhou: enfeoffment and the rival lords' },
-    blurb: { zh: '牧野之战后西周建立，实行分封制；平王东迁后王室衰微，春秋诸侯争霸。', en: 'After Muye the Western Zhou rules through enfeoffment; once King Ping moves east, royal power fades and the lords of the Spring and Autumn period fight for supremacy.' },
+    blurb: { zh: '牧野之战后西周建立，实行分封制；平王东迁后王室衰微，春秋诸侯争霸。', en: 'After the battle of Muye the Western Zhou rules through enfeoffment; once King Ping moves east, royal power fades and the lords of the Spring and Autumn period fight for supremacy.' },
     steps: [
       {
         year: -1070, at: [110, 34.5, 35],
@@ -84,7 +84,7 @@ export const CH2: Lesson[] = [
       },
       {
         ev: 'kuiqiu',
-        body: { zh: '春秋时期诸侯争当霸主。齐桓公任用管仲改革，以“尊王攘夷”为号召，在葵丘会盟诸侯，成为春秋时期第一个霸主。', en: 'In the Spring and Autumn period the lords competed to be hegemon. Duke Huan of Qi reformed his state with Guan Zhong and, calling to “honour the king and repel the barbarians”, gathered the lords at Kuiqiu as the first hegemon.' },
+        body: { zh: '春秋时期诸侯争当霸主。齐桓公任用管仲改革，以“尊王攘夷”为号召，在葵丘会盟诸侯，成为春秋时期第一个霸主。', en: 'In the Spring and Autumn period the lords competed to be hegemon. Duke Huan of Qi reformed his state with Guan Zhong and, calling to “honour the king and repel the barbarians”, gathered the lords at Kuiqiu, becoming the first hegemon of the period.' },
         src: { zh: '统编版七年级上册第二单元 · 《左传·僖公九年》', en: 'PEP textbook, Grade 7 vol. 1, unit 2 · Zuozhuan, Duke Xi year 9' },
       },
       {
@@ -103,7 +103,7 @@ export const CH2: Lesson[] = [
         q: { zh: '西周分封制规定，诸侯对周王的义务不包括？', en: 'Under Zhou enfeoffment, which was NOT a duty the lords owed the king?' },
         options: [{ zh: '服从周王的命令', en: 'Obeying the king’s orders' }, { zh: '定期朝贡', en: 'Bringing tribute regularly' }, { zh: '随从作战', en: 'Fighting at the king’s side' }, { zh: '由周王任免地方官员', en: 'Letting the king appoint and dismiss their officials' }],
         answer: 3, ev: 'fenfeng',
-        why: { zh: '诸侯在封国内世代相传，自己管理封地；由皇帝直接任免地方官员是秦朝郡县制的特点。', en: 'Lords passed their fiefs down and ran them themselves; officials appointed and dismissed by the ruler belong to Qin’s system of commanderies and counties.' },
+        why: { zh: '诸侯在封国内世代相传，自己管理封地；由皇帝直接任免地方官员是秦朝郡县制的特点。', en: 'Lords passed their fiefs down and ran them themselves; officials appointed and dismissed by the emperor belong to Qin’s system of commanderies and counties.' },
       },
       {
         q: { zh: '春秋时期第一个霸主是？', en: 'Who was the first hegemon of the Spring and Autumn period?' },
@@ -115,7 +115,7 @@ export const CH2: Lesson[] = [
       { where: 'goujian', tol: 400, why: { zh: '吴、越都在长江下游，越国都城会稽在今浙江绍兴一带。', en: 'Wu and Yue lay on the lower Yangtze; Yue’s capital Kuaiji was near today’s Shaoxing in Zhejiang.' } },
     ],
     keys: [
-      { zh: '公元前1046年牧野之战后西周建立，定都镐京；西周实行分封制，巩固了统治，扩大了统治区域。', en: 'After Muye in 1046 BCE the Western Zhou ruled from Haojing; enfeoffment secured its rule and widened its territory.' },
+      { zh: '公元前1046年牧野之战后西周建立，定都镐京；西周实行分封制，巩固了统治，扩大了统治区域。', en: 'After the battle of Muye in 1046 BCE the Western Zhou ruled from Haojing; enfeoffment secured its rule and widened its territory.' },
       { zh: '公元前770年平王东迁洛邑，东周开始；春秋时期王室衰微，诸侯争霸，齐桓公是第一个霸主。', en: 'In 770 BCE King Ping moved to Luoyi and the Eastern Zhou began; as royal power faded the lords fought for supremacy, with Duke Huan of Qi as the first hegemon.' },
     ],
   },
@@ -147,7 +147,7 @@ export const CH2: Lesson[] = [
       },
       {
         ev: 'shangyang', polity: 'qin_s',
-        body: { zh: '各国纷纷变法图强。商鞅在秦国变法：承认土地私有，奖励耕战，建立县制。秦国经济发展、军队战斗力增强，成为最强大的诸侯国。', en: 'Every state reformed to grow strong. Shang Yang’s reforms in Qin recognised private land, rewarded farming and fighting and set up counties; Qin’s economy and army grew until it was the strongest state.' },
+        body: { zh: '各国纷纷变法图强。商鞅在秦国变法：承认土地私有，奖励耕战，建立县制。秦国经济发展、军队战斗力增强，成为最强大的诸侯国。', en: 'Every state reformed to grow strong. Shang Yang’s reforms in Qin recognised private ownership of land, rewarded farming and fighting and set up counties; Qin’s economy and army grew until it was the strongest state.' },
         src: { zh: '统编版七年级上册第二单元 · 《史记·商君列传》', en: 'PEP textbook, Grade 7 vol. 1, unit 2 · Shiji, Biography of Lord Shang' },
       },
       {
@@ -171,13 +171,13 @@ export const CH2: Lesson[] = [
         q: { zh: '商鞅变法的内容不包括？', en: 'Which was NOT part of Shang Yang’s reforms?' },
         options: [{ zh: '实行分封制', en: 'Granting fiefs to royal kin' }, { zh: '国家承认土地私有', en: 'Recognising private ownership of land' }, { zh: '奖励耕战', en: 'Rewarding farming and fighting' }, { zh: '建立县制', en: 'Setting up counties' }],
         answer: 0, ev: 'shangyang',
-        why: { zh: '商鞅变法承认土地私有、奖励耕战、建立县制，打击了旧贵族；分封制是西周的制度。', en: 'Shang Yang recognised private land, rewarded farming and fighting and set up counties, weakening the old nobility; enfeoffment was the Western Zhou system.' },
+        why: { zh: '商鞅变法承认土地私有、奖励耕战、建立县制，打击了旧贵族；分封制是西周的制度。', en: 'Shang Yang recognised private ownership of land, rewarded farming and fighting and set up counties, weakening the old nobility; enfeoffment was the Western Zhou system.' },
       },
       {
         q: { zh: '提出“有教无类”、兴办私学的思想家是？', en: 'Which thinker opened private schools and taught “all without distinction”?' },
         options: [{ zh: '老子', en: 'Laozi' }, { zh: '墨子', en: 'Mozi' }, { zh: '孔子', en: 'Confucius' }, { zh: '韩非', en: 'Han Fei' }],
         answer: 2, ev: 'confucius',
-        why: { zh: '孔子创办私学，主张“有教无类”“因材施教”；老子是道家创始人，墨子主张“兼爱”“非攻”，韩非是法家代表。', en: 'Confucius ran private schools and taught everyone, suiting lessons to each student; Laozi founded Daoism, Mozi preached universal love, and Han Fei was a Legalist.' },
+        why: { zh: '孔子创办私学，主张“有教无类”“因材施教”；老子是道家创始人，墨子主张“兼爱”“非攻”，韩非是法家代表。', en: 'Confucius ran private schools and taught everyone, suiting lessons to each student; Laozi founded Daoism, Mozi preached universal love and no aggression, and Han Fei was a Legalist.' },
       },
       {
         q: { zh: '主张“兼爱”“非攻”的学派是？', en: 'Which school taught universal love and opposed wars of aggression?' },
@@ -190,7 +190,7 @@ export const CH2: Lesson[] = [
     ],
     keys: [
       { zh: '春秋时期出现铁农具和牛耕，战国时期推广，推动了社会变革。', en: 'Iron tools and ox ploughs appeared in the Spring and Autumn period and spread in the Warring States, driving social change.' },
-      { zh: '商鞅变法承认土地私有、奖励耕战、建立县制，使秦国成为战国时期最强大的诸侯国。', en: 'Shang Yang recognised private land, rewarded farming and fighting and set up counties, making Qin the strongest Warring State.' },
+      { zh: '商鞅变法承认土地私有、奖励耕战、建立县制，使秦国成为战国时期最强大的诸侯国。', en: 'Shang Yang recognised private ownership of land, rewarded farming and fighting and set up counties, making Qin the strongest Warring State.' },
       { zh: '孔子创立儒家学派，主张“仁”；战国时期儒、道、墨、法等学派形成“百家争鸣”的局面。', en: 'Confucius founded Confucianism and taught benevolence; in the Warring States, Confucians, Daoists, Mohists and Legalists formed the Hundred Schools of Thought.' },
     ],
   },

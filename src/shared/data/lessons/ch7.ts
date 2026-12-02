@@ -5,7 +5,7 @@ export const CH7: Lesson[] = [
   {
     id: 'ch7-1', book: 'g7b', unit: 3, minutes: 6,
     title: { zh: '明朝的建立与郑和下西洋', en: 'The Ming is founded and Zheng He sails' },
-    blurb: { zh: '朱元璋建立明朝，废丞相、加强皇权；郑和七下西洋；明成祖迁都北京，修建紫禁城。', en: 'Zhu Yuanzhang founds the Ming and abolishes the chancellor; Zheng He sails seven times; the Yongle Emperor moves the capital to Beijing and builds the Forbidden City.' },
+    blurb: { zh: '朱元璋建立明朝，废丞相、加强皇权；郑和七下西洋；明成祖迁都北京，修建紫禁城。', en: 'Zhu Yuanzhang founds the Ming and abolishes the chancellorship to strengthen the throne; Zheng He sails seven times; the Yongle Emperor moves the capital to Beijing and builds the Forbidden City.' },
     steps: [
       {
         year: 1351, at: [116, 33, 55],
@@ -37,7 +37,7 @@ export const CH7: Lesson[] = [
     checks: [
       {
         q: { zh: '明太祖加强皇权的措施是？', en: 'How did the Ming founder strengthen the throne?' },
-        options: [{ zh: '设立军机处', en: 'He set up the Grand Council' }, { zh: '在地方首创行省制度', en: 'He first created provinces in the regions' }, { zh: '杯酒释兵权', en: 'He took his generals’ commands over wine' }, { zh: '废丞相，权分六部', en: 'He abolished the chancellor' }],
+        options: [{ zh: '设立军机处', en: 'He set up the Grand Council' }, { zh: '在地方首创行省制度', en: 'He first created provinces in the regions' }, { zh: '杯酒释兵权', en: 'He took his generals’ commands over wine' }, { zh: '废丞相，权分六部', en: 'He abolished the chancellor and split power among the Six Ministries' }],
         answer: 3, ev: 'ming_autocracy',
         why: { zh: '1380年明太祖废除丞相，六部直接对皇帝负责；军机处是清朝雍正帝设立的，杯酒释兵权是宋太祖的做法。', en: 'In 1380 the Ming founder abolished the chancellor and had the Six Ministries report to him; the Grand Council came with the Qing Yongzheng emperor, and the wine banquet was the Song founder’s move.' },
       },
@@ -59,12 +59,12 @@ export const CH7: Lesson[] = [
   {
     id: 'ch7-2', book: 'g7b', unit: 3, minutes: 7,
     title: { zh: '明朝中后期与清军入关', en: 'The later Ming and the Qing conquest' },
-    blurb: { zh: '戚继光抗倭，明朝修筑长城，葡萄牙人租居澳门；科技与小说繁荣；后金崛起，1644年明朝灭亡，清军入关。', en: 'Qi Jiguang fights the pirates, the Ming builds the Great Wall and the Portuguese settle in Macao; science and novels flourish; the Later Jin rises, the Ming falls in 1644 and the Qing enters the passes.' },
+    blurb: { zh: '戚继光抗倭，明朝修筑长城，葡萄牙人租居澳门；科技与小说繁荣；后金崛起，1644年明朝灭亡，清军入关。', en: 'Qi Jiguang fights the pirates, the Ming rebuilds the Great Wall and the Portuguese settle in Macao; science and novels flourish; the Later Jin rises, the Ming falls in 1644 and the Qing army enters through Shanhai Pass.' },
     steps: [
       {
         year: 1540, at: [121, 29, 40],
         title: { zh: '东南沿海的倭患', en: 'Pirates on the south-east coast' },
-        body: { zh: '元末明初起，日本的一些武士、商人和海盗常骚扰我国沿海，被称为“倭寇”。明朝中期，倭寇与中国的海盗、奸商勾结，东南沿海深受其害。', en: 'From the end of the Yuan, some Japanese samurai, merchants and pirates raided China’s coast; they were called wokou. By the mid Ming they worked with Chinese pirates and smugglers, and the south-east coast suffered badly.' },
+        body: { zh: '元末明初起，日本的一些武士、商人和海盗常骚扰我国沿海，被称为“倭寇”。明朝中期，倭寇与中国的海盗、奸商勾结，东南沿海深受其害。', en: 'From the late Yuan and early Ming, some Japanese samurai, merchants and pirates raided China’s coast; they were called wokou. By the mid Ming they worked with Chinese pirates and smugglers, and the south-east coast suffered badly.' },
         src: { zh: '统编版七年级下册第三单元 · 《明史·日本传》', en: 'PEP textbook, Grade 7 vol. 2, unit 3 · Mingshi, Account of Japan' },
       },
       {
@@ -94,7 +94,7 @@ export const CH7: Lesson[] = [
       },
       {
         ev: 'li_zicheng', polity: 'qing',
-        body: { zh: '明末政治腐败，李自成提出“均田免粮”，农民军迅速壮大。1644年李自成攻入北京，明朝灭亡；同年清军入关，迁都北京。', en: 'The late Ming was corrupt, and Li Zicheng’s call for “equal land and no grain tax” swelled his peasant army. In 1644 he took Beijing and the Ming fell; that same year the Qing army came through the passes and made Beijing its capital.' },
+        body: { zh: '明末政治腐败，李自成提出“均田免粮”，农民军迅速壮大。1644年李自成攻入北京，明朝灭亡；同年清军入关，迁都北京。', en: 'The late Ming was corrupt, and Li Zicheng’s call for “equal land and no grain tax” swelled his peasant army. In 1644 he took Beijing and the Ming fell; that same year the Qing army came in through Shanhai Pass and made Beijing its capital.' },
         src: { zh: '统编版七年级下册第三单元 · 《明史·李自成传》', en: 'PEP textbook, Grade 7 vol. 2, unit 3 · Mingshi, Biography of Li Zicheng' },
       },
     ],
@@ -116,7 +116,7 @@ export const CH7: Lesson[] = [
     ],
     keys: [
       { zh: '戚继光率领戚家军抗倭，基本平定倭患；1553年葡萄牙人进入澳门，1557年起租居。', en: 'Qi Jiguang’s army largely ended the pirate raids; the Portuguese entered Macao in 1553 and rented it from 1557.' },
-      { zh: '1616年努尔哈赤建立后金，1636年皇太极改国号为清；1644年李自成攻入北京，明朝灭亡，清军入关。', en: 'Nurhaci founded the Later Jin in 1616 and Hong Taiji renamed it Qing in 1636; Li Zicheng took Beijing in 1644, the Ming fell and the Qing entered the passes.' },
+      { zh: '1616年努尔哈赤建立后金，1636年皇太极改国号为清；1644年李自成攻入北京，明朝灭亡，清军入关。', en: 'Nurhaci founded the Later Jin in 1616 and Hong Taiji renamed it Qing in 1636; Li Zicheng took Beijing in 1644, the Ming fell and the Qing army entered through Shanhai Pass.' },
     ],
   },
   {
@@ -147,7 +147,7 @@ export const CH7: Lesson[] = [
       },
       {
         ev: 'zhuzang',
-        body: { zh: '清朝册封达赖喇嘛和班禅额尔德尼。1727年设驻藏大臣，与达赖、班禅共同管理西藏；1793年又颁布金瓶掣签制度。', en: 'The Qing conferred titles on the Dalai Lama and the Panchen Erdeni. In 1727 it posted Ambans to govern Tibet together with them, and in 1793 it introduced the Golden Urn for choosing reincarnations.' },
+        body: { zh: '清朝册封达赖喇嘛和班禅额尔德尼。1727年设驻藏大臣，与达赖、班禅共同管理西藏；1793年又颁布金瓶掣签制度。', en: 'The Qing conferred titles on the Dalai Lama and the Panchen Erdeni. In 1727 it posted Ambans, resident imperial commissioners, to govern Tibet together with them, and in 1793 it introduced the Golden Urn for choosing reincarnations.' },
         src: { zh: '统编版七年级下册第三单元 · 《清史稿·藩部传》 · 《钦定藏内善后章程》', en: 'PEP textbook, Grade 7 vol. 2, unit 3 · Draft History of Qing · 1793 Tibet Ordinance' },
       },
       {
@@ -206,7 +206,7 @@ export const CH7: Lesson[] = [
       },
       {
         ev: 'honglou',
-        body: { zh: '清朝曹雪芹创作的《红楼梦》是我国古典小说的巅峰之作。乾隆时编成的《四库全书》是我国古代规模最大的丛书。', en: 'Cao Xueqin’s Dream of the Red Chamber is the summit of the classical Chinese novel. The Siku Quanshu, compiled under Qianlong, is the largest collection of books from imperial China.' },
+        body: { zh: '清朝曹雪芹创作的《红楼梦》是我国古典小说的巅峰之作。乾隆时编成的《四库全书》是我国古代规模最大的丛书。', en: 'Cao Xueqin’s Dream of the Red Chamber is the summit of the classical Chinese novel. The Siku Quanshu, compiled under Qianlong, is the largest compilation of books made in imperial China.' },
         src: { zh: '统编版七年级下册第三单元 · 曹雪芹《红楼梦》 · 《四库全书总目》', en: 'PEP textbook, Grade 7 vol. 2, unit 3 · Cao Xueqin, Dream of the Red Chamber · Siku Catalogue' },
       },
       {

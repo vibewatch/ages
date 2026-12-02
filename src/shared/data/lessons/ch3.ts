@@ -5,7 +5,7 @@ export const CH3: Lesson[] = [
   {
     id: 'ch3-1', book: 'g7a', unit: 3, minutes: 7,
     title: { zh: '秦朝：第一个统一的中央集权国家', en: 'Qin: the first unified centralised state' },
-    blurb: { zh: '秦灭六国，建立统一的中央集权国家，统一文字、货币和度量衡，修长城、凿灵渠；暴政激起农民起义，秦朝二世而亡。', en: 'Qin conquers the six states and builds a unified, centrally ruled empire with one script, coinage and measures, a Great Wall and the Lingqu Canal; harsh rule sparks revolt and the dynasty falls in its second reign.' },
+    blurb: { zh: '秦灭六国，建立统一的中央集权国家，统一文字、货币和度量衡，修长城、凿灵渠；暴政激起农民起义，秦朝二世而亡。', en: 'Qin conquers the six states and builds a unified, centrally ruled empire with one script, coinage and measures, a Great Wall and the Lingqu Canal; harsh rule sparks revolt and the dynasty falls under its second emperor.' },
     steps: [
       {
         year: -230, at: [110, 34, 50],
@@ -40,7 +40,7 @@ export const CH3: Lesson[] = [
       },
       {
         ev: 'julu',
-        body: { zh: '项羽在巨鹿之战中“破釜沉舟”，大败秦军主力；刘邦率军攻入关中。公元前207年，秦朝灭亡。', en: 'At Julu Xiang Yu “broke the cauldrons and sank the boats” and destroyed Qin’s main army, while Liu Bang led his troops into the Guanzhong. In 207 BCE the Qin dynasty fell.' },
+        body: { zh: '项羽在巨鹿之战中“破釜沉舟”，大败秦军主力；刘邦率军攻入关中。公元前207年，秦朝灭亡。', en: 'At Julu Xiang Yu “broke the cauldrons and sank the boats” and destroyed Qin’s main army, while Liu Bang led his troops into Guanzhong, the Qin heartland. In 207 BCE the Qin dynasty fell.' },
         src: { zh: '统编版七年级上册第三单元 · 《史记·项羽本纪》', en: 'PEP textbook, Grade 7 vol. 1, unit 3 · Shiji, Annals of Xiang Yu' },
       },
     ],
@@ -58,7 +58,7 @@ export const CH3: Lesson[] = [
         why: { zh: '灵渠沟通湘江与漓江，湘江属长江水系，漓江属珠江水系，方便了统一岭南。', en: 'Lingqu joins the Xiang, a Yangtze tributary, to the Li, part of the Pearl system, which helped Qin take Lingnan.' },
       },
       { order: ['qin_unify', 'qin_wall', 'dazexiang', 'julu'] },
-      { where: 'lingqu', tol: 400, why: { zh: '灵渠在今广西桂林兴安县，越过五岭连接南北。', en: 'Lingqu is at Xing’an near Guilin in Guangxi, crossing the southern ranges.' } },
+      { where: 'lingqu', tol: 400, why: { zh: '灵渠在今广西桂林兴安县，越过五岭连接南北。', en: 'Lingqu is at Xing’an near Guilin in Guangxi, crossing the Five Ridges between the Yangtze and the Pearl River lands.' } },
     ],
     keys: [
       { zh: '公元前221年秦灭六国，建立我国历史上第一个统一的多民族的中央集权国家。', en: 'In 221 BCE Qin conquered the six states and founded China’s first unified, multi-ethnic, centralised state.' },
@@ -94,7 +94,7 @@ export const CH3: Lesson[] = [
       },
       {
         ev: 'zhangqian',
-        body: { zh: '公元前138年和前119年，张骞两次出使西域，加强了中原与西域的联系。此后从长安经河西走廊、西域通往西亚和欧洲的丝绸之路开通。', en: 'Zhang Qian travelled to the Western Regions in 138 and 119 BCE, tying the Central Plains to the lands beyond. A Silk Road then ran from Chang’an through the Hexi Corridor and the Western Regions to West Asia and Europe.' },
+        body: { zh: '公元前138年和前119年，张骞两次出使西域，加强了中原与西域的联系。此后从长安经河西走廊、西域通往西亚和欧洲的丝绸之路开通。', en: 'Zhang Qian travelled to the Western Regions in 138 and 119 BCE, strengthening ties between the Central Plains and the region. The Silk Road then opened, running from Chang’an through the Hexi Corridor and the Western Regions to West Asia and Europe.' },
         src: { zh: '统编版七年级上册第三单元 · 《史记·大宛列传》', en: 'PEP textbook, Grade 7 vol. 1, unit 3 · Shiji, Account of Dayuan' },
       },
       {
@@ -196,7 +196,7 @@ export const CH3: Lesson[] = [
     keys: [
       { zh: '公元25年刘秀建立东汉，定都洛阳，史称“光武中兴”；184年黄巾起义后东汉名存实亡。', en: 'Liu Xiu founded the Eastern Han at Luoyang in 25 CE, the Guangwu Restoration; after the Yellow Turbans of 184 the dynasty survived only in name.' },
       { zh: '东汉蔡伦改进造纸术，造纸术是我国古代四大发明之一；张衡发明地动仪。', en: 'Cai Lun improved papermaking, one of China’s Four Great Inventions; Zhang Heng built the seismoscope.' },
-      { zh: '两汉之际佛教传入中原，东汉时道教形成；东汉班超经营西域。', en: 'Buddhism reached China around the turn of the era and Daoism formed in the Eastern Han; Ban Chao held the Western Regions for the Han.' },
+      { zh: '两汉之际佛教传入中原，东汉时道教形成；东汉班超经营西域。', en: 'Buddhism reached the Central Plains around the turn of the era and Daoism formed in the Eastern Han; Ban Chao held the Western Regions for the Han.' },
     ],
   },
 ];
