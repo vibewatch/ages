@@ -363,7 +363,7 @@ export const SUITANG: Episode[] = [
         options: [
           { zh: '秦朝因焚书坑儒、钳制思想而亡', en: 'Qin fell for burning books and silencing scholars' },
           { zh: '隋朝因滥用民力、不听劝谏而速亡', en: 'The Sui fell fast for overusing the people and ignoring advice' },
-          { zh: '汉朝因外戚专权而亡', en: 'The Han fell to the power of consorts’ kin' },
+          { zh: '东汉因外戚宦官交替专权而亡', en: 'The Eastern Han fell to consort kin and eunuchs in turn' },
           { zh: '东突厥强大', en: 'The Eastern Turks were strong' },
         ],
         answer: 1,
@@ -1007,7 +1007,7 @@ export const SUITANG: Episode[] = [
         q: { zh: '安禄山能够发动叛乱，最主要的制度原因是？', en: 'What was the main institutional reason An Lushan was able to rebel?' },
         options: [
           { zh: '科举制不完善，胡人将领无法做官', en: 'Flawed examinations kept non-Han generals out of office' },
-          { zh: '节度使掌握军政财权，形成外重内轻', en: 'Governors held army, government and revenue; the centre was outweighed' },
+          { zh: '节度使掌握军政财权，形成外重内轻', en: 'Governors held troops, government and revenue, outweighing the centre' },
           { zh: '唐朝没有军队', en: 'The Tang had no army' },
           { zh: '三省六部制被废除', en: 'The three departments and six ministries had been abolished' },
         ],
@@ -1018,7 +1018,7 @@ export const SUITANG: Episode[] = [
         q: { zh: '安史之乱被称为唐朝由盛转衰的转折点，因为它？', en: 'The rebellion is called the turning point of the Tang because it…' },
         options: [
           { zh: '使唐朝立即灭亡', en: 'ended the Tang at once' },
-          { zh: '破坏了北方经济，此后藩镇割据', en: 'ruined the northern economy and led to regional separatism' },
+          { zh: '破坏了北方经济，此后藩镇割据', en: 'wrecked the northern economy and led to separatism' },
           { zh: '使唐朝放弃长安，迁都江南', en: 'made the Tang abandon Chang’an for the south' },
           { zh: '使回纥借平叛之机统治了中原', en: 'let the Uyghurs use the war to rule the heartland' },
         ],

@@ -735,7 +735,7 @@ export const PRC: Episode[] = [
         options: [
           { zh: '我国已经消除了一切贫困和地区差距', en: 'China had wiped out all poverty and every regional gap' },
           { zh: '我国已经全面实现了社会主义现代化', en: 'China had fully achieved socialist modernisation' },
-          { zh: '困扰中华民族几千年的绝对贫困问题得到解决', en: 'Absolute poverty, a problem for thousands of years, was ended' },
+          { zh: '困扰中华民族几千年的绝对贫困得到解决', en: 'Absolute poverty, a problem for thousands of years, was ended' },
           { zh: '标志着改革开放的开始', en: 'It marked the start of reform' },
         ],
         answer: 2,
@@ -973,7 +973,7 @@ export const PRC: Episode[] = [
         q: { zh: '周恩来在万隆会议上提出“求同存异”，起了什么作用？', en: 'What did Zhou Enlai’s “common ground” approach achieve at Bandung?' },
         options: [
           { zh: '使中国恢复了在联合国的合法席位', en: 'Won back China’s lawful seat in the United Nations' },
-          { zh: '促成会议成功，加强了中国与亚非国家的团结', en: 'Helped the conference succeed and drew China closer to Asia and Africa' },
+          { zh: '促成会议成功，增进了与亚非国家的团结', en: 'Helped the meeting succeed and drew China closer to Asia and Africa' },
           { zh: '使中美正式建立外交关系，结束对抗', en: 'Brought formal China–US relations and ended the confrontation' },
           { zh: '结束了抗美援朝战争', en: 'Ended the War to Resist US Aggression and Aid Korea' },
         ],
@@ -984,7 +984,7 @@ export const PRC: Episode[] = [
         q: { zh: '1971年中国恢复在联合国的合法席位，主要得益于', en: 'China regained its UN seat in 1971 mainly thanks to' },
         options: [
           { zh: '美国改变立场，带头提出恢复议案', en: 'The United States changing course and sponsoring the resolution' },
-          { zh: '亚非拉国家的支持和中国国际地位的提高', en: 'Backing from Asia, Africa and Latin America, and China’s rising standing' },
+          { zh: '亚非拉国家支持，中国国际地位提高', en: 'Support from Asia, Africa and Latin America and China’s rise' },
           { zh: '中国加入了世界贸易组织', en: 'China joining the WTO' },
           { zh: '苏联让出了自己的常任理事国席位', en: 'The USSR giving up its own permanent seat on the Security Council' },
         ],

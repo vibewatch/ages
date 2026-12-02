@@ -643,7 +643,7 @@ export const SONGYUAN: Episode[] = [
       {
         q: { zh: '下列哪一项最能说明北宋迅速灭亡的原因？', en: 'Which best explains why Northern Song fell so quickly?' },
         options: [
-          { zh: '朝政腐败，攻辽屡败暴露了军队的虚弱', en: 'A corrupt court, and failures against Liao that exposed its weak army' },
+          { zh: '朝政腐败，攻辽屡败暴露了军队的虚弱', en: 'A corrupt court, and defeats by Liao that showed its weak army' },
           { zh: '辽和西夏联手南下，北宋腹背受敌', en: 'Liao and Xia invaded together, attacking on two fronts' },
           { zh: '王安石变法大获成功', en: 'Wang Anshi’s reforms succeeded completely' },
           { zh: '宋与金素无往来，对金毫无了解', en: 'Song had never dealt with Jin and knew nothing of it' },
@@ -778,7 +778,7 @@ export const SONGYUAN: Episode[] = [
       {
         q: { zh: '宋金对峙时期双方在边境设立榷场，这说明了什么？', en: 'Song and Jin opened border markets during the standoff. What does that show?' },
         options: [
-          { zh: '对峙中南北经济交流仍在继续', en: 'Trade between north and south went on despite the standoff' },
+          { zh: '对峙中南北经济交流仍在继续', en: 'North–south trade went on despite the standoff' },
           { zh: '南宋已经收复了中原失地', en: 'Southern Song had already won back the north' },
           { zh: '双方断绝了一切经济往来', en: 'The two sides had cut off all trade and contact' },
           { zh: '宋金已经统一', en: 'Song and Jin had united' },
@@ -1052,7 +1052,7 @@ export const SONGYUAN: Episode[] = [
           { zh: '成为元明清科举考试的标准', en: 'It set the standard for the Yuan, Ming and Qing exams' },
           { zh: '被历代朝廷禁止流传', en: 'Later dynasties banned it' },
           { zh: '是一部编年体通史', en: 'It was a general history in annals form' },
-          { zh: '记录了活字印刷的方法', en: 'It recorded how to print with movable type' },
+          { zh: '记录了毕昇活字印刷的方法', en: 'It recorded Bi Sheng’s method of printing with movable type' },
         ],
         answer: 0,
         why: { zh: '元朝恢复科举后以朱熹注释的四书取士，明清沿用，理学由此成为官方思想。', en: 'Yuan made it the examination standard when it restored the exams, Ming and Qing kept it, and Neo-Confucianism became official thought.' },

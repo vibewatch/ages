@@ -787,7 +787,7 @@ export const ROC: Episode[] = [
         q: { zh: '一二·九运动喊出“停止内战，一致对外”，这反映了什么？', en: 'The December 9th Movement cried “stop the civil war, unite against the foreign enemy”. What does this show?' },
         options: [
           { zh: '学生要求恢复帝制', en: 'Students wanted the monarchy back' },
-          { zh: '民族危机加深，全国人民要求团结抗日', en: 'As the national crisis deepened, the people demanded unity against Japan' },
+          { zh: '民族危机加深，全国人民要求团结抗日', en: 'A deepening crisis made the people demand unity against Japan' },
           { zh: '国共两党已经正式合作，共同抗日', en: 'The two parties had already formally allied against Japan' },
           { zh: '日本已经停止了对华北的侵略', en: 'Japan had already halted its advance into North China' },
         ],
@@ -1173,8 +1173,8 @@ export const ROC: Episode[] = [
         q: { zh: '第一次世界大战期间，中国民族工业出现“短暂的春天”，主要原因是什么？', en: 'Why did native industry enjoy a “brief spring” during the First World War?' },
         options: [
           { zh: '清政府大力扶持民族工业发展', en: 'The Qing government strongly backed native industry' },
-          { zh: '中国废除了全部不平等条约', en: 'China had abolished all the unequal treaties' },
-          { zh: '欧洲列强忙于战争，暂时放松了经济侵略', en: 'The European powers, busy at war, eased their economic grip on China' },
+          { zh: '北洋政府废除了全部不平等条约', en: 'The Beiyang government had abolished all the unequal treaties' },
+          { zh: '欧洲列强忙于战争，暂时放松了经济侵略', en: 'The European powers, busy at war, eased their economic grip' },
           { zh: '在华外国资本全部撤出了中国市场', en: 'All foreign capital had pulled out of the Chinese market' },
         ],
         answer: 2,

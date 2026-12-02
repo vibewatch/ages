@@ -653,7 +653,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
         q: { zh: '三星堆青铜器与中原风格很不相同，又有相似之处，说明了什么？', en: 'Sanxingdui bronzes differ greatly from those of the Central Plain yet share some features. What does this show?' },
         options: [
           { zh: '三星堆是商朝的都城', en: 'Sanxingdui was the capital of the Shang kings' },
-          { zh: '长江上游有独特的文明，并与中原有交流', en: 'A distinct upper-Yangtze civilisation in contact with the Central Plain' },
+          { zh: '长江上游有独特的文明，并与中原有交流', en: 'The upper Yangtze had its own civilisation, linked to the Plain' },
           { zh: '三星堆青铜器是外国传入的', en: 'The bronzes were brought in from foreign lands' },
           { zh: '中原的青铜技术是从三星堆学来的', en: 'The Central Plain learned its bronze casting from Sanxingdui' },
         ],
@@ -1063,7 +1063,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
         q: { zh: '吴起在楚国的变法失败了，商鞅在秦国的变法却坚持下来，这说明了什么？', en: 'Wu Qi’s reform in Chu failed, while Shang Yang’s in Qin was kept up. What does this suggest?' },
         options: [
           { zh: '变法成败与国君是否支持没有关系', en: 'Whether the ruler backed reform made no difference' },
-          { zh: '变法能否坚持和是否彻底，决定了国家的强弱', en: 'Whether reform is sustained and thorough decides a state’s strength' },
+          { zh: '变法能否坚持到底，决定了国家强弱', en: 'Whether reform is carried through decides a state’s strength' },
           { zh: '楚国比秦国更强大', en: 'Chu was stronger than Qin' },
           { zh: '旧贵族普遍支持变法，变法容易成功', en: 'The old nobles generally backed reform, so it came easily' },
         ],

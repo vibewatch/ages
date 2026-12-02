@@ -261,10 +261,10 @@ export const LATEQING: Episode[] = [
       {
         q: { zh: '太平天国运动的失败说明了什么？', en: 'What did the Taiping’s failure show?' },
         options: [
-          { zh: '清朝的统治没有受到任何打击', en: 'Qing rule came through the rising without any blow at all' },
-          { zh: '农民阶级无法领导反侵略反封建斗争取得胜利', en: 'Peasants could not lead the fight against invaders and feudalism to victory' },
-          { zh: '向西方学习的道路在中国根本走不通', en: 'Learning from the West could never work in China' },
-          { zh: '中国社会已经不存在尖锐的阶级矛盾', en: 'China no longer had any sharp class conflict' },
+          { zh: '清朝统治稳固，没有受到任何实质打击', en: 'Qing rule stood firm and suffered no real blow at all' },
+          { zh: '农民阶级无法领导反侵略反封建斗争取得胜利', en: 'Peasants could not lead the anti-invasion, anti-feudal fight to victory' },
+          { zh: '向西方学习的道路在中国根本走不通', en: 'The path of learning from the West could never work in China' },
+          { zh: '中国社会已经不存在尖锐的阶级矛盾', en: 'Chinese society no longer had any sharp class conflict' },
         ],
         answer: 1,
         why: { zh: '运动沉重打击了清朝，但农民阶级的局限使它无法取得最终胜利。', en: 'The movement struck the Qing hard, but the limits of the peasantry kept it from final victory.' },
@@ -632,10 +632,10 @@ export const LATEQING: Episode[] = [
       {
         q: { zh: '为什么说清朝在中法战争中“不败而败”？', en: 'Why is the Sino-French War called a defeat without being beaten?' },
         options: [
-          { zh: '清军在陆上和海上一仗也没有打赢', en: 'The Qing lost every battle on land and at sea' },
-          { zh: '取胜后清政府仍签订了有损主权的条约', en: 'Having won, the Qing still signed a treaty that hurt its sovereignty' },
+          { zh: '清军在陆上和海上一仗也没有打赢', en: 'The Qing army and navy lost every single battle they fought' },
+          { zh: '取胜后清政府仍签订了有损主权的条约', en: 'After winning, the Qing still signed a treaty that hurt its rights' },
           { zh: '法国割占了台湾和澎湖列岛', en: 'France took Taiwan and the Penghu Islands as its prize' },
-          { zh: '战争失败直接导致了清朝统治的灭亡', en: 'Defeat in the war brought down Qing rule directly' },
+          { zh: '战争失败直接导致了清朝统治的灭亡', en: 'Defeat in this war led directly to the fall of Qing rule' },
         ],
         answer: 1,
         why: { zh: '清军在镇南关取胜，清政府却“乘胜即收”，签订《中法新约》，法国势力伸入西南。', en: 'The army won at Zhennan Pass, but the court stopped there and signed a treaty that let France into the south-west.' },

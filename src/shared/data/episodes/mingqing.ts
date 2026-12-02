@@ -904,7 +904,7 @@ export const MINGQING: Episode[] = [
       {
         q: { zh: '土尔扈特部万里东归，反映了', en: 'The Torghuts’ long journey home shows' },
         options: [
-          { zh: '清朝出兵把他们强行迁回', en: 'that the Qing sent an army to force them back' },
+          { zh: '清朝派出大军把他们强行迁回新疆', en: 'that the Qing sent a great army to force them back to Xinjiang' },
           { zh: '沙俄主动派兵护送他们回国', en: 'that Russia escorted them home of its own accord' },
           { zh: '他们心向祖国，清朝政策有吸引力', en: 'their attachment to their homeland and the pull of Qing policy' },
           { zh: '清朝与俄国划定了西段边界', en: 'that the Qing and Russia fixed the western border' },
@@ -1029,10 +1029,10 @@ export const MINGQING: Episode[] = [
       {
         q: { zh: '关于“闭关锁国”政策的影响，下列说法最准确的是', en: 'Which best describes the effect of closing the country?' },
         options: [
-          { zh: '彻底阻止了西方的侵略', en: 'It stopped Western aggression for good' },
+          { zh: '彻底阻止了西方殖民者的侵略', en: 'It stopped Western colonial aggression for good' },
           { zh: '促进了中国的工业革命', en: 'It sped up China’s industrialisation' },
           { zh: '有一定自卫作用，但使中国逐渐落后', en: 'It gave some self-defence but left China behind' },
-          { zh: '使中国的对外贸易全部停止', en: 'It ended China’s foreign trade entirely' },
+          { zh: '使中国与外国的贸易往来全部停止', en: 'It ended all of China’s trade with foreign countries' },
         ],
         answer: 2,
         why: { zh: '闭关政策对西方殖民者有一定防范作用，但隔绝了中国与世界，使中国落后。广州仍在通商，贸易并未全部停止。', en: 'It held off colonists somewhat but cut China off and left it behind. Guangzhou still traded, so trade did not stop.' },
@@ -1042,7 +1042,7 @@ export const MINGQING: Episode[] = [
         options: [
           { zh: '清朝已经完成了工业革命', en: 'that the Qing had already industrialised' },
           { zh: '清朝统治者妄自尊大，不了解世界大势', en: 'the Qing rulers’ arrogance and ignorance of world trends' },
-          { zh: '英国国力弱小，无力与中国开展贸易', en: 'that Britain was too weak to trade with China' },
+          { zh: '英国国力弱小，无力与中国开展贸易', en: 'that Britain was too weak a power to trade with China' },
           { zh: '中国当时的人口很少', en: 'that China’s population was small' },
         ],
         answer: 1,
