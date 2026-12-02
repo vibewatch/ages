@@ -67,11 +67,12 @@ export function summarize(ids: string[], recs: Record<string, MasteryRec>, now =
   return s;
 }
 
+const WEIGHT: Record<Level, number> = { new: 0, seen: 0.25, weak: 0.25, practised: 0.5, due: 0.5, mastered: 1 };
+
 /** A 0–1 score for a set: mastered 1, practised or due ½, seen or weak ¼. */
 export function score(ids: string[], recs: Record<string, MasteryRec>, now = Date.now()): number {
   if (!ids.length) return 0;
-  const w: Record<Level, number> = { new: 0, seen: 0.25, weak: 0.25, practised: 0.5, due: 0.5, mastered: 1 };
-  return ids.reduce((a, id) => a + w[level(recs[id], now)], 0) / ids.length;
+  return ids.reduce((a, id) => a + WEIGHT[level(recs[id], now)], 0) / ids.length;
 }
 
 /** The events to review today, weakest first then the longest overdue. */
@@ -79,16 +80,18 @@ export function dueToday(ids: string[], recs: Record<string, MasteryRec>, now = 
   return ids
     .filter(id => { const lv = level(recs[id], now); return lv === 'weak' || lv === 'due'; })
     .sort((a, b) => {
-      const wa = level(recs[a], now) === 'weak' ? 0 : 1, wb = level(recs[b], now) === 'weak' ? 0 : 1;
-      return wa - wb || (recs[a].l ?? 0) - (recs[b].l ?? 0);
+      const weakFirst = (id: string) => (level(recs[id], now) === 'weak' ? 0 : 1);
+      return weakFirst(a) - weakFirst(b) || (recs[a].l ?? 0) - (recs[b].l ?? 0);
     });
 }
 
-export const isMasteryRec = (v: unknown): v is MasteryRec =>
-  !!v && typeof v === 'object' && !Array.isArray(v)
-  && Number.isInteger((v as MasteryRec).r) && (v as MasteryRec).r >= 0
-  && (['s', 'l', 'm'] as const).every(k => (v as MasteryRec)[k] === undefined || (typeof (v as MasteryRec)[k] === 'number' && Number.isFinite((v as MasteryRec)[k])))
-  && ((v as MasteryRec).d === undefined || typeof (v as MasteryRec).d === 'string');
+export function isMasteryRec(v: unknown): v is MasteryRec {
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return false;
+  const x = v as Partial<Record<keyof MasteryRec, unknown>>;
+  return Number.isInteger(x.r) && (x.r as number) >= 0
+    && (['s', 'l', 'm'] as const).every(k => x[k] === undefined || (typeof x[k] === 'number' && Number.isFinite(x[k])))
+    && (x.d === undefined || typeof x.d === 'string');
+}
 
 export const isMasteryMap = (v: unknown): v is Record<string, MasteryRec> =>
   !!v && typeof v === 'object' && !Array.isArray(v) && Object.values(v).every(isMasteryRec);

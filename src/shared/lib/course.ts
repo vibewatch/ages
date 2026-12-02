@@ -8,8 +8,8 @@ import { LESSONS, unitLessons } from '../data/lessons/index.ts';
 import { tr } from '../data/i18n.ts';
 import { PLACE } from '../data/places.ts';
 import { SNAPSHOTS } from '../data/territories.ts';
-import type { Book, Check, I18n, Lesson } from '../data/types.ts';
-import { periodQuestion, rng, titleGivesYear } from './quiz.ts';
+import type { Book, Check, HistEvent, I18n, Lesson } from '../data/types.ts';
+import { both, outOfOrder, periodQuestion, PREHISTORY, rng, shuffle, titleGivesYear } from './quiz.ts';
 import { formatYear, YEAR_MAX } from './timeline.ts';
 
 export type Asked =
@@ -18,12 +18,11 @@ export type Asked =
   | { kind: 'order'; key?: string; prompt: I18n; items: string[]; answer: string[]; why: I18n }
   | { kind: 'where'; key?: string; prompt: I18n; lon: number; lat: number; tol: number; name: I18n; why: I18n; ev?: string };
 
-const both = (f: (l: 'zh' | 'en') => string): I18n => ({ zh: f('zh'), en: f('en') });
-function shuffle<T>(a: T[], r: () => number): T[] {
-  a = a.slice();
-  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-  return a;
-}
+/** How close a "where" click must be (km) when the check sets no tolerance. */
+const WHERE_TOL = 400;
+/** A unit test adds up to this many "when" questions on core events and questions on map phases. */
+const UNIT_WHEN = 3;
+const UNIT_PERIOD = 2;
 
 /** The question a written check asks (order items are shuffled with `r`). */
 export function ask(c: Check, r: () => number = Math.random, keyPrefix?: string): Asked {
@@ -34,9 +33,7 @@ export function ask(c: Check, r: () => number = Math.random, keyPrefix?: string)
   if ('order' in c) {
     const evs = c.order.map(id => EVENT.get(id)!);
     const answer = evs.slice().sort((a, b) => a.year - b.year).map(e => e.id);
-    let items = shuffle(c.order, r);
-    // never start in the right order
-    if (items.every((id, i) => id === answer[i])) items = [...items.slice(1), items[0]];
+    const items = outOfOrder(c.order, answer, r);
     return {
       kind: 'order', key: `order:${answer.join(',')}`, items, answer,
       prompt: both(l => (l === 'zh' ? '按时间先后排列' : 'Put these in time order')),
@@ -47,7 +44,7 @@ export function ask(c: Check, r: () => number = Math.random, keyPrefix?: string)
   const name = e ? e.title : p!.name;
   const at = e ?? p!;
   return {
-    kind: 'where', key: `where:${c.where}`, lon: at.lon, lat: at.lat, tol: c.tol ?? 400, name, ev: e?.id,
+    kind: 'where', key: `where:${c.where}`, lon: at.lon, lat: at.lat, tol: c.tol ?? WHERE_TOL, name, ev: e?.id,
     prompt: both(l => (l === 'zh' ? `在地图上点出「${name.zh}」的位置` : `Find “${name.en}” on the map`)),
     why: c.why ?? (e ? both(l => `${tr(e.title, l)}${l === 'zh' ? '：' : ': '}${tr(e.site ?? PLACE.get(e.place ?? '')?.name ?? e.title, l)}`) : both(l => tr(p!.modern ?? p!.name, l))),
   };
@@ -78,12 +75,16 @@ export function years(y: number, r: () => number): number[] {
  */
 export function recallQuestion(evId: string, seed: number): Asked | null {
   const e = EVENT.get(evId);
-  if (!e || e.year < -10_000 || titleGivesYear(e)) return null;
-  const r = rng(seed);
+  if (!e || e.year < PREHISTORY || titleGivesYear(e)) return null;
+  return whenChoice(e, rng(seed));
+}
+
+/** "When did … happen?" with four year options; null when the year cannot make four distinct ones. */
+function whenChoice(e: HistEvent, r: () => number, key?: string): Asked | null {
   const opts = years(e.year, r);
   if (opts.length < 4) return null;
   return {
-    kind: 'choice', ev: e.id, answer: opts.indexOf(e.year),
+    kind: 'choice', ...(key ? { key } : {}), ev: e.id, answer: opts.indexOf(e.year),
     prompt: both(l => (l === 'zh' ? `「${e.title.zh}」发生在哪一年？` : `When did “${e.title.en}” happen?`)),
     options: opts.map(y => both(l => formatYear(y, l))),
     why: both(l => `${tr(e.title, l)}${l === 'zh' ? '：' : ': '}${formatYear(e.year, l)}`),
@@ -96,21 +97,15 @@ export function unitTest(book: Book, unit: number, seed = Date.now()): Asked[] {
   const u = UNITS.find(x => x.book === book && x.unit === unit);
   if (!u) return [];
   const out: Asked[] = unitLessons(book, unit).flatMap(l => l.checks.map((c, idx) => ask(c, r, `${l.id}:${idx}`)));
-  const core = EVENTS.filter(e => e.weight === 1 && e.year > -10_000 && !titleGivesYear(e) && e.curriculum.some(c => c.book === book && c.unit === unit));
-  for (const e of shuffle(core, r).slice(0, 3)) {
-    const opts = years(e.year, r);
-    if (opts.length < 4) continue;
-    out.push({
-      kind: 'choice', key: `when:${e.id}`, ev: e.id, answer: opts.indexOf(e.year),
-      prompt: both(l => (l === 'zh' ? `「${e.title.zh}」发生在哪一年？` : `When did “${e.title.en}” happen?`)),
-      options: opts.map(y => both(l => formatYear(y, l))),
-      why: both(l => `${tr(e.title, l)}${l === 'zh' ? '：' : ': '}${formatYear(e.year, l)}`),
-    });
+  const core = EVENTS.filter(e => e.weight === 1 && e.year > PREHISTORY && !titleGivesYear(e) && e.curriculum.some(c => c.book === book && c.unit === unit));
+  for (const e of shuffle(core, r).slice(0, UNIT_WHEN)) {
+    const q = whenChoice(e, r, `when:${e.id}`);
+    if (q) out.push(q);
   }
   const snaps = shuffle(SNAPSHOTS.filter(s => s.year >= u.range[0] && s.year < u.range[1]), r);
   let n = 0;
   for (const s of snaps) {
-    if (n >= 2) break;
+    if (n >= UNIT_PERIOD) break;
     const q = periodQuestion(s);
     if (q) { out.push({ kind: 'choice', prompt: q.prompt, options: q.options, answer: q.answer, why: q.why }); n++; }
   }

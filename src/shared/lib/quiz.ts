@@ -3,7 +3,7 @@ import { ERAS } from '../data/eras.ts';
 import { LESSON, LESSONS } from '../data/lessons/index.ts';
 import { PLACE, mapName } from '../data/places.ts';
 import { POLITY } from '../data/polities.ts';
-import type { Book, HistEvent, I18n, Place, Snapshot, Year } from '../data/types.ts';
+import type { Book, HistEvent, I18n, Lang, Place, Snapshot, Year } from '../data/types.ts';
 import { SNAPSHOTS } from '../data/territories.ts';
 import { CHAPTERS, CHRONICLE, phaseAt, type Phase } from './chronicle.ts';
 import { mapQuestionFromKey, type MapQuestion } from './mapread.ts';
@@ -22,18 +22,55 @@ export function rng(seed: number): () => number {
   let s = seed >>> 0 || 1;
   return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
 }
-function shuffle<T>(a: T[], r: () => number): T[] {
-  a = a.slice();
-  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-  return a;
+export function shuffle<T>(a: readonly T[], r: () => number): T[] {
+  const out = a.slice();
+  for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; }
+  return out;
 }
+export const both = (f: (l: Lang) => string): I18n => ({ zh: f('zh'), en: f('en') });
+
+/** Before this, years are prehistory: too far back for "when" or "order" questions. */
+export const PREHISTORY = -10_000;
+const QUIZ_SIZE = 8;
+const LOCATE_SIZE = 10;
+/** An order question puts this many events in time order, every pair more than ORDER_GAP years apart (never a tie). */
+const ORDER_SIZE = 4;
+const ORDER_GAP = 3;
+const WRONG_YEARS = 3;
+
+/** `items` shuffled, but never already in the order `sorted` (a shuffle that came out in order is rotated). */
+export function outOfOrder<T>(items: readonly T[], sorted: readonly T[], r: () => number): T[] {
+  const set = shuffle(items, r);
+  return set.length > 1 && set.every((x, i) => x === sorted[i]) ? [...set.slice(1), set[0]] : set;
+}
+/** `first` and up to ORDER_SIZE - 1 more events from `pool`, every pair more than ORDER_GAP years apart. */
+function spreadOut(first: HistEvent[], pool: HistEvent[], r: () => number): HistEvent[] {
+  const chosen = first.slice();
+  for (const x of shuffle(pool, r)) {
+    if (chosen.length >= ORDER_SIZE) break;
+    if (chosen.every(c => Math.abs(c.year - x.year) > ORDER_GAP)) chosen.push(x);
+  }
+  return chosen;
+}
+
+const REVIEW: I18n = { zh: '【错题复习】', en: '[Review] ' };
+const prompt = (review: boolean, zh: string, en: string): I18n => (review ? { zh: REVIEW.zh + zh, en: REVIEW.en + en } : { zh, en });
+const whereQ = (e: HistEvent, review = false, key?: string): Question => ({ type: 'where', ...(key ? { key } : {}), event: e.id, lon: e.lon, lat: e.lat,
+  prompt: prompt(review, `在地图上找到「${e.title.zh}」的发生地`, `Find where “${e.title.en}” happened`) });
+const whenQ = (e: HistEvent, r: () => number, review = false, key?: string): Question => ({ type: 'when', ...(key ? { key } : {}), event: e.id, answer: e.year,
+  options: shuffle([e.year, ...distractors(e.year, r)], r), prompt: prompt(review, `「${e.title.zh}」发生在哪一年？`, `When did “${e.title.en}” happen?`) });
+const orderQ = (chosen: HistEvent[], r: () => number, review = false, key?: string): Question => {
+  const answer = chosen.slice().sort((a, b) => a.year - b.year).map(x => x.id);
+  return { type: 'order', ...(key ? { key } : {}), events: outOfOrder(chosen.map(x => x.id), answer, r), answer,
+    prompt: prompt(review, '按时间先后排列这些事件', 'Put these events in time order') };
+};
 
 /** Plausible wrong years: nearby, distinct, and on the same side of the BCE/CE line where possible. */
 function distractors(y: number, r: () => number): number[] {
   const span = y <= -10000 ? Math.max(5000, Math.round(Math.abs(y) * 0.4)) : y < -1000 ? 300 : y < 0 ? 120 : y < 1800 ? 90 : 12;
   const out = new Set<number>();
   let guard = 0;
-  while (out.size < 3 && guard++ < 100) {
+  while (out.size < WRONG_YEARS && guard++ < 100) {
     let d = Math.round((r() * 2 - 1) * span);
     if (Math.abs(d) < span / 8) continue;
     if (span >= 5000) d = Math.round(d / 1000) * 1000 || 1000;
@@ -62,52 +99,46 @@ export const LANE_ERA_RE: Record<string, RegExp> = {
 };
 
 /** Builds a quiz from curriculum events (optionally restricted to a textbook or dynasty/era), mixing question types. */
-export function makeQuiz(events: HistEvent[], opts: { n?: number; seed?: number; book?: Book; era?: string; range?: [number, number]; prefer?: string[] } = {}): Question[] {
-  const r = rng(opts.seed ?? Date.now());
+export interface QuizOpts { n?: number; seed?: number; book?: Book; era?: string; range?: [Year, Year]; prefer?: string[] }
+
+/** The events a quiz draws on: a learning-path chapter's years, or the textbook's / era's key events (any china event
+ * when an era has too few). */
+function quizPool(events: HistEvent[], opts: QuizOpts): HistEvent[] {
+  if (opts.range) {
+    const [a, b] = opts.range;
+    return events.filter(e => e.scope === 'china' && e.weight <= 2 && e.year >= a && e.year <= b);
+  }
   const eraObj = opts.era ? ERAS.find(x => x.id === opts.era) : undefined;
-  const minYear = eraObj ? eraObj.start : -9_999;
+  const minYear = eraObj ? eraObj.start : PREHISTORY + 1;
+  const inBook = (e: HistEvent) => !opts.book || e.curriculum.some(c => c.book === opts.book);
   const inEra = (e: HistEvent) => !eraObj || (
     e.year >= eraObj.start &&
     e.year <= eraObj.end &&
     (!eraObj.lane || (LANE_ERA_RE[eraObj.id]?.test(e.title.zh + e.summary.zh) ?? true))
   );
-  let pool = events.filter(e => e.weight <= 2 && e.year >= minYear && (!opts.book || e.curriculum.some(c => c.book === opts.book)) && inEra(e));
-  if (eraObj && pool.length < 3) {
-    pool = events.filter(e => e.scope === 'china' && e.year >= minYear && (!opts.book || e.curriculum.some(c => c.book === opts.book)) && inEra(e));
-  }
-  if (!pool.length && opts.book && eraObj) {
-    pool = events.filter(e => e.scope === 'china' && e.year >= minYear && inEra(e));
-  }
-  // a learning-path chapter: its years, its events to know first
-  if (opts.range) {
-    const [a, b] = opts.range;
-    pool = events.filter(e => e.scope === 'china' && e.weight <= 2 && e.year >= a && e.year <= b);
-  }
+  let pool = events.filter(e => e.weight <= 2 && e.year >= minYear && inBook(e) && inEra(e));
+  if (eraObj && pool.length < 3) pool = events.filter(e => e.scope === 'china' && e.year >= minYear && inBook(e) && inEra(e));
+  if (!pool.length && opts.book && eraObj) pool = events.filter(e => e.scope === 'china' && e.year >= minYear && inEra(e));
+  return pool;
+}
+
+/** Builds a quiz from curriculum events (optionally restricted to a textbook or dynasty/era), mixing question types:
+ * when, where, order in turn. */
+export function makeQuiz(events: HistEvent[], opts: QuizOpts = {}): Question[] {
+  const r = rng(opts.seed ?? Date.now());
+  const pool = quizPool(events, opts);
   const prefer = new Set(opts.prefer ?? []);
   const mixed = shuffle(pool, r);
-  const picks = [...mixed.filter(e => prefer.has(e.id)), ...mixed.filter(e => !prefer.has(e.id))].slice(0, opts.n ?? 8);
+  const picks = [...mixed.filter(e => prefer.has(e.id)), ...mixed.filter(e => !prefer.has(e.id))].slice(0, opts.n ?? QUIZ_SIZE);
   return picks.map((e, i): Question => {
     const kind = i % 3;
-    const where: Question = { type: 'where', event: e.id, lon: e.lon, lat: e.lat, prompt: { zh: `在地图上找到「${e.title.zh}」的发生地`, en: `Find where “${e.title.en}” happened` } };
-    if (kind === 1) return where;
-    // every pair at least 4 years apart, so the order is never a tie
-    const chosen = [e];
-    if (kind === 2) for (const x of shuffle(pool, r)) {
-      if (chosen.length === 4) break;
-      if (chosen.every(c => Math.abs(c.year - x.year) > 3)) chosen.push(x);
-    }
-    if (chosen.length === 4) {
-      let set = shuffle(chosen, r);
-      const sorted = set.slice().sort((a, b) => a.year - b.year);
-      // never hand out the answer: a shuffle that came out in order is rotated
-      if (set.every((x, i) => x === sorted[i])) set = [...set.slice(1), set[0]];
-      return { type: 'order', events: set.map(x => x.id), answer: sorted.map(x => x.id),
-        prompt: { zh: '按时间先后排列这些事件', en: 'Put these events in time order' } };
+    if (kind === 1) return whereQ(e);
+    if (kind === 2) {
+      const chosen = spreadOut([e], pool, r);
+      if (chosen.length === ORDER_SIZE) return orderQ(chosen, r);
     }
     // a title that names its year would hand out the answer: asked where instead
-    if (titleGivesYear(e)) return where;
-    return { type: 'when', event: e.id, answer: e.year, options: shuffle([e.year, ...distractors(e.year, r)], r),
-      prompt: { zh: `「${e.title.zh}」发生在哪一年？`, en: `When did “${e.title.en}” happen?` } };
+    return titleGivesYear(e) ? whereQ(e) : whenQ(e, r);
   });
 }
 
@@ -115,68 +146,31 @@ export function makeQuiz(events: HistEvent[], opts: { n?: number; seed?: number;
 export function makeMistakeQuiz(events: HistEvent[], mistakeIds: Iterable<string>, seed = Date.now()): Question[] {
   const r = rng(seed);
   const byId = new Map(events.map(e => [e.id, e]));
-  const orderPool = events.filter(e => e.weight <= 2 && e.year > -10_000);
+  const orderPool = events.filter(e => e.weight <= 2 && e.year > PREHISTORY);
   const out: Question[] = [];
 
   for (const raw of mistakeIds) {
     if (!raw) continue;
     if (raw.startsWith('where:')) {
       const id = raw.slice(6);
-      const e = byId.get(id);
-      if (e) {
-        out.push({
-          type: 'where',
-          key: raw,
-          event: e.id,
-          lon: e.lon,
-          lat: e.lat,
-          prompt: { zh: `【错题复习】在地图上找到「${e.title.zh}」的发生地`, en: `[Review] Find where “${e.title.en}” happened` },
-        });
-        continue;
-      }
-      const p = PLACE.get(id);
-      if (p) {
-        out.push({
-          type: 'where',
-          key: raw,
-          event: p.id,
-          lon: p.lon,
-          lat: p.lat,
-          prompt: { zh: `【错题复习】在地图上找到「${p.name.zh}」的位置`, en: `[Review] Find “${p.name.en}” on the map` },
-        });
-      }
+      const e = byId.get(id), p = e ? undefined : PLACE.get(id);
+      if (e) out.push(whereQ(e, true, raw));
+      else if (p) out.push({ type: 'where', key: raw, event: p.id, lon: p.lon, lat: p.lat, prompt: prompt(true, `在地图上找到「${p.name.zh}」的位置`, `Find “${p.name.en}” on the map`) });
       continue;
     }
 
     if (raw.startsWith('map:')) {
       const q = mapQuestionFromKey(raw, seed);
-      if (q) out.push({ ...q, prompt: { zh: `【错题复习】${q.prompt.zh}`, en: `[Review] ${q.prompt.en}` } });
+      if (q) out.push({ ...q, prompt: prompt(true, q.prompt.zh, q.prompt.en) });
       continue;
     }
 
     if (raw.startsWith('order:')) {
       const ids = raw.slice(6).split(',').map(s => s.trim()).filter(Boolean);
-      const chosen = ids.map(id => byId.get(id)).filter((x): x is HistEvent => !!x);
-      if (chosen.length === 1) {
-        for (const x of shuffle(orderPool, r)) {
-          if (chosen.every(c => Math.abs(c.year - x.year) > 3)) {
-            chosen.push(x);
-            if (chosen.length >= 4) break;
-          }
-        }
-      }
-      if (chosen.length >= 2) {
-        const answer = chosen.slice().sort((a, b) => a.year - b.year).map(x => x.id);
-        let set = shuffle(chosen, r).map(x => x.id);
-        if (set.length > 1 && set.every((id, idx) => id === answer[idx])) set = [...set.slice(1), set[0]];
-        out.push({
-          type: 'order',
-          key: raw,
-          events: set,
-          answer,
-          prompt: { zh: '【错题复习】按时间先后排列这些事件', en: '[Review] Put these events in time order' },
-        });
-      }
+      let chosen = ids.map(id => byId.get(id)).filter((x): x is HistEvent => !!x);
+      // a single event left (the others gone from the data): new partners
+      if (chosen.length === 1) chosen = spreadOut(chosen, orderPool, r);
+      if (chosen.length >= 2) out.push(orderQ(chosen, r, true, raw));
       continue;
     }
 
@@ -191,15 +185,7 @@ export function makeMistakeQuiz(events: HistEvent[], mistakeIds: Iterable<string
         }
       }
       if (check && 'q' in check) {
-        out.push({
-          type: 'choice',
-          key: raw,
-          event: check.ev,
-          prompt: { zh: `【错题复习】${check.q.zh}`, en: `[Review] ${check.q.en}` },
-          options: check.options,
-          answer: check.answer,
-          why: check.why,
-        });
+        out.push({ type: 'choice', key: raw, event: check.ev, prompt: prompt(true, check.q.zh, check.q.en), options: check.options, answer: check.answer, why: check.why });
         continue;
       }
     }
@@ -207,18 +193,7 @@ export function makeMistakeQuiz(events: HistEvent[], mistakeIds: Iterable<string
     const id = raw.startsWith('when:') ? raw.slice(5) : raw.startsWith('choice:') ? raw.slice(7) : raw;
     const e = byId.get(id);
     if (!e) continue;
-    if (titleGivesYear(e)) {
-      out.push({ type: 'where', key: raw, event: e.id, lon: e.lon, lat: e.lat, prompt: { zh: `【错题复习】在地图上找到「${e.title.zh}」的发生地`, en: `[Review] Find where “${e.title.en}” happened` } });
-      continue;
-    }
-    out.push({
-      type: 'when',
-      key: raw,
-      event: e.id,
-      answer: e.year,
-      options: shuffle([e.year, ...distractors(e.year, r)], r),
-      prompt: { zh: `【错题复习】「${e.title.zh}」发生在哪一年？`, en: `[Review] When did “${e.title.en}” happen?` },
-    });
+    out.push(titleGivesYear(e) ? whereQ(e, true, raw) : whenQ(e, r, true, raw));
   }
 
   return out;
@@ -255,14 +230,14 @@ export function makeLocateQuiz(places: Place[], opts: { n?: number; seed?: numbe
       prompt: { zh: `${era.name.zh}时期的「${n.name.zh}」在哪里？`, en: `Where was ${n.name.en} in the ${era.name.en}?` },
     });
   }
-  return shuffle(pool, r).slice(0, opts.n ?? 10);
+  return shuffle(pool, r).slice(0, opts.n ?? LOCATE_SIZE);
 }
 
 /** Points for a locate answer: full marks within 50 km, nothing beyond 650 km. */
 export const locatePoints = (km: number): number => Math.max(0, Math.min(100, Math.round(100 - (km - 50) / 6)));
 
 /** The official title a locate score earns (out of 100 per question). */
-export const RANKS: { min: number; name: I18n }[] = [
+const RANKS: { min: number; name: I18n }[] = [
   { min: 0.9, name: { zh: '太史令 · 舆图大家', en: 'Grand Historian & Master Cartographer' } },
   { min: 0.75, name: { zh: '职方郎中', en: 'Director of the Bureau of Operations' } },
   { min: 0.55, name: { zh: '州郡从事', en: 'Prefectural Retainer' } },
@@ -275,8 +250,7 @@ export const rankOf = (score: number, max: number): I18n => RANKS.find(x => scor
 export interface PeriodQuestion { snap: string; prompt: I18n; options: I18n[]; answer: number; why: I18n }
 
 const hash = (s: string): number => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
-const both = (f: (l: 'zh' | 'en') => string): I18n => ({ zh: f('zh'), en: f('en') });
-const span = (ph: Phase, l: 'zh' | 'en') => `${formatYear(ph.from, l)} – ${formatYear(ph.to, l)}`;
+const span = (ph: Phase, l: Lang) => `${formatYear(ph.from, l)} – ${formatYear(ph.to, l)}`;
 
 /**
  * The question for one phase of the map, always the same for that phase: the capital (first phase of a dynasty with
