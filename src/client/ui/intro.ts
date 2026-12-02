@@ -149,7 +149,7 @@ export class BootIntro {
         if (en) s.textContent = en;
       }
       if (this.verseEl) {
-        this.verseEl.textContent = 'Mountains and rivers unscroll · Four millennia under one celestial compass';
+        this.verseEl.textContent = 'Mountains and rivers unroll · Four millennia under one celestial compass';
       }
     }
 
@@ -194,7 +194,7 @@ export class BootIntro {
       const yr = formatYear(this.year, this.lang);
       if (this.lang === 'en') {
         this.statusEl.textContent = initial
-          ? `Unscrolling topographic relief · Aligning ${eraName} (${yr})…`
+          ? `Unrolling topographic relief · Aligning ${eraName} (${yr})…`
           : `Forging ${eraName} (${yr}) capitals & monuments · ${done}/${total}`;
       } else {
         this.statusEl.textContent = initial
