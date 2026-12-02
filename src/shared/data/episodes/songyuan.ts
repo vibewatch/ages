@@ -961,7 +961,7 @@ export const SONGYUAN: Episode[] = [
         year: 1044,
         text: {
           zh: '宋代科技领先世界。北宋时指南针已用于航海；[[song_tech|火药武器]]被大量用于战争，官修兵书《武经总要》记载了火药的配方。沈括在天文、数学、地理等方面都有贡献；南宋宋慈写成[[l-nansong-36|《洗冤集录》]]，是世界上较早的系统的法医学著作。',
-          en: 'Song science led the world. By Northern Song the compass guided ships at sea; [[song_tech|gunpowder weapons]] were used widely in war, and the official military manual Wujing Zongyao recorded gunpowder recipes. Shen Kuo contributed to astronomy, mathematics and geography; in Southern Song Song Ci wrote the [[l-nansong-36|Collected Cases of Injustice Rectified]], one of the world’s earliest systematic works of forensic medicine.',
+          en: 'Song science led the world. By Northern Song the compass guided ships at sea; [[song_tech|gunpowder weapons]] were used widely in war, and the official military manual Wujing Zongyao recorded gunpowder recipes. Shen Kuo contributed to astronomy, mathematics and geography; in the Southern Song, Song Ci wrote the [[l-nansong-36|Collected Cases of Injustice Rectified]], one of the world’s earliest systematic works of forensic medicine.',
         },
       },
       {
