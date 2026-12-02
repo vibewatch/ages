@@ -73,6 +73,12 @@ export class Reader {
     })));
   }
 
+  /** The button pressed is about to be replaced: focus waits on the article body instead of falling to the page. */
+  private keepFocus(): void {
+    this.body.tabIndex = -1;
+    this.body.focus({ preventScroll: true });
+  }
+
   private async load(): Promise<void> {
     const my = ++this.req;
     const wiki = this.wiki!;
@@ -85,7 +91,7 @@ export class Reader {
         // the next step: the article in the other language, when there is one to try
         const other: Lang = this.lang === 'zh' ? 'en' : 'zh';
         this.body.replaceChildren(h('p', { class: 'rd-msg', text: t('missing') }),
-          ...(wiki[other] ? [h('button', { type: 'button', class: 'btn', 'data-act': 'read-other', text: t('readIn', { l: t(other === 'zh' ? 'readInZh' : 'readInEn') }), onclick: () => { this.lang = other; void this.load(); } })] : []),
+          ...(wiki[other] ? [h('button', { type: 'button', class: 'btn', 'data-act': 'read-other', text: t('readIn', { l: t(other === 'zh' ? 'readInZh' : 'readInEn') }), onclick: () => { this.lang = other; this.keepFocus(); void this.load(); } })] : []),
           this.link(wikiLink(wiki, this.lang)));
         return;
       }
@@ -94,7 +100,7 @@ export class Reader {
       if (my !== this.req) return;
       this.body.replaceChildren(
         h('p', { class: 'rd-msg', text: t('offline') }),
-        h('button', { type: 'button', class: 'btn', onclick: () => this.load(), text: t('retry') }),
+        h('button', { type: 'button', class: 'btn', onclick: () => { this.keepFocus(); void this.load(); }, text: t('retry') }),
         this.link(wikiLink(wiki, this.lang)));
     }
   }
