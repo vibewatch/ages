@@ -1,5 +1,5 @@
 import { App } from './app/app.ts';
-import { lang, setLang, t } from './lib/i18n.ts';
+import { lang, onLang, setLang, t } from './lib/i18n.ts';
 import { readLink } from './lib/link.ts';
 import { load } from './lib/storage.ts';
 import { h } from './ui/dom.ts';
@@ -32,22 +32,46 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   let used = false;
   let chose = false;
   let pending: ServiceWorker | null = null;
-  let notice: HTMLElement | null = null;
-  const offer = (w: ServiceWorker | null) => {
-    if (notice) return;
-    notice = h('div', { class: 'sw-note', role: 'status' },
+  // the notice: offered once (with the waiting worker, or null when another tab already took the new version over),
+  // until the visitor reloads or puts it off
+  let offered: { w: ServiceWorker | null } | null = null;
+  let dismissed = false;
+  // the polite live region is in the page from the start and the notice is put into it, so screen readers announce it
+  // (a region inserted together with its text is often not read out)
+  const live = h('div', { class: 'sw-live', role: 'status', 'aria-live': 'polite' });
+  document.body.append(live);
+  const app = document.getElementById('app');
+  // never over a projected presentation: the notice waits while presenting and appears once it ends
+  const presenting = () => !!app?.classList.contains('present-on');
+  // (called on every class change of #app: an unchanged notice is left alone, so it is not announced again; a language
+  // switch rebuilds it, and a focused button keeps focus in its replacement)
+  const show = (relabel = false) => {
+    const on = !!offered && !dismissed && !presenting();
+    const had = live.firstElementChild;
+    if (!on) { if (had) live.replaceChildren(); return; }
+    if (had && !relabel) return;
+    const act = had?.contains(document.activeElement) ? (document.activeElement as HTMLElement).dataset.act : undefined;
+    const w = offered!.w;
+    live.replaceChildren(h('div', { class: 'sw-note' },
       h('span', { text: t('updReady') }),
       h('button', {
-        type: 'button', class: 'btn primary', text: t('reload'),
+        type: 'button', class: 'btn primary', 'data-act': 'sw-reload', text: t('reload'),
         onclick: () => {
           chose = true;
           if (w?.state === 'installed') w.postMessage('takeOver');
           else location.reload();
         },
       }),
-      h('button', { type: 'button', class: 'btn', text: t('later'), onclick: () => notice?.remove() }));
-    document.body.append(notice);
+      h('button', { type: 'button', class: 'btn', 'data-act': 'sw-later', text: t('later'), onclick: () => { dismissed = true; show(); } })));
+    if (act) live.querySelector<HTMLElement>(`[data-act="${act}"]`)?.focus({ preventScroll: true });
   };
+  const offer = (w: ServiceWorker | null) => {
+    if (offered) return;
+    offered = { w };
+    show();
+  };
+  onLang(() => { if (live.firstElementChild) show(true); });
+  if (app) new MutationObserver(() => show()).observe(app, { attributes: true, attributeFilter: ['class'] });
   for (const ev of ['pointerdown', 'keydown', 'wheel'] as const) {
     addEventListener(ev, () => {
       used = true;

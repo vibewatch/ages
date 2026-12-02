@@ -90,4 +90,21 @@ describe('a playlist opened from a link beside the teacher\'s own', () => {
     s.dropShared();
     expect(s.list).toBe(added);
   });
+
+  it('counts what keeping the shared list would take out of the teacher\'s own, so the dialog can ask first', () => {
+    const s = new PlaylistSlots(mine);
+    expect(s.keepLoses()).toBe(0);
+    s.openShared(theirs);
+    expect(s.keepLoses()).toBe(1);
+    // everything of the teacher's is also in the shared list (or theirs is empty): nothing is lost, no question
+    s.openShared({ title: 'Theirs', items: [{ k: 'e', id: 'zhangqian' }, { k: 'e', id: 'qin_unify' }] });
+    expect(s.keepLoses()).toBe(0);
+    const empty = new PlaylistSlots({ title: '', items: [] });
+    empty.openShared(theirs);
+    expect(empty.keepLoses()).toBe(0);
+    // an event and a journey with the same id are different items
+    const k = new PlaylistSlots({ title: '', items: [{ k: 'j', id: 'qin_unify' }] });
+    k.openShared(mine);
+    expect(k.keepLoses()).toBe(1);
+  });
 });

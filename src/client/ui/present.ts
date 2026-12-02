@@ -39,6 +39,8 @@ export class ClassroomView {
   /** the teacher's own playlist (saved) and one opened from a link (never saved over it unless kept) */
   private slots: PlaylistSlots;
   private msg = '';
+  /** "Save as my list" was pressed and would drop items of the teacher's own list: the dialog asks before replacing it */
+  private asking = false;
   onPresent: (p: Playlist) => void = () => {};
 
   constructor() {
@@ -53,7 +55,7 @@ export class ClassroomView {
   toggle(on = this.el.hidden): void {
     if (on === this.open) return;
     this.el.hidden = !on;
-    if (on) { this.msg = ''; this.render(); this.focus.opened(); } else this.focus.closed();
+    if (on) { this.msg = ''; this.asking = false; this.render(); this.focus.opened(); } else this.focus.closed();
   }
 
   /** the playlist on show: the teacher's own, or one opened from a link */
@@ -84,7 +86,25 @@ export class ClassroomView {
   }
   /** A playlist opened from a link: shown and presented as it is; saved over the teacher's own only if they keep it. */
   loadShared(p: Playlist): void {
+    this.asking = false;
     this.slots.openShared({ title: cleanTitle(p.title), items: cleanItems(p.items) });
+  }
+
+  /** Keeps the shared list as the teacher's own — after asking, when that would take items out of their own list. */
+  private keep(sure: boolean): void {
+    if (!sure && this.slots.keepLoses() > 0) { this.ask(true); return; }
+    this.asking = false;
+    const p = this.slots.keep();
+    if (p) save('playlist', p);
+    this.render();
+    this.box.querySelector<HTMLElement>('[data-testid=classroom-title]')?.focus({ preventScroll: true });
+  }
+
+  /** Shows (or takes back) the question before keeping; keyboard focus moves to the answer that is now on show. */
+  private ask(on: boolean): void {
+    this.asking = on;
+    this.render();
+    this.box.querySelector<HTMLElement>(on ? '[data-act=present-keep-yes]' : '[data-act=present-keep]')?.focus({ preventScroll: true });
   }
 
   render(): void {
@@ -100,10 +120,15 @@ export class ClassroomView {
         h('div', {}, h('h2', { text: t('pTitle') }), h('small', { text: t('pSub') })),
         iconBtn('close', t('close'), () => this.toggle(false))),
       this.shared ? h('div', { class: 'cr-shared', 'data-testid': 'classroom-shared' },
-        h('p', { text: t('pShared') }),
-        h('div', { class: 'cr-shared-acts' },
-          h('button', { type: 'button', class: 'btn', 'data-act': 'present-keep', text: t('pKeep'), onclick: () => { const p = this.slots.keep(); if (p) save('playlist', p); this.render(); } }),
-          h('button', { type: 'button', class: 'btn ghost', 'data-act': 'present-own', text: t('pMine'), onclick: () => { this.slots.dropShared(); this.render(); } }))) : null,
+        // keeping would drop items the teacher had added to their own list: the notice turns into a question first
+        h('p', { text: this.asking ? t('pKeepAsk', { n: this.slots.keepLoses() }) : t('pShared') }),
+        this.asking
+          ? h('div', { class: 'cr-shared-acts' },
+            h('button', { type: 'button', class: 'btn primary', 'data-act': 'present-keep-yes', text: t('pReplace'), onclick: () => this.keep(true) }),
+            h('button', { type: 'button', class: 'btn ghost', 'data-act': 'present-keep-no', text: t('pKeepNo'), onclick: () => this.ask(false) }))
+          : h('div', { class: 'cr-shared-acts' },
+            h('button', { type: 'button', class: 'btn', 'data-act': 'present-keep', text: t('pKeep'), onclick: () => this.keep(false) }),
+            h('button', { type: 'button', class: 'btn ghost', 'data-act': 'present-own', text: t('pMine'), onclick: () => { this.slots.dropShared(); this.render(); } }))) : null,
       title,
       items.length
         ? h('ol', { class: 'cr-list', 'data-testid': 'classroom-list' }, ...items.map((x, i) => h('li', {},

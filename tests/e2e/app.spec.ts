@@ -748,8 +748,11 @@ test.describe('Ages atlas', () => {
     await expect(dlg.locator('[data-testid=classroom-title]')).toHaveValue('Shared');
     await expect(dlg.locator('[data-testid=classroom-list] li')).toHaveCount(3);
     expect(await saved()).toEqual({ title: 'Mine', items: [{ k: 'e', id: 'zhenghe' }, { k: 'e', id: 'keju' }] });
-    // 保存为我的列表 makes it the teacher's own
+    // 保存为我的列表 makes it the teacher's own — after asking, since 郑和 and 科举 of the teacher's would be lost
     await dlg.getByRole('button', { name: '保存为我的列表' }).click();
+    await expect(dlg.locator('[data-testid=classroom-shared]')).toContainText('2 项');
+    expect(await saved()).toEqual({ title: 'Mine', items: [{ k: 'e', id: 'zhenghe' }, { k: 'e', id: 'keju' }] });
+    await dlg.getByRole('button', { name: '替换我的列表' }).click();
     await expect(dlg.locator('[data-testid=classroom-shared]')).toBeHidden();
     await expect(dlg.locator('[data-testid=classroom-list] li')).toHaveCount(3);
     expect(await saved()).toEqual({ title: 'Shared', items: [{ k: 'e', id: 'qin_unify' }, { k: 'e', id: 'opium_war' }, { k: 'e', id: 'shiji' }] });

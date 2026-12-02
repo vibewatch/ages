@@ -78,9 +78,14 @@ export class Panel {
     if (!was && top && !field && at && at !== document.body && !this.el.contains(at)) this.opener = at;
     if (!top) {
       // the stack is empty: the opener is forgotten either way, and gets focus back unless focus moved on to a field
+      // — except while a stepper that drives the panel is on show (a trail's bar): the card closed was its stop, so focus
+      // goes back to the stop's control in the bar, not to whatever had focus when the trail began (the 专题 tab)
       const o = this.opener;
       this.opener = null;
-      if (!keep && o?.isConnected) o.focus({ preventScroll: true });
+      if (keep) return;
+      const stepper = document.querySelector<HTMLElement>('[data-steps-panel]:not([hidden])');
+      const back = stepper?.querySelector<HTMLElement>('[aria-selected="true"], button:not(:disabled)') ?? o;
+      if (back?.isConnected) back.focus({ preventScroll: true });
       return;
     }
     if (keep) return;

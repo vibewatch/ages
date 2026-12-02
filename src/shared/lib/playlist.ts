@@ -78,6 +78,15 @@ export class PlaylistSlots {
   editOwn(p: Playlist): Playlist { this.own = p; return p; }
   /** Replaces the teacher's own list (a chapter made into a playlist), leaving any shared one. */
   replaceOwn(p: Playlist): Playlist { this.shared = null; this.own = p; return p; }
+  /**
+   * How many items of the teacher's own list keeping the shared one would lose (those not also in it): when this is
+   * more than none, the dialog asks before keeping, rather than silently dropping what the teacher had added.
+   */
+  keepLoses(): number {
+    const sh = this.shared;
+    if (!sh) return 0;
+    return this.own.items.filter(x => !sh.items.some(y => y.k === x.k && y.id === x.id)).length;
+  }
   /** Keeps the shared list as the teacher's own; returns it to save. */
   keep(): Playlist | null {
     if (!this.shared) return null;
