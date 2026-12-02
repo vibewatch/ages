@@ -142,6 +142,7 @@ export const RULERS: Ruler[] = [
   { era: 'sanguo', name: { zh: '魏文帝曹丕 · 蜀汉昭烈帝刘备 · 吴大帝孙权', en: 'Cao Pi (Wei) · Liu Bei (Shu) · Sun Quan (Wu)' }, start: 220, end: 226 },
   { era: 'sanguo', name: { zh: '魏明帝曹叡 · 蜀后主刘禅 · 吴大帝孙权', en: 'Cao Rui (Wei) · Liu Shan (Shu) · Sun Quan (Wu)' }, start: 226, end: 239 },
   { era: 'sanguo', name: { zh: '魏齐王曹芳 · 蜀后主刘禅 · 吴大帝孙权', en: 'Cao Fang (Wei) · Liu Shan (Shu) · Sun Quan (Wu)' }, start: 239, end: 252 },
+  { era: 'sanguo', name: { zh: '魏曹芳、曹髦、曹奂 · 蜀后主刘禅（至263年） · 吴孙亮、孙休', en: 'Cao Fang, Cao Mao, Cao Huan (Wei) · Liu Shan (Shu, to 263) · Sun Liang, Sun Xiu (Wu)' }, start: 252, end: 264 },
   { era: 'sanguo', name: { zh: '吴末帝孙皓', en: 'Sun Hao, last ruler of Wu' }, start: 264, end: 280 },
   { era: 'wjin', name: { zh: '晋武帝 司马炎', en: 'Emperor Wu of Jin (Sima Yan)' }, start: 266, end: 290 },
   { era: 'wjin', name: { zh: '晋惠帝 司马衷', en: 'Emperor Hui of Jin' }, start: 290, end: 306 },
