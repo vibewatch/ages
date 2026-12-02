@@ -1497,6 +1497,8 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 .modal-box.classroom { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 40px); overflow: auto; padding: 22px 24px 18px; display: flex; flex-direction: column; gap: 12px; }
 .cr-title { width: 100%; padding: 9px 12px; border: 1px solid var(--rule-2); background: var(--panel-solid); font: inherit; font-size: var(--t-m); color: var(--ink); }
 .cr-shared { margin: 0; padding: 8px 12px; background: var(--zhu-fill); color: var(--zhu-ink); font-size: var(--t-s); }
+.cr-shared p { margin: 0; }
+.cr-shared-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .cr-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .cr-list li { display: flex; align-items: center; gap: 8px; padding: 6px 8px; background: var(--well); }
 .cr-list li > i { flex: none; width: 22px; font-style: normal; font-weight: 700; color: var(--ink-3); font-size: var(--t-s); text-align: center; }

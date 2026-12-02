@@ -178,7 +178,9 @@ const S = {
   pTile: { zh: '把事件排成一节课，投屏讲给学生', en: 'Line up events for a lesson and present them on a projector' },
   pSub: { zh: '排好顺序，投屏逐个讲解', en: 'Put them in order, then present one by one' },
   pTitlePh: { zh: '演示标题（可选）', en: 'Title (optional)' },
-  pShared: { zh: '这是别人分享给你的演示；开始演示或修改后会保存在这台设备上。', en: 'This playlist was shared with you; it is saved on this device once you start or change it.' },
+  pShared: { zh: '这是别人分享给你的演示，可以直接放映；你自己的演示列表不会被替换，除非选择“保存为我的列表”。', en: 'This playlist was shared with you and can be presented as it is; your own playlist is kept unless you choose “Save as my list”.' },
+  pKeep: { zh: '保存为我的列表', en: 'Save as my list' },
+  pMine: { zh: '回到我的列表', en: 'Back to my list' },
   pEmpty: { zh: '还没有内容：在事件卡片上点“加入演示”，或在学习路线的某一讲里点“用本讲做演示”。', en: 'Nothing yet: press “Add to classroom” on an event card, or “Present this chapter” in a chapter of the learning path.' },
   pUp: { zh: '上移', en: 'Move up' },
   pDown: { zh: '下移', en: 'Move down' },
@@ -406,9 +408,10 @@ const browser = (): Lang => (typeof navigator !== 'undefined' && /^zh/i.test(nav
 export let lang: Lang = load<Lang | null>('lang', null, v => v === 'zh' || v === 'en') ?? browser();
 
 const listeners = new Set<(l: Lang) => void>();
-export function setLang(l: Lang): void {
+/** Switches the language; `remember` keeps it as the learner's choice (a link's &lang= is followed but not saved). */
+export function setLang(l: Lang, remember = true): void {
   lang = l;
-  save('lang', l);
+  if (remember) save('lang', l);
   document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
   for (const f of listeners) f(l);
 }

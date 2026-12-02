@@ -3,7 +3,7 @@ import { EVENT, hasStory } from '../../shared/data/events.ts';
 import { tr } from '../../shared/data/i18n.ts';
 import { JOURNEYS, type Journey } from '../../shared/data/corpus.ts';
 import type { HistEvent } from '../../shared/data/types.ts';
-import { chapterPlaylist, cleanItems, cleanTitle, encodePlaylist, isPlaylist, MAX_ITEMS, move, type PlayItem, type Playlist } from '../../shared/lib/playlist.ts';
+import { chapterPlaylist, cleanItems, cleanTitle, encodePlaylist, isPlaylist, MAX_ITEMS, move, PlaylistSlots, type PlayItem, type Playlist } from '../../shared/lib/playlist.ts';
 import { formatYear } from '../../shared/lib/timeline.ts';
 import { lang, t } from '../lib/i18n.ts';
 import { load, save } from '../lib/storage.ts';
@@ -36,14 +36,14 @@ export class ClassroomView {
   readonly el: HTMLElement;
   private box: HTMLElement;
   readonly focus: ModalFocus;
-  list: Playlist = load<Playlist>('playlist', { title: '', items: [] }, isPlaylist);
-  /** a playlist opened from a link, not yet saved over the teacher's own */
-  private shared = false;
+  /** the teacher's own playlist (saved) and one opened from a link (never saved over it unless kept) */
+  private slots: PlaylistSlots;
   private msg = '';
   onPresent: (p: Playlist) => void = () => {};
 
   constructor() {
-    this.list = { title: cleanTitle(this.list.title), items: cleanItems(this.list.items) };
+    const own = load<Playlist>('playlist', { title: '', items: [] }, isPlaylist);
+    this.slots = new PlaylistSlots({ title: cleanTitle(own.title), items: cleanItems(own.items) });
     this.box = h('div', { class: 'modal-box classroom' });
     this.el = h('div', { class: 'modal', hidden: true, role: 'dialog', 'aria-modal': 'true', 'data-testid': 'classroom', 'aria-label': t('pTitle'), onclick: (e: Event) => { if (e.target === this.el) this.toggle(false); } }, this.box);
     this.focus = new ModalFocus(this.el);
@@ -56,8 +56,11 @@ export class ClassroomView {
     if (on) { this.msg = ''; this.render(); this.focus.opened(); } else this.focus.closed();
   }
 
-  private store(): void { this.shared = false; save('playlist', this.list); }
-  private set(items: PlayItem[], title = this.list.title): void { this.list = { title: cleanTitle(title), items: cleanItems(items) }; this.store(); this.render(); }
+  /** the playlist on show: the teacher's own, or one opened from a link */
+  get list(): Playlist { return this.slots.list; }
+  private get shared(): boolean { return !!this.slots.shared; }
+  private edit(p: Playlist): void { const keep = this.slots.edit(p); if (keep) save('playlist', keep); }
+  private set(items: PlayItem[], title = this.list.title): void { this.edit({ title: cleanTitle(title), items: cleanItems(items) }); this.render(); }
 
   has(e: HistEvent): boolean { return this.list.items.some(x => x.k === 'e' && x.id === e.id); }
   /** Adds an event (or takes it out again); false when the list is full. */
@@ -71,12 +74,12 @@ export class ClassroomView {
   /** Replaces the playlist with a chapter's events to know. */
   fromChapter(c: Chapter): void {
     const p = chapterPlaylist(c, t('pChapterTitle', { n: c.n, t: tr(c.title, lang) }));
-    this.set(p.items, p.title);
+    save('playlist', this.slots.replaceOwn(p));
+    this.render();
   }
-  /** A playlist opened from a link: shown, saved only once the teacher changes it. */
+  /** A playlist opened from a link: shown and presented as it is; saved over the teacher's own only if they keep it. */
   loadShared(p: Playlist): void {
-    this.list = { title: cleanTitle(p.title), items: cleanItems(p.items) };
-    this.shared = true;
+    this.slots.openShared({ title: cleanTitle(p.title), items: cleanItems(p.items) });
   }
 
   render(): void {
@@ -85,13 +88,17 @@ export class ClassroomView {
     const items = this.list.items;
     const title = h('input', { type: 'text', class: 'cr-title', 'data-testid': 'classroom-title', maxlength: '60', placeholder: t('pTitlePh'), 'aria-label': t('pTitlePh') }) as HTMLInputElement;
     title.value = this.list.title;
-    title.addEventListener('change', () => { this.list = { ...this.list, title: cleanTitle(title.value) }; this.store(); });
+    title.addEventListener('change', () => this.edit({ ...this.list, title: cleanTitle(title.value) }));
     const msg = h('p', { class: 'cr-msg', 'aria-live': 'polite', text: this.msg });
     fill(this.box,
       h('header', { class: 'rp-head' },
         h('div', {}, h('h2', { text: t('pTitle') }), h('small', { text: t('pSub') })),
         iconBtn('close', t('close'), () => this.toggle(false))),
-      this.shared ? h('p', { class: 'cr-shared', text: t('pShared') }) : null,
+      this.shared ? h('div', { class: 'cr-shared', 'data-testid': 'classroom-shared' },
+        h('p', { text: t('pShared') }),
+        h('div', { class: 'cr-shared-acts' },
+          h('button', { type: 'button', class: 'btn', 'data-act': 'present-keep', text: t('pKeep'), onclick: () => { const p = this.slots.keep(); if (p) save('playlist', p); this.render(); } }),
+          h('button', { type: 'button', class: 'btn ghost', 'data-act': 'present-own', text: t('pMine'), onclick: () => { this.slots.dropShared(); this.render(); } }))) : null,
       title,
       items.length
         ? h('ol', { class: 'cr-list', 'data-testid': 'classroom-list' }, ...items.map((x, i) => h('li', {},
@@ -102,7 +109,7 @@ export class ClassroomView {
           iconBtn('close', t('pRemove'), () => this.set(items.filter((_, k) => k !== i)), 'cr-rm'))))
         : h('p', { class: 'cr-empty', text: t('pEmpty') }),
       h('div', { class: 'rp-acts' },
-        h('button', { type: 'button', class: 'btn primary', 'data-act': 'present', disabled: !items.length, onclick: () => { if (this.shared) this.store(); this.toggle(false); this.onPresent(this.list); } },
+        h('button', { type: 'button', class: 'btn primary', 'data-act': 'present', disabled: !items.length, onclick: () => { this.toggle(false); this.onPresent(this.list); } },
           icon('play'), h('span', { text: t('pStart') })),
         h('button', { type: 'button', class: 'btn', 'data-act': 'present-link', disabled: !items.length, text: t('pLink'), onclick: () => void this.copy(msg) }),
         items.length ? h('button', { type: 'button', class: 'btn ghost', 'data-act': 'present-clear', text: t('pClear'), onclick: () => this.set([], '') }) : null),

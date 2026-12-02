@@ -52,3 +52,34 @@ export function move<T>(a: T[], i: number, dir: -1 | 1): T[] {
   [b[i], b[j]] = [b[j], b[i]];
   return b;
 }
+
+/**
+ * The teacher's own playlist and, beside it, one opened from someone else's link. The shared one is shown (and can be
+ * edited and presented) but is never written over the teacher's own unless they keep it; `edit` and `keep` return the
+ * list to save, or null when nothing on the device should change.
+ */
+export class PlaylistSlots {
+  own: Playlist;
+  shared: Playlist | null = null;
+  constructor(own: Playlist) { this.own = own; }
+  /** the list on show */
+  get list(): Playlist { return this.shared ?? this.own; }
+  openShared(p: Playlist): void { this.shared = p; }
+  /** Changes the list on show; returns the teacher's list to save, or null while a shared list is on show. */
+  edit(p: Playlist): Playlist | null {
+    if (this.shared) { this.shared = p; return null; }
+    this.own = p;
+    return p;
+  }
+  /** Replaces the teacher's own list (a chapter made into a playlist), leaving any shared one. */
+  replaceOwn(p: Playlist): Playlist { this.shared = null; this.own = p; return p; }
+  /** Keeps the shared list as the teacher's own; returns it to save. */
+  keep(): Playlist | null {
+    if (!this.shared) return null;
+    this.own = this.shared;
+    this.shared = null;
+    return this.own;
+  }
+  /** Leaves the shared list for the teacher's own. */
+  dropShared(): void { this.shared = null; }
+}

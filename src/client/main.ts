@@ -58,7 +58,9 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
 }
 
 const root = document.getElementById('app')!;
-setLang(readLink().lang ?? lang);
+// a link's &lang= is followed for this visit without replacing the language the learner chose
+const linkLang = readLink().lang;
+setLang(linkLang ?? lang, !linkLang);
 initTips();
 if (!webgl()) {
   fatal(t('webgl'), false);

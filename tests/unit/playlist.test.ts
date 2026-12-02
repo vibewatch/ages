@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CHAPTERS } from '../../src/shared/data/chapters.ts';
 import { JOURNEYS } from '../../src/shared/data/corpus.ts';
-import { chapterPlaylist, cleanTitle, decodePlaylist, encodePlaylist, isPlaylist, MAX_ITEMS, move } from '../../src/shared/lib/playlist.ts';
+import { chapterPlaylist, cleanTitle, decodePlaylist, encodePlaylist, isPlaylist, MAX_ITEMS, move, PlaylistSlots, type Playlist } from '../../src/shared/lib/playlist.ts';
 
 describe('classroom playlist', () => {
   const j = JOURNEYS[0].id;
@@ -39,5 +39,43 @@ describe('classroom playlist', () => {
     expect(move([1, 2, 3], 0, 1)).toEqual([2, 1, 3]);
     expect(move([1, 2, 3], 0, -1)).toEqual([1, 2, 3]);
     expect(isPlaylist({ title: 1, items: [] })).toBe(false);
+  });
+});
+
+describe('a playlist opened from a link beside the teacher\'s own', () => {
+  const mine: Playlist = { title: 'Mine', items: [{ k: 'e', id: 'qin_unify' }] };
+  const theirs: Playlist = { title: 'Theirs', items: [{ k: 'e', id: 'zhangqian' }] };
+
+  it('shows the shared list but never returns it to save while it is only presented or edited', () => {
+    const s = new PlaylistSlots(mine);
+    s.openShared(theirs);
+    expect(s.list).toBe(theirs);
+    const edited = { ...theirs, title: 'Theirs, reordered' };
+    expect(s.edit(edited)).toBeNull();
+    expect(s.list).toBe(edited);
+    expect(s.own).toBe(mine);
+    s.dropShared();
+    expect(s.list).toBe(mine);
+  });
+
+  it('saves the shared list over the teacher\'s own only when kept', () => {
+    const s = new PlaylistSlots(mine);
+    expect(s.keep()).toBeNull();
+    s.openShared(theirs);
+    expect(s.keep()).toBe(theirs);
+    expect(s.own).toBe(theirs);
+    expect(s.shared).toBeNull();
+    const next = { ...theirs, items: [] };
+    expect(s.edit(next)).toBe(next);
+  });
+
+  it('edits the teacher\'s own list when nothing is shared; a chapter replaces it and leaves the shared one', () => {
+    const s = new PlaylistSlots(mine);
+    const next = { ...mine, title: 'Renamed' };
+    expect(s.edit(next)).toBe(next);
+    s.openShared(theirs);
+    const ch = { title: 'Chapter', items: [] };
+    expect(s.replaceOwn(ch)).toBe(ch);
+    expect(s.list).toBe(ch);
   });
 });

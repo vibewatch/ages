@@ -377,7 +377,7 @@ export class App {
     this.inHashChange = true;
     try {
       const l = readLink();
-      if (l.lang && l.lang !== lang) setLang(l.lang);
+      if (l.lang && l.lang !== lang) setLang(l.lang, false);
       const cmp = l.compare != null ? clampYear(l.compare) : null;
       if (cmp !== this.period.compareYear) this.setCompare(cmp, false);
       // a classroom playlist pasted into an open tab (only the hash changes, so the page does not reload)
