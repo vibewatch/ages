@@ -139,9 +139,9 @@ export const G8A: Lesson[] = [
         body: { zh: '1912年1月1日孙中山在南京就任临时大总统，中华民国成立；2月清帝退位，两千多年的君主专制制度结束。3月颁布《中华民国临时约法》。', en: 'On 1 January 1912 Sun Yat-sen became provisional president in Nanjing and the Republic of China was founded; in February the last emperor abdicated, ending over two thousand years of monarchy. A Provisional Constitution followed in March.' },
       },
       {
-        year: 1915, at: [116.4, 39.9, 40],
+        year: 1913, at: [116.4, 39.9, 40],
         title: { zh: '北洋政府的黑暗统治', en: 'The dark rule of the Beiyang government' },
-        body: { zh: '1912年袁世凯在北京就任临时大总统，窃取了辛亥革命的果实。1915年他复辟帝制，蔡锷等发动护国战争，袁世凯被迫取消帝制；袁死后北洋军阀割据混战。', en: 'Yuan Shikai became provisional president in Beijing in 1912 and seized the fruits of the revolution. In 1915 he restored the monarchy; Cai E led the National Protection War and Yuan had to give it up. After his death the warlords fought for power.' },
+        body: { zh: '1912年3月袁世凯在北京就任临时大总统，窃取了辛亥革命的果实。1913年他镇压孙中山发动的“二次革命”，随后解散国会、废除《中华民国临时约法》，一步步走向独裁。', en: 'Yuan Shikai became provisional president in Beijing in March 1912 and seized the fruits of the revolution. In 1913 he crushed the “Second Revolution” launched by Sun Yat-sen, then dissolved parliament and scrapped the Provisional Constitution on his way to dictatorship.' },
       },
       { ev: 'huguo' },
     ],
@@ -233,7 +233,7 @@ export const G8A: Lesson[] = [
       },
       {
         ev: 'beifa',
-        body: { zh: '1926年国民革命军从广东出师北伐，打倒吴佩孚、孙传芳、张作霖等北洋军阀，叶挺独立团作战英勇，所在的第四军赢得“铁军”称号。1927年蒋介石发动四一二反革命政变，国民大革命失败。', en: 'In 1926 the National Revolutionary Army marched north from Guangdong against the warlords Wu Peifu, Sun Chuanfang and Zhang Zuolin; Ye Ting’s regiment fought so hard that its Fourth Army won the name “Iron Army”. Chiang Kai-shek’s coup of 12 April 1927 ended the revolution.' },
+        body: { zh: '1926年国民革命军从广东出师北伐，打倒吴佩孚、孙传芳、张作霖等北洋军阀，叶挺独立团作战英勇，所在的第四军赢得“铁军”称号。1927年蒋介石、汪精卫先后发动四一二、七一五反革命政变，国民大革命失败。', en: 'In 1926 the National Revolutionary Army marched north from Guangdong against the warlords Wu Peifu, Sun Chuanfang and Zhang Zuolin; Ye Ting’s regiment fought so hard that its Fourth Army won the name “Iron Army”. After the coups of Chiang Kai-shek on 12 April and Wang Jingwei on 15 July 1927 the revolution failed.' },
       },
       { ev: 'nanchang' },
       { ev: 'jinggang' },
@@ -342,9 +342,9 @@ export const G8A: Lesson[] = [
       },
       { ev: 'chongqing_talks' },
       {
-        year: 1947, at: [115.5, 31.2, 30],
-        title: { zh: '千里跃进大别山', en: 'The drive into the Dabie Mountains' },
-        body: { zh: '1947年6月，刘伯承、邓小平率领晋冀鲁豫解放军主力强渡黄河，千里跃进大别山，揭开了人民解放军战略进攻的序幕。', en: 'In June 1947 Liu Bocheng and Deng Xiaoping led their main force across the Yellow River and deep into the Dabie Mountains, opening the People’s Liberation Army’s strategic offensive.' },
+        year: 1947, at: [118.17, 35.63, 30],
+        title: { zh: '粉碎重点进攻', en: 'Defeating the concentrated offensives' },
+        body: { zh: '全面内战爆发后，人民解放军粉碎了国民党军队的全面进攻。1947年3月，国民党军队转而对陕北和山东解放区发动重点进攻；中共中央主动撤离延安，毛泽东转战陕北。5月，华东野战军在孟良崮战役中全歼国民党整编第74师。', en: 'Once full civil war began the PLA beat back the Kuomintang’s general offensive. In March 1947 the Kuomintang turned to concentrated attacks on northern Shaanxi and Shandong; the Party leadership left Yan’an of its own accord and Mao Zedong moved from place to place in northern Shaanxi. In May the East China Field Army wiped out the Kuomintang’s Reorganised 74th Division at Menglianggu.' },
       },
       { ev: 'dabieshan' },
       {

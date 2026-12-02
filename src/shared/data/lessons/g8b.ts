@@ -68,7 +68,7 @@ export const G8B: Lesson[] = [
       },
       {
         ev: 'dayuejin',
-        body: { zh: '1958年开展的“大跃进”和人民公社化运动急于求成，忽视了客观经济规律，以高指标、浮夸风和“共产风”为主要标志的“左”倾错误泛滥，国民经济遭到严重困难。', en: 'The Great Leap Forward and the people’s communes of 1958 rushed ahead and ignored economic laws; leftist errors – inflated targets, exaggeration and levelling – brought the economy into grave difficulty.' },
+        body: { zh: '1958年开展的“大跃进”和人民公社化运动急于求成，忽视了客观经济规律，以高指标、瞎指挥、浮夸风和“共产风”为主要标志的“左”倾错误泛滥，国民经济出现严重困难。', en: 'The Great Leap Forward and the people’s communes of 1958 rushed ahead and ignored economic laws; leftist errors – inflated targets, arbitrary orders, exaggeration and levelling – brought the economy into grave difficulty.' },
       },
       { ev: 'daqing' },
       { ev: 'wenge' },
@@ -201,7 +201,7 @@ export const G8B: Lesson[] = [
     blurb: { zh: '钢铁长城与“两弹一星”，和平共处五项原则，重返联合国与中美建交。', en: 'A great wall of steel and “two bombs, one satellite”, the Five Principles, the UN seat and relations with the United States.' },
     steps: [
       {
-        year: 1950, at: [116.4, 39.9, 50],
+        year: 1949, at: [116.4, 39.9, 50],
         title: { zh: '钢铁长城', en: 'A great wall of steel' },
         body: { zh: '1949年4月人民海军成立，11月人民空军成立。人民解放军由单一的陆军逐步发展成为诸军兵种合成的强大军队，成为保卫祖国的钢铁长城。', en: 'The People’s Navy was founded in April 1949 and the Air Force in November. The PLA grew from an army of foot soldiers into combined services – a great wall of steel guarding the country.' },
       },
