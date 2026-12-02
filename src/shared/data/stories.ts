@@ -1795,6 +1795,26 @@ export function runDurations(runs: { pts: LonLat[] }[], dur: number): number[] {
   return lens.map(l => floor + (dur - n * floor) * (total > 0 ? l / total : 1 / n));
 }
 
+/** Ocean-going 福船-type junks (the `junk` model) carry sea crossings from the Song to the Opium War. */
+const JUNK_YEARS: [number, number] = [960, 1840];
+
+/**
+ * What a journey's traveller (`who`, a `traveller` recipe without its kind) rides on a sea run in `year`: a traveller who
+ * already goes by boat keeps it; from the Song to the Opium War an ocean-going junk (pennant in the journey's `color`);
+ * otherwise the same figure, in the same dress, standing in a small sailing boat. Never a land mount on the water.
+ */
+export function seaCraft(who: Omit<ModelRecipe, 'kind'>, year: number, color?: string): ModelRecipe {
+  if (who.mount === 'boat') return { kind: 'traveller', year, ...who };
+  if (year >= JUNK_YEARS[0] && year < JUNK_YEARS[1]) return { kind: 'junk', ...(color ? { color } : {}) };
+  // a boat has no room for the pack camel
+  const { pack: _pack, ...rest } = who;
+  return { kind: 'traveller', year, ...rest, mount: 'boat' };
+}
+
+/** The traveller's model on one run of a journey leg into a stop of `year`: its land figure, or a vessel at sea. */
+export const travellerModel = (who: Omit<ModelRecipe, 'kind'>, year: number, sea: boolean, color?: string): ModelRecipe =>
+  sea ? seaCraft(who, year, color) : { kind: 'traveller', year, ...who };
+
 /**
  * A journey (张骞通西域, 玄奘西行, 苏轼贬谪 …) as a 3D story: the traveller crosses the map stop by stop, leaving a
  * trail; each stop raises a banner, tells what happened there and quotes the sources.
@@ -1820,7 +1840,7 @@ export function journeyStory(j: Journey): StoryStep[] {
       steps.push({ do: 'fly', lon: (Math.min(...lons) + Math.max(...lons)) / 2, lat: (Math.min(...lats) + Math.max(...lats)) / 2 - span * 0.12,
         dist: Math.min(56, Math.max(16, span * 2.2 + 10)), tilt: 0.85, dur: 2, par: true });
       if (s.year !== prev.year) steps.push({ do: 'year', year: s.year });
-      // a leg in runs over land (drawn) and by sea (the traveller moves on, no line), each taking its share of the time
+      // a leg in runs over land (drawn) and by sea (the traveller boards a vessel, no line), each taking its share of the time
       const runs = journeyLegs(prev, s), durs = runDurations(runs, dur);
       // the named leg carries the journey's name on its first run over land
       const lab = i === named ? runs.findIndex(r => !r.sea) : -1;
@@ -1828,7 +1848,7 @@ export function journeyStory(j: Journey): StoryStep[] {
         const extra = { ...(r.sea ? { sea: true } : {}), ...(ri === lab ? { label: j.short } : {}) };
         steps.push(who === 'army' || 'army' in who
           ? { do: 'army', pts: r.pts, color: j.color, dur: durs[ri], count: 26, unit: who === 'army' ? 'mixed' : who.army as Troops, keep: true, trail: true, ...extra }
-          : { do: 'route', pts: r.pts, color: j.color, dur: durs[ri], keep: true, trail: true, model: { kind: 'traveller', year: s.year, ...who }, ...extra });
+          : { do: 'route', pts: r.pts, color: j.color, dur: durs[ri], keep: true, trail: true, model: travellerModel(who, s.year, r.sea, j.color), ...extra });
       });
     }
     steps.push(

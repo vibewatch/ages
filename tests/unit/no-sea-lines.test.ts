@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { JOURNEYS, WORKS } from '../../src/shared/data/corpus.ts';
 import type { JourneyStop } from '../../src/shared/data/corpus.ts';
-import { STORIES, drawnLine, journeyLegs, journeyStory, legPoints, runDurations } from '../../src/shared/data/stories.ts';
+import { STORIES, TRAVELLER, drawnLine, journeyLegs, journeyStory, legPoints, runDurations, seaCraft, travellerModel } from '../../src/shared/data/stories.ts';
 import type { LonLat, StoryStep } from '../../src/shared/data/types.ts';
 
 /**
@@ -84,9 +84,35 @@ describe('no line is drawn across the sea', () => {
     expect(stop('wentianxiang', '温州').map(r => r.sea)).toEqual([false, true]);
     expect(stop('sunzhongshan', '东京').every(r => r.sea)).toBe(true);
     expect(stop('dengxiaoping_south', '珠海').map(r => r.sea)).toEqual([false, true]);
-    // a sea run is still travelled: the journey story keeps a step for it, with the traveller
+    // a sea run is still travelled: the journey story keeps a step for it, with the traveller (in a boat)
     const fx = journeyStory(JOURNEYS.find(j => j.id === 'faxian')!);
-    expect(fx.some(s => s.do === 'route' && s.sea && s.model?.kind === 'traveller')).toBe(true);
+    expect(fx.some(s => s.do === 'route' && s.sea && s.model?.kind === 'traveller' && s.model.mount === 'boat')).toBe(true);
+  });
+  it('a traveller crosses the sea in a vessel, never on a land mount', () => {
+    const marco = TRAVELLER.marcopolo as Exclude<(typeof TRAVELLER)[string], 'army' | { army: unknown }>;
+    // on land the journey's own figure: the camel
+    expect(travellerModel(marco, 1275, false)).toEqual({ kind: 'traveller', year: 1275, ...marco });
+    // Song to the Opium War: an ocean-going junk flying the journey's colour
+    expect(travellerModel(marco, 1291, true, '#1e8449')).toEqual({ kind: 'junk', color: '#1e8449' });
+    expect(seaCraft(marco, 960).kind).toBe('junk');
+    // before (法显, 鉴真's era) and after: the same figure in the same dress, standing in a small boat, no pack camel
+    const early = seaCraft(marco, 412);
+    expect(early).toMatchObject({ kind: 'traveller', year: 412, mount: 'boat', robe: marco.robe, person: '马可·波罗' });
+    expect('pack' in early).toBe(false);
+    expect(seaCraft({ role: 'ruler', mount: 'foot', person: '孙中山', year: 1912 }, 1895)).toMatchObject({ kind: 'traveller', mount: 'boat', year: 1912 });
+    // a traveller who already goes by boat keeps it
+    const jz = TRAVELLER.jianzhen as Exclude<(typeof TRAVELLER)[string], 'army' | { army: unknown }>;
+    expect(seaCraft(jz, 753)).toEqual({ kind: 'traveller', year: 753, ...jz });
+    // every journey: sea runs ride a vessel, land runs the journey's figure
+    const vessel = (m: { kind: string; mount?: unknown }) => m.kind === 'junk' || m.mount === 'boat';
+    for (const j of JOURNEYS) {
+      for (const s of journeyStory(j)) {
+        if (s.do === 'army') expect(s.sea, `${j.id}: an army journey has no sea run`).toBeFalsy();
+        if (s.do !== 'route' || !s.model) continue;
+        if (s.sea) expect(vessel(s.model), `${j.id} sea run`).toBe(true);
+        else expect(s.model.kind, j.id).toBe('traveller');
+      }
+    }
   });
   it('labels a journey on a leg that is drawn', () => {
     for (const j of JOURNEYS) {

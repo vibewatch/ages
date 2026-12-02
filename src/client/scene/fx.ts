@@ -103,6 +103,10 @@ const scaleFor = (d: number) => THREE.MathUtils.clamp(d * 0.028, 0.09, 1.5);
 const mapScale = (d: number) => (d >= 40 ? scaleFor(d) : 1.12 * (d / 40) ** 0.6);
 
 const easeOut = (k: number) => 1 - Math.pow(1 - k, 3);
+/** seconds a journey traveller takes to change figure (land figure ↔ vessel) at a leg boundary */
+const SWAP = 0.45;
+/** 0 → 1 over SWAP seconds after a swap began `t` seconds ago (smoothstep; 0 before it, 1 long after) */
+const swapEase = (t: number) => THREE.MathUtils.smoothstep(t, 0, SWAP);
 const easeBack = (k: number) => { const c = 1.9; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
 
 /**
@@ -136,8 +140,11 @@ export class Fx {
   rising = 0;
   private farLod = false;
   private clock = 0;
-  /** the journey traveller currently on the map (one per journey, handed from leg to leg) */
-  private traveller: THREE.Object3D | null = null;
+  /**
+   * the journey traveller currently on the map (one per journey, handed from leg to leg): its model, the figure it shows
+   * (kind and mount: a land figure or a vessel) and how to make it shrink away when the next leg brings another figure
+   */
+  private traveller: { m: THREE.Object3D; look: string; leave: () => void } | null = null;
 
   private view: View;
   private geo: Geo;
@@ -467,14 +474,23 @@ export class Fx {
     const it = this.add({ layer, obj: g, own: line.own });
     let carrier: THREE.Object3D | null = null;
     let rigs: ReturnType<typeof rig> = [];
+    // a journey traveller changing figure (boarding a vessel for a sea run, or landing) grows in from the stop as the
+    // last one shrinks away there, over SWAP seconds of story time, instead of popping
+    let shown = -Infinity, left = Infinity;
     if (o.model) {
-      instance(o.model, true).then(m => {
+      const recipe = o.model, look = `${recipe.kind}:${String(recipe.mount ?? '')}`;
+      instance(recipe, true).then(m => {
         if (!this.items.includes(it)) return;
         carrier = m;
         rigs = rig(m);
         g.add(m);
         // a journey has one traveller: it walks on from the stop where the last leg left it
-        if (o.trail) { this.traveller?.removeFromParent(); this.traveller = m; }
+        if (o.trail) {
+          const prev = this.traveller;
+          if (prev && prev.look !== look) { prev.leave(); shown = this.clock; }
+          else prev?.m.removeFromParent();
+          this.traveller = { m, look, leave: () => { left = Math.min(left, this.clock); } };
+        }
       }).catch(() => {});
     }
     if (o.label) it.label = this.labels.add({ el: tag(o.label, 'route'), pos: path.p[Math.floor(path.p.length / 2)].clone().setY(path.p[Math.floor(path.p.length / 2)].y + 0.2), prio: 50, group: 'story' });
@@ -488,10 +504,14 @@ export class Fx {
       const a = this.at(path, k, tmp);
       if (seaLabel) { seaLabel.pos.copy(a.pos).setY(1.3 * sc); this.boundsDirty = true; }
       if (carrier) {
+        // swapping figures: the newcomer grows from nothing, the one handed over shrinks away and is then dropped
+        const vis = Math.min(swapEase(this.clock - shown), 1 - swapEase(this.clock - left));
+        if (vis <= 0 && left < Infinity) { carrier.removeFromParent(); carrier = null; this.boundsDirty = true; return; }
         carrier.position.copy(a.pos);
         carrier.position.y = Math.max(a.pos.y - 0.03, -0.02);
         carrier.rotation.y = Math.atan2(a.dir.x, a.dir.z);
-        carrier.scale.setScalar(sc * (o.trail ? 1.2 : 0.75));
+        carrier.scale.setScalar(Math.max(0.001, sc * (o.trail ? 1.2 : 0.75) * vis));
+        if (vis < 1) this.boundsDirty = true;
         animate(rigs, t);
       }
     };
