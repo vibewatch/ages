@@ -228,13 +228,13 @@ export const TRAILS: Trail[] = [
         event: 'bisheng',
         year: 1045,
         title: { zh: '毕昇活字印刷与航海罗盘', en: 'Bi Sheng’s Movable Type & Mariner’s Compass' },
-        note: { zh: '北宋泥活字印刷与水罗盘航海相得益彰，沈括《梦溪笔谈》详细记录了这两项突破。', en: 'Clay movable type and the magnetic needle compass were both documented in Shen Kuo’s Dream Pool Essays.' },
+        note: { zh: '北宋泥活字印刷与指南针相得益彰，沈括《梦溪笔谈》详细记录了这两项发明；指南针随后用于航海。', en: 'Clay movable type and the magnetic needle compass were both documented in Shen Kuo’s Dream Pool Essays; the compass soon guided ships at sea.' },
       },
       {
         event: 'guoshoujing',
         year: 1280,
         title: { zh: '郭守敬“四海测验”与《授时历》', en: 'Guo Shoujing’s Shoushi Calendar' },
-        note: { zh: '在全国设立27座观测点测定回归年为365.2425日，与现行公历精度相同而早约三百年。', en: 'Surveying from 27 observatories, from the South China Sea to Siberia,, Guo Shoujing fixed the tropical year at 365.2425 days three centuries before the Gregorian calendar.' },
+        note: { zh: '在全国设立27座观测点测定回归年为365.2425日，与现行公历精度相同而早约三百年。', en: 'Surveying from 27 observatories, from the South China Sea to Siberia, Guo Shoujing fixed the tropical year at 365.2425 days three centuries before the Gregorian calendar.' },
       },
       {
         event: 'ming_science',

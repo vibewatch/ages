@@ -218,7 +218,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     { do: 'spawn', lon: 116.99, lat: 35.6, model: { kind: 'statue', hero: 'people-a/pp_confucius', style: 'story_confucius' }, label: lbl('曲阜杏坛讲学', 'Apricot Altar at Qufu') },
     cap('孔子在鲁国曲阜创办私学，主张“有教无类”，核心思想为“仁”与“礼”。', 'In Qufu, Confucius opens private education to all, teaching benevolence (ren) and ritual propriety (li).'),
     { do: 'route', model: { kind: 'chariot' }, dur: 6.5, color: '#b9770e', keep: true, label: lbl('周游列国', 'Fourteen Years Abroad'),
-      pts: [[116.99, 35.6], [114.35, 35.75], [115.65, 34.44], [114.89, 33.78], [114.02, 32.98], [115.65, 34.44], [114.35, 35.75], [116.99, 35.6]] },
+      pts: [[116.99, 35.6], [115.03, 35.7], [115.65, 34.44], [114.89, 33.78], [114.02, 32.98], [115.65, 34.44], [115.03, 35.7], [116.99, 35.6]] },
     banner(116.99, 35.6, '万世师表', 'Teacher for All Ages', '#b9770e', lbl('《论语》 · 儒家学派', 'The Analects · Confucianism')),
     orbit(40, 4.5, true),
     cap('孔子率弟子周游列国十四年，晚年整理《诗》《书》等典籍，其言行由弟子辑为《论语》。', 'After fourteen years travelling the states, he edits the classics; his disciples compile The Analects.', 4.2),
@@ -970,17 +970,17 @@ export const STORIES: Record<string, StoryStep[]> = {
   zungar: [
     year(1690), title('平定准噶尔与大小和卓叛乱', 'Pacification of the Dzungars & Khojas', '康熙至乾隆 · 乌兰布通 · 设伊犁将军', '1690–1762 CE · Securing the Northwest & Establishing the General of Ili'),
     fly(102.0, 42.5, 46, 0.84),
-    cap('清朝前期，漠西蒙古准噶尔部噶尔丹在沙俄唆使下叛乱；1690年康熙帝三次亲征，在乌兰布通、昭莫多击败噶尔丹。', 'When Galdan of the Dzungars rebels, the Kangxi Emperor personally leads three campaigns, defeating him at Ulan Butung and Jao Modo.'),
+    cap('清朝前期，漠西蒙古准噶尔部噶尔丹在沙俄唆使下叛乱；康熙帝三次亲征，1690年在乌兰布通、1696年在昭莫多击败噶尔丹。', 'When Galdan of the Dzungars rebels, the Kangxi Emperor personally leads three campaigns, defeating him at Ulan Butung (1690) and Jao Modo (1696).'),
     { do: 'army', pts: [[116.4, 39.9], [116.8, 41.4], [117.1, 42.6]], color: '#8e44ad', dur: 3.2, count: 32, unit: 'horse', label: lbl('康熙亲征清军', 'Kangxi Campaign') },
     { do: 'clash', lon: 117.1, lat: 42.6, a: '#8e44ad', b: '#a04000', winner: 'a', angle: 90, dur: 4.5, count: 26, labels: [lbl('清军火器营', 'Qing'), lbl('噶尔丹', 'Galdan')], units: ['horse', 'horse'] },
     banner(117.1, 42.6, '乌兰布通之战', 'Battle of Ulan Butung', '#8e44ad', lbl('1690年 · 康熙亲征', '1690 · Kangxi defeats Galdan')),
     year(1757),
     fly(84.5, 42.5, 34, 0.85, 2.2),
-    { do: 'army', pts: [[94.66, 40.14], [89.19, 42.95], [81.32, 43.92]], color: '#8e44ad', dur: 4, count: 34, unit: 'horse', label: lbl('乾隆平定西域', 'Qianlong Northwest Campaign') },
+    { do: 'army', pts: [[94.66, 40.14], [89.19, 42.95], [80.9, 44.0]], color: '#8e44ad', dur: 4, count: 34, unit: 'horse', label: lbl('乾隆平定西域', 'Qianlong Northwest Campaign') },
     year(1762),
-    { do: 'spawn', lon: 81.32, lat: 43.92, model: { kind: 'gate', style: 'story_ili_general' }, label: lbl('伊犁将军府（惠远城）', 'General of Ili at Huiyuan') },
+    { do: 'spawn', lon: 80.9, lat: 44.0, model: { kind: 'gate', style: 'story_ili_general' }, label: lbl('伊犁将军府（惠远城）', 'General of Ili at Huiyuan') },
     { do: 'highlight', polity: 'qing', dur: 3.5, par: true },
-    banner(81.32, 43.92, '设立伊犁将军', 'General of Ili Established', '#8e44ad', lbl('1762年 · 管辖包括巴尔喀什湖在内的整个新疆', '1762 · governing all of Xinjiang')),
+    banner(80.9, 44.0, '设立伊犁将军', 'General of Ili Established', '#8e44ad', lbl('1762年 · 管辖包括巴尔喀什湖在内的整个新疆', '1762 · governing all of Xinjiang')),
     cap('乾隆帝彻底平定准噶尔部及回部大小和卓叛乱，1762年设伊犁将军，1771年土尔扈特部万里东归，西北边疆稳固。', 'Qianlong pacifies the Dzungars and Khojas, establishes the General of Ili in 1762, and welcomes the Torghuts home in 1771.', 4.5),
   ],
 
@@ -1080,7 +1080,7 @@ export const STORIES: Record<string, StoryStep[]> = {
   zuo_xinjiang: [
     year(1876), title('左宗棠收复新疆', 'Zuo Zongtang Recovers Xinjiang', '1876—1878年 · 抬棺出征 · 1884年新疆建省', '1876–1884 CE · “First the North, Then the South” & Xinjiang Province'),
     fly(92.0, 40.5, 42, 0.84),
-    cap('1865年阿古柏侵入新疆，沙俄强占伊犁；1875年清廷命左宗棠为钦差大臣督办新疆军务，年逾六旬的左宗棠抬棺西征。', 'When Yakub Beg invades Xinjiang and Russia seizes Ili, sixty-three-year-old Zuo Zongtang marches west with his own coffin.'),
+    cap('1865年阿古柏入侵新疆，1871年沙俄强占伊犁；1875年清廷命年逾六旬的左宗棠为钦差大臣，督办新疆军务。', 'Yakub Beg invades Xinjiang in 1865 and Russia seizes Ili in 1871; in 1875 the court sends the sixty-three-year-old Zuo Zongtang to recover the region.'),
     { do: 'army', pts: [[103.8, 36.06], [98.5, 39.7], [93.5, 42.8], [87.62, 43.82]], color: '#8e44ad', dur: 4.5, count: 36, unit: 'mixed', label: lbl('左宗棠·刘锦棠西征军', 'Zuo Zongtang’s Army'), keep: true, follow: true },
     banner(87.62, 43.82, '先北后南 · 缓进急战', 'North First, Then South', '#8e44ad', lbl('1876年收复乌鲁木齐', '1876 · Urumqi recovered')),
     { do: 'army', pts: [[87.62, 43.82], [86.15, 41.77], [80.26, 41.17], [75.99, 39.47]], color: '#8e44ad', dur: 4, count: 32, unit: 'horse', keep: true, follow: true },
@@ -1288,7 +1288,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     { do: 'army', from: [123.43, 41.8], to: [126.63, 45.75], color: JP, dur: 4, count: 26, unit: 'mixed' },
     { do: 'fx', lon: 126.63, lat: 45.75, fx: 'flag', color: RED },
     banner(126.63, 45.75, '东北抗日联军', 'Northeast Anti-Japanese United Army', RED, lbl('杨靖宇 · 赵尚志 · 白山黑水抗战', 'guerrilla resistance in the Northeast')),
-    cap('短短四个多月东北三省沦陷；中国共产党派杨靖宇等组织东北抗日游击队，揭开了世界反法西斯战争的序幕。', 'As the three north-eastern provinces fall, Yang Jingyu and resistance fighters wage guerrilla war in the forests and snow.', 4.2),
+    cap('短短四个多月东北三省沦陷。九一八事变揭开了世界反法西斯战争的序幕；中国共产党派杨靖宇等组织东北抗日游击队。', 'Within little more than four months the three north-eastern provinces fall. The incident opens the world’s war against fascism; the CPC sends Yang Jingyu and others to lead guerrilla resistance.', 4.2),
   ],
 
   xian_incident: [
@@ -1478,7 +1478,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     ] as [number, number, string, string][]).map(([lon, lat, zh, en]): StoryStep => ({
       do: 'banner', lon, lat, text: lbl(zh, en), color: '#c0392b', dur: 3.6, par: true,
     })),
-    { do: 'route', dur: 4.5, color: '#d35400', keep: true, label: lbl('川藏·青藏·新藏公路通达拉萨', 'Three Highways to Tibet'),
+    { do: 'route', dur: 4.5, color: '#d35400', keep: true, label: lbl('川藏、青藏公路通到拉萨', 'Sichuan–Tibet & Qinghai–Tibet highways reach Lhasa'),
       pts: [[104.07, 30.67], [100.2, 30.0], [97.18, 31.15], [94.36, 29.65], [91.11, 29.65]] },
     year(1957),
     cap('鞍钢三大工程、长春一汽、沈阳飞机制造厂建成投产，1957年武汉长江大桥通车，“一桥飞架南北，天堑变通途”。', 'Anshan Steel, Changchun’s Jiefang trucks, Shenyang aircraft and the 1957 Wuhan Yangtze Bridge mark the dawn of socialist industrialisation.', 4.5),
