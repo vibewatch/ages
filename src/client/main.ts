@@ -48,12 +48,12 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
       h('button', { type: 'button', class: 'btn', text: t('later'), onclick: () => notice?.remove() }));
     document.body.append(notice);
   };
-  for (const ev of ['pointerdown', 'keydown'] as const) {
+  for (const ev of ['pointerdown', 'keydown', 'wheel'] as const) {
     addEventListener(ev, () => {
       used = true;
       // a waiting version this page could not adopt (another tab was open): offer it now
       if (pending?.state === 'installed') offer(pending);
-    }, { once: true, capture: true });
+    }, { once: true, capture: true, passive: true });
   }
   let refreshing = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
