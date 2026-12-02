@@ -15,7 +15,7 @@ export const EVENTS_EARLY: HistEvent[] = [
     s: ['距今约70万—20万年，生活在北京周口店。会制造和使用打制石器，懂得使用天然火并保存火种。',
       '700,000–200,000 years ago at Zhoukoudian near Beijing. They made chipped stone tools and used and kept fire.'],
     p: [['周口店龙骨山', 'Dragon Bone Hill, Zhoukoudian'], ['使用打制石器', 'chipped stone tools'], ['会使用天然火', 'used natural fire']],
-    wiki: ['北京人', 'Peking Man'] }),
+    wiki: ['北京猿人', 'Peking Man'] }),
   ev({ id: 'shandingdong', y: -30_000, k: 'prehistory', at: [115.93, 39.69], w: 2, m: { kind: 'cave', style: 'shandingdong' }, c: 'g7a.1 hs1.1',
     t: ['山顶洞人', 'Upper Cave Man'],
     s: ['距今约3万年，生活在北京周口店龙骨山的山顶洞，外貌与现代人基本相同。他们掌握了磨光和钻孔技术，会用骨针缝制衣服，佩戴装饰品，并有了埋葬死者的习俗。',
