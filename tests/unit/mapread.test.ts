@@ -62,6 +62,24 @@ describe('读图题 (map-reading questions)', () => {
     }
   });
 
+  it('never offers as a wrong period an era the map also belongs to (隋 581–586 still has 陈: not 南北朝)', () => {
+    let n = 0;
+    for (const s of SNAPSHOTS) {
+      for (let seed = 1; seed <= 5; seed++) {
+        const q = mapQuestionFromKey(`map:period:${s.id}`, seed);
+        if (!q) continue;
+        n++;
+        const ph = phaseAt(q.years[0])!;
+        for (const [i, o] of q.options.entries()) {
+          if (i === q.answer) continue;
+          const e = MAP_ERAS.find(x => x.name.zh === o.zh)!;
+          expect(e.start > ph.to || e.end < ph.from, `${s.id} ${ph.from}–${ph.to}: ${o.zh} ${e.start}–${e.end}`).toBe(true);
+        }
+      }
+    }
+    expect(n).toBeGreaterThan(100);
+  });
+
   it('spreads the answer over the options', () => {
     const at = [0, 0, 0, 0];
     for (const q of rounds.flat()) if (q.kind !== 'first' && q.kind !== 'draw') at[q.answer]++;

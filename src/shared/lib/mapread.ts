@@ -82,7 +82,8 @@ function options(right: I18n, wrong: I18n[], r: () => number): { options: I18n[]
 /** Which period is this map? Wrong options are eras near it in time, so the borders have to be read. */
 function periodQuestion(x: MapSnap, r: () => number): MapQuestion | null {
   const i = MAP_ERAS.indexOf(x.era);
-  const near = MAP_ERAS.filter((_, j) => j !== i && Math.abs(j - i) <= 4).map(e => e.name);
+  // not an era the map's years also fall in (a 隋 map of 581–586 still shows 陈, so 南北朝 would be right too)
+  const near = MAP_ERAS.filter((e, j) => j !== i && Math.abs(j - i) <= 4 && (e.start > x.to || e.end < x.from)).map(e => e.name);
   const o = options(x.era.name, near, r);
   if (!o) return null;
   const k = realmArea(x.snap.id);

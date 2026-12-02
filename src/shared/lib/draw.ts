@@ -28,6 +28,20 @@ export function ownerAt(regions: DrawRegion[], x: number, y: number): string | n
   return null;
 }
 
+/**
+ * Nonzero-winding point-in-polygon for the learner's outline: clicked points join in order, so an outline that crosses
+ * itself or goes round twice still encloses everything it circles (even-odd would carve a hole wherever it overlaps).
+ */
+export function enclosed(ring: LonLat[], x: number, y: number): boolean {
+  let w = 0;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i], [xj, yj] = ring[j];
+    if ((yi > y) === (yj > y)) continue;
+    if (x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) w += yi > yj ? 1 : -1;
+  }
+  return w !== 0;
+}
+
 type Box = [number, number, number, number];
 const boxOf = (rings: LonLat[][]): Box => {
   const b: Box = [Infinity, Infinity, -Infinity, -Infinity];
@@ -58,7 +72,7 @@ export function overlap(outline: LonLat[], regions: DrawRegion[], polity: string
   for (let y = y0 + s / 2; y < y1; y += s) {
     const w = Math.cos((y * Math.PI) / 180);
     for (let x = x0 + s / 2; x < x1; x += s) {
-      const inU = inside([outline], x, y);
+      const inU = enclosed(outline, x, y);
       const inP = x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3] && ownerAt(regions, x, y) === polity;
       if (inU) u += w;
       if (inP) p += w;

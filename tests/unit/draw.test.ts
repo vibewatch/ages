@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { gradeDraw, inside, overlap, ownerAt, type DrawRegion } from '../../src/shared/lib/draw.ts';
+import { enclosed, gradeDraw, inside, overlap, ownerAt, type DrawRegion } from '../../src/shared/lib/draw.ts';
 import type { LonLat } from '../../src/shared/data/types.ts';
 
 const box = (x0: number, y0: number, x1: number, y1: number): LonLat[] => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
@@ -40,6 +40,19 @@ describe('画疆域 (drawing a border from memory)', () => {
   it('needs three points and a polity on the map', () => {
     expect(overlap([[100, 20], [120, 40]], regions, 'tang').iou).toBe(0);
     expect(overlap(box(100, 20, 120, 40), regions, 'song').iou).toBe(0);
+  });
+
+  it('counts everything an outline circles, even where it crosses itself or goes round again', () => {
+    const once = overlap(box(100, 20, 120, 40), regions, 'tang');
+    // clicked round the border twice: the doubled area is not carved out
+    const twice = overlap([...box(100, 20, 120, 40), ...box(100, 20, 120, 40)], regions, 'tang');
+    expect(twice.iou).toBeCloseTo(once.iou, 5);
+    // a figure eight: both loops count
+    expect(enclosed([[0, 0], [10, 10], [10, 0], [0, 10]], 2, 5)).toBe(true);
+    expect(enclosed([[0, 0], [10, 10], [10, 0], [0, 10]], 8, 5)).toBe(true);
+    // a spiral twice round a square: its middle is inside
+    expect(enclosed([...box(0, 0, 10, 10), ...box(1, 1, 9, 9)], 5, 5)).toBe(true);
+    expect(enclosed(box(0, 0, 10, 10), 15, 5)).toBe(false);
   });
 
   it('grades half the area right as correct', () => {
