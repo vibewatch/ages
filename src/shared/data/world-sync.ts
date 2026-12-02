@@ -96,8 +96,17 @@ export const WORLD_MILESTONES: WorldMilestone[] = [
     end: 180,
     region: { zh: '罗马帝国 · 贵霜帝国', en: 'Roman & Kushan Empires' },
     title: { zh: '屋大维创立罗马帝国与“罗马和平”（大秦）', en: 'Augustus & the Pax Romana (“Daqin”)' },
-    summary: { zh: '罗马帝国与两汉并称“西罗马、东秦汉”，汉史称罗马为“大秦”，双方经丝绸之路、安息（帕提亚）与贵霜展开丝绸贸易。', en: 'Imperial Rome (“Daqin” in Han histories) and Han China anchored the two ends of Eurasia, linked across Parthia and Kushan by the Silk Road.' },
+    summary: { zh: '罗马帝国与两汉分处欧亚大陆东西两端，汉史称罗马为“大秦”，双方经丝绸之路、安息（帕提亚）与贵霜展开丝绸贸易。', en: 'Imperial Rome (“Daqin” in Han histories) and Han China anchored the two ends of Eurasia, linked across Parthia and Kushan by the Silk Road.' },
     wiki: { zh: '罗马帝国', en: 'Roman Empire' },
+  },
+  {
+    id: 'sasanian_crisis',
+    year: 224,
+    end: 313,
+    region: { zh: '罗马帝国 · 波斯', en: 'Rome & Persia' },
+    title: { zh: '萨珊波斯取代安息与罗马帝国“三世纪危机”', en: 'Sasanian Persia replaces Parthia & Rome’s Crisis of the Third Century' },
+    summary: { zh: '224年前后萨珊家族推翻安息（帕提亚），建立萨珊波斯；罗马帝国在3世纪陷入皇帝频繁更迭、内战与外族入侵交织的危机，直到戴克里先（284年即位）才重新稳定，与东汉瓦解、三国鼎立和西晋短暂统一大致同时。', en: 'Around 224 the Sasanians overthrew Parthia (Anxi) and founded a new Persian empire, while Rome went through decades of short-lived emperors, civil war and invasion until Diocletian (from 284) restored order: the years in which Han China broke into the Three Kingdoms and Western Jin briefly reunited it.' },
+    wiki: { zh: '萨珊王朝', en: 'Sasanian Empire' },
   },
   {
     id: 'late_antiquity_gupta',
@@ -123,7 +132,7 @@ export const WORLD_MILESTONES: WorldMilestone[] = [
     end: 900,
     region: { zh: '西亚 · 西欧 · 日本', en: 'West Asia, Europe & Japan' },
     title: { zh: '阿拔斯王朝“智慧宫”、查理曼帝国与日本奈良/平安时代', en: 'Abbasid Baghdad, Charlemagne & Nara–Heian Japan' },
-    summary: { zh: '巴格达成为伊斯兰学术中心（中国造纸术经中亚西传），查理曼在西欧加冕，日本遣唐使推动大化改新与平城京建设。', en: 'Baghdad’s House of Wisdom translated classical science using newly arrived Chinese papermaking, Charlemagne was crowned in Europe, and Japan modeled Nara and Heian on Tang Chang’an.' },
+    summary: { zh: '巴格达成为伊斯兰学术中心（中国造纸术经中亚西传），查理曼在西欧加冕，日本仿唐长安营建平城京与平安京（794）。', en: 'Baghdad’s House of Wisdom translated classical science using newly arrived Chinese papermaking, Charlemagne was crowned in Europe, and Japan modeled Nara and Heian on Tang Chang’an.' },
     wiki: { zh: '伊斯兰黄金时代', en: 'Islamic Golden Age' },
   },
   {
@@ -158,8 +167,8 @@ export const WORLD_MILESTONES: WorldMilestone[] = [
     year: 1640,
     end: 1789,
     region: { zh: '欧洲 · 北美', en: 'Europe & North America' },
-    title: { zh: '英国资产阶级革命、牛顿近代科学、启蒙运动与工业革命开端', en: 'Scientific Revolution, Enlightenment, Steam Engine & American/French Revolutions' },
-    summary: { zh: '1687年牛顿发表《自然哲学的数学原理》，18世纪中叶瓦特改良蒸汽机开启英国工业革命，1776年美国独立、1789年法国大革命爆发，与清朝康乾盛世同期。', en: 'While High Qing reached its territorial zenith under Kangxi and Qianlong, Newton published the Principia (1687), Watt’s steam engine launched the Industrial Revolution, and the American (1776) and French (1789) Revolutions reshaped politics.' },
+    title: { zh: '英国资产阶级革命、牛顿近代科学、启蒙运动与工业革命开端', en: 'English Revolution, Newtonian science, the Enlightenment & the start of the Industrial Revolution' },
+    summary: { zh: '1687年牛顿发表《自然哲学的数学原理》，18世纪60年代英国开始工业革命，1785年瓦特改良的蒸汽机投入使用，人类进入“蒸汽时代”；1776年美国独立、1789年法国大革命爆发，与清朝康乾盛世同期。', en: 'While High Qing reached its territorial zenith under Kangxi and Qianlong, Newton published the Principia (1687), Britain’s Industrial Revolution began in the 1760s (Watt’s improved steam engine went into use in 1785), and the American (1776) and French (1789) Revolutions reshaped politics.' },
     wiki: { zh: '工业革命', en: 'Industrial Revolution' },
   },
   {
@@ -167,8 +176,8 @@ export const WORLD_MILESTONES: WorldMilestone[] = [
     year: 1840,
     end: 1913,
     region: { zh: '欧美 · 日本', en: 'Europe, US & Japan' },
-    title: { zh: '第二次工业革命、俄国农奴制改革（1861）与日本明治维新（1868）', en: 'Second Industrial Revolution, US Civil War & Japan’s Meiji Restoration (1868)' },
-    summary: { zh: '电力、内燃机与铁路网重塑全球工业格局；1868年日本明治维新走上工业化与对外扩张道路，与晚清洋务运动、甲午战争直接交织。', en: 'Electricity, steel, and railways powered the Second Industrial Revolution; Japan’s 1868 Meiji Restoration paralleled and collided with Late Qing’s Self-Strengthening Movement in 1894.' },
+    title: { zh: '第二次工业革命、俄国农奴制改革（1861）与日本明治维新（1868）', en: 'Second Industrial Revolution, Russia’s Emancipation Reform (1861) & Japan’s Meiji Restoration (1868)' },
+    summary: { zh: '电力、内燃机与铁路网重塑全球工业格局；1868年日本明治维新走上工业化与对外扩张道路，与晚清洋务运动、甲午战争直接交织。', en: 'Electricity, the internal combustion engine and railway networks reshaped world industry; Japan’s 1868 Meiji Restoration set it on a course of industrialization and expansion that ran alongside Late Qing’s Self-Strengthening Movement and met it in the Sino-Japanese War of 1894.' },
     wiki: { zh: '明治维新', en: 'Meiji Restoration' },
   },
   {
@@ -185,7 +194,7 @@ export const WORLD_MILESTONES: WorldMilestone[] = [
     year: 1946,
     end: 2025,
     region: { zh: '全球', en: 'Global' },
-    title: { zh: '亚非拉民族独立浪潮、冷战与第三次科技（信息）革命', en: 'Decolonization, Space & Information Age, and Globalization' },
+    title: { zh: '亚非拉民族独立浪潮、冷战与第三次科技（信息）革命', en: 'Decolonization, the Cold War & the Third Technological (Information) Revolution' },
     summary: { zh: '1955年万隆会议推动亚非团结，计算机、航天与互联网开启信息时代，中国通过改革开放与加入世贸组织深度融入全球经济体系。', en: 'Postwar decolonization (Bandung 1955), spaceflight, semiconductors, and the internet transformed the world as China’s post-1978 Reform and Opening and 2001 WTO accession reshaped global trade.' },
     wiki: { zh: '信息时代', en: 'Information Age' },
   },
@@ -293,14 +302,13 @@ const EVENT_WORLD_LINKS: Record<string, EventWorldLink> = {
 
 /** Returns world history milestones overlapping `[from, to]`, or the nearest contemporary milestones if the interval is narrow. */
 export function worldForRange(from: Year, to: Year, max = 3): WorldMilestone[] {
-  const spanPad = Math.max(25, Math.round((to - from) * 0.15));
-  const lo = from - spanPad;
-  const hi = to + spanPad;
-  const overlapping = WORLD_MILESTONES.filter(m => {
-    const mEnd = m.end ?? m.year;
-    return m.year <= hi && mEnd >= lo;
-  });
+  const within = (lo: Year, hi: Year) => WORLD_MILESTONES.filter(m => m.year <= hi && (m.end ?? m.year) >= lo);
+  // milestones that truly overlap first: with the padding alone, 1937–1944 led with the Meiji milestone (ended 1913)
+  const overlapping = within(from, to);
   if (overlapping.length > 0) return overlapping.slice(0, max);
+  const spanPad = Math.max(25, Math.round((to - from) * 0.15));
+  const padded = within(from - spanPad, to + spanPad);
+  if (padded.length > 0) return padded.slice(0, max);
   const mid = (from + to) / 2;
   return WORLD_MILESTONES.slice()
     .sort((a, b) => {
