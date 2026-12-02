@@ -17,7 +17,7 @@ export const QINHAN_A: Episode[] = [
     },
     maps: [
       { year: -221, label: { zh: '前221年 · 秦一统', en: '221 BCE · Qin unites' } },
-      { year: -214, label: { zh: '前214年 · 北逐匈奴、南定岭南', en: '214 BCE · north and south pushed out' } },
+      { year: -214, label: { zh: '前214年 · 北逐匈奴、南定岭南', en: '214 BCE · Xiongnu driven north, Lingnan taken' } },
     ],
     at: [111.5, 32.5, 50],
     background: [
@@ -219,7 +219,7 @@ export const QINHAN_A: Episode[] = [
     sources: [
       {
         quote: { zh: '王侯将相宁有种乎！', en: 'Are kings, lords, generals and ministers born to it?' },
-        cite: { zh: '《史记·陈涉世家》', en: 'Records of the Grand Historian, Hereditary House of Chen She' },
+        cite: { zh: '《史记·陈涉世家》', en: 'Records of the Grand Historian, Hereditary House of Chen She (Chen Sheng)' },
         gloss: { zh: '陈胜号召戍卒：富贵不是天生的，普通人也能起来改变命运。', en: 'Chen Sheng’s call to the conscripts: rank is not inborn, and ordinary men can rise and change their fate.' },
       },
       {
@@ -362,7 +362,7 @@ export const QINHAN_A: Episode[] = [
       {
         quote: { zh: '京师之钱累巨万，贯朽而不可校。太仓之粟陈陈相因，充溢露积于外，至腐败不可食。', en: 'In the capital the coins mounted to untold millions; the strings had rotted and they could no longer be counted. In the great granary old grain lay on old, overflowing to be heaped in the open until it rotted and could not be eaten.' },
         cite: { zh: '《史记·平准书》', en: 'Records of the Grand Historian, Treatise on Balanced Standards' },
-        gloss: { zh: '汉朝建立七十多年后，国库和粮仓都已充实，与汉初的贫困形成鲜明对比。', en: 'Some seventy years after Han’s founding, treasury and granary were full, a striking contrast with the poverty at Han’s founding.' },
+        gloss: { zh: '汉朝建立七十多年后，国库和粮仓都已充实，与汉初的贫困形成鲜明对比。', en: 'Some seventy years after Han’s founding, treasury and granary were full, a striking contrast with the poverty of its first years.' },
       },
     ],
     causes: ['qin-fall'],

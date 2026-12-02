@@ -296,7 +296,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
         year: -3300,
         text: {
           zh: '长江下游的[[liangzhu|良渚古城]]距今约5300—4300年，有宫殿区、城墙和由水坝组成的大型水利系统，修建这些工程需要成千上万人长期协作。墓葬等级分明，玉琮、玉钺等礼器代表神权和王权，显示出早期国家的形态。良渚是中华五千多年文明史的实证。',
-          en: 'On the lower Yangtze, [[liangzhu|Liangzhu]] (5,300–4,300 years ago) had a palace district, walls and a great system of dams, works that needed thousands of people labouring together for years. Graves were sharply ranked, and jade cong and axes stood for sacred and royal power: the shape of an early state. Liangzhu is evidence of over five thousand years of Chinese civilisation.',
+          en: 'On the lower Yangtze, [[liangzhu|Liangzhu]] (5,300–4,300 years ago) had a palace district, walls and a great system of dams, works that needed thousands of people labouring together for years. Graves were sharply ranked, and jade cong (ritual tubes) and axes stood for sacred and royal power: the shape of an early state. Liangzhu is evidence of over five thousand years of Chinese civilisation.',
         },
       },
       {
@@ -574,7 +574,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
         year: -1200,
         text: {
           zh: '商朝的青铜铸造技术高超。[[houmuwu|后母戊鼎]]重832.84千克，是世界上已发现的最重的青铜器之一，铸造它需要大批工匠密切配合。青铜器多是祭祀用的礼器和兵器，只有王和贵族才能使用。武丁的王后妇好墓里就有大量青铜器和玉器，甲骨文记载她曾经带兵出征。',
-          en: 'Shang bronze casting was superb. The [[houmuwu|Houmuwu ding]] weighs 832.84 kg, among the heaviest ancient bronzes ever found, and casting it took many craftsmen working closely together. Bronzes were mostly ritual vessels and weapons for the king and nobles only. The tomb of Fu Hao, King Wu Ding’s consort, held masses of bronze and jade, and oracle bones record her leading armies.',
+          en: 'Shang bronze casting was superb. The [[houmuwu|Houmuwu ding]], a four-legged bronze cauldron, weighs 832.84 kg, among the heaviest ancient bronzes ever found, and casting it took many craftsmen working closely together. Bronzes were mostly ritual vessels and weapons for the king and nobles only. The tomb of Fu Hao, King Wu Ding’s consort, held masses of bronze and jade, and oracle bones record her leading armies.',
         },
       },
       {
@@ -594,7 +594,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
       {
         text: {
           zh: '商朝末年，纣王残暴，大兴土木，加重刑罚，诸侯和百姓纷纷离心。这时，西方渭水流域的周逐渐强大起来。周灭商以后，要统治比商更广阔的土地，它会用什么办法？',
-          en: 'In the last years of Shang, King Zhou was cruel, built lavishly and harshened punishments, and lords and people turned away. Meanwhile, in the Wei valley to the west, the Zhou grew strong. Once Zhou overthrew Shang, how would it govern an even wider land?',
+          en: 'In the last years of Shang, King Zhou of Shang was cruel, built lavishly and harshened punishments, and lords and people turned away. Meanwhile, in the Wei valley to the west, the Zhou grew strong. Once Zhou overthrew Shang, how would it govern an even wider land?',
         },
       },
     ],
@@ -687,7 +687,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
         year: -1046,
         text: {
           zh: '周原来是渭水流域的一个部落，周文王时发展壮大。公元前1046年，周武王联合各部落进攻商朝，在[[muye|牧野之战]]中，商军许多士兵倒戈，纣王自焚，商朝灭亡。周朝建立，定都镐京，史称西周。',
-          en: 'Zhou began as a people of the Wei valley and grew strong under King Wen. In 1046 BCE King Wu led many peoples against Shang; at [[muye|Muye]] many Shang soldiers turned their weapons around, King Zhou burned himself to death, and Shang fell. The Zhou dynasty was founded with its capital at Hao: the Western Zhou.',
+          en: 'Zhou began as a people of the Wei valley and grew strong under King Wen. In 1046 BCE King Wu led many peoples against Shang; at [[muye|Muye]] many Shang soldiers turned their weapons around, King Zhou of Shang burned himself to death, and Shang fell. The Zhou dynasty was founded with its capital at Hao: the Western Zhou.',
         },
       },
       {
@@ -1111,7 +1111,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
       {
         text: {
           zh: '春秋晚期，[[ep-laozi|老子]]创立道家，认为事物都有对立面，并会相互转化，主张统治者“无为”，不要过多干预百姓。[[confucius|孔子]]创立儒家，主张“仁”，即爱人，希望统治者以德治国；他兴办私学，提出“有教无类”（不论贵贱都可以来学）、“因材施教”（按学生的特点来教），弟子把他的言行编成《论语》。',
-          en: 'In the late Spring and Autumn period [[ep-laozi|Laozi]] founded Daoism: everything has its opposite and opposites turn into one another, so rulers should practise “non-action” and leave the people be. [[confucius|Confucius]] founded Confucianism: he taught ren, benevolence, which is loving others, and wanted rulers to govern by virtue. He opened a private school, taught “all without distinction” and “each according to his gifts”, and his disciples gathered his words as the Analects.',
+          en: 'In the late Spring and Autumn period [[ep-laozi|Laozi]] founded Daoism: everything has its opposite and opposites turn into one another, so rulers should practise “non-action” and leave the people be. [[confucius|Confucius]] founded Confucianism: he taught ren, benevolence, which is loving others, and wanted rulers to govern by virtue. He opened a private school, taught “all without distinction”, taking students of any birth, and “each according to his gifts”, suiting the teaching to the student, and his disciples gathered his words as the Analects.',
         },
       },
       {
@@ -1149,7 +1149,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
       { name: { zh: '孔子', en: 'Confucius' }, role: { zh: '儒家学派创始人，兴办私学', en: 'Founder of Confucianism, who opened a private school' }, person: 'kongzi' },
       { name: { zh: '墨子', en: 'Mozi' }, role: { zh: '墨家学派创始人', en: 'Founder of Mohism' }, person: 'mozi' },
       { name: { zh: '孟子', en: 'Mencius' }, role: { zh: '儒家代表，主张仁政', en: 'Confucian who urged benevolent government' }, person: 'mengzi' },
-      { name: { zh: '韩非', en: 'Han Fei' }, role: { zh: '法家思想集大成者', en: 'Who brought Legalist thought together' }, person: 'hanfei' },
+      { name: { zh: '韩非', en: 'Han Fei' }, role: { zh: '法家思想集大成者', en: 'The thinker who brought Legalist thought together' }, person: 'hanfei' },
     ],
     terms: [
       { term: { zh: '百家争鸣', en: 'Hundred Schools of Thought' }, def: { zh: '春秋战国时期各学派著书立说、相互辩论的局面。', en: 'The Spring and Autumn and Warring States scene of many schools writing and debating with one another.' } },
@@ -1189,7 +1189,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
         q: { zh: '最适应战国兼并战争和建立统一国家需要的是哪一家的主张？', en: 'Which school’s ideas best suited the wars of conquest and the building of a unified state?' },
         options: [
           { zh: '道家的“无为”', en: 'Daoist “non-action”' },
-          { zh: '墨家的“非攻”', en: 'Mohist “against aggression”' },
+          { zh: '墨家的“非攻”', en: 'Mohist “no aggression”' },
           { zh: '法家的以法治国、加强君主集权', en: 'Legalist rule by law and a strong ruler' },
           { zh: '儒家的“仁政”', en: 'Confucian “benevolent government”' },
         ],

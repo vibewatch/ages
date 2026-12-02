@@ -52,7 +52,7 @@ export const QINHAN_B: Episode[] = [
         year: -119,
         text: {
           zh: '有了钱粮，汉朝转守为攻。[[l-xihan-8|马邑之谋]]后汉匈战争全面展开：卫青[[m-xihan--127|收复河南地]]，霍去病[[m-xihan--121|夺取河西走廊]]，前119年两人[[l-xihan-10|远征漠北]]，匈奴主力远走。汉朝又向南[[m-xihan--111|攻灭南越]]、[[m-xihan--109|使滇王归附]]，向东北[[m-xihan--108|设乐浪等四郡]]，在新得的土地上设郡管理。',
-          en: 'With money and grain in hand, the Han went over to the attack. After [[l-xihan-8|the ambush at Mayi]] full war with the Xiongnu began: Wei Qing [[m-xihan--127|recovered the lands south of the Yellow River bend]], Huo Qubing [[m-xihan--121|took the Hexi Corridor]], and in 119 BCE the two [[l-xihan-10|struck deep north of the Gobi]], driving the Xiongnu far away. To the south the Han [[m-xihan--111|conquered Nanyue]] and [[m-xihan--109|won the submission of the king of Dian]]; to the north-east it [[m-xihan--108|set up Lelang and three other commanderies]], governing each new land as commanderies.',
+          en: 'With money and grain in hand, the Han went over to the attack. After [[l-xihan-8|the ambush at Mayi]] full war with the Xiongnu began: Wei Qing [[m-xihan--127|recovered the lands south of the Yellow River bend]], Huo Qubing [[m-xihan--121|took the Hexi Corridor]], and in 119 BCE the two [[l-xihan-10|struck deep north of the Gobi]], driving the Xiongnu far away. To the south the Han [[m-xihan--111|conquered Nanyue]] and [[m-xihan--109|won the submission of the king of Dian]]; to the north-east it [[m-xihan--108|set up Lelang and three other commanderies]], bringing the new lands under commandery rule.',
         },
       },
     ],
@@ -187,7 +187,7 @@ export const QINHAN_B: Episode[] = [
         year: 91,
         text: {
           zh: '匈奴分裂衰落后，[[l-xihan-22|呼韩邪单于入朝称臣]]，汉元帝时[[zhaojun|王昭君出塞]]嫁给他，汉匈和好几十年。西汉末年，西域和中原又断了联系。东汉时[[m-donghan-73|班超出使西域]]，经营三十年，东汉[[m-donghan-91|重设西域都护]]，班超还派[[l-donghan-9|甘英出使大秦]]，一直走到西海边。',
-          en: 'As the Xiongnu split and weakened, [[l-xihan-22|Chanyu Huhanye came to court as a vassal]], and under Emperor Yuan [[zhaojun|Wang Zhaojun went beyond the frontier]] to marry him; Han and Xiongnu stayed at peace for decades. At the end of the Western Han the link with the west broke again. Under the Eastern Han [[m-donghan-73|Ban Chao went to the Western Regions]] and worked there for thirty years; the Han [[m-donghan-91|restored the Protectorate]], and Gan Ying, whom Ban Chao [[l-donghan-9|sent towards Daqin]], got as far as the shore of the Western Sea.',
+          en: 'As the Xiongnu split and weakened, [[l-xihan-22|Chanyu Huhanye came to court as a vassal]], and under Emperor Yuan [[zhaojun|Wang Zhaojun went beyond the frontier]] to marry him; Han and Xiongnu stayed at peace for decades. At the end of the Western Han the link with the west broke again. Under the Eastern Han [[m-donghan-73|Ban Chao went to the Western Regions]] and worked there for thirty years; the Han [[m-donghan-91|restored the Protectorate]], and Gan Ying, whom Ban Chao [[l-donghan-9|sent towards Daqin]] (the Roman Empire), got as far as the shore of the Western Sea.',
         },
       },
     ],
@@ -307,7 +307,7 @@ export const QINHAN_B: Episode[] = [
       {
         text: {
           zh: '走投无路的农民纷纷起义：王匡、王凤[[l-xihan-29|聚众绿林山]]，樊崇[[l-xihan-30|在莒县起兵]]，部众用红色涂眉，号称赤眉。公元23年，刘秀在[[l-xihan-31|昆阳之战]]中以少胜多，击溃王莽大军；同年[[m-xihan-23|绿林军攻入长安]]，王莽被杀，新朝灭亡。',
-          en: 'Farmers with nowhere to turn rose up: Wang Kuang and Wang Feng [[l-xihan-29|gathered followers on Mount Lulin]], and Fan Chong [[l-xihan-30|rose at Ju]], his men painting their brows red as the Red Eyebrows. In 23 CE Liu Xiu won [[l-xihan-31|the battle of Kunyang]] against far larger numbers and broke Wang Mang’s army; the same year [[m-xihan-23|the Lulin army took Chang’an]], Wang Mang was killed and Xin ended.',
+          en: 'Farmers with nowhere to turn rose up: Wang Kuang and Wang Feng [[l-xihan-29|gathered followers on Mount Lulin]], and Fan Chong [[l-xihan-30|rose at Ju]], whose men painted their eyebrows red and were called the Red Eyebrows. In 23 CE Liu Xiu won [[l-xihan-31|the battle of Kunyang]] against far larger numbers and broke Wang Mang’s army; the same year [[m-xihan-23|the Lulin army took Chang’an]], Wang Mang was killed and Xin ended.',
         },
       },
       {
@@ -342,7 +342,7 @@ export const QINHAN_B: Episode[] = [
     ],
     events: ['wangmang_xin', 'l-xihan-29', 'l-xihan-30', 'l-xihan-31', 'm-xihan-23', 'guangwu', 'm-donghan-36', 'l-donghan-15', 'l-donghan-16', 'huangjin', 'm-donghan-189', 'l-donghan-19', 'm-donghan-196', 'sanguo'],
     people: [
-      { name: { zh: '王莽', en: 'Wang Mang' }, role: { zh: '外戚，建立新朝并推行改制', en: 'Consort-clan regent who founded Xin and launched its reforms' }, person: 'wangmang' },
+      { name: { zh: '王莽', en: 'Wang Mang' }, role: { zh: '外戚，建立新朝并推行改制', en: 'Empress’s kinsman and regent who founded Xin and launched its reforms' }, person: 'wangmang' },
       { name: { zh: '刘秀', en: 'Liu Xiu' }, role: { zh: '东汉开国皇帝（汉光武帝）', en: 'Founding emperor of the Eastern Han (Emperor Guangwu)' }, person: 'liuxiu' },
       { name: { zh: '张角', en: 'Zhang Jue' }, role: { zh: '太平道首领，领导黄巾起义', en: 'Leader of the Way of Great Peace and of the Yellow Turbans' }, person: 'zhangjue' },
       { name: { zh: '曹操', en: 'Cao Cao' }, role: { zh: '迎汉献帝迁许，“挟天子以令诸侯”', en: 'Brought Emperor Xian to Xu and ruled in his name' }, person: 'caocao' },
@@ -355,14 +355,14 @@ export const QINHAN_B: Episode[] = [
     ],
     sources: [
       {
-        quote: { zh: '苍天已死，黄天当立，岁在甲子，天下大吉。', en: 'The blue heaven is dead; the yellow heaven shall rise. In the year jiazi, all under heaven will have great fortune.' },
+        quote: { zh: '苍天已死，黄天当立，岁在甲子，天下大吉。', en: 'The blue heaven is dead; the yellow heaven shall rise. In the year jiazi [184 CE], all under heaven will have great fortune.' },
         cite: { zh: '《后汉书·皇甫嵩传》', en: 'History of the Later Han, Biography of Huangfu Song' },
         gloss: { zh: '黄巾军的口号宣告汉朝的天命已尽，说明百姓已对东汉统治彻底失望。', en: 'The Yellow Turbans’ slogan declared the Han mandate finished: the people had given up on the dynasty.' },
       },
       {
         quote: { zh: '亲贤臣，远小人，此先汉所以兴隆也；亲小人，远贤臣，此后汉所以倾颓也。', en: 'Drawing worthy ministers close and keeping petty men away: that is why the Former Han flourished. Drawing petty men close and keeping worthy ministers away: that is why the Later Han fell.' },
         cite: { zh: '诸葛亮《出师表》（227年）', en: 'Zhuge Liang, Memorial on Sending Out the Army (227 CE)' },
-        gloss: { zh: '三国时的诸葛亮把东汉衰亡归结为用人不当，即宦官等“小人”当道。', en: 'In the Three Kingdoms age, Zhuge Liang blamed the Later Han’s fall on trusting the wrong men, such as the eunuchs.' },
+        gloss: { zh: '三国时的诸葛亮把东汉衰亡归结为用人不当，即宦官等“小人”当道。', en: 'In the Three Kingdoms age, Zhuge Liang blamed the fall of the Later (Eastern) Han on trusting the wrong men, such as the eunuchs.' },
       },
     ],
     causes: ['han-wudi'],
@@ -379,7 +379,7 @@ export const QINHAN_B: Episode[] = [
           { zh: '刘秀在改革开始时就推翻了新朝', en: 'Liu Xiu overthrew Xin as soon as they began' },
         ],
         answer: 1,
-        why: { zh: '王田、私属和多次改币都不切实际，豪强和农民都受损，最终引发绿林、赤眉起义。', en: 'The king’s fields, the renamed slaves and constant new coins were unworkable, hurt everyone and led to the Lulin and Red Eyebrows risings.' },
+        why: { zh: '王田、私属和多次改币都不切实际，豪强和农民都受损，最终引发绿林、赤眉起义。', en: 'The king’s fields, the renamed slaves and constant new coins were unworkable, hurt magnates and farmers alike and led to the Lulin and Red Eyebrows risings.' },
       },
       {
         q: { zh: '东汉中后期外戚、宦官交替专权，根本原因在于', en: 'Why did consort kin and eunuchs take turns ruling in the later Eastern Han?' },
@@ -470,7 +470,7 @@ export const QINHAN_B: Episode[] = [
       {
         text: {
           zh: '这些成就影响深远：造纸术后来传到朝鲜、日本，又经阿拉伯传到欧洲，改变了世界文化的传播方式；《史记》开创的纪传体成为后世正史的体例，《汉书》开创了断代史。秦汉奠定的统一局面，也为这些文化提供了共同的土壤。',
-          en: 'Their influence was deep. Papermaking later spread to Korea and Japan and, through the Arab world, to Europe, changing how culture travelled everywhere. The biographical form of the Records became the model for the official histories that followed, and the History of the Han began the history of a single dynasty. The unity founded by Qin and Han gave all this culture a common ground.',
+          en: 'Their influence was deep. Papermaking later spread to Korea and Japan and, through the Arab world, to Europe, changing how culture travelled everywhere. The biographical form of the Records became the model for the official histories that followed, and the History of the Han was the first history of a single dynasty. The unity founded by Qin and Han gave all this culture a common ground.',
         },
       },
     ],
