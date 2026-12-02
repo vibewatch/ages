@@ -67,7 +67,7 @@ export const CH6: Lesson[] = [
     blurb: { zh: '宋代农业、商业繁荣，四川出现交子；指南针用于航海，毕昇发明活字印刷；王安石变法，宋词兴盛，《清明上河图》描绘开封繁华。', en: 'Song farming and trade flourish and Sichuan issues jiaozi; the compass goes to sea and Bi Sheng invents movable type; Wang Anshi reforms, Song lyrics bloom and a great scroll paints Kaifeng.' },
     steps: [
       {
-        year: 1010, at: [114, 31, 45],
+        year: 1012, at: [114, 31, 45],
         title: { zh: '宋代经济的发展', en: 'The Song economy grows' },
         body: { zh: '源自越南中南部占城的占城稻耐旱早熟，1012年宋真宗下令在江淮、两浙推广；宋元之际棉花种植扩展到长江流域。制瓷、造船等手工业兴盛，景德镇逐渐成为著名的瓷都。', en: 'Champa rice, an early-ripening, drought-hardy rice from Champa in south-central Vietnam, was spread by Emperor Zhenzong’s order of 1012 across the Huai and lower Yangtze lands; by the end of the Song cotton growing reached the Yangtze valley. Crafts such as porcelain and shipbuilding thrived, and Jingdezhen grew into a famous porcelain town.' },
         src: { zh: '统编版七年级下册第二单元 · 《宋史·食货志》', en: 'PEP textbook, Grade 7 vol. 2, unit 2 · Songshi, Treatise on Food and Money' },
