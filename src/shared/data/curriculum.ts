@@ -2,8 +2,12 @@ import type { Book, I18n, Unit } from './types.ts';
 
 /**
  * Textbooks (统编版). Unit-level tags are used because lesson numbers differ between printings. Unit titles follow the
- * current editions (七上 2024, 七下 2025, 八上 2025; 八下 and 《纲要》上 as before). 八上 2025 has seven units: its unit 8
- * (近代经济、社会生活与教育文化事业的发展) is kept from the earlier edition as a topic unit.
+ * current editions (七上 2024, 七下 2025, 八上 2025; 八下 and 《纲要》上 as before). 八上 2025 has seven units and 22 lessons:
+ * the old unit 8 (近代经济、社会生活与教育文化事业的发展) was folded into the narrative — national capitalism and Zhang Jian
+ * into lesson 5, the Tongwen Guan into lesson 4, the Imperial University and the end of the examinations into lesson 6
+ * (all unit 2), the Nanjing government's new customs into lesson 9 and the "brief spring" into lesson 10 (unit 3). So its
+ * events are tagged g8a.2 / g8a.3; the Beijing–Zhangjiakou railway (1909), whose new place we could not confirm, goes by date
+ * to unit 3.
  */
 export const BOOKS: Record<Book, { name: I18n; level: 'middle' | 'high' }> = {
   g7a: { name: { zh: '七年级上册', en: 'Grade 7, Vol. 1' }, level: 'middle' },
@@ -30,7 +34,6 @@ export const UNITS: Unit[] = [
   U('g8a', 5, '从国共合作到农村革命根据地的建立', 'From KMT–CPC cooperation to the rural revolutionary base areas', [1924, 1936]),
   U('g8a', 6, '中华民族的抗日战争', 'The Chinese People’s War of Resistance against Japanese Aggression', [1931, 1945]),
   U('g8a', 7, '人民解放战争', 'The War of Liberation', [1945, 1949]),
-  U('g8a', 8, '近代经济、社会生活与教育文化事业的发展', 'Modern economy, society, education and culture', [1840, 1949]),
   U('g8b', 1, '中华人民共和国的成立和巩固', 'Founding and consolidation of the People’s Republic of China', [1949, 1953]),
   U('g8b', 2, '社会主义制度的建立与社会主义建设的探索', 'Establishing socialism and exploring socialist construction', [1953, 1976]),
   U('g8b', 3, '中国特色社会主义道路', 'The path of socialism with Chinese characteristics', [1978, 2025]),

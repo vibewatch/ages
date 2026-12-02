@@ -116,7 +116,50 @@ export const G8A: Lesson[] = [
     ],
   },
   {
-    id: 'g8a-3', book: 'g8a', unit: 3, minutes: 12,
+    // Kept from the old edition's unit 8 (经济、社会生活与教育文化). The 2025 edition folds that unit into the narrative:
+    // national capitalism and Zhang Jian into lesson 5, the Tongwen Guan into lesson 4, the Imperial University and the
+    // end of the examinations into lesson 6 — all unit 2. Its railway, customs and 'brief spring' steps went to g8a-3, the
+    // arts step to g8a-6. Renamed from g8a-8 (lesson ids start with book-unit).
+    id: 'g8a-2b', book: 'g8a', unit: 2, minutes: 10,
+    title: { zh: '实业救国与新式教育', en: 'Industry to save the nation, and new schools' },
+    blurb: { zh: '甲午战后的民族工业，京师大学堂、废科举与新式出版。', en: 'Chinese-owned industry after 1895, the Imperial University, the end of the examinations and new publishing.' },
+    steps: [
+      {
+        year: 1895, at: [117, 32, 50],
+        title: { zh: '近代社会的变化', en: 'A changing society' },
+        body: { zh: '鸦片战争后，西方的机器生产、交通工具和生活方式逐渐传入中国，中国近代经济、社会生活和教育文化发生了深刻变化。', en: 'After the Opium War Western machines, transport and ways of life gradually reached China, changing its economy, daily life, education and culture.' },
+      },
+      {
+        ev: 'zhang_jian',
+        body: { zh: '甲午战争后，状元张謇在家乡江苏南通创办大生纱厂，走上“实业救国”的道路；他还兴办学校，推动了近代民族工业和教育的发展。', en: 'After the war of 1894 Zhang Jian, top scholar of the imperial examinations, founded the Dasheng cotton mill in his home town of Nantong to save the nation through industry, and opened schools as well.' },
+      },
+      { ev: 'jingshi_dxt' },
+      {
+        ev: 'keju_end',
+        body: { zh: '1862年清政府在北京设立京师同文馆；1898年创办京师大学堂；1905年清政府废除科举制度，新式学堂迅速发展起来。', en: 'The Qing opened the Tongwen Guan language school in Beijing in 1862 and the Imperial University of Peking in 1898; in 1905 it abolished the imperial examinations, and new-style schools spread fast.' },
+      },
+      {
+        ev: 'commercial_press',
+        body: { zh: '1897年商务印书馆在上海创办，出版新式教科书、工具书和大量中外书籍；《申报》等近代报刊也在上海兴起，传播了新知识、新思想。', en: 'The Commercial Press was founded in Shanghai in 1897 and published new textbooks, reference works and many Chinese and foreign books; newspapers such as Shenbao also flourished in Shanghai, spreading new ideas.' },
+      },
+    ],
+    checks: [
+      {
+        q: { zh: '张謇创办大生纱厂，体现的思想主张是？', en: 'What idea did Zhang Jian’s Dasheng cotton mill embody?' },
+        options: [{ zh: '“师夷长技以制夷”', en: 'Learning from the foreigners to resist them' }, { zh: '“中体西用”', en: 'Chinese learning as the base, Western learning for use' }, { zh: '“实业救国”', en: 'Saving the nation through industry' }, { zh: '民主和科学', en: 'Democracy and science' }],
+        answer: 2,
+        why: { zh: '甲午战后张謇弃官从商，在南通创办大生纱厂，希望通过发展实业来救国，即“实业救国”。', en: 'After 1894 Zhang Jian left officialdom for business, hoping that building industry would save China.' },
+      },
+      { order: ['yangwu', 'wuxu', 'zhang_jian', 'keju_end'] },
+      { where: 'zhang_jian' },
+    ],
+    keys: [
+      { zh: '甲午战后张謇在南通创办大生纱厂，走“实业救国”道路，民族资本主义初步发展。', en: 'After 1894 Zhang Jian founded the Dasheng mill in Nantong to save the nation through industry, and Chinese-owned capitalism began to grow.' },
+      { zh: '1862年设京师同文馆，1898年创办京师大学堂，1905年废除科举制度；1897年商务印书馆在上海创办。', en: 'The Tongwen Guan opened in 1862 and the Imperial University in 1898, the examinations ended in 1905, and the Commercial Press was founded in Shanghai in 1897.' },
+    ],
+  },
+  {
+    id: 'g8a-3', book: 'g8a', unit: 3, minutes: 15,
     title: { zh: '资产阶级民主革命与中华民国的建立', en: 'The bourgeois democratic revolution and the Republic of China' },
     blurb: { zh: '孙中山与同盟会，辛亥革命推翻帝制，中华民国成立。', en: 'Sun Yat-sen and the Tongmenghui, the 1911 Revolution ends the monarchy and the Republic is founded.' },
     steps: [
@@ -129,6 +172,7 @@ export const G8A: Lesson[] = [
         ev: 'tongmenghui',
         body: { zh: '1905年中国同盟会在日本东京成立，孙中山任总理，以“驱除鞑虏，恢复中华，创立民国，平均地权”为纲领，是第一个全国性的资产阶级革命政党。孙中山将纲领概括为三民主义。', en: 'The Tongmenghui was founded in Tokyo in 1905 with Sun Yat-sen at its head. Its programme was to drive out the Manchus, restore China, found a republic and equalise land rights, and it was China’s first nationwide bourgeois revolutionary party; Sun summed up the programme as the Three Principles of the People.' },
       },
+      { ev: 'jingzhang' },
       { ev: 'huanghuagang' },
       {
         ev: 'wuchang',
@@ -139,11 +183,21 @@ export const G8A: Lesson[] = [
         body: { zh: '1912年1月1日孙中山在南京就任临时大总统，中华民国成立；2月清帝退位，两千多年的君主专制制度结束。3月颁布《中华民国临时约法》。', en: 'On 1 January 1912 Sun Yat-sen became provisional president in Nanjing and the Republic of China was founded; in February the last emperor abdicated, ending over two thousand years of autocratic monarchy. A Provisional Constitution followed in March.' },
       },
       {
+        year: 1912, at: [118.78, 32.06, 35],
+        title: { zh: '社会习俗的变化', en: 'New customs' },
+        body: { zh: '中华民国成立后，人们剪掉辫子，劝禁缠足，以鞠躬、握手代替跪拜，中山装、西装逐渐流行，社会风气趋向文明。', en: 'After the Republic was founded men cut off their queues, foot-binding was discouraged, bows and handshakes replaced kowtows, and Sun Yat-sen suits and Western dress spread as manners modernised.' },
+      },
+      {
         year: 1913, at: [116.4, 39.9, 40],
         title: { zh: '北洋政府的黑暗统治', en: 'The dark rule of the Beiyang government' },
         body: { zh: '1912年3月袁世凯在北京就任临时大总统，窃取了辛亥革命的果实。1913年他镇压孙中山发动的“二次革命”，随后解散国会、废除《中华民国临时约法》，一步步走向独裁。', en: 'Yuan Shikai became provisional president in Beijing in March 1912 and seized the fruits of the revolution. In 1913 he crushed the “Second Revolution” launched by Sun Yat-sen, then dissolved parliament and scrapped the Provisional Constitution on his way to dictatorship.' },
       },
       { ev: 'huguo' },
+      {
+        year: 1915, at: [121.47, 31.23, 25],
+        title: { zh: '民族工业的“短暂的春天”', en: 'A “brief spring” for national industry' },
+        body: { zh: '中华民国成立后，政府鼓励兴办实业；第一次世界大战期间，欧洲列强暂时放松了对中国的经济侵略，中国民族工业迎来了“短暂的春天”。', en: 'The new Republic encouraged industry, and during the First World War the European powers eased their economic grip on China, giving Chinese-owned industry a brief spring.' },
+      },
     ],
     checks: [
       {
@@ -160,11 +214,20 @@ export const G8A: Lesson[] = [
       },
       { order: ['wuxu', 'tongmenghui', 'wuchang', 'roc_found'] },
       { where: 'wuchang' },
+      {
+        q: { zh: '中国人自行设计和建造的第一条铁路干线是？', en: 'Which was the first trunk railway designed and built by Chinese engineers?' },
+        options: [{ zh: '京张铁路', en: 'The Beijing–Zhangjiakou Railway' }, { zh: '吴淞铁路', en: 'The Woosung Railway' }, { zh: '唐胥铁路', en: 'The Tangshan–Xugezhuang Railway' }, { zh: '粤汉铁路', en: 'The Canton–Hankow Railway' }],
+        answer: 0, ev: 'jingzhang',
+        why: { zh: '1909年詹天佑主持修建的京张铁路通车，是中国人自行设计和建造的第一条铁路干线。', en: 'The Beijing–Zhangjiakou line, built under Zhan Tianyou and opened in 1909, was the first trunk line designed and built by Chinese.' },
+      },
+      { order: ['yangwu', 'wuxu', 'jingzhang', 'xinwenhua'] },
+      { where: 'jingzhang' },
     ],
     keys: [
       { zh: '1905年中国同盟会在东京成立，是第一个全国性的资产阶级革命政党；孙中山提出民族、民权、民生三民主义。', en: 'The Tongmenghui, founded in Tokyo in 1905, was the first nationwide bourgeois revolutionary party; Sun Yat-sen set out the Three Principles: nationalism, democracy and the people’s livelihood.' },
       { zh: '1911年武昌起义爆发，辛亥革命推翻清朝统治，结束了两千多年的君主专制制度，使民主共和观念深入人心。', en: 'The Wuchang Uprising of 1911 began the revolution that overthrew the Qing, ended autocratic monarchy and spread the idea of a democratic republic.' },
       { zh: '1912年中华民国成立，《中华民国临时约法》是中国第一部具有资产阶级共和国宪法性质的法典；革命果实被袁世凯窃取。', en: 'The Republic of China was founded in 1912; its Provisional Constitution was China’s first law with the character of a bourgeois republican constitution. Yuan Shikai seized the fruits of the revolution.' },
+      { zh: '1909年詹天佑主持修建的京张铁路通车，是中国人自行设计和建造的第一条铁路干线；民国初年剪辫易服，社会习俗趋向文明；一战期间中国民族工业迎来“短暂的春天”。', en: 'Zhan Tianyou’s Beijing–Zhangjiakou Railway of 1909 was the first trunk line built by Chinese; in the early Republic queues were cut and customs modernised; national industry had a brief spring during the First World War.' },
     ],
   },
   {
@@ -288,6 +351,11 @@ export const G8A: Lesson[] = [
       },
       { ev: 'dec9' },
       {
+        year: 1935, at: [116, 34, 50],
+        title: { zh: '文学艺术', en: 'Literature and the arts' },
+        body: { zh: '鲁迅、茅盾、巴金、老舍、曹禺等创作了大量优秀作品。聂耳作曲的《义勇军进行曲》后来成为国歌，冼星海创作了《黄河大合唱》。', en: 'Lu Xun, Mao Dun, Ba Jin, Lao She and Cao Yu wrote many great works. Nie Er composed the March of the Volunteers, later the national anthem, and Xian Xinghai wrote the Yellow River Cantata.' },
+      },
+      {
         ev: 'xian_incident',
         body: { zh: '1936年12月12日，张学良、杨虎城在西安扣押蒋介石，逼其抗日。中共派周恩来等调停，事变和平解决，成为时局转换的枢纽，十年内战基本结束。', en: 'On 12 December 1936 Zhang Xueliang and Yang Hucheng detained Chiang Kai-shek in Xi’an to force him to fight Japan. The CPC sent Zhou Enlai to mediate; its peaceful settlement was a turning point in the political situation, and the ten-year civil war largely ended.' },
       },
@@ -381,68 +449,6 @@ export const G8A: Lesson[] = [
       { zh: '1945年重庆谈判签订“双十协定”；1946年6月国民党军队大举围攻中原解放区，全面内战爆发。', en: 'The Chongqing talks of 1945 produced the Double Tenth Agreement; in June 1946 the Kuomintang attacked the Central Plains Liberated Area and full civil war began.' },
       { zh: '1947年刘邓大军挺进大别山，揭开战略进攻的序幕；三大战役基本上消灭了国民党军队的主力。', en: 'Liu and Deng’s drive into the Dabie Mountains in 1947 opened the strategic offensive; the three great campaigns destroyed most of the Kuomintang’s main forces.' },
       { zh: '1949年4月渡江战役，人民解放军占领南京，延续22年的国民党反动统治覆灭。', en: 'In the Yangtze crossing of April 1949 the PLA took Nanjing, ending 22 years of reactionary Kuomintang rule.' },
-    ],
-  },
-  {
-    id: 'g8a-8', book: 'g8a', unit: 8, minutes: 12,
-    title: { zh: '近代经济、社会生活与教育文化事业的发展', en: 'Modern economy, society, education and culture' },
-    blurb: { zh: '实业救国与民族工业，铁路与社会习俗的变化，新式教育、出版和文艺。', en: 'Industry to save the nation, railways and changing customs, new schools, publishing and the arts.' },
-    steps: [
-      {
-        year: 1895, at: [117, 32, 50],
-        title: { zh: '近代社会的变化', en: 'A changing society' },
-        body: { zh: '鸦片战争后，西方的机器生产、交通工具和生活方式逐渐传入中国，中国近代经济、社会生活和教育文化发生了深刻变化。', en: 'After the Opium War Western machines, transport and ways of life gradually reached China, changing its economy, daily life, education and culture.' },
-      },
-      {
-        ev: 'zhang_jian',
-        body: { zh: '甲午战争后，状元张謇在家乡江苏南通创办大生纱厂，走上“实业救国”的道路；他还兴办学校，推动了近代民族工业和教育的发展。', en: 'After the war of 1894 Zhang Jian, top scholar of the imperial examinations, founded the Dasheng cotton mill in his home town of Nantong to save the nation through industry, and opened schools as well.' },
-      },
-      { ev: 'jingzhang' },
-      {
-        year: 1912, at: [118.78, 32.06, 35],
-        title: { zh: '社会习俗的变化', en: 'New customs' },
-        body: { zh: '中华民国成立后，人们剪掉辫子，劝禁缠足，以鞠躬、握手代替跪拜，中山装、西装逐渐流行，社会风气趋向文明。', en: 'After the Republic was founded men cut off their queues, foot-binding was discouraged, bows and handshakes replaced kowtows, and Sun Yat-sen suits and Western dress spread as manners modernised.' },
-      },
-      {
-        year: 1915, at: [121.47, 31.23, 25],
-        title: { zh: '民族工业的“短暂的春天”', en: 'A “brief spring” for national industry' },
-        body: { zh: '中华民国成立后，政府鼓励兴办实业；第一次世界大战期间，欧洲列强暂时放松了对中国的经济侵略，中国民族工业迎来了“短暂的春天”。', en: 'The new Republic encouraged industry, and during the First World War the European powers eased their economic grip on China, giving Chinese-owned industry a brief spring.' },
-      },
-      { ev: 'jingshi_dxt' },
-      {
-        ev: 'keju_end',
-        body: { zh: '1862年清政府在北京设立京师同文馆；1898年创办京师大学堂；1905年清政府废除科举制度，新式学堂迅速发展起来。', en: 'The Qing opened the Tongwen Guan language school in Beijing in 1862 and the Imperial University of Peking in 1898; in 1905 it abolished the imperial examinations, and new-style schools spread fast.' },
-      },
-      {
-        ev: 'commercial_press',
-        body: { zh: '1897年商务印书馆在上海创办，出版新式教科书、工具书和大量中外书籍；《申报》等近代报刊也在上海兴起，传播了新知识、新思想。', en: 'The Commercial Press was founded in Shanghai in 1897 and published new textbooks, reference works and many Chinese and foreign books; newspapers such as Shenbao also flourished in Shanghai, spreading new ideas.' },
-      },
-      {
-        year: 1935, at: [116, 34, 50],
-        title: { zh: '文学艺术', en: 'Literature and the arts' },
-        body: { zh: '鲁迅、茅盾、巴金、老舍、曹禺等创作了大量优秀作品。聂耳作曲的《义勇军进行曲》后来成为国歌，冼星海创作了《黄河大合唱》。', en: 'Lu Xun, Mao Dun, Ba Jin, Lao She and Cao Yu wrote many great works. Nie Er composed the March of the Volunteers, later the national anthem, and Xian Xinghai wrote the Yellow River Cantata.' },
-      },
-    ],
-    checks: [
-      {
-        q: { zh: '张謇创办大生纱厂，体现的思想主张是？', en: 'What idea did Zhang Jian’s Dasheng cotton mill embody?' },
-        options: [{ zh: '“师夷长技以制夷”', en: 'Learning from the foreigners to resist them' }, { zh: '“中体西用”', en: 'Chinese learning as the base, Western learning for use' }, { zh: '“实业救国”', en: 'Saving the nation through industry' }, { zh: '民主和科学', en: 'Democracy and science' }],
-        answer: 2,
-        why: { zh: '甲午战后张謇弃官从商，在南通创办大生纱厂，希望通过发展实业来救国，即“实业救国”。', en: 'After 1894 Zhang Jian left officialdom for business, hoping that building industry would save China.' },
-      },
-      {
-        q: { zh: '中国人自行设计和建造的第一条铁路干线是？', en: 'Which was the first trunk railway designed and built by Chinese engineers?' },
-        options: [{ zh: '京张铁路', en: 'The Beijing–Zhangjiakou Railway' }, { zh: '吴淞铁路', en: 'The Woosung Railway' }, { zh: '唐胥铁路', en: 'The Tangshan–Xugezhuang Railway' }, { zh: '粤汉铁路', en: 'The Canton–Hankow Railway' }],
-        answer: 0, ev: 'jingzhang',
-        why: { zh: '1909年詹天佑主持修建的京张铁路通车，是中国人自行设计和建造的第一条铁路干线。', en: 'The Beijing–Zhangjiakou line, built under Zhan Tianyou and opened in 1909, was the first trunk line designed and built by Chinese.' },
-      },
-      { order: ['yangwu', 'wuxu', 'jingzhang', 'xinwenhua'] },
-      { where: 'jingzhang' },
-    ],
-    keys: [
-      { zh: '甲午战后张謇在南通创办大生纱厂，走“实业救国”道路；一战期间中国民族工业迎来“短暂的春天”。', en: 'After 1894 Zhang Jian founded the Dasheng mill in Nantong to save the nation through industry; national industry had a brief spring during the First World War.' },
-      { zh: '1909年詹天佑主持修建的京张铁路通车，是中国人自行设计和建造的第一条铁路干线；民国初年剪辫易服，社会习俗趋向文明。', en: 'Zhan Tianyou’s Beijing–Zhangjiakou Railway of 1909 was the first trunk line built by Chinese; in the early Republic queues were cut and customs modernised.' },
-      { zh: '1862年设京师同文馆，1898年创办京师大学堂，1905年废除科举制度；1897年商务印书馆在上海创办。', en: 'The Tongwen Guan opened in 1862 and the Imperial University in 1898, the examinations ended in 1905, and the Commercial Press was founded in Shanghai in 1897.' },
     ],
   },
 ];

@@ -64,8 +64,8 @@ Map + HUD    headline card (dynasty · year · reign) · area card · line key c
 | 5 | 隋唐 A golden age | 589–907 | ch5-1…4 |
 | 6 | 宋元 Rivals and reunion | 907–1368 | ch6-1…4 |
 | 7 | 明清 The shape of China | 1368–1840 | ch7-1…4 |
-| 8 | 近代 Crisis and reform | 1840–1912 | g8a-1…3 |
-| 9 | 革命与抗战 Revolution and war | 1912–1949 | g8a-4…8 |
+| 8 | 近代 Crisis and reform | 1840–1912 | g8a-1, g8a-2, g8a-2b, g8a-3 |
+| 9 | 革命与抗战 Revolution and war | 1912–1949 | g8a-4…7 |
 | 10 | 新中国 The People's Republic | 1949–today | g8b-1…6 |
 
 Each chapter has a one-sentence **big idea**, 5–6 **events to know** (each opens its card; ▶ marks a 3D story) and its

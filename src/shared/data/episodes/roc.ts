@@ -1155,7 +1155,7 @@ export const ROC: Episode[] = [
     ],
     causes: ['self-strengthening'],
     leads: [],
-    textbook: [{ book: 'g8a', unit: 8 }],
+    textbook: [{ book: 'g8a', unit: 2 }, { book: 'g8a', unit: 3 }],
     themes: ['society', 'change'],
     checks: [
       {

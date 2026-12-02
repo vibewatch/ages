@@ -83,11 +83,11 @@ export const CHAPTERS: Chapter[] = [
   C(8, 'late-qing', '近代：危机与变革', 'Crisis and reform (1840–1912)', [1840, 1912], {
     zh: '鸦片战争后列强入侵，中国逐步沦为半殖民地半封建社会；洋务、维新到辛亥革命，人们不断探索救国之路。',
     en: 'After the Opium War, foreign powers push in and China becomes semi-colonial; from self-strengthening and reform to the 1911 Revolution, people search for a way to save the nation.',
-  }, ['qing'], ['opium_war', 'taiping', 'yangwu', 'jiawu', 'wuxu', 'wuchang'], ['g8a-1', 'g8a-2', 'g8a-3']),
+  }, ['qing'], ['opium_war', 'taiping', 'yangwu', 'jiawu', 'wuxu', 'wuchang'], ['g8a-1', 'g8a-2', 'g8a-2b', 'g8a-3']),
   C(9, 'revolution', '革命与抗战', 'Revolution and war (1912–1949)', [1912, 1949], {
     zh: '新文化运动与五四运动唤醒新思想，中国共产党诞生；中华民族坚持十四年抗战取得胜利，1949年新中国成立。',
     en: 'New ideas spread through the New Culture and May Fourth movements and the Communist Party is founded; China wins a fourteen-year war against Japan, and the People’s Republic is founded in 1949.',
-  }, ['roc'], ['may4', 'cpc_found', 'long_march', 'july7', 'victory1945', 'founding'], ['g8a-4', 'g8a-5', 'g8a-6', 'g8a-7', 'g8a-8']),
+  }, ['roc'], ['may4', 'cpc_found', 'long_march', 'july7', 'victory1945', 'founding'], ['g8a-4', 'g8a-5', 'g8a-6', 'g8a-7']),
   C(10, 'new-china', '新中国', 'The People’s Republic', [1949, 2025], {
     zh: '新中国巩固政权、建设工业与国防；1978年起改革开放，经济飞速发展，香港、澳门相继回归。',
     en: 'The new state secures itself and builds industry and defence; from 1978 reform and opening-up bring rapid growth, and Hong Kong and Macao return.',
