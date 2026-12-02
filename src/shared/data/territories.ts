@@ -694,9 +694,9 @@ const CURATED: Snapshot[] = [
   ] },
   { id: 'zhanguo', scope: 'china', year: -475, title: { zh: '战国初期（约前450年）', en: 'Early Warring States (c. 450 BCE)' },
     note: {
-      zh: '前453年韩、赵、魏三家分晋（前403年获周王承认）；越灭吴（前473）并迁都琅琊；楚灭陈（前479）、蔡（前447）；秦城南郑；巴、蜀仍独立。',
+      zh: '前453年韩、赵、魏三家分晋（前403年获周王承认）；越灭吴（前473）并迁都琅琊；楚灭陈（前478）、蔡（前447）；秦城南郑；巴、蜀仍独立。',
       en: 'Han, Zhao and Wei partitioned Jin in 453 BCE (recognised by the Zhou king in 403); Yue conquered Wu (473) and moved its capital to '
-        + 'Langya; Chu annexed Chen (479) and Cai (447); Qin fortified Nanzheng; Ba and Shu stayed independent.',
+        + 'Langya; Chu annexed Chen (478) and Cai (447); Qin fortified Nanzheng; Ba and Shu stayed independent.',
     },
     regions: [
     R('rongdi', [loop(CQ.qin_rong, CQ.rong_di, CQ.rong_out)], [106.3, 36.2], { name: { zh: '戎（义渠等）', en: 'Rong (Yiqu and others)' } }),
