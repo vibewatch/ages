@@ -157,11 +157,12 @@ export function search(
     }
     // a city's name typed in full, today's (西安, Xi'an, 北京) or an old one (长安, 汴梁): the city itself, above the events
     // whose titles merely start with it (西安事变, 北京人), though under an event, era or episode of exactly that name.
-    // Today's name first (南京 is Nanjing before Beijing, Liao's 南京); a one-character old name (吴, 鲁) is a state's too
+    // Today's name first (南京 is Nanjing before Beijing, Liao's 南京); an old name stays under an event that starts with it
+    // (武昌 is the uprising before the city once called 武昌); a one-character old name (吴, 鲁) is a state's too
     const is = (n?: I18n) => !!n && (norm(n.zh) === q || norm(n.en) === q);
     if (p.kind === 'city' && s) {
       if (is(p.name)) s = 10.5;
-      else if (is(via) && q.length > (/[a-z]/.test(q) ? 3 : 1)) s = 10;
+      else if (is(via) && q.length > (/[a-z]/.test(q) ? 3 : 1)) s = 9.3;
     }
     if (s) hits.push({ type: 'place', id: p.id, label: p.name, sub: via, score: s + (3 - p.tier) * 0.2 });
   }

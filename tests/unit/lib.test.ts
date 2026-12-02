@@ -149,6 +149,8 @@ describe('search', () => {
       for (const q of ['洛阳', 'Luoyang']) expect(top(q), q).toEqual(['place:luoyang']);
       for (const q of ['开封', '汴梁', 'Kaifeng']) expect(top(q), q).toEqual(['place:kaifeng']);
       for (const q of ['杭州', '临安', 'Hangzhou']) expect(top(q), q).toEqual(['place:hangzhou']);
+      // an old name only: the event named after it comes first (武昌起义 before Wuhan)
+      expect(top('武昌')[0]).toBe('event:wuchang');
       for (const q of ['上海', '香港', '南昌', '遵义']) expect(top(q, 2)[0], q).toMatch(/^place:/);
       // …but a site (赤壁) stays under its event, and a one-character old name (吴, 鲁) is a state's as much as a city's
       expect(top('吴')[0]).not.toMatch(/^place:/);
