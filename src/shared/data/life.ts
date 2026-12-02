@@ -65,7 +65,7 @@ const A1 = 'life-arch1/', A2 = 'life-arch2/', C1 = 'life-custom1/', C2 = 'life-c
 
 // ---------------------------------------------------------------------------------------------- prehistory
 era('paleo');
-P('北京人', [115.93, 39.69], { en: 'Peking Man', role: 'scholar', year: -500000,
+P('北京人', [115.93, 39.69], { en: 'Peking Man', role: 'scholar', year: -500000, wiki: ['北京猿人', 'Peking Man'],
   desc: ['约七十万至二十万年前生活在周口店的直立人，会打制石器、使用天然火。', 'Homo erectus of Zhoukoudian (c. 700,000–200,000 years ago) who made stone tools and kept fire.'] });
 LIFE_LIST[LIFE_LIST.length - 1].model = hero(C1 + 'lf_pekingman', 'cave');
 B('zhoukoudian', ['周口店洞穴', 'Zhoukoudian cave'], [115.2, 40.6], { kind: 'cave' },
@@ -73,7 +73,7 @@ B('zhoukoudian', ['周口店洞穴', 'Zhoukoudian cave'], [115.2, 40.6], { kind:
 C('fire', ['钻木取火', 'Making fire'], [111.0, 38.2], hero(C1 + 'lf_fire', 'cave'),
   ['用火让先民熟食、取暖、驱兽，是人类进化的关键一步。', 'Fire let early people cook, keep warm and drive off beasts — a turning point in human evolution.'], { wiki: ['钻木取火', 'Fire making'] });
 F('forage', ['采集与渔猎', 'Foraging and fishing'], [108.4, 31.6], hero(FD + 'lf_forage', 'hut'),
-  ['旧石器时代人们以采集果实、根茎和渔猎为生，过着迁徙生活。', 'Palaeolithic people lived by gathering nuts, roots and berries, hunting and fishing.'], { wiki: ['狩猎采集社会', 'Hunter-gatherer'] });
+  ['旧石器时代人们以采集果实、根茎和渔猎为生，过着迁徙生活。', 'Palaeolithic people lived by gathering nuts, roots and berries, hunting and fishing.'], { wiki: ['狩猎采集', 'Hunter-gatherer'] });
 P('元谋人', [101.87, 25.7], { en: 'Yuanmou Man', role: 'scholar', year: -1700000, tier: 2,
   desc: ['约一百七十万年前的直立人，是中国境内已知最早的古人类之一。', 'Homo erectus of about 1.7 million years ago, among the earliest humans known in China.'] });
 LIFE_LIST[LIFE_LIST.length - 1].model = hero(C1 + 'lf_pekingman', 'cave', { style: 'yuanmou' });
@@ -101,7 +101,7 @@ B('erlitou', ['二里头宫殿', 'Erlitou palace'], [113.6, 35.4], hero(A1 + 'lf
 C('jue', ['青铜爵', 'Bronze jue'], [112.0, 33.6], hero(C1 + 'lf_jue', 'ding'),
   ['二里头出土中国最早的青铜容器“爵”，用于饮酒祭祀。', 'Erlitou yielded China\'s earliest bronze vessels — the tripod jue for ritual wine.'], { wiki: ['爵', 'Jue (vessel)'] });
 C('erlidrag', ['绿松石龙形器', 'Erlitou turquoise dragon'], [112.8, 34.6], hero(C1 + 'lf_jue', 'ding', { style: 'dragon' }),
-  ['二里头贵族墓出土，由两千余片绿松石拼嵌而成，被誉为“中华第一龙”。', 'Mosaic dragon of over 2,000 turquoise pieces from an Erlitou noble tomb, hailed as the earliest Chinese dragon icon.'], { wiki: ['绿松石龙形器', 'Erlitou culture'] });
+  ['二里头贵族墓出土，由两千余片绿松石拼嵌而成，被誉为“中华第一龙”。', 'Mosaic dragon of over 2,000 turquoise pieces from an Erlitou noble tomb, hailed as the earliest Chinese dragon icon.'], { wiki: ['二里头遗址', 'Erlitou culture'] });
 F('wine', ['杜康酿酒', 'Grain wine'], [112.47, 34.15], hero(FD + 'lf_wine', 'ding'),
   ['传说杜康始造秫酒；夏商贵族盛行以谷物酿酒、以铜爵饮酒。', 'Legend credits Du Kang with brewing; Xia and Shang nobles drank grain wine from bronze cups.'], { wiki: ['杜康', 'Du Kang'], tier: 2 });
 B('taosi', ['陶寺观象台与《夏小正》', 'Taosi Observatory and Xia Calendar'], [111.45, 36.85], hero(A2 + 'lf_guanxing', 'monument', { style: 'taosi' }),
@@ -127,7 +127,7 @@ P('周公', [112.45, 34.62], { en: 'Duke of Zhou', role: 'scholar', year: -1040,
 C('hezun', ['何尊', 'He zun ("Zhai zi Zhongguo")'], [107.15, 34.36], { kind: 'ding', style: 'hezun' },
   ['西周成王时期青铜尊，内底铭文“宅兹中国”是“中国”一词最早的文字记载。', 'Early Western Zhou bronze ritual wine vessel whose inscription contains the earliest written occurrence of "Zhongguo" (China).'], { wiki: ['何尊', 'He zun'] });
 C('bell', ['礼乐编钟', 'Ritual bells'], [110.4, 33.4], { kind: 'bell' },
-  ['周代以礼乐治国，编钟、编磬奏雅乐，按等级列鼎。', 'Zhou ruled by rites and music: chime bells and stones played court music, vessels marked rank.'], { wiki: ['礼乐', 'Rites and music'] });
+  ['周代以礼乐治国，编钟、编磬奏雅乐，按等级列鼎。', 'Zhou ruled by rites and music: chime bells and stones played court music, vessels marked rank.'], { wiki: ['礼乐制度', 'Chinese ritual music'] });
 C('jingtian', ['井田制', 'Well-field system'], [106.2, 34.8], hero(C1 + 'lf_jingtian', 'hut'),
   ['土地划成“井”字九块，八家各耕私田、共耕中间公田。', 'Land cut into nine squares like the character 井: eight families farmed their own and shared the middle field.'], { wiki: ['井田制', 'Well-field system'] });
 B('beacon', ['烽火台', 'Beacon tower'], [109.2, 35.6], { kind: 'beacon' },
@@ -147,7 +147,7 @@ C('goujian', ['越王勾践剑', 'Sword of Goujian'], [120.58, 29.6], hero(C1 + 
 C('touhu', ['投壶', 'Pitch-pot'], [118.35, 36.85], hero(C1 + 'lf_touhu', 'bell'),
   ['宴饮时把箭投入壶中的礼仪游戏，源自射礼。', 'A banquet game of tossing arrows into a pot, a gentler form of the archery rite.'], { wiki: ['投壶', 'Touhu'] });
 C('archery', ['射礼', 'Archery rite'], [114.0, 33.2], hero(C1 + 'lf_archery', 'bell'),
-  ['“六艺”之一，以射箭观德行，宾主揖让而升。', 'One of the Six Arts: archery judged a gentleman\'s virtue, with bows and courtesies.'], { wiki: ['射礼', 'Archery rite'], tier: 2 });
+  ['“六艺”之一，以射箭观德行，宾主揖让而升。', 'One of the Six Arts: archery judged a gentleman\'s virtue, with bows and courtesies.'], { wiki: ['六艺', 'Six Arts'], tier: 2 });
 F('salt', ['煮海为盐', 'Sea salt of Qi'], [119.6, 36.95], hero(FD + 'lf_salt', 'boat'),
   ['管仲“官山海”，齐国煮海水制盐、捕鱼，富甲天下。', 'Guan Zhong put salt and iron under the state; Qi boiled sea water for salt and grew rich.'], { wiki: ['管仲', 'Guan Zhong'] });
 B('qiwall', ['齐长城', 'Great Wall of Qi'], [117.4, 36.3], { kind: 'wall' },
@@ -162,14 +162,14 @@ C('dragonboat', ['端午赛龙舟', 'Dragon boat racing'], [112.2, 30.3], hero('
 F('zongzi', ['粽子', 'Zongzi'], [114.3, 30.6], hero(FD + 'lf_zongzi', 'ding'),
   ['竹叶包裹糯米蒸煮，传说投江喂鱼以护屈原。', 'Sticky rice wrapped in bamboo leaves — legend says thrown into the river to protect Qu Yuan.'], { wiki: ['粽子', 'Zongzi'], tier: 2 });
 C('hufu', ['胡服骑射', 'Hu dress and mounted archery'], [114.5, 36.6], hero(C1 + 'lf_hufu', 'rider'),
-  ['赵武灵王改穿短衣长裤、学习骑射，赵国由此强盛。', 'King Wuling of Zhao put his army in nomad trousers on horseback archery, making Zhao strong.'], { wiki: ['胡服骑射', 'King Wuling of Zhao'] });
+  ['赵武灵王改穿短衣长裤、学习骑射，赵国由此强盛。', 'King Wuling of Zhao put his army in nomad jackets and trousers and taught it mounted archery, making Zhao strong.'], { wiki: ['胡服骑射', 'King Wuling of Zhao'] });
 P('孟子', [116.98, 35.4], { prop: 'book', tier: 2, desc: ['儒家“亚圣”，主张仁政与“民为贵”。', 'Confucianism\'s Second Sage, who preached benevolent rule: "the people matter most".'] });
 B('jixia', ['稷下学宫（百家争鸣）', 'Jixia Academy (Hundred Schools)'], [118.35, 36.85], hero(A2 + 'lf_academy', 'temple', { style: 'jixia' }),
   ['齐国临淄稷下学宫为战国百家争鸣中心，孟子、荀子、邹衍等先生曾在此讲学议政。', 'Academy outside the Ji Gate of Linzi in Qi where Mencius, Xunzi and masters of the Hundred Schools debated statecraft.'], { wiki: ['稷下学宫', 'Jixia Academy'] });
 
 era('qin');
 B('terracotta-life', ['兵马俑', 'Terracotta Army'], [109.28, 34.38], hero('asia3/terracotta', 'warrior'),
-  ['秦始皇陵陪葬坑出土八千余件陶俑陶马，军阵严整、千人千面。', 'Over 8,000 life-sized terracotta warriors and horses guarding the First Emperor\'s mausoleum.'], { wiki: ['兵马俑', 'Terracotta Army'] });
+  ['秦始皇陵陪葬坑出土八千余件陶俑陶马，军阵严整、千人千面。', 'Over 8,000 life-sized terracotta warriors and horses guarding the First Emperor\'s mausoleum.'], { wiki: ['秦始皇兵马俑', 'Terracotta Army'] });
 B('taishan-qin', ['泰山', 'Mount Tai'], [117.1, 36.25], hero('china/cn_taishan', 'temple', { style: 'qin' }),
   ['秦始皇东巡登泰山封禅，刻石颂秦德，开历代帝王泰山封禅之先。', 'The First Emperor climbed Mount Tai to perform the feng and shan rites, the first of the imperial sacrifices to Heaven there.'], { wiki: ['封禅', 'Feng Shan'] });
 P('李斯', [108.2, 33.8], { prop: 'brush', desc: ['秦朝丞相，推行小篆“书同文”，统一文字。', 'Qin chancellor who standardised writing in small seal script.'] });
@@ -178,7 +178,7 @@ C('banliang', ['统一度量衡与半两钱', 'Standard measures and coins'], [1
 B('lingqu', ['灵渠', 'Lingqu Canal'], [110.6, 25.6], hero(A1 + 'lf_lingqu', 'weir'),
   ['秦朝为进军岭南开凿的运河，沟通湘江与漓江，铧嘴分水。', 'Canal dug to supply the conquest of Lingnan, joining the Xiang and Li rivers.'], { wiki: ['灵渠', 'Lingqu'] });
 F('mill', ['石转磨与面食', 'Rotary mill'], [108.0, 35.6], hero(FD + 'lf_mill', 'hut'),
-  ['战国秦汉推广石转磨，小麦磨成面粉，面食由此兴起。', 'Rotary stone mills spread in the Qin and Han, turning wheat into flour for buns and noodles.'], { wiki: ['磨', 'Quern-stone'] });
+  ['战国秦汉推广石转磨，小麦磨成面粉，面食由此兴起。', 'Rotary stone mills spread in the Qin and Han, turning wheat into flour for buns and noodles.'], { wiki: ['石磨', 'Quern-stone'] });
 P('蒙恬', [109.7, 38.3], { prop: 'sword', tier: 2, desc: ['秦大将，北击匈奴，修筑长城与直道。', 'Qin general who drove back the Xiongnu and built the Great Wall and the Straight Road.'] });
 C('shuihudi', ['睡虎地秦简（《秦律十八种》）', 'Shuihudi Qin bamboo slips'], [113.75, 31.02], { kind: 'scroll', style: 'slips' },
   ['湖北云梦出土一千一百余枚秦代竹简，记载《秦律十八种》《编年记》，印证《史记》“明法度，定律令”。', 'Over 1,100 Qin bamboo slips from Yunmeng, Hubei, preserving the Eighteen Qin Statutes and administrative laws.'], { wiki: ['睡虎地秦简', 'Shuihudi Qin bamboo texts'], tier: 2 });
@@ -188,11 +188,11 @@ B('taishan-whan', ['泰山', 'Mount Tai'], [117.1, 36.25], hero('china/cn_taisha
   ['汉武帝八次东巡泰山，封禅告成功，泰山成为“五岳独尊”。', 'Emperor Wu came to Mount Tai eight times to report his achievements to Heaven, making it the foremost of the Five Peaks.'], { wiki: ['封禅', 'Feng Shan'] });
 P('张骞', [103.8, 36.06], { prop: 'staff', desc: ['两次出使西域，“凿空”丝绸之路。', 'Envoy who twice crossed to the Western Regions, opening the Silk Road.'] });
 P('霍去病', [108.5, 37.6], { prop: 'spear', desc: ['西汉名将，漠北之战封狼居胥，“匈奴未灭，何以家为”。', 'Young Western Han cavalry commander who routed the Xiongnu and performed the Feng rite at Mount Langjuxu.'] });
-P('司马迁', [110.4, 35.47], { prop: 'brush', desc: ['著《史记》，中国第一部纪传体通史。', 'Author of the Records of the Grand Historian, China\'s first comprehensive history.'] });
+P('司马迁', [110.4, 35.47], { prop: 'brush', desc: ['著《史记》，中国第一部纪传体通史。', 'Author of the Records of the Grand Historian, China\'s first general history told through biographies.'] });
 B('que', ['汉阙', 'Han que towers'], [107.6, 33.6], hero(A1 + 'lf_que', 'gate'),
   ['宫殿、陵墓前成对的阙楼，是汉代建筑的标志。', 'Paired gate towers before Han palaces and tombs — the signature of Han architecture.'], { wiki: ['阙', 'Que (tower)'] });
 C('changxin', ['长信宫灯', 'Changxin Palace Lamp'], [115.48, 38.85], { kind: 'ding', style: 'lamp' },
-  ['满城汉墓出土的鎏金宫女执灯，灯烟经衣袖吸入腹腔水盘以消烟环保。', 'Gilt-bronze palace maid lamp from the Mancheng Han tomb; smoke is drawn through her sleeve into the hollow body to keep the air clean.'], { wiki: ['长信宫灯', 'Changxin Palace Lamp'], tier: 2 });
+  ['满城汉墓出土的鎏金宫女执灯，灯烟经衣袖吸入腹腔水盘以消烟环保。', 'Gilt-bronze palace maid lamp from the Mancheng Han tomb; smoke is drawn through her sleeve into the hollow body to keep the air clean.'], { wiki: ['长信宫灯', 'Dou Wan'], tier: 2 });
 C('cuju', ['蹴鞠', 'Cuju football'], [118.3, 36.8], hero(C1 + 'lf_cuju', 'bell'),
   ['起源于齐国临淄的古代足球，汉代用于军中练兵。', 'Ancient football from Linzi in Qi, played to train Han soldiers.'], { wiki: ['蹴鞠', 'Cuju'] });
 F('tofu', ['豆腐', 'Tofu'], [116.8, 32.6], hero(FD + 'lf_tofu', 'ding'),
@@ -203,18 +203,18 @@ B('mawangdui', ['马王堆汉墓', 'Mawangdui tombs'], [113.0, 28.2], hero('arch
 era('xin');
 P('王莽', [108.0, 34.0], {});
 C('xinmoney', ['王莽钱币', 'Wang Mang\'s coins'], [110.8, 34.6], hero(C1 + 'lf_coins', 'scroll', { style: 'knife' }),
-  ['王莽多次改币，铸造金错刀、货泉、布币，铸工精美却扰乱经济。', 'Wang Mang reissued money again and again — gold-inlaid knife coins, spade and huoquan coins — beautiful but ruinous.'], { wiki: ['王莽钱币', 'Wang Mang'] });
+  ['王莽多次改币，铸造金错刀、货泉、布币，铸工精美却扰乱经济。', 'Wang Mang reissued money again and again — gold-inlaid knife coins, spade and huoquan coins — beautiful but ruinous.'], { wiki: ['王莽币', 'Wang Mang'] });
 C('jialiang', ['新莽铜嘉量', 'Xin-dynasty bronze Jialiang'], [112.8, 34.6], { kind: 'ding', style: 'jialiang' },
-  ['王莽国师刘歆设计制造的标准量器，集斛、斗、升、合、龠五量于一器。', 'Standard bronze dry measure designed by Liu Xin under Wang Mang, combining five graduated measures in one vessel.'], { wiki: ['新莽铜嘉量', 'Jia liang'] });
+  ['王莽国师刘歆设计制造的标准量器，集斛、斗、升、合、龠五量于一器。', 'Standard bronze dry measure designed by Liu Xin under Wang Mang, combining five graduated measures in one vessel.'], { wiki: ['嘉量', 'Jialiang'] });
 B('mingtang', ['明堂辟雍', 'Mingtang and Biyong'], [109.6, 33.2], hero(A1 + 'lf_mingtang', 'palace'),
-  ['王莽在长安南郊建明堂、辟雍，上圆下方，象征天地。', 'Wang Mang built the Hall of Light ringed by water south of Chang\'an — round above, square below, like heaven and earth.'], { wiki: ['明堂', 'Mingtang'] });
+  ['王莽在长安南郊建明堂、辟雍，上圆下方，象征天地。', 'Wang Mang built the Hall of Light ringed by water south of Chang\'an — round above, square below, like heaven and earth.'], { wiki: ['明堂', 'Wang Mang'] });
 C('lulin', ['绿林赤眉起义', 'Lülin and Red Eyebrows'], [112.6, 31.0], { kind: 'flag', color: '#16a34a' },
   ['王莽改制失败，饥民在绿林山与赤眉军中起义，新朝灭亡。', 'When Wang Mang\'s reforms failed, starving peasants rose as the Lülin and Red Eyebrows and ended Xin.'], { wiki: ['绿林军', 'Lülin'], tier: 2 });
 
 era('ehan');
 P('张衡', [111.0, 33.4], { year: 132, en: 'Zhang Heng', desc: ['东汉科学家、文学家，造浑天仪与候风地动仪。', 'Eastern Han polymath who built the water-powered armillary sphere and the first seismoscope.'] });
 C('didongyi', ['候风地动仪', 'Zhang Heng\'s seismoscope'], [112.6, 36.2], { kind: 'seismoscope' },
-  ['张衡于132年发明的测震仪器，八龙衔珠、下对八蟾，为世界最早的地震仪。', 'Invented by Zhang Heng in 132 AD: eight bronze dragons drop a ball into a toad\'s mouth in the direction of a distant earthquake.'], { wiki: ['地动仪', 'Zhang Heng\'s seismoscope'] });
+  ['张衡于132年发明的测震仪器，八龙衔珠、下对八蟾，为世界最早的地震仪。', 'Invented by Zhang Heng in 132 AD: eight bronze dragons drop a ball into a toad\'s mouth in the direction of a distant earthquake.'], { wiki: ['地动仪', 'Seismometer'] });
 P('张仲景', [112.53, 32.99], { prop: 'herbs', year: 180, en: 'Zhang Zhongjing',
   desc: ['“医圣”，著《伤寒杂病论》，相传冬至做“娇耳”为百姓治冻耳。', 'The Sage of Medicine who wrote the Treatise on Cold Damage; he is said to have made "tender ears" dumplings for frostbite.'] });
 P('蔡伦', [107.4, 33.3], { desc: ['改进造纸术，用树皮、麻头、破布、渔网造出“蔡侯纸”。', 'Improved papermaking with bark, hemp, rags and fishnets.'], en: 'Cai Lun' });
@@ -228,7 +228,7 @@ C('matafeiyan', ['马踏飞燕', 'Bronze Galloping Horse'], [102.64, 37.93], { k
 F('jiaozi', ['饺子', 'Jiaozi dumplings'], [113.8, 32.0], hero(FD + 'lf_jiaozi', 'ding'),
   ['相传张仲景以面皮包羊肉驱寒药材，即“娇耳”，后成为饺子。', 'Zhang Zhongjing\'s "tender ears" — mutton and warming herbs in dough — became jiaozi.'], { wiki: ['饺子', 'Jiaozi'] });
 C('baixi', ['百戏', 'Han acrobatics'], [110.2, 35.8], hero(C1 + 'lf_acrobats', 'bell'),
-  ['汉代盛行走索、跳丸、寻橦、角抵等杂技表演，统称“百戏”。', 'Tightrope walking, juggling, pole balancing and wrestling — the Han "hundred entertainments".'], { wiki: ['百戏', 'Baixi'], tier: 2 });
+  ['汉代盛行走索、跳丸、寻橦、角抵等杂技表演，统称“百戏”。', 'Tightrope walking, juggling, pole balancing and wrestling — the Han "hundred entertainments".'], { wiki: ['百戏', 'Chinese variety art'], tier: 2 });
 P('班超', [82.96, 41.72], { tier: 2, desc: ['东汉名将，“投笔从戎”，经营西域三十一年，任西域都护，其兄班固撰《汉书》。', 'Eastern Han general and diplomat who secured the Western Regions for 31 years; brother of Book of Han author Ban Gu.'] });
 C('caizhi', ['蔡侯造纸坊', 'Cai Lun\'s papermaking workshop'], [112.85, 26.42], { kind: 'printing', style: 'paper' },
   ['东汉蔡伦总结前人经验，以树皮、麻头、破布、旧渔网抄造“蔡侯纸”，推动人类文明传播。', 'Eastern Han papermaking workshop using mulberry bark, hemp, rags and fishnets to pulp, screen and dry Cai-Hou paper.'], { wiki: ['造纸术', 'History of paper'], tier: 2 });
@@ -294,13 +294,13 @@ era('sui');
 B('zhaozhou', ['赵州桥', 'Zhaozhou Bridge'], [114.77, 37.7], hero(A1 + 'lf_zhaozhou', 'bridge'),
   ['李春设计的敞肩石拱桥，距今一千四百年，仍屹立不倒。', 'Li Chun\'s open-spandrel stone arch, standing for 1,400 years.'], { wiki: ['赵州桥', 'Anji Bridge'] });
 B('hanjiacang', ['含嘉仓', 'Hanjia Granary'], [112.46, 34.68], hero(A1 + 'lf_hangtu', 'hut', { style: 'granary' }),
-  ['隋唐洛阳国家粮仓，地下圆形仓窖群储粮数百万石，体现隋代富庶。', 'Imperial underground granary complex at Luoyang with hundreds of moisture-proof subterranean grain pits.'], { wiki: ['含嘉仓', 'Hanjia Granary'] });
+  ['隋唐洛阳国家粮仓，地下圆形仓窖群储粮数百万石，体现隋代富庶。', 'Imperial underground granary complex at Luoyang with hundreds of moisture-proof subterranean grain pits.'], { wiki: ['含嘉仓', 'Grand Canal (China)'] });
 C('keju', ['科举考试', 'Imperial examination'], [113.2, 33.6], hero(C2 + 'lf_keju', 'scroll'),
   ['隋炀帝设进士科，以考试选拔官员，延续一千三百年。', 'Emperor Yang created the jinshi exam: officials chosen by examination for 1,300 years.'], { wiki: ['科举', 'Imperial examination'] });
-P('李春', [115.4, 38.6], { prop: 'book', year: 600, en: 'Li Chun', desc: ['隋代工匠，主持建造赵州桥。', 'Sui craftsman who built the Zhaozhou Bridge.'] });
+P('李春', [115.4, 38.6], { prop: 'book', year: 600, en: 'Li Chun', desc: ['隋代工匠，主持建造赵州桥。', 'Sui craftsman who built the Zhaozhou Bridge.'], wiki: ['李春 (隋朝)', 'Anji Bridge'] });
 P('隋炀帝', [119.4, 32.4], { tier: 2 });
 C('youchun', ['展子虔《游春图》', 'Strolling About in Spring (Zhan Ziqian)'], [116.3, 36.4], { kind: 'scroll', style: 'handscroll' },
-  ['隋代画家展子虔绘青绿山水手卷，是中国现存最早的传世卷轴山水画。', 'Blue-and-green landscape handscroll by Sui master Zhan Ziqian, the oldest surviving Chinese landscape painting.'], { wiki: ['游春图', 'Zhan Ziqian'], tier: 2 });
+  ['隋代画家展子虔绘青绿山水手卷，是中国现存最早的传世卷轴山水画。', 'Blue-and-green landscape handscroll by Sui master Zhan Ziqian, the oldest surviving Chinese landscape painting.'], { wiki: ['展子虔', 'Zhan Ziqian'], tier: 2 });
 
 era('tang');
 B('taishan-tang', ['泰山', 'Mount Tai'], [117.1, 36.25], hero('china/cn_taishan', 'temple', { style: 'tang' }),
@@ -309,30 +309,30 @@ P('武则天', [112.45, 34.62], { role: 'ruler', female: true, desc: ['中国历
 P('李白', [114.9, 30.5], { prop: 'cup', desc: ['“诗仙”，盛唐浪漫主义诗人，“天生我材必有用”。', 'The Immortal of Poetry, greatest romantic poet of the High Tang.'] });
 P('杜甫', [104.03, 30.66], { prop: 'brush', desc: ['“诗圣”，其诗被称为“诗史”，居成都草堂。', 'The Poet Sage whose verse is called "poetic history"; he lived in a thatched cottage in Chengdu.'] });
 P('鉴真', [119.4, 32.4], { role: 'monk', year: 740, en: 'Jianzhen',
-  desc: ['扬州高僧，六次东渡终抵日本，传播佛法与唐文化。', 'Yangzhou monk who reached Japan on his sixth try, bringing Buddhism and Tang culture.'] });
+  desc: ['扬州高僧，六次东渡终抵日本，传播佛法与唐文化。', 'Yangzhou monk who reached Japan on his sixth try, bringing Buddhism and Tang culture.'], wiki: ['鉴真', 'Jianzhen'] });
 B('dayanta', ['大雁塔', 'Giant Wild Goose Pagoda'], [109.6, 35.3], hero(A1 + 'lf_dayan', 'pagoda'),
   ['玄奘为存放取回的佛经而建，方形楼阁式砖塔。', 'Built for the sutras Xuanzang brought back — a square, storeyed brick pagoda.'], { wiki: ['大雁塔', 'Giant Wild Goose Pagoda'] });
 B('longmen', ['龙门石窟', 'Longmen Grottoes'], [112.47, 33.7], hero(A1 + 'lf_grotto', 'temple', { style: 'longmen' }),
   ['奉先寺卢舍那大佛高17米，相传依武则天容貌雕刻。', 'The 17 m Vairocana Buddha of Fengxian Temple, said to bear Wu Zetian\'s face.'], { wiki: ['龙门石窟', 'Longmen Grottoes'] });
 B('foguang', ['佛光寺东大殿', 'Foguang Temple'], [113.58, 38.9], hero(A1 + 'lf_foguang', 'temple'),
-  ['857年建，斗拱硕大、出檐深远，是现存最大的唐代木构建筑。', 'Built in 857 with huge brackets and deep eaves — the largest surviving Tang timber hall.'], { wiki: ['佛光寺', 'Foguang Temple'] });
+  ['857年建，斗拱硕大、出檐深远，是现存最大的唐代木构建筑。', 'Built in 857 with huge brackets and deep eaves — the largest surviving Tang timber hall.'], { wiki: ['佛光寺 (五台)', 'Foguang Temple'] });
 C('polo', ['马球', 'Polo'], [107.8, 33.9], hero(C2 + 'lf_polo', 'rider'),
   ['唐代宫廷与军中盛行马球，长安宫中建有球场。', 'Polo was the passion of the Tang court and army; Chang\'an\'s palaces had polo fields.'], { wiki: ['马球', 'Polo'] });
 C('tea', ['陆羽煎茶', 'Tea of Lu Yu'], [119.9, 30.9], hero(FD + 'lf_tea', 'ding', { style: 'tang' }),
   ['陆羽著《茶经》，饮茶之风遍及全国，茶圣之名由此而来。', 'Lu Yu wrote The Classic of Tea and tea drinking spread across the empire.'], { wiki: ['茶经', 'The Classic of Tea'] });
 F('hubing', ['胡饼', 'Hu flatbread'], [103.8, 36.06], hero(FD + 'lf_hubing', 'ding'),
-  ['从西域传入的芝麻烤饼，长安街头胡饼店随处可见。', 'Sesame flatbread from the Western Regions, baked in clay ovens all over Chang\'an.'], { wiki: ['胡饼', 'Hubing'], tier: 2 });
+  ['从西域传入的芝麻烤饼，长安街头胡饼店随处可见。', 'Sesame flatbread from the Western Regions, baked in clay ovens all over Chang\'an.'], { wiki: ['胡饼', 'Shaobing'], tier: 2 });
 C('sancai', ['唐三彩', 'Sancai pottery'], [113.0, 34.75], hero(C2 + 'lf_sancai', 'camel'),
   ['以黄、绿、白为主的低温釉陶，骆驼载乐俑最为著名。', 'Low-fired amber, green and cream glazed pottery; the camel carrying musicians is the most famous.'], { wiki: ['唐三彩', 'Tang dynasty tomb figures'], tier: 2 });
 C('lantern', ['上元灯会', 'Lantern Festival'], [108.1, 34.8], hero('festivals/fs_lantern', 'monument'),
   ['唐代正月十五长安取消宵禁，全城张灯观灯。', 'On the 15th of the first month Chang\'an lifted its curfew and the whole city came out for lanterns.'], { wiki: ['元宵节', 'Lantern Festival'], tier: 2 });
 
 era('wudai');
-P('李煜', [118.78, 32.04], { prop: 'brush', desc: ['南唐后主、词人，“问君能有几多愁”。', 'Last ruler of Southern Tang and great ci poet: "How much sorrow can one hold?"'] });
+P('李煜', [118.78, 32.04], { prop: 'brush', desc: ['南唐后主、词人，“问君能有几多愁”。', 'Last ruler of Southern Tang and great ci poet: "How much sorrow can one hold?"'], wiki: ['李煜', 'Li Yu (Southern Tang)'] });
 B('huqiu', ['虎丘塔', 'Tiger Hill Pagoda'], [120.58, 31.34], hero(A2 + 'lf_huqiu', 'pagoda'),
-  ['959年建成的八角七层砖塔，因地基不均而倾斜，被称为“中国斜塔”。', 'Octagonal seven-storey brick pagoda of 959, leaning on its uneven footing — China\'s leaning tower.'], { wiki: ['云岩寺塔', 'Huqiu Tower'] });
+  ['959年始建、961年落成的八角七层砖塔，因地基不均而倾斜，被称为“中国斜塔”。', 'Octagonal seven-storey brick pagoda begun in 959 and finished in 961, leaning on its uneven footing — China\'s leaning tower.'], { wiki: ['云岩寺塔', 'Huqiu Tower'] });
 B('hanhaitang', ['钱氏捍海塘', 'Qian Seawall on Qiantang River'], [120.2, 30.1], { kind: 'weir', style: 'seawall' },
-  ['吴越王钱镠筑竹笼石塘与铁幢捍御钱塘江大潮，护佑两浙农桑。', 'King Qian Liu of Wuyue built bamboo-and-stone gabion seawalls to tame the Qiantang tidal bore, protecting the Jiangnan delta.'], { wiki: ['钱氏捍海塘', 'Qiantang River seawall'] });
+  ['吴越王钱镠筑竹笼石塘与铁幢捍御钱塘江大潮，护佑两浙农桑。', 'King Qian Liu of Wuyue built bamboo-and-stone gabion seawalls to tame the Qiantang tidal bore, protecting the Jiangnan delta.'], { wiki: ['吴越钱氏海塘', 'Qian Liu'] });
 C('yeyan', ['韩熙载夜宴', 'Night revels of Han Xizai'], [117.2, 31.0], hero(C2 + 'lf_yeyan', 'bell'),
   ['顾闳中画南唐大臣韩熙载家宴：听琵琶、观舞、清吹、宴散。', 'Gu Hongzhong painted the Southern Tang minister\'s party: pipa, dance, flutes and farewells.'], { wiki: ['韩熙载夜宴图', 'The Night Revels of Han Xizai'] });
 C('print', ['雕版印刷九经', 'Printing the Classics'], [114.36, 34.8], { kind: 'printing' },
@@ -349,13 +349,13 @@ LIFE_LIST[LIFE_LIST.length - 1].model = { kind: 'person', role: 'woman', year: 1
 B('tieta', ['开封铁塔', 'Iron Pagoda'], [113.4, 35.4], hero(A2 + 'lf_tieta', 'pagoda'),
   ['1049年建，通体褐色琉璃砖，远看如铁铸。', 'Built in 1049 of rust-brown glazed bricks that look like iron.'], { wiki: ['开封铁塔', 'Iron Pagoda'] });
 C('washe', ['瓦舍勾栏', 'Pleasure quarters'], [115.6, 34.0], hero(C2 + 'lf_washe', 'temple'),
-  ['东京汴梁的瓦舍里说书、杂剧、傀儡戏昼夜不绝。', 'In Kaifeng\'s pleasure quarters storytellers, plays and puppets ran day and night.'], { wiki: ['瓦舍', 'Wazi'] });
+  ['东京汴梁的瓦舍里说书、杂剧、傀儡戏昼夜不绝。', 'In Kaifeng\'s pleasure quarters storytellers, plays and puppets ran day and night.'], { wiki: ['瓦舍', 'Chinese variety art'] });
 F('dongpo', ['东坡肉', 'Dongpo pork'], [120.15, 30.25], hero(FD + 'lf_dongpo', 'ding'),
   ['苏轼在杭州治理西湖时创制的红烧肉。', 'Braised pork belly said to come from Su Shi\'s time in Hangzhou.'], { wiki: ['东坡肉', 'Dongpo pork'] });
 C('jiaozi-note', ['交子', 'Jiaozi paper money'], [104.07, 30.67], hero(C1 + 'lf_coins', 'scroll', { style: 'jiaozi' }),
   ['北宋成都发行的交子是世界上最早的纸币。', 'Jiaozi notes issued in Chengdu were the world\'s first paper money.'], { wiki: ['交子', 'Jiaozi (currency)'] });
 C('diancha', ['点茶斗茶', 'Whisked tea'], [118.3, 27.0], hero(FD + 'lf_tea', 'ding', { style: 'song' }),
-  ['宋人用建盏点茶，比拼茶汤白沫，宋徽宗亦精于此道。', 'Song people whisked powdered tea in black Jian bowls and competed over the white froth.'], { wiki: ['点茶', 'Song dynasty tea culture'], tier: 2 });
+  ['宋人用建盏点茶，比拼茶汤白沫，宋徽宗亦精于此道。', 'Song people whisked powdered tea in black Jian bowls and competed over the white froth.'], { wiki: ['点茶', 'Chinese tea culture'], tier: 2 });
 C('midautumn', ['中秋赏月', 'Mid-Autumn'], [116.6, 33.0], hero('festivals/fs_midautumn', 'monument'),
   ['宋代中秋成为正式节日，赏月、吃月饼。', 'Mid-Autumn became a full festival in the Song: moon-viewing and mooncakes.'], { wiki: ['中秋节', 'Mid-Autumn Festival'], tier: 2 });
 P('包拯', [117.27, 31.86], { tier: 2 });
@@ -386,19 +386,19 @@ P('萧绰', [116.4, 40.0], { en: 'Empress Dowager Xiao Yanyan', role: 'general',
 B('yingxian', ['应县木塔', 'Yingxian Wooden Pagoda'], [113.19, 39.56], hero(A2 + 'lf_yingxian', 'pagoda'),
   ['1056年建成的佛宫寺释迦塔，高67.31米，“五明四暗”，是世界现存最高最古的纯木结构楼阁式塔。', 'Built in 1056 at 67.31 m with five visible storeys and four hidden mezzanines — the world\'s tallest and oldest all-timber pagoda.'], { wiki: ['佛宫寺释迦塔', 'Pagoda of Fogong Temple'] });
 C('nabo', ['四时捺钵', 'Seasonal Nabo royal camp'], [123.5, 45.2], hero(C2 + 'lf_nabo', 'yurt'),
-  ['辽帝随水草四时迁徙行营议政，“春水秋山”海东青猎天鹅、冰钓头鱼。', 'The Liao court moved with the seasons in felt tent camps, governing while hunting swans with gyrfalcons in spring and stags in autumn.'], { wiki: ['捺钵', 'Nabo'] });
+  ['辽帝随水草四时迁徙行营议政，“春水秋山”海东青猎天鹅、冰钓头鱼。', 'The Liao court moved with the seasons in felt tent camps, governing while hunting swans with gyrfalcons in spring and stags in autumn.'], { wiki: ['捺钵', 'Liao dynasty'] });
 C('jiguanhu', ['鸡冠壶与辽三彩', 'Cockscomb flask and Liao sancai'], [118.9, 41.8], hero(C2 + 'lf_sancai', 'camel', { style: 'liao' }),
-  ['仿契丹皮囊形制的绿釉鸡冠壶与色彩绚丽的辽三彩印花盘。', 'Green-glazed ceramic flasks shaped like stitched Khitan leather bags alongside three-colour stamped Liao dishes.'], { wiki: ['鸡冠壶', 'Ceramics of the Liao dynasty'], tier: 2 });
+  ['仿契丹皮囊形制的绿釉鸡冠壶与色彩绚丽的辽三彩印花盘。', 'Green-glazed ceramic flasks shaped like stitched Khitan leather bags alongside three-colour stamped Liao dishes.'], { wiki: ['皮囊式陶瓷壺', 'Chinese ceramics'], tier: 2 });
 
 era('xixia');
 P('李元昊', [106.2, 38.5], { en: 'Li Yuanhao (Emperor Jingzong)', role: 'ruler', year: 1038, eth: 'steppe',
   desc: ['西夏开国皇帝，定都兴庆府，命野利仁荣创制西夏文，在三川口、好水川击败宋军。', 'Founding emperor of Western Xia who established Xingqing as capital, commissioned the Tangut script and defeated Song armies.'], wiki: ['李元昊', 'Emperor Jingzong of Western Xia'] });
 B('baisikou', ['拜寺口双塔', 'Baisikou Twin Pagodas'], [104.2, 38.8], hero(A2 + 'lf_baisikou', 'pagoda'),
-  ['贺兰山东麓的西夏十三层八角密檐式砖塔，东西双塔并峙，塔身浮雕兽面与佛像。', 'Twin 13-storey octagonal close-eave brick pagodas of the Western Xia at the foot of the Helan Mountains.'], { wiki: ['拜寺口双塔', 'Baisikou Twin Pagodas'] });
+  ['贺兰山东麓的西夏十三层八角密檐式砖塔，东西双塔并峙，塔身浮雕兽面与佛像。', 'Twin 13-storey octagonal close-eave brick pagodas of the Western Xia at the foot of the Helan Mountains.'], { wiki: ['拜寺口双塔', 'Twin pagodas of Baisikou'] });
 C('xixiawen', ['西夏文与鎏金铜牛', 'Tangut script and gilt-bronze ox'], [100.45, 38.9], hero(C2 + 'lf_xixiawen', 'monument'),
   ['西夏陵出土重达188千克的国宝鎏金铜牛，以及西夏文碑刻与泥活字印本。', 'The 188 kg gilt-bronze recumbent ox from the Western Xia tombs, alongside Tangut script steles and movable-type sutras.'], { wiki: ['西夏文', 'Tangut script'] });
 C('tieyaozi', ['铁鹞子重骑兵', 'Iron Hawks heavy cavalry'], [103.8, 36.8], hero(C1 + 'lf_hufu', 'rider', { style: 'tieyaozi' }),
-  ['西夏精锐重甲骑兵，人马俱披冷锻铁甲，骑手以钩络带固定于鞍上，冲锋如飞。', 'Elite Western Xia cataphract cavalry clad in cold-forged iron lamellar armour, riders strapped to their saddles.'], { wiki: ['铁鹞子', 'Military of Western Xia'], tier: 2 });
+  ['西夏精锐重甲骑兵，人马俱披冷锻铁甲，骑手以钩络带固定于鞍上，冲锋如飞。', 'Elite Western Xia cataphract cavalry clad in cold-forged iron lamellar armour, riders strapped to their saddles.'], { wiki: ['铁鹞子', 'Western Xia'], tier: 2 });
 P('野利仁荣', [105.2, 37.2], { en: 'Yeli Renrong', role: 'scholar', year: 1038, prop: 'scroll', tier: 2,
   desc: ['西夏学者，奉元昊命创制西夏文六千余字，主持蕃学、译经与律令编纂。', 'Western Xia scholar who created over 6,000 Tangut characters for Li Yuanhao and headed the Tangut Academy.'], wiki: ['野利仁荣', 'Yeli Renrong'] });
 
@@ -408,7 +408,7 @@ P('完颜阿骨打', [126.97, 45.5], { en: 'Wanyan Aguda (Emperor Taizu)', role:
 P('元好问', [112.73, 38.0], { en: 'Yuan Haowen', role: 'scholar', year: 1230, prop: 'brush',
   desc: ['金末元初大诗人、史学家，“问世间、情是何物，直教生死相许”。', 'Leading poet and literary historian of the Jin: "Ask the world what love is, that makes one pledge life and death."'], wiki: ['元好问', 'Yuan Haowen'] });
 B('chongfusi', ['崇福寺弥陀殿', 'Mituo Hall of Chongfu Temple'], [112.42, 39.5], hero(A1 + 'lf_foguang', 'temple', { style: 'jin' }),
-  ['1143年建于山西朔州，高大月台、孔雀蓝琉璃脊饰与精美隔扇窗，为金代巨构。', 'Built in 1143 in Shuozhou, Shanxi: high platform, peacock-blue glazed ridge and geometric lattice doors.'], { wiki: ['崇福寺 (朔州)', 'Chongfu Temple'] });
+  ['1143年建于山西朔州，高大月台、孔雀蓝琉璃脊饰与精美隔扇窗，为金代巨构。', 'Built in 1143 in Shuozhou, Shanxi: high platform, peacock-blue glazed ridge and geometric lattice doors.'], { wiki: ['崇福寺 (朔州)', 'Shanxi architecture'] });
 B('lugou', ['金中都卢沟桥', 'Lugou Bridge (Marco Polo Bridge)'], [116.21, 39.85], hero(A1 + 'lf_zhaozhou', 'bridge', { style: 'lugou' }),
   ['金章宗明昌三年（1192年）建成，十一孔联拱石桥，望柱雕数百石狮，“卢沟晓月”为燕京八景之一。', 'Completed in 1192 under the Jin: an 11-arch granite bridge lined with hundreds of carved stone lions, praised by Marco Polo.'], { wiki: ['卢沟桥', 'Marco Polo Bridge'] });
 C('jinyuanben', ['金院本与杂剧砖雕', 'Jin yuanben and zaju brick reliefs'], [111.36, 35.62], hero(C2 + 'lf_opera', 'temple', { style: 'jin' }),
@@ -433,7 +433,7 @@ F('shuanrou', ['涮羊肉', 'Mutton hotpot'], [111.7, 40.8], hero(FD + 'lf_hotpo
 C('naadam', ['那达慕', 'Naadam'], [116.18, 42.36], hero('festivals/fs_naadam', 'yurt'),
   ['蒙古族的赛马、摔跤、射箭盛会，上都草原年年举行。', 'The Mongol festival of horse racing, wrestling and archery on the grasslands of Shangdu.'], { wiki: ['那达慕', 'Naadam'], tier: 2 });
 P('脱脱', [118.8, 42.2], { en: 'Toqto\'a', role: 'scholar', year: 1344, prop: 'book', tier: 2,
-  desc: ['元朝中书右丞相，主持纂修《辽史》《金史》《宋史》三部正史，并治理黄河。', 'Yuan Grand Chancellor who served as chief editor of the official Histories of Liao, Jin and Song.'], wiki: ['脱脱', 'Toqto\'a'] });
+  desc: ['元朝中书右丞相，主持纂修《辽史》《金史》《宋史》三部正史，并治理黄河。', 'Yuan Grand Chancellor who served as chief editor of the official Histories of Liao, Jin and Song.'], wiki: ['脱脱', 'Toqto\'a (Yuan dynasty)'] });
 
 era('ming');
 P('李时珍', [115.3, 30.4], { desc: ['医药学家，历时27年著《本草纲目》。', 'Physician who spent 27 years writing the Compendium of Materia Medica.'], en: 'Li Shizhen' });
@@ -471,7 +471,7 @@ C('springfest', ['春节', 'Spring Festival'], [113.26, 23.13], hero('festivals/
 C('jingzhang', ['京张铁路', 'Beijing–Zhangjiakou Railway'], [115.95, 40.45], { kind: 'train' },
   ['詹天佑主持修建的第一条中国人自建铁路，1909年通车，青龙桥用“人”字形线路爬坡。', 'The first railway built by Chinese engineers (Zhan Tianyou, 1909), climbing Qinglongqiao on a switchback.'], { wiki: ['京张铁路', 'Imperial Peking–Kalgan Railway'], tier: 2 });
 C('siku', ['《四库全书》与钦定二十四史', 'Siku Quanshu and Imperial Twenty-Four Histories'], [123.45, 41.79], { kind: 'scroll', style: 'siku' },
-  ['乾隆朝武英殿校刊钦定《二十四史》（自《史记》至《明史》），并纂修《四库全书》分藏文渊阁、文溯阁等七阁。', 'Under Qianlong the court canonised the Twenty-Four Histories from Shiji to Mingshi and compiled the Siku Quanshu in four colour-coded silk bindings.'], { wiki: ['二十四史', 'Twenty-Four Histories'], tier: 2 });
+  ['乾隆朝武英殿校刊钦定《二十四史》（自《史记》至《明史》），并纂修《四库全书》分藏文渊阁、文溯阁等七阁。', 'Under Qianlong the court canonised the Twenty-Four Histories from Shiji to Mingshi and compiled the Siku Quanshu, kept in seven library pavilions such as the Wenyuan and Wensu.'], { wiki: ['二十四史', 'Twenty-Four Histories'], tier: 2 });
 
 // ---------------------------------------------------------------------------------------------- modern
 era('roc');
@@ -480,11 +480,11 @@ B('zhongshanling', ['中山陵', 'Sun Yat-sen Mausoleum'], [119.2, 32.8], hero(A
 B('bund', ['上海外滩', 'The Bund'], [121.49, 31.24], hero('china/cn_bund', 'skyline', { style: 'roc' }),
   ['万国建筑博览群，近代上海金融中心。', 'The "museum of world architecture", Shanghai\'s financial heart.'], { wiki: ['外滩', 'The Bund'] });
 B('honglou', ['北大红楼', 'Red Building of Peking University'], [116.4, 39.92], hero(A2 + 'lf_honglou', 'factory'),
-  ['新文化运动与五四运动的发源地，1918年建成。', 'Cradle of the New Culture and May Fourth movements, built in 1918.'], { wiki: ['北京大学红楼', 'Red Building (Peking University)'] });
+  ['新文化运动与五四运动的发源地，1918年建成。', 'Cradle of the New Culture and May Fourth movements, built in 1918.'], { wiki: ['北京大学红楼', 'Peking University'] });
 P('鲁迅', [120.58, 30.0], { prop: 'book', year: 1925, en: 'Lu Xun',
   desc: ['现代文学奠基人，作《狂人日记》《阿Q正传》。', 'Founder of modern Chinese literature: A Madman\'s Diary, The True Story of Ah Q.'] });
 C('dasheng', ['大生纱厂', 'Dasheng cotton mill'], [120.86, 32.0], { kind: 'factory' },
-  ['状元张謇“实业救国”，在南通创办纱厂，民族工业兴起。', 'Zhang Jian, a top-scoring scholar, built mills in Nantong to save the nation through industry.'], { wiki: ['大生纱厂', 'Zhang Jian'] });
+  ['状元张謇“实业救国”，在南通创办纱厂，民族工业兴起。', 'Zhang Jian, a top-scoring scholar, built mills in Nantong to save the nation through industry.'], { wiki: ['大生纱厂', 'Zhang Jian (businessman)'] });
 C('redboat-life', ['中国共产党诞生', 'Founding of the CPC (Red Boat)'], [120.75, 30.2], { kind: 'redboat' },
   ['1921年中共一大由上海转移至嘉兴南湖红船闭幕，宣告中国共产党成立。', 'In 1921 the First National Congress of the CPC concluded aboard the Red Boat on South Lake in Jiaxing.'], { wiki: ['中国共产党第一次全国代表大会', '1st National Congress of the Chinese Communist Party'] });
 
@@ -498,9 +498,9 @@ B('sanxia', ['三峡大坝', 'Three Gorges Dam'], [111.0, 30.82], { kind: 'dam' 
 C('dongfanghong', ['东方红一号', 'Dong Fang Hong I'], [100.3, 40.96], { kind: 'rocket' },
   ['1970年长征一号从酒泉发射中国第一颗人造卫星。', 'In 1970 a Long March 1 from Jiuquan put China\'s first satellite in orbit.'], { wiki: ['东方红一号', 'Dong Fang Hong I'] });
 B('pudong', ['浦东陆家嘴', 'Lujiazui'], [121.52, 31.22], { kind: 'skyline' },
-  ['改革开放后崛起的金融城，东方明珠与上海中心大厦。', 'The finance district risen since reform: the Oriental Pearl and Shanghai Tower.'], { wiki: ['陆家嘴', 'Lujiazui'] });
+  ['改革开放后崛起的金融城，东方明珠与上海中心大厦。', 'The finance district risen since reform: the Oriental Pearl and Shanghai Tower.'], { wiki: ['陆家嘴金融贸易区', 'Lujiazui'] });
 B('niaochao', ['国家体育场“鸟巢”', 'Bird\'s Nest'], [116.39, 40.0], { kind: 'stadium' },
-  ['2008年北京奥运会主体育场，钢结构如鸟巢交织。', 'Main stadium of the 2008 Beijing Olympics, a woven steel nest.'], { wiki: ['国家体育场', 'Beijing National Stadium'] });
+  ['2008年北京奥运会主体育场，钢结构如鸟巢交织。', 'Main stadium of the 2008 Beijing Olympics, a woven steel nest.'], { wiki: ['国家体育场 (北京市)', 'Beijing National Stadium'] });
 F('hotpot', ['重庆火锅', 'Chongqing hotpot'], [106.55, 29.56], hero(FD + 'lf_hotpot', 'ding', { style: 'chongqing' }),
   ['麻辣红油九宫格火锅，从江边码头走向全国。', 'Fiery red-oil hotpot in a nine-grid pot, from the riverside docks to the whole country.'], { wiki: ['重庆火锅', 'Hot pot'], tier: 2 });
 C('crh', ['高速铁路', 'High-speed rail'], [116.0, 36.0], { kind: 'train', style: 'crh' },
