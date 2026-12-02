@@ -136,8 +136,8 @@ export const EVENTS_MODERN: HistEvent[] = [
     wiki: ['中华民国临时政府 (1912年)', 'Provisional Government of the Republic of China (1912)'] }),
   ev({ id: 'xinwenhua', y: 1915, k: 'culture', at: 'shanghai', w: 1, m: { kind: 'printing', style: 'press' }, c: 'g8a.4 hs1.7', who: [['陈独秀', 'Chen Duxiu'], ['李大钊', 'Li Dazhao'], ['鲁迅', 'Lu Xun'], ['胡适', 'Hu Shi'], ['蔡元培', 'Cai Yuanpei']],
     t: ['新文化运动', 'New Culture Movement'],
-    s: ['1915年陈独秀在上海创办《青年杂志》（后改名《新青年》），新文化运动兴起。运动提倡民主和科学、新道德、新文学；鲁迅《狂人日记》是第一篇白话小说。十月革命后李大钊宣传马克思主义。',
-      'Chen Duxiu’s New Youth (1915) launched a movement for democracy, science and vernacular literature; Lu Xun wrote the first vernacular short story; Li Dazhao introduced Marxism.'],
+    s: ['1915年陈独秀在上海创办《青年杂志》（后改名《新青年》），新文化运动兴起。运动提倡民主和科学、新道德、新文学；鲁迅《狂人日记》是第一篇现代白话小说。十月革命后李大钊宣传马克思主义。',
+      'Chen Duxiu’s New Youth (1915) launched a movement for democracy, science and vernacular literature; Lu Xun wrote the first modern vernacular short story; Li Dazhao introduced Marxism.'],
     p: [['《新青年》', 'New Youth'], ['民主与科学', '“Mr Democracy and Mr Science”'], ['鲁迅《狂人日记》', 'Lu Xun’s Diary of a Madman'], ['思想解放运动', 'intellectual liberation']],
     wiki: ['新文化运动', 'New Culture Movement'] }),
 

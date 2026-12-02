@@ -89,7 +89,7 @@ export const LATEQING: Episode[] = [
     sources: [
       {
         quote: { zh: '若鸦片一日未绝，本大臣一日不回，誓与此事相始终，断无中止之理。', en: 'So long as opium is not ended, I shall not go back; I swear to see this through from first to last, and there is no question of stopping halfway.' },
-        cite: { zh: '林则徐《谕各国商人呈缴烟土稿》（1839年）', en: 'Lin Zexu, Order to the Foreign Merchants to Surrender Their Opium (1839)' },
+        cite: { zh: '林则徐《谕各国夷人呈缴烟土稿》（1839年）', en: 'Lin Zexu, Order to the Foreign Merchants to Surrender Their Opium (1839)' },
         gloss: { zh: '林则徐向外国烟商表明禁烟的决心，这正是虎门销烟的由来。', en: 'Lin tells the foreign dealers how determined he is — the resolve behind the burning at Humen.' },
       },
       {
