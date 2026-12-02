@@ -360,7 +360,7 @@ export const MINGQING: Episode[] = [
       {
         q: { zh: '土木之变后，明朝在北方防御上的主要变化是', en: 'After the Tumu crisis, how did Ming defence in the north change?' },
         options: [
-          { zh: '多次出兵远征漠北，消灭蒙古', en: 'It sent repeated expeditions to wipe out the Mongols' },
+          { zh: '多次出兵远征漠北，彻底消灭蒙古', en: 'It sent repeated expeditions to wipe out the Mongols for good' },
           { zh: '转向以守为主，大规模修筑长城', en: 'It turned to defence and rebuilt the Wall on a vast scale' },
           { zh: '把都城迁回南京', en: 'It moved the capital back to Nanjing' },
           { zh: '放弃北方边境，退守黄河一线', en: 'It abandoned the frontier and fell back to the Yellow River' },
@@ -505,7 +505,7 @@ export const MINGQING: Episode[] = [
         q: { zh: '明朝后期《西游记》等小说能广泛流传，主要原因是', en: 'Why could novels such as Journey to the West spread so widely in the late Ming?' },
         options: [
           { zh: '科举考试要考小说', en: 'Novels were set in the examinations' },
-          { zh: '皇帝下令各地官府刊印推广', en: 'The emperor ordered officials everywhere to print them' },
+          { zh: '皇帝下令各地官府统一刊印推广', en: 'The emperor ordered officials everywhere to print them' },
           { zh: '城市繁荣，市民有了阅读需求', en: 'Cities flourished and townsfolk wanted to read' },
           { zh: '活字印刷在明朝才发明', en: 'Movable type was first invented in the Ming' },
         ],
@@ -771,7 +771,7 @@ export const MINGQING: Episode[] = [
       {
         q: { zh: '1684年清政府设置台湾府，其意义是', en: 'What was the significance of creating Taiwan Prefecture in 1684?' },
         options: [
-          { zh: '台湾从此单独建省', en: 'Taiwan became a province of its own' },
+          { zh: '台湾从此脱离福建，单独建省', en: 'Taiwan left Fujian and became a province of its own' },
           { zh: '加强了中央对台湾的管辖', en: 'It strengthened central rule over Taiwan' },
           { zh: '把台湾租给了荷兰', en: 'It leased Taiwan to the Dutch' },
           { zh: '把台湾划归广东省管辖', en: 'It placed Taiwan under Guangdong province' },
@@ -893,7 +893,7 @@ export const MINGQING: Episode[] = [
       {
         q: { zh: '清朝设驻藏大臣、实行金瓶掣签，说明', en: 'The Qing posted ministers to Tibet and introduced the Golden Urn. This shows that' },
         options: [
-          { zh: '西藏由达赖喇嘛独立统治', en: 'the Dalai Lama ruled Tibet independently' },
+          { zh: '西藏仍由达赖喇嘛一人独立统治', en: 'the Dalai Lama still ruled Tibet alone and independently' },
           { zh: '中央政府加强了对西藏的管辖', en: 'the central government tightened its rule over Tibet' },
           { zh: '清朝在西藏推行改土归流', en: 'the Qing replaced local chiefs with appointed officials in Tibet' },
           { zh: '西藏由伊犁将军管理', en: 'Tibet was run by the General of Ili' },
@@ -1032,7 +1032,7 @@ export const MINGQING: Episode[] = [
           { zh: '彻底阻止了西方殖民者的侵略', en: 'It stopped Western colonial aggression for good' },
           { zh: '促进了中国的工业革命', en: 'It sped up China’s industrialisation' },
           { zh: '有一定自卫作用，但使中国逐渐落后', en: 'It gave some self-defence but left China behind' },
-          { zh: '使中国与外国的贸易往来全部停止', en: 'It ended all of China’s trade with foreign countries' },
+          { zh: '使中国与外国的贸易往来从此全部停止', en: 'It ended all of China’s trade with foreign countries from then on' },
         ],
         answer: 2,
         why: { zh: '闭关政策对西方殖民者有一定防范作用，但隔绝了中国与世界，使中国落后。广州仍在通商，贸易并未全部停止。', en: 'It held off colonists somewhat but cut China off and left it behind. Guangzhou still traded, so trade did not stop.' },
