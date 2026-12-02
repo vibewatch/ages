@@ -111,7 +111,7 @@ export const MINGQING: Episode[] = [
       {
         q: { zh: '明朝在地方设布政使司、按察使司、都指挥使司，三司互不统属。这样做的作用是', en: 'Ming split each province among three offices that did not command one another. What did this achieve?' },
         options: [
-          { zh: '使地方官员可以自行决定大事', en: 'It let local officials decide great matters themselves' },
+          { zh: '使地方官员可以不经中央，自行决定大事', en: 'It let local officials decide great matters themselves, without the court' },
           { zh: '让地方的权力分散，便于中央控制', en: 'It divided local power so the centre could control it' },
           { zh: '恢复了元朝的行省制度', en: 'It restored the Yuan province system' },
           { zh: '把军权交给了藩王', en: 'It handed military power to the princes' },
@@ -252,7 +252,7 @@ export const MINGQING: Episode[] = [
       {
         q: { zh: '关于郑和下西洋，下列说法正确的是', en: 'Which statement about Zheng He’s voyages is correct?' },
         options: [
-          { zh: '目的是寻找新大陆，在海外建立殖民地', en: 'They aimed to find new lands and found colonies overseas' },
+          { zh: '目的是寻找新大陆，在海外建立殖民地和贸易据点', en: 'They aimed to find new lands and found colonies and trading posts overseas' },
           { zh: '一共进行了三次，最远到达印度', en: 'There were three voyages, reaching no further than India' },
           { zh: '加强了与亚非各国的联系，早于欧洲人远航', en: 'They tied China to Asia and Africa, before Europe’s great voyages' },
           { zh: '最远到达了美洲', en: 'They reached as far as the Americas' },
@@ -372,7 +372,7 @@ export const MINGQING: Episode[] = [
         q: { zh: '戚继光能够平定倭患，关键在于', en: 'What was the key to Qi Jiguang’s success against the pirates?' },
         options: [
           { zh: '请外国军队帮忙', en: 'He called in foreign troops' },
-          { zh: '与倭寇签订和约，开放沿海贸易', en: 'He made a treaty with the pirates and opened coastal trade' },
+          { zh: '与倭寇首领签订和约，开放沿海贸易', en: 'He made a treaty with the pirate chiefs and opened coastal trade' },
           { zh: '招募民众，训练出纪律严明的军队', en: 'He recruited ordinary people and trained a disciplined army' },
           { zh: '沿海岸修筑一道海上长城', en: 'He built a great wall along the coast' },
         ],
@@ -626,7 +626,7 @@ export const MINGQING: Episode[] = [
           { zh: '彻底挽救了明朝的统治', en: 'saved the Ming for good' },
           { zh: '简化了征收，反映出商品经济的发展', en: 'simplified collection and showed the money economy’s growth' },
           { zh: '废除了一切赋税，减轻农民负担', en: 'abolished all taxes to lighten the farmers’ load' },
-          { zh: '是为了筹集军饷，镇压李自成起义', en: 'was meant to pay for the war on Li Zicheng’s rising' },
+          { zh: '是为了筹集军饷，镇压李自成领导的起义', en: 'was meant to pay for the war on the rising led by Li Zicheng' },
         ],
         answer: 1,
         why: { zh: '赋役能折成银两征收，说明白银已广泛使用。张居正死后改革多被废除，没能挽救明朝。', en: 'Paying in silver shows silver was in wide use. Most reforms were undone after Zhang died, so they did not save the Ming.' },
@@ -763,7 +763,7 @@ export const MINGQING: Episode[] = [
           { zh: '三藩拥兵自重，威胁中央集权', en: 'They held their own armies and threatened central rule' },
           { zh: '三藩勾结荷兰殖民者', en: 'They were in league with the Dutch' },
           { zh: '三藩在南方发动了农民起义', en: 'They stirred up peasant risings in the south' },
-          { zh: '三藩要求把都城迁回南京', en: 'They demanded the capital move back to Nanjing' },
+          { zh: '三藩要求把都城从北京迁回南京', en: 'They demanded the capital move back from Beijing to Nanjing' },
         ],
         answer: 0,
         why: { zh: '三藩各据一方，掌握军队和财政，与中央集权的要求相冲突，所以康熙帝决心撤藩。', en: 'Each held a region with its own army and revenue, at odds with central rule, so Kangxi resolved to remove them.' },
@@ -882,7 +882,7 @@ export const MINGQING: Episode[] = [
       {
         q: { zh: '1689年中俄《尼布楚条约》的意义是', en: 'What was the significance of the 1689 Treaty of Nerchinsk?' },
         options: [
-          { zh: '中国把黑龙江以北割让给俄国', en: 'China ceded the land north of the Heilongjiang to Russia' },
+          { zh: '中国把黑龙江以北的大片领土割让给俄国', en: 'China ceded the vast lands north of the Heilongjiang to Russia' },
           { zh: '确认黑龙江、乌苏里江流域属于中国', en: 'It confirmed the Heilongjiang and Ussuri basins as Chinese' },
           { zh: '划定了中俄两国西段的边界', en: 'It fixed the western part of the Sino-Russian border' },
           { zh: '开放广州与俄国通商', en: 'It opened Guangzhou to Russian trade' },
@@ -1042,7 +1042,7 @@ export const MINGQING: Episode[] = [
         options: [
           { zh: '清朝已经完成了工业革命', en: 'that the Qing had already industrialised' },
           { zh: '清朝统治者妄自尊大，不了解世界大势', en: 'the Qing rulers’ arrogance and ignorance of world trends' },
-          { zh: '英国国力弱小，无力与中国开展贸易', en: 'that Britain was too weak a power to trade with China' },
+          { zh: '英国国力弱小，根本无力与中国开展贸易', en: 'that Britain was far too weak a power to trade with China' },
           { zh: '中国当时的人口很少', en: 'that China’s population was small' },
         ],
         answer: 1,

@@ -248,7 +248,7 @@ export const SUITANG: Episode[] = [
       {
         q: { zh: '下列关于隋朝的说法，正确的是？', en: 'Which statement about the Sui is correct?' },
         options: [
-          { zh: '隋朝短暂，制度和工程都随之废弃', en: 'The Sui was brief, and its institutions and works died with it' },
+          { zh: '隋朝短暂，所创的制度和开凿的运河都随之废弃', en: 'The Sui was brief, and the institutions it created and the canal it dug died with it' },
           { zh: '隋朝亡于外族入侵', en: 'The Sui fell to foreign invasion' },
           { zh: '其统一、制度和运河为唐朝繁荣奠定了基础', en: 'Its unity, institutions and canal laid foundations for the Tang' },
           { zh: '李渊推翻隋朝后，建都于东都洛阳', en: 'Li Yuan overthrew the Sui and made Luoyang his capital' },
@@ -362,7 +362,7 @@ export const SUITANG: Episode[] = [
         q: { zh: '唐太宗实行轻徭薄赋、虚心纳谏等措施，主要是吸取了什么教训？', en: 'Taizong lightened labour and taxes and welcomed criticism. What lesson was he chiefly drawing?' },
         options: [
           { zh: '秦朝因焚书坑儒、钳制思想而亡', en: 'Qin fell for burning books and silencing scholars' },
-          { zh: '隋朝因滥用民力、不听劝谏而速亡', en: 'The Sui fell fast for overusing the people and ignoring advice' },
+          { zh: '隋朝滥用民力、拒谏而速亡', en: 'The Sui overtaxed its people, ignored advice and fell' },
           { zh: '东汉因外戚宦官交替专权而亡', en: 'The Eastern Han fell to consort kin and eunuchs in turn' },
           { zh: '东突厥强大', en: 'The Eastern Turks were strong' },
         ],
@@ -1007,7 +1007,7 @@ export const SUITANG: Episode[] = [
         q: { zh: '安禄山能够发动叛乱，最主要的制度原因是？', en: 'What was the main institutional reason An Lushan was able to rebel?' },
         options: [
           { zh: '科举制不完善，胡人将领无法做官', en: 'Flawed examinations kept non-Han generals out of office' },
-          { zh: '节度使掌握军政财权，形成外重内轻', en: 'Governors held troops, government and revenue, outweighing the centre' },
+          { zh: '节度使集军政财权，外重内轻', en: 'Governors held troops, government and revenue' },
           { zh: '唐朝没有军队', en: 'The Tang had no army' },
           { zh: '三省六部制被废除', en: 'The three departments and six ministries had been abolished' },
         ],
@@ -1020,7 +1020,7 @@ export const SUITANG: Episode[] = [
           { zh: '使唐朝立即灭亡', en: 'ended the Tang at once' },
           { zh: '破坏了北方经济，此后藩镇割据', en: 'wrecked the northern economy and led to separatism' },
           { zh: '使唐朝放弃长安，迁都江南', en: 'made the Tang abandon Chang’an for the south' },
-          { zh: '使回纥借平叛之机统治了中原', en: 'let the Uyghurs use the war to rule the heartland' },
+          { zh: '使回纥借平叛之机长期统治了中原', en: 'let the Uyghurs use the war to rule the heartland for good' },
         ],
         answer: 1,
         why: { zh: '唐朝在乱后又存在了一百多年，但北方残破、中央衰弱、藩镇割据，再也没有恢复盛世。', en: 'The Tang lasted another century and more, but with the north ruined, the centre weak and the governors independent it never regained its glory.' },

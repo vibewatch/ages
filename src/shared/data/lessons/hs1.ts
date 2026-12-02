@@ -54,7 +54,7 @@ export const HS1: Lesson[] = [
       },
       {
         q: { zh: '汉武帝颁布“推恩令”，主要是为了？', en: 'What was Emperor Wu’s Edict of Grace mainly for?' },
-        options: [{ zh: '减轻农民赋役负担', en: 'To lighten the peasants’ taxes and labour' }, { zh: '通过考试选拔人才', en: 'To recruit officials by examination' }, { zh: '联合西域夹击匈奴', en: 'To ally with the Western Regions against the Xiongnu' }, { zh: '削弱王国势力，加强中央集权', en: 'To weaken the vassal kingdoms and strengthen central power' }],
+        options: [{ zh: '减轻农民赋役负担', en: 'To lighten the peasants’ taxes and labour' }, { zh: '通过考试选拔人才', en: 'To recruit officials by examination' }, { zh: '联合西域的大月氏夹击匈奴', en: 'To ally with the Yuezhi in the west against the Xiongnu' }, { zh: '削弱王国，加强中央集权', en: 'To weaken the kingdoms and strengthen central power' }],
         answer: 3, ev: 'hanwudi',
         why: { zh: '“推恩令”允许诸侯王把封地分给子弟，王国越分越小，解决了汉初王国问题，加强了中央集权。', en: 'The edict let kings divide their land among all their sons, so the kingdoms shrank with each generation and no longer threatened the throne.' },
       },
@@ -190,7 +190,7 @@ export const HS1: Lesson[] = [
       },
       {
         q: { zh: '元朝行省制度的历史意义是？', en: 'What was the significance of the Yuan province system?' },
-        options: [{ zh: '结束了五代十国的分裂', en: 'It ended the Five Dynasties division' }, { zh: '削弱了皇权，分散了相权', en: 'It weakened the throne and split the chancellor’s power' }, { zh: '加强了中央对地方的管辖，开创我国省制', en: 'It tightened central control and began China’s province system' }, { zh: '恢复了西周的分封制度', en: 'It restored Zhou-style enfeoffment' }],
+        options: [{ zh: '结束了五代十国的分裂', en: 'It ended the Five Dynasties division' }, { zh: '削弱了皇权，分散了相权', en: 'It weakened the throne and split the chancellor’s power' }, { zh: '加强中央集权，开创省制', en: 'It tightened central rule and began provinces' }, { zh: '恢复了西周的分封制度', en: 'It restored Zhou-style enfeoffment' }],
         answer: 2, ev: 'xingsheng',
         why: { zh: '行省是中书省的派出机构，加强了中央集权，巩固了统一多民族国家，是我国省制的开端，影响至今。', en: 'The provinces were branches of the central Secretariat; they strengthened central rule over a multi-ethnic empire and are the origin of today’s provinces.' },
       },
@@ -258,7 +258,7 @@ export const HS1: Lesson[] = [
     checks: [
       {
         q: { zh: '明太祖废除丞相制度的直接结果是？', en: 'What was the direct result of the Hongwu emperor abolishing the chancellor?' },
-        options: [{ zh: '六部直接对皇帝负责，皇权空前加强', en: 'The six ministries answered to the emperor, and his power grew as never before' }, { zh: '内阁成为法定的中央行政机构', en: 'The Grand Secretariat became a statutory organ of government' }, { zh: '地方开始实行行省制度', en: 'Provinces were introduced' }, { zh: '军机处取代了内阁', en: 'The Grand Council replaced the Grand Secretariat' }],
+        options: [{ zh: '六部直接对皇帝负责', en: 'The six ministries answered to the emperor' }, { zh: '内阁成为法定的中央行政机构', en: 'The Grand Secretariat became a statutory organ of government' }, { zh: '地方开始实行行省制度', en: 'Provinces were introduced' }, { zh: '军机处取代了内阁', en: 'The Grand Council replaced the Grand Secretariat' }],
         answer: 0, ev: 'ming_found',
         why: { zh: '废丞相后，皇帝直接统领六部，相权归于皇权；内阁从未成为法定机构，行省始于元，军机处设于清雍正时。', en: 'With no chancellor the emperor ran the ministries himself; the Grand Secretariat was never statutory, provinces began under the Yuan, and the Grand Council came under Yongzheng.' },
       },
@@ -334,7 +334,7 @@ export const HS1: Lesson[] = [
       },
       {
         q: { zh: '关于戊戌变法的性质，下列说法正确的是？', en: 'Which best describes the nature of the 1898 reform?' },
-        options: [{ zh: '一场农民战争', en: 'A peasant war' }, { zh: '地主阶级的自救运动', en: 'A self-rescue movement of the landlord class' }, { zh: '资产阶级性质的政治改革和思想启蒙运动', en: 'A bourgeois political reform and an intellectual awakening' }, { zh: '新民主主义革命的开端', en: 'The start of the New Democratic Revolution' }],
+        options: [{ zh: '一场农民战争', en: 'A peasant war' }, { zh: '地主阶级的自救运动', en: 'A self-rescue movement of the landlord class' }, { zh: '资产阶级性质的政治改革', en: 'A bourgeois political reform' }, { zh: '新民主主义革命的伟大开端', en: 'The great start of the New Democratic Revolution' }],
         answer: 2, ev: 'wuxu',
         why: { zh: '维新派要求发展资本主义、实行君主立宪，传播了西方政治学说；地主阶级自救运动指洋务运动，新民主主义革命开端是五四运动。', en: 'The reformers sought capitalism and constitutional monarchy and spread Western political ideas; the landlords’ self-rescue was Self-Strengthening, and the New Democratic Revolution began in 1919.' },
       },
@@ -402,7 +402,7 @@ export const HS1: Lesson[] = [
       },
       {
         q: { zh: '《中华民国临时约法》的历史地位是？', en: 'What is the historical standing of the 1912 Provisional Constitution?' },
-        options: [{ zh: '中国第一部资产阶级共和国性质的宪法文件', en: 'China’s first constitution of a bourgeois republic' }, { zh: '中国第一部社会主义类型的宪法', en: 'China’s first socialist constitution' }, { zh: '确立了君主立宪制', en: 'It set up a constitutional monarchy' }, { zh: '废除了列强强加的不平等条约', en: 'It abolished the unequal treaties' }],
+        options: [{ zh: '第一部资产阶级共和国性质的宪法文件', en: 'China’s first constitution of a bourgeois republic' }, { zh: '中国第一部社会主义类型的宪法', en: 'China’s first socialist constitution' }, { zh: '确立了君主立宪制', en: 'It set up a constitutional monarchy' }, { zh: '宣布废除列强强加给中国的一切不平等条约', en: 'It declared all unequal treaties imposed on China void' }],
         answer: 0, ev: 'roc_found',
         why: { zh: '临时约法规定主权属于国民全体、实行三权分立，是第一部资产阶级共和国性质的宪法文件；第一部社会主义类型的宪法是1954年宪法。', en: 'It vested sovereignty in the people and separated the powers: the first constitution of a bourgeois republic. The first socialist constitution came in 1954.' },
       },
@@ -524,7 +524,7 @@ export const HS1: Lesson[] = [
     checks: [
       {
         q: { zh: '西安事变和平解决的历史意义是？', en: 'What was the significance of the peaceful settlement of the Xi’an Incident?' },
-        options: [{ zh: '成为时局转换的枢纽，十年内战基本结束', en: 'It turned the situation and all but ended ten years of civil war' }, { zh: '标志着全民族抗战的开始', en: 'It began the nationwide War of Resistance' }, { zh: '标志着第一次国共合作的形成', en: 'It formed the first CPC–Kuomintang alliance' }, { zh: '粉碎了日军“三个月灭亡中国”的计划', en: 'It foiled Japan’s plan to conquer China in three months' }],
+        options: [{ zh: '成为时局转换的枢纽', en: 'It was the turning point of the situation' }, { zh: '标志着全民族抗战的开始', en: 'It began the nationwide War of Resistance' }, { zh: '标志着第一次国共合作的形成', en: 'It formed the first CPC–Kuomintang alliance' }, { zh: '粉碎了日军“三个月灭亡中国”的计划', en: 'It foiled Japan’s plan to conquer China in three months' }],
         answer: 0, ev: 'xian_incident',
         why: { zh: '西安事变和平解决促成国共再度合作；全民族抗战始于七七事变，第一次国共合作形成于1924年，粉碎“三个月灭亡中国”的是淞沪会战。', en: 'It led the parties back to cooperation; the nationwide war began on 7 July 1937, the first alliance dates from 1924, and the Battle of Shanghai foiled the three-month plan.' },
       },
@@ -536,7 +536,7 @@ export const HS1: Lesson[] = [
       },
       {
         q: { zh: '中国人民抗日战争胜利的历史意义是？', en: 'What was the historical significance of victory in the War of Resistance?' },
-        options: [{ zh: '结束了两千多年的君主专制制度', en: 'It ended two thousand years of monarchy' }, { zh: '推翻了国民党在大陆的统治', en: 'It overthrew Kuomintang rule on the mainland' }, { zh: '结束了半殖民地半封建社会', en: 'It ended semi-colonial, semi-feudal society' }, { zh: '近代以来反抗外敌入侵的第一次完全胜利', en: 'It was China’s first full victory over an invader in modern times' }],
+        options: [{ zh: '结束了两千多年的君主专制制度', en: 'It ended two thousand years of monarchy' }, { zh: '推翻了国民党在大陆的统治', en: 'It overthrew Kuomintang rule on the mainland' }, { zh: '结束了半殖民地半封建社会', en: 'It ended semi-colonial, semi-feudal society' }, { zh: '反抗外敌入侵的第一次完全胜利', en: 'The first full victory over invaders in modern times' }],
         answer: 3, ev: 'victory1945',
         why: { zh: '抗战胜利洗雪了近代以来的民族耻辱；结束君主专制的是辛亥革命，推翻国民党统治、结束半殖民地半封建社会的是新民主主义革命的胜利（1949年）。', en: 'Victory wiped out a century of national humiliation; monarchy ended in 1911, and Kuomintang rule and the old society ended with the revolution’s victory in 1949.' },
       },
@@ -594,7 +594,7 @@ export const HS1: Lesson[] = [
       },
       {
         q: { zh: '1956年三大改造基本完成，标志着？', en: 'What did the largely completed socialist transformation of 1956 mark?' },
-        options: [{ zh: '新民主主义革命取得胜利', en: 'Victory of the New Democratic Revolution' }, { zh: '封建土地制度被彻底废除', en: 'The end of the feudal land system' }, { zh: '改革开放新时期的开始', en: 'The start of reform and opening-up' }, { zh: '社会主义基本制度在我国确立', en: 'The establishment of China’s basic socialist system' }],
+        options: [{ zh: '新民主主义革命在全国取得胜利', en: 'The final victory of the New Democratic Revolution in China' }, { zh: '封建土地制度被彻底废除', en: 'The end of the feudal land system' }, { zh: '改革开放新时期的开始', en: 'The start of reform and opening-up' }, { zh: '社会主义基本制度在我国确立', en: 'The establishment of China’s basic socialist system' }],
         answer: 3, ev: 'sanda_gaizao',
         why: { zh: '三大改造实现了生产资料私有制向社会主义公有制的转变，我国进入社会主义初级阶段；废除封建土地制度是土地改革的成果。', en: 'The transformation turned private ownership of the means of production into socialist public ownership; ending feudal landholding was the work of land reform.' },
       },
@@ -653,7 +653,7 @@ export const HS1: Lesson[] = [
     checks: [
       {
         q: { zh: '中共十一届三中全会的历史意义是？', en: 'What was the historical significance of the Third Plenum of 1978?' },
-        options: [{ zh: '实现了从新民主主义到社会主义的转变', en: 'It completed the move from New Democracy to socialism' }, { zh: '开启了改革开放和社会主义现代化建设新时期', en: 'It opened the new era of reform, opening-up and modernisation' }, { zh: '确立了社会主义市场经济体制的改革目标', en: 'It set the goal of a socialist market economy' }, { zh: '确立了人民代表大会制度', en: 'It established the people’s congress system' }],
+        options: [{ zh: '实现了从新民主主义到社会主义的转变', en: 'It completed the move from New Democracy to socialism' }, { zh: '开启了改革开放的历史新时期', en: 'It opened the new era of reform and opening-up' }, { zh: '确立了社会主义市场经济体制的改革目标', en: 'It set the goal of a socialist market economy' }, { zh: '确立了人民代表大会制度', en: 'It established the people’s congress system' }],
         answer: 1, ev: 'third_plenum',
         why: { zh: '十一届三中全会是新中国成立以来党的历史上具有深远意义的伟大转折；市场经济目标由1992年十四大确立。', en: 'The plenum was a turning point of far-reaching significance; the market-economy goal came with the 14th Congress in 1992.' },
       },

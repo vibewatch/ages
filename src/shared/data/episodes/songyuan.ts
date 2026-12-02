@@ -384,7 +384,7 @@ export const SONGYUAN: Episode[] = [
         q: { zh: '西夏控制河西走廊，有什么重要意义？', en: 'Why did it matter that Xia held the Hexi Corridor?' },
         options: [
           { zh: '掌握了中原通往西域的交通要道', en: 'It controlled the road from China to the Western Regions' },
-          { zh: '获得了东南沿海的通商港口', en: 'It gained trading ports on the southeast coast' },
+          { zh: '获得了东南沿海的通商港口和造船基地', en: 'It gained trading ports and shipyards on the southeast coast' },
           { zh: '占领了中原地区的产粮区', en: 'It seized the grain-growing lands of the Central Plain' },
           { zh: '可以直接进攻临安', en: 'It could strike straight at Lin’an' },
         ],
@@ -491,7 +491,7 @@ export const SONGYUAN: Episode[] = [
         q: { zh: '王安石变法的主要目的是什么？', en: 'What was the main aim of Wang Anshi’s reforms?' },
         options: [
           { zh: '富国强兵，改变积贫积弱', en: 'To enrich the state and strengthen the army' },
-          { zh: '恢复西周的分封制', en: 'To restore the Zhou enfeoffment system' },
+          { zh: '恢复西周的分封制，分封宗室为诸侯', en: 'To restore Zhou enfeoffment, making royal kin into lords' },
           { zh: '迁都江南', en: 'To move the capital south' },
           { zh: '废除科举制度', en: 'To abolish the examinations' },
         ],
@@ -503,7 +503,7 @@ export const SONGYUAN: Episode[] = [
         options: [
           { zh: '青黄不接时可向官府低息借贷', en: 'They could borrow cheaply from the state in lean months' },
           { zh: '免除农民的一切赋税和徭役', en: 'It freed farmers from all taxes and labour service' },
-          { zh: '由官府按人口分给农民土地', en: 'The state handed out land to farmers by headcount' },
+          { zh: '由官府按人口重新分给农民土地', en: 'The state shared out land afresh to farmers by headcount' },
           { zh: '让农民免服兵役', en: 'It freed them from military service' },
         ],
         answer: 0,
@@ -632,7 +632,7 @@ export const SONGYUAN: Episode[] = [
       {
         q: { zh: '“靖康之变”指的是什么？', en: 'What was the Jingkang disaster?' },
         options: [
-          { zh: '金军攻破开封，掳走徽钦二帝，北宋灭亡', en: 'Jin took Kaifeng and the two emperors; Northern Song ended' },
+          { zh: '金军攻破开封，掳走徽钦二帝', en: 'Jin took Kaifeng and carried off the two emperors' },
           { zh: '赵匡胤发动兵变，建立宋朝', en: 'Zhao Kuangyin’s mutiny that founded Song' },
           { zh: '宋辽订立澶渊之盟，宋每年交纳岁币', en: 'The Song–Liao peace of Chanyuan, with yearly payments' },
           { zh: '元军攻入临安，宋恭帝投降', en: 'Yuan forces took Lin’an and the Song emperor gave up' },
@@ -643,8 +643,8 @@ export const SONGYUAN: Episode[] = [
       {
         q: { zh: '下列哪一项最能说明北宋迅速灭亡的原因？', en: 'Which best explains why Northern Song fell so quickly?' },
         options: [
-          { zh: '朝政腐败，攻辽屡败暴露了军队的虚弱', en: 'A corrupt court, and defeats by Liao that showed its weak army' },
-          { zh: '辽和西夏联手南下，北宋腹背受敌', en: 'Liao and Xia invaded together, attacking on two fronts' },
+          { zh: '朝政腐败，攻辽屡败暴露军队虚弱', en: 'A corrupt court, and defeats by Liao that showed its weak army' },
+          { zh: '辽和西夏联手大举南下，北宋腹背受敌', en: 'Liao and Xia invaded together in force, attacking on two fronts' },
           { zh: '王安石变法大获成功', en: 'Wang Anshi’s reforms succeeded completely' },
           { zh: '宋与金素无往来，对金毫无了解', en: 'Song had never dealt with Jin and knew nothing of it' },
         ],
@@ -757,7 +757,7 @@ export const SONGYUAN: Episode[] = [
         q: { zh: '绍兴和议规定的宋金边界是哪里？', en: 'Where did the Shaoxing peace draw the Song–Jin border?' },
         options: [
           { zh: '东以淮河、西以大散关为界', en: 'The Huai River in the east, the Dasan Pass in the west' },
-          { zh: '东以长江、西以秦岭为界', en: 'The Yangtze in the east, the Qinling in the west' },
+          { zh: '东以长江、西以秦岭山脉为界', en: 'The Yangtze in the east, the Qinling Mountains in the west' },
           { zh: '以黄河为界', en: 'The Yellow River' },
           { zh: '以长城为界', en: 'The Great Wall' },
         ],
@@ -768,7 +768,7 @@ export const SONGYUAN: Episode[] = [
         q: { zh: '岳飞北伐节节胜利，却被召回，主要原因是什么？', en: 'Yue Fei was winning in the north. Why was he called back?' },
         options: [
           { zh: '宋高宗和秦桧一心求和', en: 'Gaozong and Qin Hui were set on peace' },
-          { zh: '岳家军被金军打败', en: 'His army had been defeated' },
+          { zh: '岳家军已被金军打败，无力再战', en: 'His army had been beaten by Jin and could fight no more' },
           { zh: '西夏从西面进攻', en: 'Xia attacked from the west' },
           { zh: '蒙古军队南下', en: 'Mongol armies were coming south' },
         ],
@@ -890,7 +890,7 @@ export const SONGYUAN: Episode[] = [
       {
         q: { zh: '下列哪一项不是经济重心南移的原因？', en: 'Which was NOT a reason the economic centre moved south?' },
         options: [
-          { zh: '北方战乱，人口南迁', en: 'War in the north and migration south' },
+          { zh: '北方战乱频繁，人口大量南迁', en: 'Frequent war in the north and mass migration south' },
           { zh: '南方社会相对安定', en: 'The south was relatively calm' },
           { zh: '南方自然条件优越', en: 'The south’s good natural conditions' },
           { zh: '朝廷禁止北方发展农业', en: 'The court banned farming in the north' },
@@ -903,7 +903,7 @@ export const SONGYUAN: Episode[] = [
         options: [
           { zh: '四川通行铁钱，笨重不便', en: 'Sichuan used heavy, awkward iron coins' },
           { zh: '四川完全没有商业', en: 'Sichuan had no trade at all' },
-          { zh: '海外商人要求使用纸币', en: 'Foreign merchants demanded it' },
+          { zh: '海外商人来四川贸易，要求使用纸币', en: 'Foreign merchants trading in Sichuan demanded paper money' },
           { zh: '四川是北宋的都城', en: 'Sichuan held the capital' },
         ],
         answer: 0,
@@ -915,7 +915,7 @@ export const SONGYUAN: Episode[] = [
           { zh: '真实地描绘了开封的街市和河道', en: 'shows Kaifeng’s streets and canal as they were' },
           { zh: '记录了宋金战争的经过', en: 'records the course of the Song–Jin wars' },
           { zh: '是北宋朝廷颁布的法律文书', en: 'is a legal document issued by the Song court' },
-          { zh: '描绘了元大都的宫殿和城墙', en: 'shows the palaces and walls of Yuan Dadu' },
+          { zh: '描绘了元大都的宫殿、城墙和街市', en: 'shows the palaces, walls and streets of Yuan Dadu' },
         ],
         answer: 0,
         why: { zh: '画中虹桥、船只、店铺、行人一一可见，是了解宋代城市的形象史料。', en: 'Bridge, boats, shops and crowds are all there — a picture-source for Song cities.' },
@@ -1163,8 +1163,8 @@ export const SONGYUAN: Episode[] = [
       {
         q: { zh: '1206年发生的重大事件是什么？', en: 'What happened in 1206?' },
         options: [
-          { zh: '铁木真统一蒙古，被尊为成吉思汗', en: 'Temüjin united the Mongols and became Chinggis Khan' },
-          { zh: '忽必烈定都大都，建立元朝', en: 'Khubilai made Dadu the capital of his Yuan' },
+          { zh: '铁木真统一蒙古，号成吉思汗', en: 'Temüjin united the Mongols as Chinggis Khan' },
+          { zh: '忽必烈改国号为元，并定都大都', en: 'Khubilai named his state Yuan and made Dadu its capital' },
           { zh: '崖山一战，南宋灭亡', en: 'Southern Song fell after the battle of Yashan' },
           { zh: '金灭辽', en: 'Jin destroyed Liao' },
         ],
@@ -1188,7 +1188,7 @@ export const SONGYUAN: Episode[] = [
           { zh: '他接受中原文化，以中原王朝自居', en: 'He embraced Chinese culture and ruled as a Chinese dynasty' },
           { zh: '他准备放弃中原退回草原', en: 'He planned to leave China for the steppe' },
           { zh: '他废除了一切汉族制度', en: 'He abolished all Chinese institutions' },
-          { zh: '他要以此号召西征，征服欧洲', en: 'He meant it as a call to conquer Europe in the west' },
+          { zh: '他要以此号召蒙古各部西征，征服欧洲', en: 'He meant it as a call to the Mongol tribes to conquer Europe in the west' },
         ],
         answer: 0,
         why: { zh: '从儒家经典取国号，与他重用儒士、采用汉法是一致的。', en: 'A name from a Confucian classic fits his use of Confucian advisers and Chinese methods.' },
@@ -1301,7 +1301,7 @@ export const SONGYUAN: Episode[] = [
       {
         q: { zh: '元朝实行行省制度有什么意义？', en: 'Why did the provincial system matter?' },
         options: [
-          { zh: '加强中央对地方的控制，开创了省制', en: 'It tightened the centre’s control and began China’s provinces' },
+          { zh: '加强对地方的控制，开创省制', en: 'It tightened central control and began the provinces' },
           { zh: '恢复了西周的分封制，诸侯世袭', en: 'It revived Zhou enfeoffment with hereditary lords' },
           { zh: '废除了地方的州县，由中央直辖', en: 'It abolished prefectures and counties for direct rule' },
           { zh: '只用来管理西藏等边疆地区', en: 'It was used only to govern Tibet and the frontiers' },

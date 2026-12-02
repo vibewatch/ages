@@ -36,7 +36,7 @@ export const G8A: Lesson[] = [
       },
       {
         q: { zh: '《南京条约》中破坏中国关税自主权的条款是？', en: 'Which term of the Treaty of Nanking took away China’s control of its tariffs?' },
-        options: [{ zh: '割香港岛给英国', en: 'Ceding Hong Kong Island' }, { zh: '赔款2100万银元', en: 'An indemnity of 21 million silver dollars' }, { zh: '开放五处通商口岸', en: 'Opening five treaty ports' }, { zh: '英商应纳税款由双方协定', en: 'Customs duties fixed by agreement with Britain' }],
+        options: [{ zh: '割香港岛给英国', en: 'Ceding Hong Kong Island' }, { zh: '赔款2100万银元', en: 'An indemnity of 21 million silver dollars' }, { zh: '开放广州、厦门等五处通商口岸', en: 'Opening Canton, Amoy and three other treaty ports' }, { zh: '英商应纳税款由双方协定', en: 'Customs duties fixed by agreement with Britain' }],
         answer: 3, ev: 'opium_war',
         why: { zh: '“协定关税”使中国不能自主决定进出口税率，关税主权遭到破坏。', en: 'Tariffs “by agreement” meant China could no longer set its own customs duties.' },
       },
@@ -204,7 +204,7 @@ export const G8A: Lesson[] = [
       },
       {
         q: { zh: '五四运动的导火线是？', en: 'What sparked the May Fourth Movement?' },
-        options: [{ zh: '袁世凯复辟帝制', en: 'Yuan Shikai’s restoration of the monarchy' }, { zh: '巴黎和会上中国外交的失败', en: 'China’s diplomatic defeat at the Paris Peace Conference' }, { zh: '俄国十月革命的胜利', en: 'The October Revolution in Russia' }, { zh: '《新青年》的创办', en: 'The founding of New Youth' }],
+        options: [{ zh: '袁世凯复辟帝制', en: 'Yuan Shikai’s restoration of the monarchy' }, { zh: '巴黎和会中国外交失败', en: 'China’s defeat at the Paris Peace Conference' }, { zh: '俄国十月革命取得了胜利', en: 'The victory of the October Revolution in Russia' }, { zh: '《新青年》的创办', en: 'The founding of New Youth' }],
         answer: 1, ev: 'may4',
         why: { zh: '巴黎和会把德国在山东的权益转让给日本，中国外交失败，激起了1919年的五四运动。', en: 'The conference gave Germany’s Shandong rights to Japan; this diplomatic defeat set off the May Fourth Movement of 1919.' },
       },
@@ -259,7 +259,7 @@ export const G8A: Lesson[] = [
       },
       {
         q: { zh: '“农村包围城市、武装夺取政权”革命道路的起点是？', en: 'Where did the road of “encircling the cities from the countryside” begin?' },
-        options: [{ zh: '南昌起义', en: 'The Nanchang Uprising' }, { zh: '井冈山革命根据地的建立', en: 'The Jinggangshan revolutionary base' }, { zh: '遵义会议', en: 'The Zunyi Conference' }, { zh: '红军长征', en: 'The Long March' }],
+        options: [{ zh: '南昌起义打响武装反抗第一枪', en: 'The Nanchang Uprising, the first shot of armed revolt' }, { zh: '井冈山革命根据地的建立', en: 'The Jinggangshan revolutionary base' }, { zh: '遵义会议', en: 'The Zunyi Conference' }, { zh: '红军长征', en: 'The Long March' }],
         answer: 1, ev: 'jinggang',
         why: { zh: '1927年毛泽东率秋收起义部队到井冈山，建立第一个农村革命根据地，开辟了农村包围城市、武装夺取政权的道路。', en: 'Mao led the Autumn Harvest troops to Jinggangshan in 1927 and built the first rural base, opening the road of surrounding the cities and seizing power by arms.' },
       },
@@ -364,7 +364,7 @@ export const G8A: Lesson[] = [
     checks: [
       {
         q: { zh: '揭开人民解放军战略进攻序幕的是？', en: 'What opened the PLA’s strategic offensive?' },
-        options: [{ zh: '重庆谈判', en: 'The Chongqing talks' }, { zh: '刘邓大军挺进大别山', en: 'Liu and Deng’s drive into the Dabie Mountains' }, { zh: '辽沈战役', en: 'The Liaoshen campaign' }, { zh: '渡江战役', en: 'The Yangtze crossing' }],
+        options: [{ zh: '重庆谈判', en: 'The Chongqing talks' }, { zh: '刘邓大军挺进大别山', en: 'Liu and Deng’s drive into the Dabie Mountains' }, { zh: '三大战役中的辽沈战役', en: 'The Liaoshen campaign, first of the three great campaigns' }, { zh: '渡江战役', en: 'The Yangtze crossing' }],
         answer: 1,
         why: { zh: '1947年6月刘邓大军强渡黄河、千里跃进大别山，揭开了战略进攻的序幕。', en: 'In June 1947 Liu and Deng crossed the Yellow River and pushed into the Dabie Mountains, opening the strategic offensive.' },
       },

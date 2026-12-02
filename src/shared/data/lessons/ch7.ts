@@ -37,7 +37,7 @@ export const CH7: Lesson[] = [
     checks: [
       {
         q: { zh: '明太祖加强皇权的措施是？', en: 'How did the Ming founder strengthen the throne?' },
-        options: [{ zh: '设立军机处', en: 'He set up the Grand Council' }, { zh: '实行行省制度', en: 'He created provinces' }, { zh: '杯酒释兵权', en: 'He took his generals’ commands over wine' }, { zh: '废丞相，权分六部', en: 'He abolished the chancellor and ruled through the Six Ministries' }],
+        options: [{ zh: '设立军机处', en: 'He set up the Grand Council' }, { zh: '在地方首创行省制度', en: 'He first created provinces in the regions' }, { zh: '杯酒释兵权', en: 'He took his generals’ commands over wine' }, { zh: '废丞相，权分六部', en: 'He abolished the chancellor' }],
         answer: 3, ev: 'ming_autocracy',
         why: { zh: '1380年明太祖废除丞相，六部直接对皇帝负责；军机处是清朝雍正帝设立的，杯酒释兵权是宋太祖的做法。', en: 'In 1380 the Ming founder abolished the chancellor and had the Six Ministries report to him; the Grand Council came with the Qing Yongzheng emperor, and the wine banquet was the Song founder’s move.' },
       },

@@ -103,7 +103,7 @@ export const QIN_UNIFY: Episode = {
     {
       q: { zh: '下列哪一项不是秦能统一六国的原因？', en: 'Which of these was NOT a reason Qin could unite the six states?' },
       options: [
-        { zh: '商鞅变法后国力强盛', en: 'Its strength after Shang Yang’s reforms' },
+        { zh: '商鞅变法后秦国国力日益强盛', en: 'Its steadily growing strength after Shang Yang’s reforms' },
         { zh: '兴修水利，粮食充足', en: 'Irrigation works and plentiful grain' },
         { zh: '广泛任用各国人才', en: 'Employing talent from every state' },
         { zh: '六国共同推举秦王为天子', en: 'The six states chose Qin’s king as Son of Heaven' },

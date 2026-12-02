@@ -101,4 +101,11 @@ describe('episodes', () => {
     const at = EPISODES.flatMap(e => e.checks.map(c => c.answer));
     for (let k = 0; k < 4; k++) expect(at.filter(a => a === k).length / at.length).toBeLessThan(0.3);
   });
+
+  it('do not give the answer away by its length', () => {
+    // the right answer is strictly the longest option (zh) no more often than chance would make it
+    const checks = EPISODES.flatMap(e => e.checks);
+    const longest = checks.filter(c => c.options.every((o, j) => j === c.answer || o.zh.length < c.options[c.answer].zh.length));
+    expect(longest.length / checks.length).toBeLessThanOrEqual(0.4);
+  });
 });

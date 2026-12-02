@@ -228,7 +228,7 @@ export const PRC: Episode[] = [
           { zh: '建立了人民公社，实行土地公有', en: 'It set up people’s communes with land held in common' },
           { zh: '使我国初步建立起社会主义基本制度', en: 'It established China’s basic socialist system' },
           { zh: '彻底废除了封建土地制度，农民分得了土地', en: 'It ended the feudal land system and gave peasants land' },
-          { zh: '使全国农业实现了机械化和集体化', en: 'It mechanised and collectivised farming across China' },
+          { zh: '使全国农业迅速实现了机械化、电气化和集体化', en: 'It quickly mechanised, electrified and collectivised farming across China' },
         ],
         answer: 2,
         why: { zh: '土改实行的是农民土地所有制；人民公社是1958年的事，社会主义基本制度在1956年三大改造后才建立。', en: 'Land reform created peasant ownership; the communes came in 1958 and the basic socialist system only after the 1956 transformations.' },
@@ -605,7 +605,7 @@ export const PRC: Episode[] = [
       {
         q: { zh: '家庭联产承包责任制为什么能迅速提高粮食产量？', en: 'Why did the household responsibility system raise grain output so fast?' },
         options: [
-          { zh: '土地分给了农民，成为农民的私有财产', en: 'The land was handed out to become farmers’ private property' },
+          { zh: '土地分给了农民，成为农民可以买卖的私有财产', en: 'The land was handed out to become farmers’ private property, free to sell' },
           { zh: '国家给每户农民发放了拖拉机和化肥', en: 'The state gave every household a tractor and fertiliser' },
           { zh: '农民有了生产经营自主权，多劳可以多得', en: 'Farmers controlled their own work and kept more for more effort' },
           { zh: '取消了一切农业税', en: 'All farm taxes were abolished' },
@@ -733,7 +733,7 @@ export const PRC: Episode[] = [
       {
         q: { zh: '2021年我国宣告脱贫攻坚战取得全面胜利，其历史意义是', en: 'The significance of the 2021 victory over poverty is that' },
         options: [
-          { zh: '我国已经消除了一切贫困和地区差距', en: 'China had wiped out all poverty and every regional gap' },
+          { zh: '我国已经彻底消除了一切贫困和城乡、地区差距', en: 'China had wiped out all poverty and every urban–rural and regional gap' },
           { zh: '我国已经全面实现了社会主义现代化', en: 'China had fully achieved socialist modernisation' },
           { zh: '困扰中华民族几千年的绝对贫困得到解决', en: 'Absolute poverty, a problem for thousands of years, was ended' },
           { zh: '标志着改革开放的开始', en: 'It marked the start of reform' },
@@ -972,7 +972,7 @@ export const PRC: Episode[] = [
       {
         q: { zh: '周恩来在万隆会议上提出“求同存异”，起了什么作用？', en: 'What did Zhou Enlai’s “common ground” approach achieve at Bandung?' },
         options: [
-          { zh: '使中国恢复了在联合国的合法席位', en: 'Won back China’s lawful seat in the United Nations' },
+          { zh: '使中国在会后随即恢复了在联合国的合法席位', en: 'Won back China’s lawful seat in the United Nations straight after the meeting' },
           { zh: '促成会议成功，增进了与亚非国家的团结', en: 'Helped the meeting succeed and drew China closer to Asia and Africa' },
           { zh: '使中美正式建立外交关系，结束对抗', en: 'Brought formal China–US relations and ended the confrontation' },
           { zh: '结束了抗美援朝战争', en: 'Ended the War to Resist US Aggression and Aid Korea' },
@@ -1102,7 +1102,7 @@ export const PRC: Episode[] = [
         options: [
           { zh: '直接解决了全国人民的吃饭问题', en: 'Solved the whole country’s food problem directly and at once' },
           { zh: '打破了超级大国的核垄断，增强了国防力量', en: 'Broke the superpowers’ nuclear monopoly and strengthened defence' },
-          { zh: '使中国成为第一个实现载人登月的国家', en: 'Made China the first country to land people on the Moon' },
+          { zh: '使中国成为世界上第一个实现载人登月的国家', en: 'Made China the first country in the world to land people on the Moon' },
           { zh: '标志着改革开放的开始', en: 'Marked the start of reform and opening' },
         ],
         answer: 1,

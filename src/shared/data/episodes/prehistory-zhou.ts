@@ -99,7 +99,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
         options: [
           { zh: '商周史书中关于他们的记载', en: 'What Shang and Zhou histories recorded of them' },
           { zh: '化石、石器、灰烬等考古发现', en: 'Archaeological finds: fossils, stone tools, ash' },
-          { zh: '北京人在洞壁上刻下的文字', en: 'Writing Peking Man carved on the cave walls' },
+          { zh: '北京人在洞壁上刻下的象形文字', en: 'Pictographic writing Peking Man carved on the cave walls' },
           { zh: '代代相传的歌谣', en: 'Songs handed down the generations' },
         ],
         answer: 1,
@@ -122,7 +122,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
           { zh: '他们已经开始种植庄稼', en: 'They had already begun to grow crops' },
           { zh: '他们建立了国家', en: 'They had founded a state' },
           { zh: '他们有了爱美观念和精神生活', en: 'They had a sense of beauty and an inner life' },
-          { zh: '他们学会了冶炼青铜', en: 'They had learned to smelt and cast bronze' },
+          { zh: '他们已经学会了冶炼和铸造青铜器', en: 'They had already learned to smelt and cast bronze' },
         ],
         answer: 2,
         why: { zh: '装饰品和葬俗与吃饱穿暖无关，说明人们开始追求美、思考生死。农耕、国家和青铜都出现得晚得多。', en: 'Ornaments and burials do nothing for food or warmth: they show people caring about beauty and death. Farming, states and bronze came much later.' },
@@ -237,7 +237,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
         options: [
           { zh: '朝廷的规定', en: 'A government ordered it' },
           { zh: '南北气候和土壤条件不同', en: 'North and south differ in climate and soil' },
-          { zh: '外国传入的种子不同', en: 'Different seeds came from abroad' },
+          { zh: '南北分别从不同国家传入种子', en: 'North and south got their seeds from different foreign lands' },
           { zh: '南方人不喜欢吃粟', en: 'Southerners disliked millet' },
         ],
         answer: 1,
@@ -362,7 +362,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
           { zh: '只起源于黄河流域', en: 'Only in the Yellow River valley' },
           { zh: '多元起源，相互交流，逐步走向一体', en: 'In many places, which interacted and came together' },
           { zh: '从国外传入', en: 'By coming in from abroad' },
-          { zh: '起源于长江流域，再传到北方', en: 'In the Yangtze valley, then spread north' },
+          { zh: '只起源于长江流域，再从那里传到北方', en: 'Only in the Yangtze valley, and from there it spread north' },
         ],
         answer: 1,
         why: { zh: '辽河、长江、黄河流域都有早期文明，它们在交流中融合，这就是“多元一体”。', en: 'Early civilisations grew along the Liao, Yangtze and Yellow rivers and merged through contact: “many sources, one whole”.' },
@@ -630,10 +630,10 @@ export const PREHISTORY_ZHOU: Episode[] = [
       {
         q: { zh: '为什么说甲骨文的发现意义重大？', en: 'Why does the discovery of oracle bones matter so much?' },
         options: [
-          { zh: '它是商朝当时的文字记录，使商史有据可查', en: 'It is the Shang’s own record, so their history can be checked' },
+          { zh: '它是商代文字记录，让商史有据可查', en: 'It is a Shang record, so Shang history can be checked' },
           { zh: '它完整记录了夏朝四百多年的历史', en: 'It records the whole four centuries of Xia history' },
           { zh: '它是用毛笔写在纸上的', en: 'It was written with brush on paper' },
-          { zh: '它证明了商朝已经普遍使用铁制农具', en: 'It proves the Shang already used iron farm tools widely' },
+          { zh: '它证明了商朝时已经普遍使用铁制农具', en: 'It proves the Shang already used iron farm tools widely' },
         ],
         answer: 0,
         why: { zh: '甲骨文是商朝当时的文字，证实了商王世系，历史从此有了当时人的记录。纸到汉代才发明。', en: 'Oracle bones are the Shang’s own records and confirm the line of kings. Paper came only in the Han.' },
@@ -655,7 +655,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
           { zh: '三星堆是商朝的都城', en: 'Sanxingdui was the capital of the Shang kings' },
           { zh: '长江上游有独特的文明，并与中原有交流', en: 'The upper Yangtze had its own civilisation, linked to the Plain' },
           { zh: '三星堆青铜器是外国传入的', en: 'The bronzes were brought in from foreign lands' },
-          { zh: '中原的青铜技术是从三星堆学来的', en: 'The Central Plain learned its bronze casting from Sanxingdui' },
+          { zh: '中原地区的青铜铸造技术是从三星堆学来的', en: 'The Central Plain peoples learned their bronze casting from Sanxingdui' },
         ],
         answer: 1,
         why: { zh: '独特的造型说明它有自己的文明，相似的礼器说明它与中原有往来，这也是“多元一体”的体现。商都在殷。', en: 'Its distinct forms show a culture of its own, the shared vessels show contact: “many sources, one whole”. The Shang capital was Yin.' },
@@ -916,7 +916,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
         options: [
           { zh: '华夏与戎狄等各族从此完全隔绝', en: 'Huaxia and the Rong and Di were cut off from each other' },
           { zh: '各诸侯国交往频繁，促进了民族交融', en: 'Close contact among the states furthered the mingling of peoples' },
-          { zh: '周王室借霸主之力重新统一了天下', en: 'The Zhou court reunited the realm with the hegemons’ help' },
+          { zh: '周王室借助各国霸主的力量重新统一了天下', en: 'The Zhou court reunited the realm with the help of the hegemon states' },
           { zh: '诸侯国数量增加', en: 'The number of states rose' },
         ],
         answer: 1,
@@ -925,10 +925,10 @@ export const PREHISTORY_ZHOU: Episode[] = [
       {
         q: { zh: '楚庄王“问鼎”反映了当时怎样的局面？', en: 'What does King Zhuang’s “asking about the cauldrons” reveal?' },
         options: [
-          { zh: '周王室权威衰落，强大诸侯野心膨胀', en: 'Royal authority had faded and strong lords grew ambitious' },
+          { zh: '周王室衰微，强大诸侯野心膨胀', en: 'Royal authority had faded and strong lords grew ambitious' },
           { zh: '楚国想学习铸造青铜器', en: 'Chu wanted to learn how to cast great bronze vessels' },
           { zh: '周王把九鼎送给了楚国', en: 'The king gave Chu the cauldrons' },
-          { zh: '楚国是周王室最忠诚的诸侯', en: 'Chu was the most loyal of the Zhou king’s lords' },
+          { zh: '楚国是周王室最忠诚、最恭顺的诸侯', en: 'Chu was the most loyal and obedient of the Zhou king’s lords' },
         ],
         answer: 0,
         why: { zh: '九鼎是天子权力的象征，打听它的轻重，暗含取而代之的意思。', en: 'The cauldrons symbolised royal power; asking their weight hinted at taking it.' },
@@ -1199,8 +1199,8 @@ export const PREHISTORY_ZHOU: Episode[] = [
       {
         q: { zh: '孔子提出“有教无类”，它的意义在于：', en: 'Confucius taught “all without distinction”. Its significance was that:' },
         options: [
-          { zh: '规定只有贵族子弟才能进入学校读书', en: 'Only the sons of nobles could enter school and study' },
-          { zh: '打破贵族垄断教育，扩大了受教育范围', en: 'It broke the nobles’ hold on learning and opened it wider' },
+          { zh: '规定只有贵族子弟才能进入官府学校读书', en: 'Only the sons of nobles could enter official schools and study' },
+          { zh: '打破贵族垄断教育，扩大受教育范围', en: 'It broke the nobles’ hold on learning and opened it wider' },
           { zh: '所有人都必须到官府学校学习法令', en: 'Everyone had to study the laws at official schools' },
           { zh: '取消了一切学校', en: 'All schools were abolished' },
         ],

@@ -93,7 +93,7 @@ export const ROC: Episode[] = [
       {
         q: { zh: '民国初年中国为什么没有真正实现民主共和？', en: 'Why did the early Republic not become a real democratic republic?' },
         options: [
-          { zh: '革命果实被袁世凯为首的北洋军阀窃取', en: 'Yuan Shikai and the Beiyang warlords seized the fruits of the revolution' },
+          { zh: '革命果实被袁世凯窃取', en: 'Yuan Shikai seized the fruits of the revolution' },
           { zh: '《临时约法》规定实行君主立宪', en: 'The Provisional Constitution set up a constitutional monarchy' },
           { zh: '辛亥革命没有推翻清朝统治', en: 'The 1911 Revolution did not overthrow the Qing' },
           { zh: '列强全部撤出了中国', en: 'All the foreign powers had left China' },
@@ -241,8 +241,8 @@ export const ROC: Episode[] = [
         q: { zh: '与以往的救国运动相比，五四运动最大的不同是什么？', en: 'What most set the May Fourth Movement apart from earlier efforts to save the country?' },
         options: [
           { zh: '主张君主立宪', en: 'It called for constitutional monarchy' },
-          { zh: '由政府组织领导', en: 'It was organised by the government' },
-          { zh: '工人阶级登上了政治舞台', en: 'The working class entered the political stage' },
+          { zh: '由北洋政府出面组织领导', en: 'It was organised and led by the Beiyang government' },
+          { zh: '工人阶级登上政治舞台', en: 'The working class entered the political stage' },
           { zh: '只局限在北京一地', en: 'It stayed in Beijing alone' },
         ],
         answer: 2,
@@ -520,7 +520,7 @@ export const ROC: Episode[] = [
         options: [
           { zh: '北伐军被吴佩孚击败', en: 'Wu Peifu defeated the expedition' },
           { zh: '孙中山反对北伐', en: 'Sun Yat-sen opposed the expedition' },
-          { zh: '中国共产党主动退出了国民革命', en: 'The Communists left the revolution of their own accord' },
+          { zh: '中国共产党主动退出了国共合作和国民革命', en: 'The Communists left the alliance and the revolution of their own accord' },
           { zh: '国民党右派叛变革命，国共合作破裂', en: 'The KMT right turned on the revolution, breaking the alliance' },
         ],
         answer: 3,
@@ -657,7 +657,7 @@ export const ROC: Episode[] = [
           { zh: '它在瑞金宣告了中华苏维埃共和国的成立', en: 'It proclaimed the Chinese Soviet Republic at Ruijin' },
           { zh: '它实现了第二次国共合作', en: 'It made the second KMT–CPC alliance' },
           { zh: '在危急关头确立毛泽东的领导，挽救了党和红军', en: 'In a crisis it put Mao in the lead and saved the party and army' },
-          { zh: '它宣布长征胜利结束，三大主力会师', en: 'It declared the Long March over as the three armies met' },
+          { zh: '它宣布长征已经胜利结束，红军三大主力在会宁会师', en: 'It declared the Long March won as the three Red Armies met at Huining' },
         ],
         answer: 2,
         why: { zh: '第五次反“围剿”失败后红军损失惨重，遵义会议纠正了错误的军事指挥，红军从此转危为安。', en: 'After the fifth campaign’s heavy losses, Zunyi corrected the wrong military command and the army came through.' },
@@ -1163,7 +1163,7 @@ export const ROC: Episode[] = [
         options: [
           { zh: '中国境内修建的第一条营运铁路', en: 'The first working railway ever built in China' },
           { zh: '中国人自行设计建造的第一条铁路干线', en: 'The first trunk line designed and built by Chinese' },
-          { zh: '由英国工程师主持设计和修建', en: 'Designed and built under British engineers' },
+          { zh: '由英国工程师主持设计、英国公司出资修建', en: 'Designed by British engineers and paid for by a British company' },
           { zh: '连接广州和武汉', en: 'It linked Guangzhou and Wuhan' },
         ],
         answer: 1,
@@ -1184,7 +1184,7 @@ export const ROC: Episode[] = [
         q: { zh: '近代中国社会生活的变化有什么特点？', en: 'What marked the changes in modern Chinese social life?' },
         options: [
           { zh: '主要发生在沿海和大城市，农村变化较少', en: 'Mostly on the coast and in big cities; villages changed little' },
-          { zh: '城市和农村几乎同步发生了巨大变化', en: 'Cities and countryside changed greatly and at the same pace' },
+          { zh: '城市和偏远农村几乎同步发生了同样巨大的变化', en: 'Cities and remote villages alike changed greatly and at the same pace' },
           { zh: '变化主要发生在内地广大农村地区', en: 'Change came mainly to the villages of the interior' },
           { zh: '1949年以前完全没有变化', en: 'Nothing changed before 1949' },
         ],

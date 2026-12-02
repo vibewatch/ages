@@ -107,7 +107,7 @@ export const LATEQING: Episode[] = [
         q: { zh: '英国向中国走私鸦片，最主要的目的是什么？', en: 'What was Britain’s main aim in smuggling opium into China?' },
         options: [
           { zh: '扭转对华贸易逆差，赚取白银', en: 'To reverse its trade deficit and earn silver' },
-          { zh: '帮助清朝增加财政收入', en: 'To help the Qing raise revenue' },
+          { zh: '帮助清朝增加财政收入、充实国库', en: 'To help the Qing raise revenue and fill its treasury' },
           { zh: '向中国传播西方医学', en: 'To spread Western medicine in China' },
           { zh: '换取中国的工业品', en: 'To buy Chinese manufactured goods' },
         ],
@@ -261,8 +261,8 @@ export const LATEQING: Episode[] = [
       {
         q: { zh: '太平天国运动的失败说明了什么？', en: 'What did the Taiping’s failure show?' },
         options: [
-          { zh: '清朝统治稳固，没有受到任何实质打击', en: 'Qing rule stood firm and suffered no real blow at all' },
-          { zh: '农民阶级无法领导反侵略反封建斗争取得胜利', en: 'Peasants could not lead the anti-invasion, anti-feudal fight to victory' },
+          { zh: '清朝统治十分稳固，没有受到任何实质性打击', en: 'Qing rule stood perfectly firm and suffered no real blow of any kind at all' },
+          { zh: '农民阶级不能领导反侵略反封建斗争取胜', en: 'Peasants could not lead the anti-invasion, anti-feudal fight to victory' },
           { zh: '向西方学习的道路在中国根本走不通', en: 'The path of learning from the West could never work in China' },
           { zh: '中国社会已经不存在尖锐的阶级矛盾', en: 'Chinese society no longer had any sharp class conflict' },
         ],
@@ -501,7 +501,7 @@ export const LATEQING: Episode[] = [
       {
         q: { zh: '洋务运动没有使中国走上富强道路，最根本的原因是什么？', en: 'What was the most basic reason the movement did not make China rich and strong?' },
         options: [
-          { zh: '没有引进任何西方技术', en: 'It brought in no Western technology at all' },
+          { zh: '洋务派根本没有引进任何西方技术', en: 'The Westernisers brought in no Western machines or technology at all' },
           { zh: '没有办过一所学校', en: 'It opened no schools' },
           { zh: '只学技术，不改变封建制度', en: 'It borrowed technique but left the feudal system unchanged' },
           { zh: '洋务派反对学习西方', en: 'The Westernisers opposed learning from the West' },
@@ -754,7 +754,7 @@ export const LATEQING: Episode[] = [
         options: [
           { zh: '割台湾、澎湖列岛', en: 'Ceding Taiwan and Penghu' },
           { zh: '赔款白银二亿两', en: 'The 200-million-tael indemnity' },
-          { zh: '开放沙市、重庆等商埠', en: 'Opening Shashi, Chongqing and other ports' },
+          { zh: '开放沙市、重庆、苏州、杭州为商埠', en: 'Opening Shashi, Chongqing, Suzhou and Hangzhou as trading ports' },
           { zh: '允许日本在通商口岸开设工厂', en: 'Allowing Japan to build factories in the treaty ports' },
         ],
         answer: 3,
@@ -895,7 +895,7 @@ export const LATEQING: Episode[] = [
         q: { zh: '戊戌变法失败说明了什么？', en: 'What did the failure of the 1898 reform show?' },
         options: [
           { zh: '中国不需要任何改革', en: 'China needed no reform' },
-          { zh: '依靠无实权的皇帝自上而下改良，在当时走不通', en: 'Top-down reform through a powerless emperor could not work then' },
+          { zh: '靠无实权的皇帝自上而下改良，走不通', en: 'Top-down reform led by a powerless emperor would fail' },
           { zh: '维新派得到了全国民众的广泛支持，力量强大', en: 'The reformers had wide popular backing and real strength' },
           { zh: '以慈禧太后为首的守旧势力真心支持变法', en: 'Cixi and the conservatives sincerely backed the reform' },
         ],

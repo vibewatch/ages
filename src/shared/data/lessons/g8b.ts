@@ -32,7 +32,7 @@ export const G8B: Lesson[] = [
       },
       {
         q: { zh: '土地改革完成的最重要意义是？', en: 'What was the main significance of completing land reform?' },
-        options: [{ zh: '彻底摧毁了两千多年的封建土地制度', en: 'It destroyed the two-thousand-year-old feudal land system' }, { zh: '建立了社会主义基本制度', en: 'It established the basic socialist system' }, { zh: '实现了农业机械化', en: 'It mechanised farming' }, { zh: '完成了对农业的社会主义改造', en: 'It completed the socialist transformation of agriculture' }],
+        options: [{ zh: '彻底摧毁了封建土地制度', en: 'It destroyed the feudal land system' }, { zh: '建立了社会主义基本制度', en: 'It established the basic socialist system' }, { zh: '实现了农业机械化', en: 'It mechanised farming' }, { zh: '完成了对农业的社会主义改造', en: 'It completed the socialist transformation of agriculture' }],
         answer: 0, ev: 'tugai',
         why: { zh: '1952年底土地改革基本完成，彻底摧毁了封建土地制度，农民成为土地的主人；社会主义基本制度到1956年才初步建立。', en: 'By the end of 1952 land reform had destroyed the feudal land system and made peasants owners of the land; the socialist system came only in 1956.' },
       },
@@ -76,13 +76,13 @@ export const G8B: Lesson[] = [
     checks: [
       {
         q: { zh: '1956年底三大改造基本完成，标志着？', en: 'What did completing the socialist transformation in late 1956 mark?' },
-        options: [{ zh: '中华人民共和国成立', en: 'The founding of the PRC' }, { zh: '国民经济恢复任务完成', en: 'The recovery of the national economy' }, { zh: '我国初步建立起社会主义基本制度', en: 'The basic socialist system was established in China' }, { zh: '社会主义市场经济体制建立', en: 'A socialist market economy was set up' }],
+        options: [{ zh: '中华人民共和国成立', en: 'The founding of the PRC' }, { zh: '国民经济恢复任务完成', en: 'The recovery of the national economy' }, { zh: '初步建立社会主义基本制度', en: 'The basic socialist system was set up' }, { zh: '社会主义市场经济体制初步建立', en: 'A socialist market economy was first set up' }],
         answer: 2, ev: 'sanda_gaizao',
         why: { zh: '三大改造完成，生产资料私有制基本转变为社会主义公有制，我国初步建立起社会主义基本制度，进入社会主义初级阶段。', en: 'Private ownership of the means of production became public ownership: the basic socialist system was set up and China entered the primary stage of socialism.' },
       },
       {
         q: { zh: '“一五”计划的基本任务是？', en: 'What was the main task of the First Five-Year Plan?' },
-        options: [{ zh: '优先发展轻工业', en: 'Light industry first' }, { zh: '大力发展农业', en: 'Farming first' }, { zh: '扩大对外贸易', en: 'Expanding foreign trade' }, { zh: '集中主要力量发展重工业', en: 'Concentrating on heavy industry' }],
+        options: [{ zh: '优先发展轻工业和农业', en: 'Putting light industry and farming first' }, { zh: '大力发展农业', en: 'Farming first' }, { zh: '扩大对外贸易', en: 'Expanding foreign trade' }, { zh: '集中力量发展重工业', en: 'Concentrating on heavy industry' }],
         answer: 3, ev: 'five_year',
         why: { zh: '为建立国家工业化的初步基础，“一五”计划集中主要力量发展重工业。', en: 'To lay the first foundations of industrialisation, the plan put its main effort into heavy industry.' },
       },
@@ -128,7 +128,7 @@ export const G8B: Lesson[] = [
     checks: [
       {
         q: { zh: '新中国成立以来党的历史上具有深远意义的伟大转折是？', en: 'Which meeting was the great turning point of far-reaching significance in the Party’s history since 1949?' },
-        options: [{ zh: '中共八大', en: 'The Eighth Party Congress' }, { zh: '中共十四大', en: 'The 14th Party Congress' }, { zh: '中共十一届三中全会', en: 'The Third Plenum of the 11th Central Committee' }, { zh: '中共十九大', en: 'The 19th Party Congress' }],
+        options: [{ zh: '中共八大', en: 'The Eighth Party Congress' }, { zh: '中共十二届三中全会', en: 'The Third Plenum of the 12th Central Committee' }, { zh: '中共十一届三中全会', en: 'The Third Plenum of the 11th Central Committee' }, { zh: '中共十九大', en: 'The 19th Party Congress' }],
         answer: 2, ev: 'third_plenum',
         why: { zh: '1978年十一届三中全会把工作中心转移到经济建设上来，作出改革开放的决策，开启了改革开放和社会主义现代化建设新时期。', en: 'The 1978 Third Plenum shifted the focus to economic construction and decided on reform and opening up, beginning a new period of modernisation.' },
       },

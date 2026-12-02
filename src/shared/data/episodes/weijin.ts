@@ -123,7 +123,7 @@ export const WEIJIN: Episode[] = [
       {
         q: { zh: '诸葛亮主张刘备“外结好孙权”，主要是因为', en: 'Why did Zhuge Liang urge Liu Bei to ally with Sun Quan?' },
         options: [
-          { zh: '孙权据有江东、根基稳固，只宜联合抗曹', en: 'Sun Quan was firmly rooted in the east: an ally against Cao, not a target' },
+          { zh: '孙权据有江东，宜联合抗曹', en: 'Sun Quan held the east securely; better to ally against Cao' },
           { zh: '孙权是汉朝的皇帝', en: 'Sun Quan was the Han emperor' },
           { zh: '曹操已经同意与刘备平分天下', en: 'Cao Cao had already agreed to share the realm with Liu Bei' },
           { zh: '孙权兵力弱小，可以先联合再吞并', en: 'Sun Quan was weak, so Liu Bei could ally first and swallow him later' },
@@ -881,7 +881,7 @@ export const WEIJIN: Episode[] = [
           { zh: '战乱多在都城一带，江南大部较安定', en: 'Fighting stayed near the capital; most of the south was calm' },
           { zh: '南朝统一了北方', en: 'The south had united the north' },
           { zh: '南朝各代都废除了农民的赋税', en: 'Each southern dynasty abolished the farmers’ taxes' },
-          { zh: '北方人口全部南迁，北方从此荒废', en: 'Every northerner had moved south, leaving the north empty' },
+          { zh: '北方人口全部南迁，北方从此彻底荒废', en: 'Every northerner had moved south, leaving the north wholly empty' },
         ],
         answer: 0,
         why: { zh: '朝代更替多是上层的权力争夺，加上东晋以来积累的人口和技术，江南生产得以持续发展。', en: 'Changes of dynasty were mostly struggles at the top; with the people and skills gathered since the Eastern Jin, production kept rising.' },
@@ -900,7 +900,7 @@ export const WEIJIN: Episode[] = [
       {
         q: { zh: '东晋南朝时期江南的开发，对中国历史的长远意义是', en: 'What was the long-term significance of the south’s development under the Eastern Jin and Southern Dynasties?' },
         options: [
-          { zh: '使南方成为政治中心', en: 'It made the south the political centre for good' },
+          { zh: '使南方从此成为全国的政治中心', en: 'It made the south the political centre of the whole country for good' },
           { zh: '结束了南北分裂', en: 'It ended the division of north and south' },
           { zh: '为经济重心南移奠定了基础', en: 'It laid the base for the southward shift of the economic centre' },
           { zh: '使北方经济彻底衰落', en: 'It ruined the northern economy' },
@@ -1015,7 +1015,7 @@ export const WEIJIN: Episode[] = [
         options: [
           { zh: '都是佛教经典', en: 'They are all Buddhist scriptures' },
           { zh: '都建立在长期观察、计算和实践上', en: 'All rested on long observation, calculation and practice' },
-          { zh: '都是在统一王朝的支持下完成的', en: 'All were made with the backing of a unified dynasty' },
+          { zh: '都是在统一王朝的大力支持下完成的', en: 'All were made with the strong backing of a unified dynasty' },
           { zh: '都是从外国传入的', en: 'All came from abroad' },
         ],
         answer: 1,
@@ -1038,7 +1038,7 @@ export const WEIJIN: Episode[] = [
           { zh: '战争本身直接产生了科技和文化成就', en: 'War itself directly produced the advances in science and culture' },
           { zh: '这一时期完全没有战争', en: 'There was in fact no war' },
           { zh: '各族交融、南北交流和佛教传入带来新内容', en: 'Peoples mixing, north–south contact and Buddhism brought new ideas' },
-          { zh: '只有北方取得了成就，南方文化停滞', en: 'Only the north achieved anything; southern culture stood still' },
+          { zh: '只有北方取得了文化成就，南方文化则完全停滞', en: 'Only the north achieved anything in culture; southern culture stood wholly still' },
         ],
         answer: 2,
         why: { zh: '不同民族、地区和外来文化在交流中相互融合，使这一时期的科技与文化更加丰富。南北方都取得了成就。', en: 'Peoples, regions and foreign cultures met and mixed, enriching science and culture; both north and south contributed.' },

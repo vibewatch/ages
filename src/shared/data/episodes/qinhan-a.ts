@@ -126,8 +126,8 @@ export const QINHAN_A: Episode[] = [
         options: [
           { zh: '灌溉关中平原', en: 'To water the Guanzhong plain' },
           { zh: '运送兵员粮草，抵御北方的匈奴', en: 'To carry men and grain north against the Xiongnu' },
-          { zh: '沟通湘江和漓江，向岭南运送兵员粮草', en: 'To link the Xiang and Li rivers and supply the Lingnan campaign' },
-          { zh: '连接黄河与长江，方便南北漕运', en: 'To join the Yellow River and Yangtze for grain transport' },
+          { zh: '沟通湘江和漓江，向岭南运兵运粮', en: 'To link the Xiang and Li rivers to supply the Lingnan army' },
+          { zh: '连接黄河与长江，方便南北之间的漕运', en: 'To join the Yellow River and Yangtze for north–south grain transport' },
         ],
         answer: 2,
         why: { zh: '灵渠连接了长江和珠江两大水系，船只可以把兵员和粮食运到岭南前线。灌溉关中的是郑国渠。', en: 'Lingqu joined the Yangtze and Pearl river systems so boats could carry men and grain to the Lingnan front. The canal that watered Guanzhong was the Zhengguo Canal.' },
@@ -258,7 +258,7 @@ export const QINHAN_A: Episode[] = [
       {
         q: { zh: '下列哪一项最能说明刘邦能战胜项羽的原因？', en: 'Which best explains why Liu Bang beat Xiang Yu?' },
         options: [
-          { zh: '刘邦的军队一开始就比项羽强大', en: 'Liu Bang’s army was stronger than Xiang Yu’s from the start' },
+          { zh: '刘邦的军队从一开始就比项羽的强大得多', en: 'Liu Bang’s army was far stronger than Xiang Yu’s right from the start' },
           { zh: '刘邦约法三章争取民心，并善于用人', en: 'Liu Bang won hearts with three simple laws and used able men' },
           { zh: '刘邦得到了匈奴骑兵的援助', en: 'Liu Bang had the help of Xiongnu cavalry' },
           { zh: '项羽没有参加反秦战争', en: 'Xiang Yu took no part in the war on Qin' },
