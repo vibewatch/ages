@@ -141,9 +141,17 @@ describe('search', () => {
       for (const q of ['鸦片战争', '鴉片戰爭']) expect(top(q, 2).sort(), q).toEqual(['episode:opium-war', 'event:opium_war']);
       expect(top('Opium War')).toEqual(['event:opium_war']);
       for (const q of ['长安', '長安']) expect(top(q), q).toEqual(['place:xian']);
-      // Xi'an the city beats people whose pinyin merely starts with xian (Xiang Yu, Xianfeng)
-      for (const q of ['西安', "Xi'an", 'Xi’an', 'Xian', 'XI AN']) expect(top(q, 2), q).toContain('place:xian');
-      expect(top('北京', 3)).toContain('place:beijing');
+      // a city's name typed in full is the city, ahead of events whose titles start with it (西安事变, 北京人, 香港回归) and
+      // people whose pinyin merely starts with xian (Xiang Yu, Xianfeng); an old name too (长安, 汴梁), today's name first
+      for (const q of ['西安', "Xi'an", 'Xi’an', 'Xian', 'XI AN']) expect(top(q, 2), q).toEqual(['place:xian', 'event:xian_incident']);
+      for (const q of ['北京', 'Beijing']) expect(top(q), q).toEqual(['place:beijing']);
+      for (const q of ['南京', 'Nanjing']) expect(top(q), q).toEqual(['place:nanjing']);
+      for (const q of ['洛阳', 'Luoyang']) expect(top(q), q).toEqual(['place:luoyang']);
+      for (const q of ['开封', '汴梁', 'Kaifeng']) expect(top(q), q).toEqual(['place:kaifeng']);
+      for (const q of ['杭州', '临安', 'Hangzhou']) expect(top(q), q).toEqual(['place:hangzhou']);
+      for (const q of ['上海', '香港', '南昌', '遵义']) expect(top(q, 2)[0], q).toMatch(/^place:/);
+      // …but a site (赤壁) stays under its event, and a one-character old name (吴, 鲁) is a state's as much as a city's
+      expect(top('吴')[0]).not.toMatch(/^place:/);
       expect(top('科举')).toEqual(['event:keju']);
       expect(top('科舉')).toEqual(['event:keju']);
       // a textbook term the episode teaches (its key-term list), though no title carries it

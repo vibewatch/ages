@@ -756,16 +756,14 @@ test.describe('Ages atlas', () => {
     await page.keyboard.press('Escape');
     await expect(dlg).toBeHidden();
 
-    // (c) search: traditional 漢朝 finds both Han eras; Xi'an finds the city ahead of people named Xiang/Xian
+    // (c) search: traditional 漢朝 finds both Han eras; Xi'an finds the city first
     const q = page.locator('.search .q');
     const hits = () => page.locator('.search .hits li').evaluateAll(els => els.map(li => `${li.querySelector('.ty')?.className.replace(/.*\bty-(\w+).*/, '$1')}:${li.querySelector('.lb')?.firstChild?.textContent}`));
     await q.fill('漢朝');
     await expect.poll(async () => (await hits()).slice(0, 2).sort()).toEqual(['era:东汉', 'era:西汉']);
     await q.fill("Xi'an");
-    await expect.poll(async () => (await hits()).slice(0, 2)).toContain('place:西安');
-    const xian = await hits();
-    const firstPerson = xian.findIndex(x => x.startsWith('person:'));
-    expect(firstPerson === -1 || xian.indexOf('place:西安') < firstPerson).toBe(true);
+    // the city first, ahead of the 西安事变 that starts with its name and of people named Xiang/Xian
+    await expect.poll(async () => (await hits())[0]).toBe('place:西安');
     expect(await csp()).toEqual([]);
     expect(errs).toEqual([]);
   });
