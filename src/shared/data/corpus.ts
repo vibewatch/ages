@@ -70,11 +70,11 @@ const PERSON_WIKI: Record<string, { zh?: string; en?: string | null }> = {
   pekingman: { zh: '北京猿人' }, yao: { en: 'Emperor Yao' }, shun: { en: 'Emperor Shun' }, houji: { zh: '后稷 (人物)' },
   likui: { en: 'Li Kui (legalist)' }, zhuangzi: { en: 'Zhuang Zhou' }, xunzi: { en: 'Xunzi (philosopher)' },
   libing: { en: 'Li Bing (Qin)' }, wangjian: { en: 'Wang Jian (Qin)' }, zhangliang: { en: 'Zhang Liang (Western Han)' },
-  huhanye: { en: 'Huhanye' }, mayuan: { en: 'Ma Yuan (Han dynasty)' }, wangjun: { en: 'Wang Jun (Jin dynasty)' },
+  luxun: { en: 'Lu Xun (Eastern Wu)' }, huhanye: { en: 'Huhanye' }, mayuan: { en: 'Ma Yuan (Han dynasty)' }, wangjun: { en: 'Wang Jun (Jin dynasty)' },
   liuyuan: { en: 'Liu Yuan (Han-Zhao)' }, wangmeng: { en: 'Wang Meng (Former Qin)' }, fujian: { en: 'Fu Jian (337–385)' },
   liuyu: { en: 'Emperor Wu of Song' }, yangjian: { en: 'Emperor Wen of Sui' }, lichun: { zh: '李春 (隋朝)', en: null },
   'wangbo-sui': { en: null }, limi: { zh: '李密 (隋朝)', en: 'Li Mi (Sui dynasty)' }, lijing: { en: 'Li Jing (Tang dynasty)' },
-  wangbo: { en: 'Wang Bo (poet)' }, jianzhen: { en: 'Jianzhen' }, liyu_nt: { en: 'Li Yu (Southern Tang)' },
+  wangbo: { en: 'Wang Bo (poet)' }, jianzhen: { en: 'Jianzhen' }, yixing: { en: 'Yi Xing' }, liyu_nt: { en: 'Li Yu (Southern Tang)' },
   liuyong: { en: 'Liu Yong (Song dynasty)' }, zhangzai: { zh: '张载 (北宋)' }, chengyi: { en: 'Cheng Yi (philosopher)' },
   ligang: { en: 'Li Gang (Song dynasty)' }, mengyuanlao: { en: 'Dongjing Meng Hua Lu' }, sabanzhida: { zh: '萨迦·班智达' },
   tuotuo: { en: "Toqto'a (Yuan dynasty)" }, liuji: { zh: '刘伯温', en: 'Liu Bowen' }, songli: { zh: '宋礼 (尚书)', en: null },
@@ -242,8 +242,8 @@ export function importedEvents(curated: HistEvent[]): HistEvent[] {
     const title = shortTitle(m.title);
     const who = peopleIn(m.title.zh, m.year);
     const people = who?.map(p => p.name);
-    // the first person named, else an article on the event itself where Wikipedia has one (a headline is rarely a title)
-    const wiki = who ? personWiki(who[0]) : chronicleWiki(m.title.zh);
+    // an article on the event itself where one is listed (a headline is rarely a title), else the first person named
+    const wiki = chronicleWiki(m.title.zh) ?? (who ? personWiki(who[0]) : undefined);
     return {
       id: m.id, scope: 'china', year: m.year, kind, lon: m.lon, lat: m.lat, weight: 3,
       title,

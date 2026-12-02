@@ -69,7 +69,7 @@ P('北京人', [115.93, 39.69], { en: 'Peking Man', role: 'scholar', year: -5000
   desc: ['约七十万至二十万年前生活在周口店的直立人，会打制石器、使用天然火。', 'Homo erectus of Zhoukoudian (c. 700,000–200,000 years ago) who made stone tools and kept fire.'] });
 LIFE_LIST[LIFE_LIST.length - 1].model = hero(C1 + 'lf_pekingman', 'cave');
 B('zhoukoudian', ['周口店洞穴', 'Zhoukoudian cave'], [115.2, 40.6], { kind: 'cave' },
-  ['北京人与山顶洞人居住的石灰岩洞穴，出土头盖骨、石器与灰烬层。', 'Limestone caves of Peking Man and Upper Cave Man: skulls, stone tools and thick ash layers.'], { wiki: ['周口店北京人遗址', 'Zhoukoudian'] });
+  ['北京人与山顶洞人居住的石灰岩洞穴，出土头盖骨、石器与灰烬层。', 'Limestone caves of Peking Man and Upper Cave Man: skulls, stone tools and thick ash layers.'], { wiki: ['周口店北京人遗址', 'Zhoukoudian Peking Man Site'] });
 C('fire', ['钻木取火', 'Making fire'], [111.0, 38.2], hero(C1 + 'lf_fire', 'cave'),
   ['用火让先民熟食、取暖、驱兽，是人类进化的关键一步。', 'Fire let early people cook, keep warm and drive off beasts — a turning point in human evolution.'], { wiki: ['钻木取火', 'Fire making'] });
 F('forage', ['采集与渔猎', 'Foraging and fishing'], [108.4, 31.6], hero(FD + 'lf_forage', 'hut'),
@@ -253,7 +253,7 @@ P('陈寿', [106.1, 30.8], { prop: 'brush', year: 280, en: 'Chen Shou',
 B('jingu', ['金谷园', 'Golden Valley Garden'], [111.6, 35.0], hero(A2 + 'lf_pavilion', 'temple', { style: 'jingu' }),
   ['富豪石崇在洛阳的别墅园林，斗富奢华，西晋风气的缩影。', 'Shi Chong\'s lavish villa garden at Luoyang, emblem of Western Jin luxury.'], { wiki: ['金谷园', 'Jingu Garden'] });
 F('tangbing', ['汤饼', 'Noodle soup'], [114.6, 34.2], hero(FD + 'lf_noodles', 'ding'),
-  ['束皙《饼赋》记载的汤饼即面片汤，是面条的前身。', 'The "soup cakes" praised in Shu Xi\'s Rhapsody on Bread — forerunner of noodles.'], { wiki: ['汤饼', 'Chinese noodles'] });
+  ['束皙《饼赋》记载的汤饼即面片汤，是面条的前身。', 'The "soup cakes" praised in Shu Xi\'s Rhapsody on Bread — forerunner of noodles.'], { wiki: ['面条', 'Chinese noodles'] });
 P('左思', [112.0, 33.8], { prop: 'scroll', year: 290, en: 'Zuo Si', tier: 2,
   desc: ['作《三都赋》，豪贵之家竞相传写，“洛阳纸贵”。', 'His Rhapsody on the Three Capitals was copied so much that "paper grew dear in Luoyang".'] });
 P('裴秀', [111.0, 36.2], { en: 'Pei Xiu', role: 'scholar', year: 268, prop: 'scroll', tier: 2,
@@ -283,7 +283,7 @@ B('songyue', ['嵩岳寺塔', 'Songyue Pagoda'], [113.0, 34.5], hero(A1 + 'lf_so
 B('xuankong', ['悬空寺', 'Hanging Temple'], [113.7, 39.66], hero('china/cn_hangingtemple', 'temple'),
   ['北魏始建于恒山峭壁之上，佛道儒三教合一。', 'Begun in the Northern Wei, clinging to a cliff of Mount Heng, shared by three faiths.'], { wiki: ['悬空寺', 'Hanging Temple'], tier: 2 });
 F('sushi', ['寺院素斋', 'Temple vegetarian food'], [118.8, 32.06], hero(FD + 'lf_vegetarian', 'temple'),
-  ['梁武帝崇佛，颁《断酒肉文》，僧人从此素食，“南朝四百八十寺”。', 'Emperor Wu of Liang banned meat and wine for monks — Chinese Buddhist vegetarian cooking began.'], { wiki: ['素食', 'Buddhist cuisine'] });
+  ['梁武帝崇佛，颁《断酒肉文》，僧人从此素食，“南朝四百八十寺”。', 'Emperor Wu of Liang banned meat and wine for monks — Chinese Buddhist vegetarian cooking began.'], { wiki: ['素斋', 'Buddhist cuisine'] });
 P('贾思勰', [118.5, 36.7], { prop: 'herbs', year: 540, en: 'Jia Sixie', tier: 2,
   desc: ['著《齐民要术》，中国现存最早最完整的农书。', 'Wrote Essential Techniques for the Welfare of the People, the oldest complete Chinese farming manual.'] });
 P('郦道元', [115.98, 39.48], { en: 'Li Daoyuan', role: 'scholar', year: 515, prop: 'book', tier: 2,

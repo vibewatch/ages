@@ -286,6 +286,7 @@ const CHRONICLE: Record<string, Pair> = {
   '元成宗死，海山自漠北南下即位，是为元武宗': ['大都政变', ''],
   '王祯《农书》成书，详细绘录各种农具': ['王祯农书', ''],
   '恢复科举后首次会试在大都举行': ['中国科举制度', ''],
+  '元仁宗下诏恢复科举，以朱熹注释的四书取士': ['延祐复科', 'Imperial examination'],
   '南坡之变，元英宗硕德八剌在上都南坡被权臣弑杀': ['南坡之变', ''],
   '两都之战，燕帖木儿拥立图帖睦尔，攻破上都': ['天历之变', 'War of the Two Capitals'],
   '元明宗和世瓎在旺忽察都暴卒，元文宗复位': ['元明宗', 'Khutughtu Khan Kusala'],
@@ -404,7 +405,7 @@ export const chronicleWiki = (headline: string): Wiki | undefined => wiki(CHRONI
 
 /** The article a map place links to, by its name (curated) or its modern location (imported settlements). */
 const PLACE: Record<string, Pair> = {
-  '大同': ['大同市', 'Datong'], '辽上京': ['上京临潢府', 'Linhuangfu'], '金上京': ['会宁府', 'Huiningfu'], '大理': ['大理市', 'Dali City'],
+  '大同': ['大同市', 'Datong'], '台北': ['台北市', 'Taipei'], '崖山': ['崖门镇', 'Yamen, Guangdong'], '辽上京': ['上京临潢府', 'Linhuangfu'], '金上京': ['会宁府', 'Huiningfu'], '大理': ['大理市', 'Dali City'],
   '临淄': ['临淄区', 'Linzi, Zibo'], '郢': ['郢', 'Ying (Chu)'], '喀什': ['喀什市', 'Kashgar'], '轮台': ['轮台县', 'Luntai County'],
   '井冈山': ['井冈山', 'Jinggang Mountains'], '小岗村': ['小岗村', 'Xiaogang, Anhui'], '河姆渡': ['河姆渡遗址', 'Hemudu culture'],
   '良渚': ['良渚遗址', 'Liangzhu culture'], '大汶口': ['大汶口遗址', 'Dawenkou culture'], '长平': ['长平之战', 'Battle of Changping'],
@@ -484,9 +485,9 @@ const PLACE: Record<string, Pair> = {
   '江西庐山星子': ['庐山市', 'Lushan City'], '江西景德镇': ['景德镇市', 'Jingdezhen'], '福建莆田': ['莆田市', 'Putian'],
   '福建南平': ['南平市', 'Nanping'], '福建邵武': ['邵武市', 'Shaowu'], '广东惠州': ['惠州市', 'Huizhou'],
   '广西河池宜州': ['宜州区', 'Yizhou District, Hechi'], '安徽安庆': ['安庆市', 'Anqing'], '重庆合川钓鱼城': ['钓鱼城遗址', 'Diaoyucheng'],
-  '蒙古国哈拉和林': ['哈拉和林', 'Karakorum'], '内蒙古正蓝旗': ['正蓝旗', 'Plain Blue Banner'], '北京通州': ['通州区', 'Tongzhou, Beijing'],
+  '蒙古国哈拉和林': ['哈拉和林', 'Karakorum'], '内蒙古正蓝旗': ['正蓝旗 (内蒙古)', 'Plain Blue Banner, Inner Mongolia'], '北京通州': ['通州区', 'Tongzhou, Beijing'],
   '山东济宁': ['济宁市', 'Jining'], '山东临清': ['临清市', 'Linqing'], '上海松江': ['松江区', 'Songjiang, Shanghai'],
-  '台湾澎湖': ['澎湖群岛', 'Penghu'], '贵州贵阳': ['贵阳市', 'Guiyang'], '云南保山': ['保山市', 'Baoshan, Yunnan'],
+  '台湾澎湖': ['澎湖群岛', 'Penghu'], '贵州贵阳': ['贵阳市', 'Guiyang'], '云南丽江': ['丽江市', 'Lijiang'], '辽宁抚顺': ['抚顺市', 'Fushun'], '云南保山': ['保山市', 'Baoshan, Yunnan'],
   '西藏萨迦': ['萨迦县', 'Sa\'gya County'], '甘肃陇西': ['陇西县', 'Longxi County'], '河北张家口宣化': ['宣化区', 'Xuanhua, Zhangjiakou'],
   '河北张家口': ['张家口市', 'Zhangjiakou'], '江苏无锡': ['无锡市', 'Wuxi'], '福建龙海海澄': ['海澄县', 'Haicheng County'],
   '福建厦门': ['厦门市', 'Xiamen'], '台湾基隆': ['基隆市', 'Keelung'], '湖北十堰郧阳': ['郧阳区', 'Yunyang, Shiyan'],
@@ -515,6 +516,6 @@ const PLACE: Record<string, Pair> = {
   '湖北荆门': ['荆门市', 'Jingmen'], '山西运城': ['运城市', 'Yuncheng'], '江苏太仓浏河': ['浏河镇', 'Liuhe, Taicang'],
   '江苏盐城': ['盐城市', 'Yancheng'], '福建龙岩': ['龙岩市', 'Longyan'], '广东高州': ['高州市', 'Gaozhou'],
   '内蒙古多伦': ['多伦县', 'Duolun County'], '大散关': ['大散关', 'Dasan Pass'], '萧关': ['萧关', ''], '紫荆关': ['紫荆关', ''],
-  '喜峰口': ['喜峰口', ''], '武胜关': ['武胜关', ''], '仙霞关': ['仙霞关', ''],
+  '喜峰口': ['喜峰口', ''], '娄山关': ['娄山关', ''], '武胜关': ['武胜关', ''], '仙霞关': ['仙霞关', ''],
 };
 export const placeWiki = (name: string): Wiki | undefined => wiki(PLACE[name]);
