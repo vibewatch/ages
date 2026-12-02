@@ -17,7 +17,7 @@ import { EVENT } from '../../src/shared/data/events.ts';
 import { PLACE } from '../../src/shared/data/places.ts';
 import { TRAIL, TRAILS, trailsForEvent, trailsForPlace } from '../../src/shared/data/trails.ts';
 import { WORLD_MILESTONES, eventWorldLink, worldForRange } from '../../src/shared/data/world-sync.ts';
-import { parseYearQuery, search } from '../../src/shared/lib/search.ts';
+import { norm, parseYearQuery, search } from '../../src/shared/lib/search.ts';
 import { addYears, ANCHORS, clampYear, eraAt, formatYear, rulerAt, tToYear, ticks, yearToT } from '../../src/shared/lib/timeline.ts';
 
 describe('timeline', () => {
@@ -101,6 +101,68 @@ describe('search', () => {
     expect(search('繁荣与开放', full).some(h => h.type === 'lesson' && h.id === 'g7b-1')).toBe(true);
     expect(search('丝路驼铃', full).some(h => h.type === 'trail' && h.id === 'silk-maritime')).toBe(true);
     expect(search('Imperial Capitals', full).some(h => h.type === 'trail' && h.id === 'capitals')).toBe(true);
+  });
+
+  describe('learner queries', () => {
+    const all = { ...src, people: PEOPLE, journeys: JOURNEYS, life: LIFE.filter(l => !l.person), lessons: LESSONS, trails: TRAILS, episodes: EPISODES };
+    const top = (q: string, n = 1) => search(q, all, 8).slice(0, n).map(h => `${h.type}:${h.id}`);
+
+    it('normalises case, diacritics, apostrophes, spaces and book-title marks', () => {
+      expect(norm("Xi'an")).toBe('xian');
+      expect(norm('Xi’an')).toBe('xian');
+      expect(norm('XI AN')).toBe('xian');
+      expect(norm('Lǚ')).toBe('lu');
+      expect(norm('《史记》')).toBe('史记');
+      expect(norm('Sun Yat-sen')).toBe(norm('Sun Yatsen'));
+      expect(norm('漢朝')).toBe('汉朝');
+      expect(norm('鴉片戰爭')).toBe('鸦片战争');
+      expect(norm('孫中山')).toBe('孙中山');
+    });
+
+    it('puts the era first for a dynasty name, with or without 朝/代/dynasty', () => {
+      for (const q of ['唐', '唐朝', '唐代', 'Tang', 'tang dynasty']) expect(top(q), q).toEqual(['era:tang']);
+      for (const q of ['明朝', 'Ming']) expect(top(q), q).toEqual(['era:ming']);
+      for (const q of ['清朝', 'Qing']) expect(top(q), q).toEqual(['era:qing']);
+      // a split dynasty: both halves, whichever the learner meant (and traditional 漢)
+      for (const q of ['汉', '汉朝', '漢朝', 'Han', 'Han dynasty']) expect(top(q, 2).sort(), q).toEqual(['era:ehan', 'era:whan']);
+      for (const q of ['宋', '宋朝', 'Song']) expect(top(q, 2).sort(), q).toEqual(['era:bsong', 'era:nsong']);
+      // an exact era name beats the family match: 夏 is Xia before Western Xia
+      expect(top('夏', 2)).toEqual(['era:xia', 'era:xixia']);
+    });
+
+    it('puts a person card first for their name, alias or English name', () => {
+      for (const q of ['秦始皇', '嬴政', 'Qin Shi Huang', 'qinshihuang']) expect(top(q), q).toEqual(['person:qinshihuang']);
+      for (const q of ['孙中山', '孫中山', 'Sun Yat-sen', 'sun yatsen']) expect(top(q), q).toEqual(['person:sunzhongshan']);
+      for (const q of ['孔子', 'Confucius']) expect(top(q, 2), q).toContain('person:kongzi');
+    });
+
+    it('finds events, places, terms and years', () => {
+      expect(top('赤壁', 2)).toEqual(['event:chibi', 'place:chibi']);
+      for (const q of ['鸦片战争', '鴉片戰爭']) expect(top(q, 2).sort(), q).toEqual(['episode:opium-war', 'event:opium_war']);
+      expect(top('Opium War')).toEqual(['event:opium_war']);
+      for (const q of ['长安', '長安']) expect(top(q), q).toEqual(['place:xian']);
+      // Xi'an the city beats people whose pinyin merely starts with xian (Xiang Yu, Xianfeng)
+      for (const q of ['西安', "Xi'an", 'Xi’an', 'Xian', 'XI AN']) expect(top(q, 2), q).toContain('place:xian');
+      expect(top('北京', 3)).toContain('place:beijing');
+      expect(top('科举')).toEqual(['event:keju']);
+      expect(top('科舉')).toEqual(['event:keju']);
+      // a textbook term the episode teaches (its key-term list), though no title carries it
+      expect(top('三省六部')).toEqual(['episode:sui-unify']);
+      expect(top('史记')).toEqual(['event:shiji']);
+      expect(top('《史记》')).toEqual(['event:shiji']);
+      expect(top('天工开物')).toEqual(['event:ming_science']);
+      expect(top('辛亥革命')).toEqual(['episode:xinhai']);
+      for (const q of ['1840', '前221', '221 BC', '221BC', '公元前221年']) expect(search(q, all, 8)[0].type, q).toBe('year');
+      expect(top('前221', 2)).toEqual(['year:-221', 'event:qin_unify']);
+      expect(top('1840', 2)).toEqual(['year:1840', 'event:opium_war']);
+    });
+
+    it('returns no duplicate hits', () => {
+      for (const q of ['唐', '汉', '秦始皇', '鸦片战争', '长安', 'Xian', '科举', '1840']) {
+        const keys = search(q, all, 50).map(h => `${h.type}:${h.id}`);
+        expect(new Set(keys).size, q).toBe(keys.length);
+      }
+    });
   });
 });
 
