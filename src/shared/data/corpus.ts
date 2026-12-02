@@ -178,20 +178,37 @@ export function shortTitle(s: I18n): I18n {
   return { zh: cut(s.zh, /[：:；;，]/, 18), en: cut(s.en, /[:;]| — | – /, 64) };
 }
 
+// people's name tokens (2+ characters) by their first character, for peopleIn (one pass over a headline, not every token)
+let tokensByChar: Map<string, { t: string; i: number }[]> | undefined;
+/** People whose tokens the headline names, in PEOPLE order (at most 4). */
 function peopleIn(zh: string): I18n[] | undefined {
-  const out: I18n[] = [];
-  for (const p of PEOPLE) if (p.tokens.some(t => t.length > 1 && zh.includes(t))) out.push(p.name);
-  return out.length ? out.slice(0, 4) : undefined;
+  if (!tokensByChar) {
+    tokensByChar = new Map();
+    PEOPLE.forEach((p, i) => { for (const t of p.tokens) if (t.length > 1) { const l = tokensByChar!.get(t[0]); if (l) l.push({ t, i }); else tokensByChar!.set(t[0], [{ t, i }]); } });
+  }
+  const hit = new Set<number>();
+  for (let k = 0; k < zh.length; k++) for (const x of tokensByChar.get(zh[k]) ?? []) if (zh.startsWith(x.t, k)) hit.add(x.i);
+  return hit.size ? [...hit].sort((a, b) => a - b).slice(0, 4).map(i => PEOPLE[i].name) : undefined;
 }
 
 /** Chronicle milestones and landmark events, minus those already told by a curated event (same year ±1, nearby). */
 export function importedEvents(curated: HistEvent[]): HistEvent[] {
   const all = [...J.milestones, ...J.landmarks];
   const kept: typeof all = [];
+  // (filed by year, so an entry is checked only against those of its own and the neighbouring years)
+  const keptIn = new Map<Year, typeof all>(), curatedIn = new Map<Year, HistEvent[]>();
+  for (const c of curated) { const y = Math.floor(c.year), l = curatedIn.get(y); if (l) l.push(c); else curatedIn.set(y, [c]); }
+  const told = (m: (typeof all)[number]) => {
+    const y = Math.floor(m.year);
+    for (let d = -1; d <= 1; d++) if (curatedIn.get(y + d)?.some(c => Math.abs(c.year - m.year) <= 1 && near(c, m, 1.5))) return true;
+    return false;
+  };
   for (const m of all) {
-    if (kept.some(k => k.year === m.year && near(k, m, 0.5))) continue;
-    if (curated.some(c => Math.abs(c.year - m.year) <= 1 && near(c, m, 1.5))) continue;
+    if (keptIn.get(m.year)?.some(k => near(k, m, 0.5))) continue;
+    if (told(m)) continue;
     kept.push(m);
+    const l = keptIn.get(m.year);
+    if (l) l.push(m); else keptIn.set(m.year, [m]);
   }
   return kept.map(m => {
     const kind = kindOf(m.title.zh, m.year);
