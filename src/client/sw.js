@@ -5,8 +5,9 @@
  *   an incomplete install leaves the previous worker in place;
  * - the app shell and build files: cache first, so an active worker serves one consistent build;
  * - other pages under the scope: left to the network.
- * Updates: a complete new version waits until the page asks it to take over (at once if the visitor has not started,
- * else when they next leave the tab: src/client/main.ts), then drops the previous cache for this scope. */
+ * Updates: a complete new version waits until the page asks it to take over (at once if the visitor has not started
+ * and no other tab is open, else when they choose to reload: src/client/main.ts), then drops the previous cache for
+ * this scope. */
 const VERSION = '__VERSION__';
 const PRECACHE = [/* __PRECACHE__ */];
 const SCOPE = new URL(self.registration.scope);
@@ -24,9 +25,18 @@ self.addEventListener('install', e => {
 });
 
 // a new version waits while pages of the old one are open (they may still lazy-load the old build's files from the old
-// cache); the page tells it to take over when it is ready to reload (src/client/main.ts)
+// cache); the page tells it to take over when it is ready to reload (src/client/main.ts). 'skipWaiting' (a page the
+// visitor has not used yet) is ignored while another window of this scope is open, so a fresh tab never pulls the
+// version out from under a lesson or quiz in another; 'takeOver' is the visitor choosing to reload into the new version.
 self.addEventListener('message', e => {
-  if (e.data === 'skipWaiting') e.waitUntil(self.skipWaiting());
+  if (e.data === 'takeOver') e.waitUntil(self.skipWaiting());
+  else if (e.data === 'skipWaiting') {
+    // (includeUncontrolled: the open pages are controlled by the active worker, not by this waiting one)
+    e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true })
+      .then(wins => {
+        if (!wins.some(w => w.id !== e.source?.id && w.url.startsWith(SCOPE.href))) return self.skipWaiting();
+      }));
+  }
 });
 
 self.addEventListener('activate', e => {

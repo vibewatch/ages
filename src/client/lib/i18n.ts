@@ -354,6 +354,8 @@ const S = {
   loadFail: { zh: '地图数据加载失败，请检查网络连接后重试。', en: 'The map data could not be loaded. Please check your connection and try again.' },
   glLost: { zh: '显卡绘图上下文已丢失，正在尝试恢复…', en: 'The graphics context was lost; trying to recover…' },
   reload: { zh: '重新加载', en: 'Reload' },
+  updReady: { zh: '新版本已就绪，重新加载即可使用。', en: 'A new version is ready. Reload to use it.' },
+  later: { zh: '稍后', en: 'Later' },
   // HUD
   hub: { zh: '专题：篇章专题、人物行迹与专题脉络', en: 'Themes: episode themes, journeys and thematic trails' },
   settings: { zh: '地图设置', en: 'Map settings' },

@@ -26,21 +26,47 @@ function fatal(msg: string, retry: boolean): void {
 // offline support (production builds only; see src/client/sw.js)
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   const hadController = !!navigator.serviceWorker.controller;
+  // a new version is installed and waiting: it takes over (and the page reloads into it) at once only if the visitor has
+  // not started yet; otherwise a small notice offers the reload and the page is never reloaded under them — a quiz,
+  // lesson, story or presentation in progress keeps its place (the update also applies once every tab is closed)
+  let used = false;
+  let chose = false;
+  let pending: ServiceWorker | null = null;
+  let notice: HTMLElement | null = null;
+  const offer = (w: ServiceWorker | null) => {
+    if (notice) return;
+    notice = h('div', { class: 'sw-note', role: 'status' },
+      h('span', { text: t('updReady') }),
+      h('button', {
+        type: 'button', class: 'btn primary', text: t('reload'),
+        onclick: () => {
+          chose = true;
+          if (w?.state === 'installed') w.postMessage('takeOver');
+          else location.reload();
+        },
+      }),
+      h('button', { type: 'button', class: 'btn', text: t('later'), onclick: () => notice?.remove() }));
+    document.body.append(notice);
+  };
+  for (const ev of ['pointerdown', 'keydown'] as const) {
+    addEventListener(ev, () => {
+      used = true;
+      // a waiting version this page could not adopt (another tab was open): offer it now
+      if (pending?.state === 'installed') offer(pending);
+    }, { once: true, capture: true });
+  }
   let refreshing = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (!hadController || refreshing) return;
+    // another tab took the new version over: a page in use only gets the notice
+    if (used && !chose) { offer(null); return; }
     refreshing = true;
     location.reload();
   });
-  // a new version is installed and waiting: let it take over (and reload into it) at once if the visitor has not
-  // started yet, otherwise the next time they leave the tab, so a lesson, story or open article is never cut off
-  let used = false;
-  for (const ev of ['pointerdown', 'keydown'] as const) addEventListener(ev, () => { used = true; }, { once: true, capture: true });
   const adopt = (w: ServiceWorker | null) => {
     if (!w || !hadController) return;
-    const go = () => w.postMessage('skipWaiting');
-    if (!used) go();
-    else document.addEventListener('visibilitychange', () => { if (document.hidden) go(); });
+    if (used) offer(w);
+    else { pending = w; w.postMessage('skipWaiting'); }
   };
   addEventListener('load', () => {
     navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`, { updateViaCache: 'none' })

@@ -25,7 +25,10 @@ function harness() {
   const fetch = vi.fn(async () => new Response('newer network shell'));
   const self = {
     registration: { scope: 'https://example.test/ages/' },
-    clients: { claim: vi.fn(async () => {}) },
+    clients: {
+      claim: vi.fn(async () => {}),
+      matchAll: vi.fn(async (_options?: object): Promise<{ id: string; url: string }[]> => []),
+    },
     skipWaiting: vi.fn(async () => {}),
     addEventListener: (type: string, handler: (event: Event) => void) => listeners.set(type, handler),
   };
@@ -71,6 +74,33 @@ describe('offline service worker', () => {
     let done: Promise<unknown> | undefined;
     listeners.get('message')!({ data: 'skipWaiting', waitUntil: (p: Promise<unknown>) => { done = p; } } as never);
     await done;
+    expect(self.skipWaiting).toHaveBeenCalledOnce();
+  });
+
+  it('does not take over from a fresh tab while another tab of the app is open', async () => {
+    const { self, listeners } = harness();
+    const message = async (data: string, source?: { id: string }) => {
+      let done: Promise<unknown> | undefined;
+      listeners.get('message')!({ data, source, waitUntil: (p: Promise<unknown>) => { done = p; } } as never);
+      await done;
+    };
+    self.clients.matchAll.mockResolvedValue([
+      { id: 'fresh', url: 'https://example.test/ages/?year=1405' },
+      { id: 'other-app', url: 'https://example.test/other/' },
+    ]);
+    await message('skipWaiting', { id: 'fresh' });
+    expect(self.clients.matchAll).toHaveBeenCalledWith({ type: 'window', includeUncontrolled: true });
+    expect(self.skipWaiting).toHaveBeenCalledOnce();
+
+    self.skipWaiting.mockClear();
+    self.clients.matchAll.mockResolvedValue([
+      { id: 'fresh', url: 'https://example.test/ages/' },
+      { id: 'mid-quiz', url: 'https://example.test/ages/#lesson=x' },
+    ]);
+    await message('skipWaiting', { id: 'fresh' });
+    expect(self.skipWaiting).not.toHaveBeenCalled();
+    // the visitor chose to reload into the new version
+    await message('takeOver', { id: 'mid-quiz' });
     expect(self.skipWaiting).toHaveBeenCalledOnce();
   });
 
