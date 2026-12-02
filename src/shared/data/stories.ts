@@ -675,11 +675,14 @@ export const STORIES: Record<string, StoryStep[]> = {
   jianzhen: [
     title('鉴真东渡', 'Jianzhen Sails to Japan', '753年 · 六次东渡 · 唐招提寺', '753 · The sixth attempt reaches Japan'), year(753), fly(125, 32, 34, 0.85),
     cap('扬州大明寺高僧鉴真应日本留学僧邀请，历经十余年五次东渡失败、双目失明仍矢志不渝。', 'Invited by Japanese monks, Master Jianzhen of Yangzhou perseveres through five failed crossings and blindness.'),
-    // down the Yangtze the route is drawn; the crossing to Japan goes by sea, so the junk sails on without a line
+    // down the Yangtze the route is drawn; the crossing to Japan goes by sea, so the junk sails on without a line. From
+    // the landing at 秋妻屋浦 the way runs overland by 太宰府 and the San'yōdō to 难波 and Nara.
     { do: 'route', model: { kind: 'junk' }, dur: 1.4, color: '#2e86c1', keep: true, trail: true, label: lbl('第六次东渡航线', '6th Crossing'),
       pts: [[119.42, 32.39], [120.6, 31.9], [121.3, 31.6]] },
-    { do: 'route', model: { kind: 'junk' }, dur: 5.6, color: '#2e86c1', keep: true, trail: true, sea: true,
-      pts: [[121.3, 31.6], [121.8, 31.3], [124.5, 30.6], [128.0, 30.0], [130.3, 31.4], [130.4, 33.6], [132.5, 34.0], [135.0, 34.5], [135.8, 34.68]] },
+    { do: 'route', model: { kind: 'junk' }, dur: 3.4, color: '#2e86c1', keep: true, trail: true, sea: true,
+      pts: [[121.3, 31.6], [122.3, 31.2], [124.5, 30.6], [128.0, 30.0], [130.2, 31.35]] },
+    { do: 'route', dur: 2.2, color: '#2e86c1', keep: true, trail: true,
+      pts: [[130.2, 31.35], [130.52, 33.51], [130.88, 33.88], [130.94, 33.96], [131.47, 34.18], [132.46, 34.4], [133.92, 34.66], [134.69, 34.82], [135.19, 34.69], [135.5, 34.68], [135.8, 34.68]] },
     { do: 'spawn', lon: 135.8, lat: 34.68, model: { kind: 'temple', hero: 'sites-a/st_toshodaiji' }, label: lbl('唐招提寺', 'Tōshōdai-ji') },
     { do: 'fx', lon: 135.8, lat: 34.68, fx: 'glow', color: '#f1c40f', dur: 3 },
     banner(135.8, 34.68, '唐招提寺', 'Tōshōdai-ji in Nara', '#2e86c1', lbl('传授律宗 · 医药 · 建筑与雕塑', 'Buddhism, medicine & Tang architecture')),
@@ -862,8 +865,9 @@ export const STORIES: Record<string, StoryStep[]> = {
     year(1405), title('郑和下西洋', 'Zheng He’s Voyages', '1405—1433年 · 七下西洋', '1405–1433 · seven voyages'), fly(118, 25, 36, 0.84),
     cap('1405年，郑和率二百余艘船、两万七千余人从刘家港起航。', '1405: Zheng He sails from Liujiagang with over 200 ships and 27,000 men.'),
     { do: 'fleet', model: 'junk', dur: 14, color: '#d4ac0d', count: 7, keep: true, follow: true, label: lbl('郑和宝船', 'Treasure fleet'),
-      pts: [[121.1, 31.6], [122.5, 29.5], [119.9, 25.9], [117.0, 22.5], [112.0, 17.5], [109.2, 13.8], [106.5, 8.5],
-        [104.5, 3.2], [102.25, 2.2], [99.5, 4.2], [95.3, 5.8], [88.0, 6.0], [81.5, 5.8], [80.2, 6.0], [77.0, 8.0], [75.78, 11.25]] },
+      pts: [[121.1, 31.6], [121.9, 31.2], [122.8, 30.4], [122.4, 29.0], [121.4, 27.6], [120.2, 26.3], [119.9, 25.9], [120.2, 25.5], [118.5, 23.3],
+        [115.0, 20.5], [111.5, 16.5], [110.0, 14.0], [109.5, 11.0], [108.0, 8.5], [105.5, 4.5], [104.6, 1.6], [103.8, 1.15], [102.8, 1.6], [102.25, 2.2],
+        [101.0, 2.6], [99.5, 3.9], [97.5, 5.6], [95.5, 6.2], [88.0, 5.8], [81.5, 5.6], [80.2, 5.75], [77.0, 7.3], [76.0, 9.0], [75.5, 10.8], [75.78, 11.25]] },
     { do: 'spawn', lon: 75.78, lat: 11.25, model: { kind: 'flag' }, label: lbl('古里', 'Calicut') },
     banner(75.78, 11.25, '古里', 'Calicut', '#d4ac0d', lbl('“西洋大国”', 'the great port of the western ocean')),
     fly(100, 20, 54, 0.84, 2.4),
@@ -1016,7 +1020,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     year(1840), title('鸦片战争', 'The Opium War', '1840—1842年 · 中国近代史的开端', '1840–1842 · the start of modern Chinese history'), fly(118, 28, 38, 0.85),
     cap('1840年6月，英国舰队封锁珠江口，鸦片战争爆发。', 'June 1840: a British fleet blockades the Pearl River; the Opium War begins.'),
     { do: 'fleet', model: 'warship', dur: 8, color: '#566573', count: 6, keep: true, follow: true, label: lbl('英国舰队', 'British fleet'),
-      pts: [[114.2, 22.0], [117.5, 23.0], [120.0, 25.5], [122.1, 29.8]] },
+      pts: [[114.2, 22.0], [117.5, 23.0], [120.2, 25.5], [121.4, 27.6], [122.4, 29.0], [122.1, 29.8]] },
     { do: 'fx', lon: 122.1, lat: 30.0, fx: 'battle', dur: 2.5 },
     banner(122.1, 30.0, '定海失陷', 'Dinghai falls', '#566573'),
     year(1842),
@@ -1618,7 +1622,7 @@ export const STORIES: Record<string, StoryStep[]> = {
       pts: [[108.94, 34.27], [103.83, 36.06], [98.5, 39.7], [94.66, 40.14], [87.6, 43.8], [80.4, 44.2], [76.9, 43.25], [69.3, 41.3], [63.5, 39.7], [58.4, 37.95], [51.4, 35.7]] },
     // the maritime road: ships sail it without a line (no line is drawn across the sea)
     { do: 'fleet', model: 'boat', count: 3, dur: 7, color: '#1f5f8b', keep: true, label: lbl('21世纪海上丝绸之路', 'Maritime Silk Road'),
-      pts: [[119.3, 26.08], [117.0, 21.5], [111.0, 13.0], [105.5, 4.0], [103.8, 1.29], [98.5, 5.5], [92.0, 6.0], [79.86, 6.93], [72.0, 11.5], [62.0, 18.0], [54.0, 17.0]] },
+      pts: [[119.3, 26.08], [119.7, 26.05], [120.2, 25.6], [118.5, 23.3], [117.0, 21.5], [111.0, 13.0], [105.5, 4.0], [104.6, 1.6], [103.8, 1.15], [102.8, 1.6], [101.0, 2.6], [99.5, 3.9], [97.5, 5.6], [92.0, 6.0], [81.5, 5.6], [80.2, 5.65], [79.6, 6.3], [79.86, 6.93], [77.5, 7.4], [76.0, 9.0], [72.0, 11.5], [62.0, 18.0], [56.5, 16.5], [54.1, 16.95]] },
     banner(108.94, 34.27, '共商 · 共建 · 共享', 'Planned, built and shared together', '#b9770e', lbl('政策沟通 · 设施联通 · 贸易畅通 · 资金融通 · 民心相通', 'policy, infrastructure, trade, finance, people')),
     cap('倡议秉持共商、共建、共享原则，推动与沿线国家互联互通，构建人类命运共同体。', 'Following the principle of planning, building and sharing together, it links China with partner countries towards a community with a shared future.', 4.2),
   ],
@@ -1828,6 +1832,9 @@ export function journeyStory(j: Journey): StoryStep[] {
     { do: 'title', text: j.title, sub: j.span, dur: 3.6, par: true },
     { do: 'fly', lon: st[0].lon, lat: st[0].lat - 0.8, dist: 24, tilt: 0.86, dur: 2.6 },
   ];
+  // far out, the stage's east edge stops the camera centring over Japan (it slides west and the Japanese end of the
+  // leg falls off-screen), so a view reaching that far east stays closer in
+  const far = (lons: number[], d: number): number => (Math.max(...lons) > 128 ? 40 : d);
   // the journey's name labels its first leg drawn on land (no line, so no label, at sea)
   const named = st.findIndex((s, i) => i > 0 && journeyLegs(st[i - 1], s).some(r => !r.sea));
   st.forEach((s, i) => {
@@ -1838,7 +1845,7 @@ export function journeyStory(j: Journey): StoryStep[] {
       const span = Math.max((Math.max(...lons) - Math.min(...lons)) * 0.8, Math.max(...lats) - Math.min(...lats));
       const dur = Math.min(7, Math.max(2.5, span * 0.6));
       steps.push({ do: 'fly', lon: (Math.min(...lons) + Math.max(...lons)) / 2, lat: (Math.min(...lats) + Math.max(...lats)) / 2 - span * 0.12,
-        dist: Math.min(56, Math.max(16, span * 2.2 + 10)), tilt: 0.85, dur: 2, par: true });
+        dist: Math.min(far(lons, 56), Math.max(16, span * 2.2 + 10)), tilt: 0.85, dur: 2, par: true });
       if (s.year !== prev.year) steps.push({ do: 'year', year: s.year });
       // a leg in runs over land (drawn) and by sea (the traveller boards a vessel, no line), each taking its share of the time
       const runs = journeyLegs(prev, s), durs = runDurations(runs, dur);
@@ -1861,7 +1868,7 @@ export function journeyStory(j: Journey): StoryStep[] {
   const span = Math.max((Math.max(...lons) - Math.min(...lons)) * 0.8, Math.max(...lats) - Math.min(...lats));
   steps.push(
     { do: 'fly', lon: (Math.min(...lons) + Math.max(...lons)) / 2, lat: (Math.min(...lats) + Math.max(...lats)) / 2 - span * 0.12,
-      dist: Math.min(58, Math.max(24, span * 1.9 + 12)), tilt: 0.84, dur: 2.6 },
+      dist: Math.min(far(lons, 58), Math.max(24, span * 1.9 + 12)), tilt: 0.84, dur: 2.6 },
     { do: 'orbit', deg: 25, dur: 5, par: true },
     { do: 'caption', text: j.title, dur: 4 },
   );

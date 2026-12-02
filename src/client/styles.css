@@ -1054,6 +1054,8 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 .chip.link { border-radius: var(--r-s); }
 .tag-banner { border-radius: var(--r); }
 .btn:focus-visible, .chip:focus-visible, .ib:focus-visible, .opt:focus-visible, .seg button:focus-visible, .tabs button:focus-visible { outline-offset: -2px; }
+/* on a filled red control the inset red ring would vanish: it turns white (the play button, primary buttons) */
+.btn.primary:focus-visible, .tl-play:focus-visible { outline-color: #fff; outline-offset: -4px; }
 
 @media (max-width: 1180px) {
   :root { --lw: 330px; }

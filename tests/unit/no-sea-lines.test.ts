@@ -26,14 +26,30 @@ const OPEN_SEA: [string, number, number, number, number][] = [
   ['off Shikoku', 132.0, 31.5, 135.0, 32.8],
 ];
 
+/** Boxes wholly on land, which a ship at sea (a sea leg, or a fleet off the rivers) must not sail through. */
+const INLAND: [string, number, number, number, number][] = [
+  ['Malay Peninsula', 101.5, 3.5, 102.8, 5.0],
+  ['Fujian', 116.5, 25.0, 118.4, 27.0],
+  ['Zhejiang', 119.0, 28.0, 120.4, 29.9],
+  ['Guangdong', 111.0, 23.6, 115.0, 25.0],
+  ['Guangxi', 106.5, 22.5, 110.0, 24.5],
+  ['Jiangsu', 118.0, 32.5, 120.0, 34.0],
+  ['Shandong', 117.0, 35.5, 119.0, 37.0],
+  ['Korea', 126.8, 35.5, 128.5, 37.5],
+  ['Kyushu', 130.6, 32.2, 131.3, 33.2],
+  ['Shikoku', 133.0, 33.4, 134.0, 33.9],
+  ['Sri Lanka', 80.3, 6.8, 81.3, 8.0],
+  ['South India', 77.0, 9.0, 78.5, 11.0],
+];
+
 /** The open-sea box a line passes through, if any (sampled every ~0.02°). */
-function crossesSea(pts: LonLat[]): string | null {
+function crossesSea(pts: LonLat[], boxes = OPEN_SEA): string | null {
   for (let i = 0; i < pts.length - 1; i++) {
     const [a, b] = [pts[i], pts[i + 1]];
     const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.02));
     for (let k = 0; k <= n; k++) {
       const x = a[0] + ((b[0] - a[0]) * k) / n, y = a[1] + ((b[1] - a[1]) * k) / n;
-      const box = OPEN_SEA.find(([, x0, y0, x1, y1]) => x >= x0 && x <= x1 && y >= y0 && y <= y1);
+      const box = boxes.find(([, x0, y0, x1, y1]) => x >= x0 && x <= x1 && y >= y0 && y <= y1);
       if (box) return `${box[0]} at ${x.toFixed(2)},${y.toFixed(2)}`;
     }
   }
@@ -65,15 +81,20 @@ describe('no line is drawn across the sea', () => {
     expect(drawnLine({ do: 'fleet', pts: [[121, 31], [122, 30]], dur: 1 })).toBeNull();
     expect(drawnLine({ do: 'fleet', pts: [[114, 30.4], [113.9, 29.9]], dur: 1, river: true })).not.toBeNull();
     expect(drawnLine({ do: 'route', pts: [[121, 31], [122, 30]], dur: 1, sea: true })).toBeNull();
-    // the junk still sails to Nara: the sea leg is a step with its model, only undrawn
+    // the junk still sails to the landing in Kyushu: the sea leg is a step with its model, only undrawn; Nara is reached overland
     const jz = STORIES.jianzhen.filter(s => s.do === 'route');
-    expect(jz.some(s => s.do === 'route' && s.sea && s.model?.kind === 'junk' && s.pts.at(-1)![0] === 135.8)).toBe(true);
+    expect(jz.some(s => s.do === 'route' && s.sea && s.model?.kind === 'junk' && s.pts.at(-1)![0] === 130.2)).toBe(true);
+    expect(jz.some(s => s.do === 'route' && !s.sea && s.pts.at(-1)![0] === 135.8)).toBe(true);
     expect(STORIES.zhenghe.some(s => s.do === 'fleet' && !s.river)).toBe(true);
   });
   it('for the known voyages', () => {
     // 法显 home by sea; 鉴真 to Hainan and to Japan; 马可·波罗 home by sea; 郑和 every voyage leg
-    for (const zh of ['师子国', '牢山']) expect(stop('faxian', zh).every(r => r.sea), zh).toBe(true);
-    for (const zh of ['明州', '振州', '阿儿奈波岛', '秋妻屋浦', '奈良']) expect(stop('jianzhen', zh).every(r => r.sea), zh).toBe(true);
+    expect(stop('faxian', '师子国').every(r => r.sea)).toBe(true);
+    expect(stop('faxian', '牢山').map(r => r.sea)).toEqual([false, true]);
+    for (const zh of ['振州', '阿儿奈波岛', '秋妻屋浦']) expect(stop('jianzhen', zh).every(r => r.sea), zh).toBe(true);
+    // down the Yangtze to the sea, and overland from the landing to Nara
+    expect(stop('jianzhen', '明州').map(r => r.sea)).toEqual([false, true]);
+    expect(stop('jianzhen', '奈良').map(r => r.sea)).toEqual([false]);
     expect(stop('jianzhen', '端州').map(r => r.sea)).toEqual([false, true, false]);
     for (const zh of ['苏门答剌', '忽鲁模思']) expect(stop('marcopolo', zh).every(r => r.sea), zh).toBe(true);
     for (const zh of ['长乐太平港', '占城', '满剌加', '锡兰山', '古里', '忽鲁谟斯']) expect(stop('zhenghe', zh).every(r => r.sea), zh).toBe(true);
@@ -113,6 +134,15 @@ describe('no line is drawn across the sea', () => {
         else expect(s.model.kind, j.id).toBe('traveller');
       }
     }
+  });
+  it('sails no ship across the land', () => {
+    for (const [id, steps] of Object.entries(STORIES)) for (const s of steps) {
+      if ((s.do === 'route' || s.do === 'army') && s.sea && s.pts) expect(crossesSea(s.pts, INLAND), id).toBeNull();
+      if (s.do === 'fleet' && !s.river) expect(crossesSea(s.pts, INLAND), id).toBeNull();
+    }
+    for (const j of JOURNEYS) j.stops.forEach((s, i) => {
+      if (i) for (const r of journeyLegs(j.stops[i - 1], s)) if (r.sea) expect(crossesSea(r.pts, INLAND), `${j.id} ${s.name.zh}`).toBeNull();
+    });
   });
   it('labels a journey on a leg that is drawn', () => {
     for (const j of JOURNEYS) {

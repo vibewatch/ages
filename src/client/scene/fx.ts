@@ -493,7 +493,9 @@ export class Fx {
         }
       }).catch(() => {});
     }
-    if (o.label) it.label = this.labels.add({ el: tag(o.label, 'route'), pos: path.p[Math.floor(path.p.length / 2)].clone().setY(path.p[Math.floor(path.p.length / 2)].y + 0.2), prio: 50, group: 'story' });
+    // the route's name (a journey's title) outranks the map's place names, capitals (80) included: its midpoint often
+    // sits among the names of its own ends, and the stops get banners of their own
+    if (o.label) it.label = this.labels.add({ el: tag(o.label, 'route'), pos: path.p[Math.floor(path.p.length / 2)].clone().setY(path.p[Math.floor(path.p.length / 2)].y + 0.2), prio: 82, group: 'story' });
     const tmp = new THREE.Vector3();
     let k = 0;
     it.update = (_dt, t, sc) => {

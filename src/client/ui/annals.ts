@@ -234,10 +234,11 @@ export class Annals {
       if (hgt * rh < name.length * (lang === 'zh' ? 13 : 7) + 8) seg.firstElementChild!.remove();
       return seg;
     }));
-    // the chapter numbers beside the ruler, at their first year
+    // the chapter numbers beside the ruler, at their first year (chapter 1, at the very top, is kept whole: its
+    // 14px disc is centred on the point, and the column clips it)
     for (const b of this.chaps.children as HTMLCollectionOf<HTMLElement>) {
       const c = CHAPTERS.find(x => x.id === b.dataset.tlChapter)!;
-      b.style.top = `${(this.topOf(c.span[0]) / H) * 100}%`;
+      b.style.top = `clamp(7px, ${(this.topOf(c.span[0]) / H) * 100}%, calc(100% - 7px))`;
     }
     // (scrollTo paints the ruler too)
     if (keep) this.scrollTo(this.year); else this.paintRuler();
