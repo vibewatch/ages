@@ -434,6 +434,14 @@ export class Quiz {
     if (c) this.progress.score(`chapter:${c.id}`, this.score, this.qs.length);
     else if (this.mode === 'events') this.progress.quiz(this.score);
     const max = this.qs.length * (locate ? 100 : 1);
+    // a review whose every question was dropped (its event or lesson check is gone): say so, not "0/0"
+    if (!c && this.mode === 'mistakes' && !this.qs.length) {
+      fill(this.body,
+        this.head(''),
+        h('p', { class: 'qz-done', 'data-testid': 'review-none', text: t('reviewNone') }),
+        h('div', { class: 'qz-row' }, h('button', { type: 'button', class: 'btn primary', 'data-act': 'to-path', text: t('chBackPath'), onclick: () => this.toggle(false) })));
+      return;
+    }
     if (c) {
       const pass = this.score / Math.max(1, this.qs.length) >= 0.6;
       fill(this.body,

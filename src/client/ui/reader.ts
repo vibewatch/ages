@@ -82,7 +82,11 @@ export class Reader {
       const a = await fetchArticle(wiki, this.lang);
       if (my !== this.req) return;
       if (!a) {
-        this.body.replaceChildren(h('p', { class: 'rd-msg', text: t('missing') }), this.link(wikiLink(wiki, this.lang)));
+        // the next step: the article in the other language, when there is one to try
+        const other: Lang = this.lang === 'zh' ? 'en' : 'zh';
+        this.body.replaceChildren(h('p', { class: 'rd-msg', text: t('missing') }),
+          ...(wiki[other] ? [h('button', { type: 'button', class: 'btn', 'data-act': 'read-other', text: t('readIn', { l: t(other === 'zh' ? 'readInZh' : 'readInEn') }), onclick: () => { this.lang = other; void this.load(); } })] : []),
+          this.link(wikiLink(wiki, this.lang)));
         return;
       }
       this.render(a);
