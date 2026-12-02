@@ -77,7 +77,6 @@ export const MILESTONES_EARLY: Content['milestones'] = [
   m('qin', -214, '秦军平定岭南，设桂林、南海、象郡', 'Qin conquers the far south and sets up the commanderies of Guilin, Nanhai and Xiang', PANYU, true),
   m('qin', -210, '秦始皇死于沙丘，赵高、李斯矫诏立胡亥', 'The First Emperor dies at Shaqiu; Zhao Gao and Li Si forge his will to enthrone Huhai', site('沙丘（今河北广宗）', 'Shaqiu (modern Guangzong, Hebei)', 115.15, 37.07)),
   m('qin', -209, '陈胜、吴广在大泽乡起兵反秦', 'Chen Sheng and Wu Guang rise against Qin at Dazexiang', site('大泽乡（今安徽宿州）', 'Dazexiang (modern Suzhou, Anhui)', 117.20, 33.50)),
-  m('qin', -207, '项羽破釜沉舟，在巨鹿之战大破秦军主力', 'Xiang Yu burns his boats and crushes the main Qin army at Julu', JULU),
   m('qin', -207, '秦朝灭亡：赵高逼杀秦二世，改立子婴；刘邦进入咸阳，秦王子婴出降', 'Qin falls: Zhao Gao drives the Second Emperor to his death and puts Ziying in his place; Liu Bang enters Xianyang and Ziying, King of Qin, surrenders', XIANYANG, true),
 
   // 西汉（含新莽）

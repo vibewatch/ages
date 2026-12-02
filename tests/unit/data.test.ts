@@ -6,6 +6,7 @@ import { EVENTS, hasStory, storyOf } from '../../src/shared/data/events.ts';
 import { PLACE, PLACES, isCapital, mapName, placeExists, placeName, riverName } from '../../src/shared/data/places.ts';
 import { JOURNEYS, PEOPLE, PERSON, RIVER_LABELS, WORKS, DYNASTIES, GONE, eraIdOfDyn, personNamed, reignAt } from '../../src/shared/data/corpus.ts';
 import { FIGURES } from '../../src/shared/data/figures.ts';
+import { OWN_CONTENT } from '../../src/shared/data/content/index.ts';
 import { EXTRA_PEOPLE } from '../../src/shared/data/journeys.ts';
 import { POLITY, POLITIES, polityMatches } from '../../src/shared/data/polities.ts';
 import { STAGES } from '../../src/shared/data/stage.ts';
@@ -95,6 +96,8 @@ describe('content is bilingual and well-formed', () => {
 
   it('events', () => {
     unique(EVENTS.map(e => e.id));
+    // chronicle ids come from dynasty + year (m-qin--207): two rows that collide would be told apart only while one is hidden
+    unique([...OWN_CONTENT.milestones, ...OWN_CONTENT.landmarks].map(m => m.id));
     for (let i = 1; i < EVENTS.length; i++) expect(EVENTS[i].year).toBeGreaterThanOrEqual(EVENTS[i - 1].year);
     for (const e of EVENTS) {
       bilingual(e.title, e.id); bilingual(e.summary, e.id);
