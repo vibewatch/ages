@@ -1,7 +1,7 @@
 import { h } from './dom.ts';
 
 /**
- * The interface's one tooltip for controls (the map has its own `.maptip`, the timeline its `.tl-tip`).
+ * The interface's one tooltip for controls (the map has its own `.maptip`).
  * Components keep setting `title`; it is lifted into `data-tip` the moment it is set or hovered, so the browser never
  * shows its own tooltip, and this flat translucent tip appears instead — after a short rest on hover, at once on
  * keyboard focus (not when the app moves focus itself). It sits under the control (above it near the bottom edge) and stays inside the viewport.
