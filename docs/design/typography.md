@@ -62,19 +62,19 @@ A map label never shows a name before it was in use:
 
 ## Interface type
 
-Every interface size is a `--t-*` token on `:root` in `src/client/styles.css`; no rule uses a raw pixel size (the map's
-polity names, above, are the only exception). Weight carries rank inside a size; colour carries role.
+Interface sizes are `--t-*` tokens on `:root` in `src/client/styles.css`. The exceptions are the map's polity names
+(above) and the reading type of the annals and episodes, which sets its own serif sizes (the era 21 px and the year 26 px
+in the "now", key entries 16 px, episode titles 23 px). Weight carries rank inside a size; colour carries role.
 
 | Token | px | Used for |
 |---|---|---|
-| `--t-2xs` | 11 | axis ticks, badges, small counts, dates in lists, legend notes |
+| `--t-2xs` | 11 | badges, small counts, dates in lists, legend notes |
 | `--t-xs` | 12 | secondary text: meta lines, notes, chips, segmented controls, tooltips' subtitles |
 | `--t-s` | 13 | body UI: list rows, buttons, search, section headers, facts |
-| `--t-m` | 14 | emphasised body: view titles, card summary, reading text, the phase line |
-| `--t-l` | 16 | the era name in the headline, the phase title in 时期详情, quiz questions |
+| `--t-m` | 14 | emphasised body: view titles, card summary, reading text |
+| `--t-l` | 16 | the phase title in 本时期, lesson and quiz questions |
 | `--t-xl` | 20 | card and article titles, banners |
-| `--t-2xl` | 28 | the realm's area figure; the year on phones |
-| `--t-3xl` | 40 | the year in the headline — the largest type on screen |
+| `--t-2xl` | 28 | the realm's area figure, quiz and report scores |
 
 | Colour | Value (light / ink) | Role |
 |---|---|---|

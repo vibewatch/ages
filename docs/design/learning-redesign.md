@@ -6,6 +6,11 @@ starting from zero, while keeping the 3D atlas as the stage and keeping exam rev
 This document records the review of the app as of v0.1 (Nov 2026), the design that answers it, what has been built
 (phases A–C), and what is still planned.
 
+> **Layout superseded (2026-11-30).** The top bar, left panel, HUD cards and bottom timeline described in §3–5 were
+> replaced by the annals layout ([annals.md](annals.md)): one column with the tabs 编年 · 课本 · 专题 · 本时期, the learning
+> path being 课本. Episodes ([episodes.md](episodes.md)) became the learning unit; chapters list theirs first. The
+> chapters, lessons, chapter checks, spaced review, learning focus and design tokens below still hold.
+
 ## 1. Review: what got in the learner's way
 
 Reviewed on desktop (1440×900) and phone (412×860), in both languages.
@@ -53,21 +58,21 @@ Map + HUD    headline card (dynasty · year · reign) · area card · line key c
 | # | Chapter | Years | Map lessons |
 |---|---|---|---|
 | 1 | 文明的曙光 The dawn of civilisation | to 2070 BCE | g7a-1 |
-| 2 | 夏商周 The first states | 2070–221 BCE | g7a-2 |
-| 3 | 秦汉 One empire | 221 BCE–220 | g7a-3 |
-| 4 | 分裂与交融 Division and blending | 220–589 | g7a-4 |
-| 5 | 隋唐 A golden age | 589–907 | g7b-1 |
-| 6 | 宋元 Rivals and reunion | 907–1368 | g7b-2 |
-| 7 | 明清 The shape of China | 1368–1840 | g7b-3 |
+| 2 | 夏商周 The first states | 2070–221 BCE | ch2-1…3 |
+| 3 | 秦汉 One empire | 221 BCE–220 | ch3-1…3 |
+| 4 | 分裂与交融 Division and blending | 220–589 | ch4-1…3 |
+| 5 | 隋唐 A golden age | 589–907 | ch5-1…4 |
+| 6 | 宋元 Rivals and reunion | 907–1368 | ch6-1…4 |
+| 7 | 明清 The shape of China | 1368–1840 | ch7-1…4 |
 | 8 | 近代 Crisis and reform | 1840–1912 | g8a-1…3 |
 | 9 | 革命与抗战 Revolution and war | 1912–1949 | g8a-4…8 |
 | 10 | 新中国 The People's Republic | 1949–today | g8b-1…6 |
 
 Each chapter has a one-sentence **big idea**, 5–6 **events to know** (each opens its card; ▶ marks a 3D story) and its
-**map lessons**. The chapters reuse the 21 middle-school lessons, which already run in time order. A chapter is done
+**map lessons**. Chapters 1 and 8–10 reuse the middle-school lessons; chapters 2–7 have their own (Phase C). A chapter is done
 when all its lessons are passed (≥ 60 %). The high-school lessons and unit tests stay under *Practice › By textbook*.
 Integrity is checked by `tests/unit/chapters.test.ts`: chapters are contiguous, bilingual, point at real events, eras
-and lessons, and cover every middle-school lesson once.
+and lessons, and map every middle-school lesson to one chapter.
 
 ## 4. Design system v2: "paper cards"
 
@@ -101,7 +106,7 @@ Rules:
 ### Phase B: see it, know it, learn it, check it (done)
 Each open chapter now reads top to bottom as a learning sequence:
 * **See it.** A "Watch the opening story" button plays the chapter's first event to know that has a 3D story (every chapter has one; checked by a unit test).
-* **Know it.** Each event to know shows a one-line **why it matters** (`WHY` in `chapters.ts`, 58 bilingual lines). The same line appears as a *Why it matters* box on the event's card, wherever the card is opened from.
+* **Know it.** Each event to know shows a one-line **why it matters** (`WHY` in `chapters.ts`, 57 bilingual lines). The same line appears as a *Why it matters* box on the event's card, wherever the card is opened from.
 * **Learn it.** The chapter's map lessons, with best scores.
 * **Check it.** A 5-question **chapter check** (`makeQuiz` with `range` and `prefer`: the chapter's years, its events to know first), stored as `scores['chapter:<id>']`. A chapter is done when its check is passed (≥ 60 %) or all its lessons are. When every lesson is passed, the main button becomes "take the check".
 * **Spaced review.** A missed question answered right leaves the queue and comes back after 1, 3, then 7 days. After that it counts as learned, and a miss resets it (`Progress.spaced`, `promoteDue`). The path shows "N questions are due for review" under the main button. The schedule is included in progress backups.

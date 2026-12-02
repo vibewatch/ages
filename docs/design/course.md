@@ -20,11 +20,10 @@ It is modelled on pocket-planet's geography classroom (lesson → steps that dri
 
 ## Flow
 
-1. **Course picker**: 学习中心 → 学习 → 历史课堂 opens a dialog: book tabs, then every unit of the book with its lesson
+1. **Course picker**: 课本 (the learning path) → 练习与复习 → 按教材学 opens the 历史课堂 dialog: book tabs, then every unit of the book with its lesson
    (minutes, blurb, best score) and its 单元测验; a ✓ marks a passed unit. Picking one closes the dialog.
-2. **Lesson scene**: the lesson runs in the left column, between the headline and the line key; the period details and
-   the period's figures step aside (the pin is kept) until it ends. The step card says one thing at a time; the map shows it (year, camera, the event's model,
-   a polity's area). Steps about an event offer **看动画** (its story) and **详情** (its card, stacked over the lesson in the left column).
+2. **Lesson scene**: the lesson runs as a view of the column, over the annals, until it ends. The step card says one thing at a time; the map shows it (year, camera, the event's model,
+   a polity's area). Steps about an event offer **看动画** (its story) and **详情** (its card, stacked over the lesson in the column).
    The map stays free to explore.
 3. **随堂检测**: the lesson's checks, one at a time. Each answer locks and shows right/wrong and *why*; the next
    question unlocks only after answering.

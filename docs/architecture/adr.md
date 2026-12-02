@@ -11,7 +11,7 @@
 
 ### ADR-003 · A real terrain relief, precomputed to one PNG
 **Context:** A flat political map is what jiangshan-map already offers. Mountains, plateaus and rivers explain much of Chinese history (the Hexi Corridor, the Qinling–Huaihe line, the Sichuan basin).
-**Decision:** Fetch open elevation tiles once with `scripts/fetch-terrain.ts`, resample them to the stage grid and ship a single PNG (about 2.8 MB) that is shaded in a custom shader.
+**Decision:** Fetch open elevation tiles once with `scripts/fetch-terrain.ts`, resample them to the stage grid and ship a single lossless WebP (about 4 MB) that is shaded in a custom shader.
 **Consequences:** No tile server at runtime, and the app works offline. Changing the stage window means re-running the script.
 
 ### ADR-004 · Territories as dated snapshots painted to a texture
@@ -20,7 +20,7 @@
 **Consequences:** Borders follow the relief exactly and look good at every zoom, and authoring stays simple (lists of lon/lat). Borders are schematic, and the app says so.
 
 ### ADR-005 · Procedural models built in Web Workers
-**Decision:** Following Terrastra, build every model from primitives in code (41 builders). Bake geometry in a worker pool, transfer it as typed arrays and cache one prototype per recipe.
+**Decision:** Following Terrastra, build every model from primitives in code (42 model kinds). Bake geometry in a worker pool, transfer it as typed arrays and cache one prototype per recipe.
 **Consequences:** There are no binary assets or licences to track, and models share materials and a consistent style. Spawn and despawn animate scale rather than opacity because materials are shared.
 
 ### ADR-006 · Stories as data (StoryStep DSL)
@@ -38,8 +38,8 @@
 
 ### ADR-009 · Camera view insets instead of per-panel layout maths
 **Decision:** Shift the projection centre (`camera.setViewOffset`) by half the width or height of whatever panel covers the screen, and ease it.
-**Consequences:** Every flight and story keeps its subject visible next to the side panel (card, reader, lesson), or above the phone bottom sheet, without touching story coordinates.
+**Consequences:** Every flight and story keeps its subject visible next to the column (card, reader, lesson, episode), or above the phone bottom sheet, without touching story coordinates.
 
 ### ADR-010 · Hash deep links and localStorage, no backend
-**Decision:** The URL hash carries `e`, `y` and `lang` and is updated with `replaceState`. Progress lives in `localStorage`.
+**Decision:** The URL hash carries the open subject (`e`, `ep`, `lesson`, `p`, `person`, `j` …), `y` and `lang` and is updated with `replaceState`. Progress lives in `localStorage`.
 **Consequences:** The app can be deployed as a static site and a teacher can share any view as a link. Progress does not sync across devices; that is on the roadmap.

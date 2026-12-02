@@ -4,11 +4,11 @@ The atlas's territory maps are generated from our own data (they replaced import
 
 * **Ours to use.** The data and the maps are our own work, free of non-commercial terms.
 * **Checkable.** A border is the consequence of a recorded holding with a source, not a line someone drew. The period
-  panel lists what changed in each phase and where the record comes from.
+  page (本时期) lists what changed in each phase and where the record comes from.
 * **Easy to correct.** A fix is one line in a holdings table; the maps are regenerated.
 
 Status: every period from 403 BCE to 1949 is ours: 17 eras, 198 phases and about 4 900 seats (`src/shared/data/own/`).
-The builds no longer ship the imported phases (`pruneShapes` in `scripts/commercial-data.ts`). Still to do (GitHub
+The builds no longer ship the imported phases (`pruneShapes` in `scripts/prune-shapes.ts`, run by `vite.config.ts`). Still to do (GitHub
 issue #11): a historian's review of the `est` dates.
 
 ## Method
@@ -56,4 +56,4 @@ An era with our own maps replaces the imported dynasty named by `replaces` (`src
 ## Accuracy
 
 Generated borders show the rough extent of control at teaching scale. Between two seats, the exact line is an
-inference from terrain. The app says so in the period panel's source note.
+inference from terrain. The app says so in the period page's source note.

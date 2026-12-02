@@ -132,7 +132,7 @@ Variants change one property only:
 | Story marks (route, army, fleet) | grow along their path over the step's `dur`. They then hold for `HOLD` = 3 s (battles 4 s) and fade over `FADE` = 0.8 s, unless `keep` is set |
 | Camera | `fly` eases; battle shots (`low`, `close`, `side`, `top`, `shake`) frame the action. Camera moves must serve the content: the play button is shown only for events with a real staged animation, never for a bare camera spin |
 | Ambient | figures idle and flags wave; nothing on the map blinks or spins for decoration |
-| Story mode | the dynasty scenery hides, and the timeline and map follow the story's year |
+| Story mode | the dynasty scenery hides, and the annals and map follow the story's year |
 | Borders change | moving to the next territorial phase **grows** the borders instead of cross-fading: each changed spot switches in order of its distance from where its new owner already stood (`morph.ts`), so a conqueror spreads out from its old border over 1.4 s. Layer toggles cross-fade (0.8 s); a story's conquest front (`wipeTo`) sweeps from a point |
 
 ## 6. Period specificity
@@ -170,7 +170,7 @@ The map should look like its period, not like a generic China:
   - people wear their period's hats and robes (figure toolkit);
   - armies carry their period's kit, troop types and formations.
 - **Scenery:** each dynasty shows its own representative people, buildings, customs and foods.
-- **Colour:** each dynasty has one colour, used on the timeline, in the legend and on its routes.
+- **Colour:** each dynasty has one colour, used on the dynasty ruler and the annals, in the legend and on its routes.
 
 ## 7. Model standard
 
@@ -210,8 +210,8 @@ The column, top to bottom:
 |---|---|
 | Head | brand · search · settings · 中/EN |
 | Now | era (click → era card) and year in large type, reign, the realm's area; ⏮ ▶ ⏭, speed, 全部纪事 / 只看大事 |
-| Tabs | 编年 (the annals) · 课本 (the learning path) · 专题 (trails and journeys) · 本时期 (period details) |
-| Body | the annals: the dynasty ruler (with the learning path's chapter numbers beside it) and the stream. Over it, the pages (本时期, 专题, settings: one at a time, Esc closes) and the stack of views (path ▸ lesson ▸ quiz ▸ card; only the top one is drawn, closing it reveals the one beneath). Reading, the Wikipedia article takes the card's place |
+| Tabs | 编年 (the annals) · 课本 (the learning path) · 专题 (themes, journeys and trails) · 本时期 (period details) |
+| Body | the annals: the dynasty ruler (with the learning path's chapter numbers beside it) and the stream. Over it, the pages (本时期, 专题, settings: one at a time, Esc closes) and the stack of views (path ▸ lesson ▸ quiz ▸ episode ▸ card; only the top one is drawn, closing it reveals the one beneath). Reading, the Wikipedia article takes the card's place |
 
 Reading the annals moves through time: the row at the "now" line is the moment on the map, and the camera glides to an
 entry once the reader pauses on it. The camera's view inset follows the column (`Shell.updateInset`), so the subject is
@@ -235,22 +235,22 @@ and scrolls within, keeping the current entry in view. (3) A folded section, clo
 while the year changes: 并存政权 (every polity with its area). Checks live in the course (历史课堂, see
 [course.md](course.md)), not in the period details.
 
-**Surfaces.** The interface is borderless. Every surface — the sides, popovers, search results, tool buttons, tooltips and
-tags — is a flat, translucent frosted plane (`--panel` + `--glass`) with no border, no hairline and no drop shadow. Inside
-the sides, sections are set apart by spacing and headings, not rules. The timeline has no surface at all: its controls,
-translucent dynasty bands and axis sit straight on the map's foot scrim.
+**Surfaces.** Every surface — the column, its pages, dialogs, search results and the line key — is a paper card
+(`--panel`, rounded `--r`, a soft `--shadow-2`; the "paper cards" layer at the end of `styles.css`, see
+[learning-redesign § 4](learning-redesign.md#4-design-system-v2-paper-cards)), with no border. Inside the column,
+sections are set apart by spacing and headings, not rules.
 
-**Buttons.** One shape and one set of variants everywhere: a cut-corner slab (two 45° corners) with no border. *Default*
+**Buttons.** One shape and one set of variants everywhere: a rounded rectangle (`--r-s`) with no border. *Default*
 is a light tinted fill (`--well`, `--well-2` on hover); *primary* is vermilion with white text; *icon* buttons have no fill
-until hover. Buttons over the map — the toolbar and the timeline's transport row (step, speed) — share one look: 34px
-slabs on frosted `--panel`, solid on hover, vermilion text when on; play is the primary button. State is shown by fill and colour, never by an outline:
+until hover. Tool buttons — the column's head and the transport row under the "now" (step, speed) — share one look: 34px
+icon buttons with no fill until hover, vermilion text when on; play is the primary button. State is shown by fill and colour, never by an outline:
 selected is a vermilion tint (`--zhu-fill`) with vermilion text, done is a green tint. Only keyboard focus draws an
 outline, and the current list row keeps its inset accent bar. Text is warm charcoal
 (`--ink` `#2d2a25`, `--ink-2`, `--ink-3`), never pure black. Sizes come from one scale — see
 [typography § Interface type](typography.md#interface-type).
 
-**Tooltips.** The browser's own `title` tooltip never appears. There are three tooltips, all square, flat and
-translucent: `.maptip` for anything on the map, `.tl-tip` for timeline events, and `.uitip` (`ui/tip.ts`) for every
+**Tooltips.** The browser's own `title` tooltip never appears. There are two tooltips, both rounded, flat and
+translucent: `.maptip` for anything on the map and `.uitip` (`ui/tip.ts`) for every
 control. Components keep writing `title`; `initTips()` lifts it into `data-tip` as soon as it is set or inserted
 (keeping it as the accessible name when it was the only one) and shows `.uitip` under the control after a short rest,
 or at once on keyboard focus.
