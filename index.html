@@ -2,6 +2,11 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
+    <!-- Only this site, Wikipedia's API and images/recordings on Wikimedia, and the public terrain tiles (detail.worker.ts).
+         The hash is the boot-screen language script below (tests/unit/csp.test.ts checks it); styles stay 'unsafe-inline'
+         for the style attributes the UI sets. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-nPVl2ZFnCxN9iJIaNgp0IXPv8LBG+/W8FXf09nVvmjg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://upload.wikimedia.org; media-src https://upload.wikimedia.org; font-src 'self'; connect-src 'self' https://zh.wikipedia.org https://en.wikipedia.org https://s3.amazonaws.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#15181d" />
     <meta name="description" content="长河 · 3D 中国历史地图 —— 面向初高中学生的交互式三维历史学习地图 / Ages: an interactive 3D atlas of Chinese history for middle- and high-school students." />

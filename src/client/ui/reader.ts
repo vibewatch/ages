@@ -96,7 +96,7 @@ export class Reader {
   }
 
   private link(href: string): HTMLElement {
-    return h('a', { class: 'btn ghost', href, target: '_blank', rel: 'noopener' }, h('span', { text: t('openWiki') }), icon('ext'));
+    return h('a', { class: 'btn ghost', href, target: '_blank', rel: 'noopener noreferrer' }, h('span', { text: t('openWiki') }), icon('ext'));
   }
 
   private render(a: WikiArticle): void {
@@ -116,7 +116,7 @@ export class Reader {
     body.append(
       h('div', { class: 'rd-foot' }, this.link(a.url)),
       h('p', { class: 'rd-note', text: t('wikiNote') }),
-      h('p', { class: 'rd-lic' }, h('span', { text: t('license') + ' ' }), h('a', { href: a.url, target: '_blank', rel: 'noopener', text: a.title })),
+      h('p', { class: 'rd-lic' }, h('span', { text: t('license') + ' ' }), h('a', { href: a.url, target: '_blank', rel: 'noopener noreferrer', text: a.title })),
     );
     this.body.replaceChildren(body);
     this.body.scrollTop = 0;
