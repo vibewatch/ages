@@ -1326,6 +1326,8 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
   border: 0; border-top: 2px solid color-mix(in srgb, var(--ink) 22%, transparent); background: none; color: var(--ink-3);
   font: inherit; font-size: var(--t-2xs); line-height: 1; white-space: nowrap; cursor: pointer; text-align: left;
 }
+/* (square, against the rounded base rule for buttons: the chapters' top rules join into one continuous band) */
+.tl-ch { border-radius: 0; }
 .tl-ch + .tl-ch { box-shadow: inset 1px 0 0 color-mix(in srgb, var(--ink) 14%, transparent); }
 .tl-ch b { font-weight: 700; font-variant-numeric: tabular-nums; }
 .tl-ch:hover, .tl-ch:focus-visible { color: var(--ink); border-top-color: var(--ink-2); }
@@ -1753,7 +1755,8 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 .ep-tag { padding: 2px 8px; font-size: var(--t-2xs); color: var(--ink-2); background: var(--well); }
 .ep-tag.th { color: var(--link); }
 .ep-nav { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; border-top: 1px solid var(--rule); background: var(--rule); }
-.ep-nav .btn { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0; height: auto; padding: 7px 12px; border: 0; background: var(--panel-solid); box-shadow: none; text-align: left; }
+/* (the two halves stay square: they tile the footer over its --rule background, which rounded corners would show) */
+.ep-nav .btn { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0; height: auto; padding: 7px 12px; border: 0; border-radius: 0; background: var(--panel-solid); box-shadow: none; text-align: left; }
 .ep-nav .ep-next { align-items: flex-end; text-align: right; }
 .ep-nav .btn small { font-size: var(--t-2xs); color: var(--ink-3); }
 .ep-nav .btn span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 13.5px/1.4 var(--serif); color: var(--ink); }

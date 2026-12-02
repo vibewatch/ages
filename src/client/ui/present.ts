@@ -62,7 +62,8 @@ export class ClassroomView {
   get list(): Playlist { return this.slots.list; }
   private get shared(): boolean { return !!this.slots.shared; }
   private edit(p: Playlist): void { const keep = this.slots.edit(p); if (keep) save('playlist', keep); }
-  private set(items: PlayItem[], title = this.list.title): void { this.edit({ title: cleanTitle(title), items: cleanItems(items) }); this.render(); }
+  // (an edit of the list on show takes back a pending "Save as my list?" question: it was about the list before the edit)
+  private set(items: PlayItem[], title = this.list.title): void { this.asking = false; this.edit({ title: cleanTitle(title), items: cleanItems(items) }); this.render(); }
 
   // (a card's 课堂 button and a journey add to the teacher's own list, even while a list opened from a link is held for
   // the dialog: that one is only changed in the dialog, where it is on show)
@@ -109,6 +110,8 @@ export class ClassroomView {
 
   render(): void {
     if (!this.open) return;
+    // the question only stands while there is a shared list whose keeping would still drop some of the teacher's items
+    if (this.asking && (!this.shared || this.slots.keepLoses() === 0)) this.asking = false;
     this.el.setAttribute('aria-label', t('pTitle'));
     const items = this.list.items;
     const title = h('input', { type: 'text', class: 'cr-title', 'data-testid': 'classroom-title', maxlength: '60', placeholder: t('pTitlePh'), 'aria-label': t('pTitlePh') }) as HTMLInputElement;

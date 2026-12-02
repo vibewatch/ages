@@ -84,7 +84,8 @@ export class Panel {
       this.opener = null;
       if (keep) return;
       const stepper = document.querySelector<HTMLElement>('[data-steps-panel]:not([hidden])');
-      const back = stepper?.querySelector<HTMLElement>('[aria-selected="true"], button:not(:disabled)') ?? o;
+      // (the current stop first: a selector list would match in document order, and the first stop's dot comes before it)
+      const back = stepper?.querySelector<HTMLElement>('[aria-selected="true"]') ?? stepper?.querySelector<HTMLElement>('button:not(:disabled)') ?? o;
       if (back?.isConnected) back.focus({ preventScroll: true });
       return;
     }
