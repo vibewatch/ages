@@ -10,21 +10,24 @@ export const CHRONICLE: HistEvent[] = EVENTS.filter(e => e.scope === 'china');
 /** Lane-0 eras of Chinese history, in order (the chronicle's chapters). */
 export const CHAPTERS: Era[] = ERAS.filter(e => e.scope === 'china' && (e.lane ?? 0) === 0).sort((a, b) => a.start - b.start);
 
-const chapterCache = new Map<string, HistEvent[]>();
+/** The chronicle's textbook entries only (weight ≤ 2): the period list's 「教材大事」 scope. */
+export const CORE_CHRONICLE: HistEvent[] = CHRONICLE.filter(e => e.weight <= 2);
 
-/** The chapter for a year and the chronicle entries inside it. */
+/** a chapter's entries per list and era (lists are long-lived constants; a dropped list frees its entry) */
+const chapterCache = new WeakMap<HistEvent[], Map<string, HistEvent[]>>();
+
+/** The chapter for a year and the entries of `list` inside it (the same array on every call for the same list and era). */
 export function chapterAt(y: Year, list: HistEvent[] = CHRONICLE): { era: Era | undefined; events: HistEvent[] } {
   const era = eraAt(y, CHAPTERS);
   if (!era) return { era, events: [] };
-  if (list === CHRONICLE) {
-    let events = chapterCache.get(era.id);
-    if (!events) {
-      events = list.filter(e => eraAt(e.year, CHAPTERS)?.id === era.id);
-      chapterCache.set(era.id, events);
-    }
-    return { era, events };
+  let byEra = chapterCache.get(list);
+  if (!byEra) chapterCache.set(list, (byEra = new Map()));
+  let events = byEra.get(era.id);
+  if (!events) {
+    events = list.filter(e => eraAt(e.year, CHAPTERS)?.id === era.id);
+    byEra.set(era.id, events);
   }
-  return { era, events: list.filter(e => eraAt(e.year, CHAPTERS)?.id === era.id) };
+  return { era, events };
 }
 
 /** The last entry at or before `y` (the "current" line of the chronicle), or the first one after it. */

@@ -8,7 +8,7 @@ import { PLACES } from '../../src/shared/data/places.ts';
 import { distKm, gradeWhere, locatePoints, makeLocateQuiz, makeMistakeQuiz, makeQuiz, periodQuestion, rankOf, titleGivesYear } from '../../src/shared/lib/quiz.ts';
 import { recallQuestion, unitTest } from '../../src/shared/lib/course.ts';
 import { UNITS } from '../../src/shared/data/curriculum.ts';
-import { CHRONICLE, chapterAt, currentEntry, phaseAt, previousSnap, stepStop } from '../../src/shared/lib/chronicle.ts';
+import { CHRONICLE, CORE_CHRONICLE, chapterAt, currentEntry, phaseAt, previousSnap, stepStop } from '../../src/shared/lib/chronicle.ts';
 import { SNAPSHOTS } from '../../src/shared/data/territories.ts';
 import { eventSources, snapshotSources } from '../../src/shared/data/sources.ts';
 import { LIFE } from '../../src/shared/data/life.ts';
@@ -283,6 +283,22 @@ describe('chronicle & phases', () => {
     expect(cur.year).toBeLessThanOrEqual(1415);
     expect(events.find(e => e.year > cur.year && e.year <= 1415)).toBeUndefined();
     expect(CHRONICLE.some(e => e.weight === 3)).toBe(true);
+  });
+
+  it('caches a chapter per list and era: the core list is the textbook entries, filtered once', () => {
+    expect(CORE_CHRONICLE.length).toBeGreaterThan(0);
+    expect(CORE_CHRONICLE.every(e => e.weight <= 2)).toBe(true);
+    expect(CORE_CHRONICLE.length).toBe(CHRONICLE.filter(e => e.weight <= 2).length);
+    const all = chapterAt(1415), core = chapterAt(1415, CORE_CHRONICLE);
+    // the same array again for the same list and era (another year of the dynasty included), a separate one per list
+    expect(chapterAt(1500).events).toBe(all.events);
+    expect(chapterAt(1415, CORE_CHRONICLE).events).toBe(core.events);
+    expect(core.events).not.toBe(all.events);
+    expect(core.events).toEqual(all.events.filter(e => e.weight <= 2));
+    // any other list is filtered on its own
+    const one = [all.events[0]];
+    expect(chapterAt(1415, one).events).toEqual(one);
+    expect(chapterAt(-5_000_000).events).toEqual([]);
   });
 
   it('places a year in its territorial phase and links the previous one', () => {

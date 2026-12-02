@@ -1,7 +1,7 @@
 import { hasScript } from '../../shared/data/events.ts';
 import { tr } from '../../shared/data/i18n.ts';
 import type { Era, EventKind, HistEvent, Year } from '../../shared/data/types.ts';
-import { CHRONICLE, chapterAt, currentEntry } from '../../shared/lib/chronicle.ts';
+import { CHRONICLE, CORE_CHRONICLE, chapterAt, currentEntry } from '../../shared/lib/chronicle.ts';
 import { formatYear } from '../../shared/lib/timeline.ts';
 import { kindName, lang, t } from '../lib/i18n.ts';
 import { load, save, type Progress } from '../lib/storage.ts';
@@ -50,7 +50,7 @@ export class Chronicle {
   /** Follows the timeline: rebuilds when the dynasty changes, otherwise just moves the highlight. */
   update(y: Year): void {
     this.lastYear = y;
-    const { era, events: base } = chapterAt(y, this.core ? CHRONICLE.filter(e => e.weight <= 2) : CHRONICLE);
+    const { era, events: base } = chapterAt(y, this.core ? CORE_CHRONICLE : CHRONICLE);
     if (era?.id !== this.era?.id || base.length !== this.baseEvents.length) {
       this.era = era;
       this.baseEvents = base;

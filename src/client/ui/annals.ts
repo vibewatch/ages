@@ -250,9 +250,15 @@ export class Annals {
     while (lo < hi) { const m = (lo + hi + 1) >> 1; if (this.rows[m].year <= y) lo = m; else hi = m - 1; }
     // the first row of the year itself
     while (lo > 0 && this.rows[lo - 1].year === y) lo--;
-    const a = this.rows[lo], b = this.rows.slice(lo + 1).find(r => r.year > a.year);
+    const a = this.rows[lo], b = this.rowAfter(lo, r => r.year > a.year);
     if (!b || a.year === y) return a.top;
     return a.top + ((y - a.year) / (b.year - a.year)) * (b.top - a.top);
+  }
+
+  /** The first row after row `i` that passes `ok` (no copy of the ~1,000 rows: this runs on every scroll frame). */
+  private rowAfter(i: number, ok: (r: Row) => boolean): Row | undefined {
+    for (let j = i + 1; j < this.rows.length; j++) if (ok(this.rows[j])) return this.rows[j];
+    return undefined;
   }
 
   private scrollTo(y: Year): void {
@@ -305,7 +311,7 @@ export class Annals {
       const before = this.active;
       const i = this.markActive();
       const line = this.stream.scrollTop + this.lineAt();
-      const a = this.rows[i], b = this.rows.slice(i + 1).find(r => r.top > a.top);
+      const a = this.rows[i], b = this.rowAfter(i, r => r.top > a.top);
       // between two rows the year runs on, so the borders change as you read and not only at the entries
       const f = b ? clamp01((line - a.top) / Math.max(1, b.top - a.top)) : 0;
       const y = clampYear(b ? a.year + (b.year - a.year) * f : a.year);
