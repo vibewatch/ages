@@ -78,6 +78,10 @@ const placePrio = (p: Place, cap: boolean): number => (cap ? 80 : p.tier === 1 ?
 const placeMaxD = (p: Place, cap: boolean): number =>
   cap || p.tier === 1 ? Infinity : p.capital?.length ? 70 : p.tier === 2 ? 40 : p.minor ? 12 : 18;
 
+/** An event pin's rank and the farthest zoom it shows at: major events everywhere, lesser ones closer in. */
+const pinPrio = (e: HistEvent): number => 50 - e.weight * 8 - (e.source ? 4 : 0);
+const pinMaxD = (e: HistEvent): number => (e.weight === 1 ? Infinity : e.weight === 2 ? 75 : 38);
+
 /** What a territory texture was painted from (the close-up detail repaints the same). */
 interface TexSource { key: string; snap: Snapshot | null; opts: PaintOpts }
 
@@ -171,6 +175,9 @@ export class Atlas {
   private flyPending: string | null = null;
   /** the year's map is still loading and the borders (and `snapshot`) on screen are an earlier year's */
   private snapStale = false;
+  /** a map-reading question is up (setBlind) / the learner is drawing a border from memory (setDrawing) */
+  private blind = false;
+  private drawing = false;
 
   constructor(readonly host: HTMLElement, readonly lowfx: boolean, stage: StageId = 'china') {
     this.geo = new Geo(STAGES[stage]);
@@ -616,8 +623,12 @@ export class Atlas {
     this.tip.hidden = false;
   }
 
-  private eventSub(e: HistEvent): string {
-    return `${formatYear(e.year, this.lang, { short: true })} · ${kindName(e.kind)}`;
+  /** What an event's pin or model opens and says in the tooltip. */
+  private eventTarget(e: HistEvent): Pick<MapTarget, 'key' | 'icon' | 'open' | 'info'> {
+    return {
+      key: `event:${e.id}`, icon: e.kind, open: () => this.onPin(e),
+      info: () => ({ title: tr(e.title, this.lang), sub: `${formatYear(e.year, this.lang, { short: true })} · ${kindName(e.kind)}` }),
+    };
   }
 
   private pickVec = new THREE.Vector2();
@@ -1088,7 +1099,7 @@ export class Atlas {
       }
     }
     for (const e of list) if (!this.pins.has(e.id)) this.addPin(e);
-    this.labels.setGroupVisible('pins', this.layers.events && !this.pickHandler);
+    this.showPins();
     this.paintFocus();
   }
 
@@ -1104,7 +1115,7 @@ export class Atlas {
     this.learnFocus = next;
     this.host.classList.toggle('focusing', !!next);
     this.host.classList.toggle('focus-quiet', !!next?.quiet);
-    this.fx.showLayer('scenery', !this.storyMode && !next?.quiet && !this.blind);
+    this.showScenery();
     this.buildPins();
     this.layoutDirty = true;
   }
@@ -1124,21 +1135,18 @@ export class Atlas {
       if (m) el.dataset.m = m; else delete el.dataset.m;
       if (n != null) el.dataset.n = f!.plain ? (m === 'mastered' ? '✓' : m === 'due' || m === 'weak' ? '!' : '') : String(n); else delete el.dataset.n;
       const e = EVENT.get(id);
-      const base = e ? 50 - e.weight * 8 - (e.source ? 4 : 0) : 30;
       // numbered pins win collisions and show at every zoom; the one being read wins over its numbered neighbours
       // (三元里 beside 虎门 would otherwise hide under the lower number while the reader is on it)
-      target.label.prio = n != null ? (f!.current === id ? 99 : 95 - n * 0.1) : base;
-      target.label.maxD = n != null ? Infinity : e ? (e.weight === 1 ? Infinity : e.weight === 2 ? 75 : 38) : Infinity;
+      target.label.prio = n != null ? (f!.current === id ? 99 : 95 - n * 0.1) : e ? pinPrio(e) : 30;
+      target.label.maxD = n != null || !e ? Infinity : pinMaxD(e);
     }
   }
 
   private addPin(e: HistEvent): void {
-    const key = `event:${e.id}`;
-    const label = this.badge(key, e.kind, this.geo.pos(e.lon, e.lat, 0.02),
-      50 - e.weight * 8 - (e.source ? 4 : 0), 'pins', e.weight === 1 ? Infinity : e.weight === 2 ? 75 : 38);
+    const label = this.badge(`event:${e.id}`, e.kind, this.geo.pos(e.lon, e.lat, 0.02), pinPrio(e), 'pins', pinMaxD(e));
     label.el.dataset.id = e.id;
     label.el.setAttribute('aria-label', tr(e.title, this.lang));
-    const target: MapTarget = { key, icon: e.kind, label, open: () => this.onPin(e), info: () => ({ title: tr(e.title, this.lang), sub: this.eventSub(e) }) };
+    const target: MapTarget = { ...this.eventTarget(e), label };
     this.pins.set(e.id, target);
     this.bindTarget(target);
   }
@@ -1197,20 +1205,15 @@ export class Atlas {
       if (hasOldModels) {
         this.pendingCommit = () => {
           if (this.sceneryReq !== req) return;
-          for (const m of this.marks.filter(x => x.layer === 'base' || x.layer === 'scenery')) {
-            this.fx.removeGroup(m.g);
-            this.labels.remove(m.label);
-          }
-          this.marks = this.marks.filter(x => x.layer !== 'base' && x.layer !== 'scenery');
+          this.dropMarks(x => x.layer === 'base' || x.layer === 'scenery');
           if (pendingCap) {
             pendingCap.g.visible = this.layers.models;
             pendingCap.label.off = false;
             this.addMark(pendingCap);
             pendingCap = null;
           }
-          const showScenery = this.layers.models && !this.storyMode && !this.pickHandler;
           for (const mark of pendingMarks) {
-            mark.g.visible = showScenery;
+            mark.g.visible = this.sceneryModelsOn();
             mark.label.off = false;
             this.addMark(mark);
           }
@@ -1246,11 +1249,7 @@ export class Atlas {
             mark.label.off = true;
             pendingCap = mark;
           } else {
-            for (const m of this.marks.filter(x => x.layer === 'base')) {
-              this.fx.removeGroup(m.g);
-              this.labels.remove(m.label);
-            }
-            this.marks = this.marks.filter(x => x.layer !== 'base');
+            this.dropMarks(x => x.layer === 'base');
             g.visible = this.layers.models;
             this.addMark(mark);
           }
@@ -1263,7 +1262,7 @@ export class Atlas {
 
     for (const s of items) {
       const p = s.person, l = s.life;
-      const ev = !p && !l && s.event ? EVENTS.find(x => x.id === s.event) : undefined;
+      const ev = !p && !l && s.event ? EVENT.get(s.event) : undefined;
       const place = l ? lifePlace(l) : undefined;
       const scale = s.kind === 'person' ? 1.8 : s.kind === 'food' ? 1.3 : 1.5;
       const priority = s.level === 1 ? 85 : s.level === 2 ? 60 : 40;
@@ -1285,7 +1284,7 @@ export class Atlas {
           } else if (p) {
             target = { key: `person:${p.id}`, g, icon: 'person', open: () => this.onPerson(p), info: () => ({ title: tr(p.name, this.lang), sub: tr(p.title, this.lang) }) };
           } else if (ev) {
-            target = { key: `event:${ev.id}`, g, icon: ev.kind, open: () => this.onPin(ev), info: () => ({ title: tr(ev.title, this.lang), sub: this.eventSub(ev) }) };
+            target = { ...this.eventTarget(ev), g };
           }
           if (target) {
             const alias = target.key;
@@ -1303,7 +1302,7 @@ export class Atlas {
               mark.label.off = true;
               pendingMarks.push(mark);
             } else {
-              g.visible = this.layers.models && !this.storyMode && !this.pickHandler;
+              g.visible = this.sceneryModelsOn();
               this.addMark(mark);
             }
           }
@@ -1316,8 +1315,15 @@ export class Atlas {
     cancelByTag('prefetch:');
   }
 
-  private updateScenery(): void {
-    this.updateCapital();
+  /** A newly placed scenery model starts visible unless models are off, a story plays or a map click is asked for. */
+  private sceneryModelsOn(): boolean {
+    return this.layers.models && !this.storyMode && !this.pickHandler;
+  }
+
+  /** Removes the map objects `drop` selects: their models and their badges. */
+  private dropMarks(drop: (m: Mark) => boolean): void {
+    for (const m of this.marks) if (drop(m)) { this.fx.removeGroup(m.g); this.labels.remove(m.label); }
+    this.marks = this.marks.filter(m => !drop(m));
   }
 
   /**
@@ -1348,13 +1354,23 @@ export class Atlas {
     }, 650);
   }
 
+  /** The dynasty's scenery steps aside for a story, a quiet learning focus and a map-reading question. */
+  private showScenery(): void {
+    this.fx.showLayer('scenery', !this.storyMode && !this.learnFocus?.quiet && !this.blind);
+  }
+
+  /** Event pins: the events layer, except while a map click is being asked for. */
+  private showPins(): void {
+    this.labels.setGroupVisible('pins', this.layers.events && !this.pickHandler);
+  }
+
   /** While a story plays the dynasty's scenery steps aside so the animation has the stage. */
   setStoryMode(on: boolean): void {
     if (on === this.storyMode) return;
     this.storyMode = on;
     this.layoutDirty = true;
     if (on) this.setHover(null);
-    this.fx.showLayer('scenery', !on && !this.learnFocus?.quiet && !this.blind);
+    this.showScenery();
     this.labels.setGroupVisible('badges', !on && !this.pickHandler);
   }
 
@@ -1376,9 +1392,8 @@ export class Atlas {
     if (this.layers.models && e.model && !this.marks.some(m => m.g.parent && m.layer === 'scenery' && m.event === e.id)) {
       this.fx.spawn({ lon: e.lon, lat: e.lat, model: e.model, ring: KIND_COLOR.landmark }, 'event').then(g => {
         if (g) this.addMark({
-          key: `event:${e.id}`, g, icon: e.kind, event: e.id, layer: 'event', prio: 80, modelMaxD: Infinity, maxD: Infinity,
+          ...this.eventTarget(e), g, event: e.id, layer: 'event', prio: 80, modelMaxD: Infinity, maxD: Infinity,
           label: this.badge(`event:${e.id}`, e.kind, g.position.clone(), 80, 'map-models'),
-          open: () => this.onPin(e), info: () => ({ title: tr(e.title, this.lang), sub: this.eventSub(e) }),
         });
       });
     }
@@ -1397,7 +1412,7 @@ export class Atlas {
     this.lang = l;
     this.layoutDirty = true;
     for (const [id, target] of this.pins) {
-      const e = EVENTS.find(x => x.id === id);
+      const e = EVENT.get(id);
       if (e) target.label.el.setAttribute('aria-label', tr(e.title, l));
     }
     for (const target of this.places.values()) target.label.el.dataset.text = '';
@@ -1407,7 +1422,7 @@ export class Atlas {
     this.buildAdminLabels();
     this.updateRivers();
     this.updateWorks();
-    this.updateScenery();
+    this.updateCapital();
     this.labels.remeasure();
   }
 
@@ -1421,7 +1436,7 @@ export class Atlas {
     if (k === 'places') { this.labels.setGroupVisible('places', on); this.labels.setGroupVisible('rivers', on); }
     if (k === 'admin' || k === 'modern' || k === 'ghost') { this.setYear(this.year, true); this.labels.setGroupVisible('admin', this.layers.admin); if (!this.layers.admin && this.hover && 'area' in this.hover) this.setHover(null); }
     if (k === 'works') this.updateWorks();
-    if (k === 'events') this.labels.setGroupVisible('pins', on && !this.pickHandler);
+    if (k === 'events') this.showPins();
     if (k === 'models') {
       this.sceneryKey = '-';
       this.updateCapital();
@@ -1447,14 +1462,13 @@ export class Atlas {
   }
 
   /** A map-reading question (读图题): the map shows only borders and relief — no polity, place or event names, no models. */
-  private blind = false;
   setBlind(on: boolean): void {
     if (on === this.blind) return;
     this.blind = on;
     this.labels.mask(on ? ['polity', 'places', 'admin', 'pins', 'badges', 'map-models', 'works', 'rivers', 'scenery', 'base', 'event'] : []);
     this.fx.showLayer('base', !on);
     this.fx.showLayer('event', !on);
-    this.fx.showLayer('scenery', !on && !this.storyMode && !this.learnFocus?.quiet);
+    this.showScenery();
     if (on) { this.setHover(null); this.select(null, false); }
     this.host.classList.toggle('blind', on);
     this.layoutDirty = true;
@@ -1466,8 +1480,6 @@ export class Atlas {
     this.terrain.uniforms.uTerrOn.value = !on && this.layers.territory ? 1 : 0;
     if (!on) this.fx.clear('story');
   }
-
-  private drawing = false;
 
   /** The learner's outline so far: the first point marked, the ring closed from three points. */
   sketch(pts: LonLat[]): void {
@@ -1483,7 +1495,7 @@ export class Atlas {
     this.pickHandler = fn;
     this.layoutDirty = true;
     if (fn) this.setHover(null);
-    this.labels.setGroupVisible('pins', this.layers.events && !fn);
+    this.showPins();
     this.labels.setGroupVisible('badges', !fn && !this.storyMode);
     this.labels.setGroupVisible('places', this.layers.places && !(fn && blind));
     this.labels.setGroupVisible('admin', this.layers.admin && !(fn && blind));
