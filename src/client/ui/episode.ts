@@ -102,10 +102,15 @@ export class EpisodeView {
   relabel(): void {
     if (!this.open) return;
     const top = this.body.scrollTop;
-    const focus = (document.activeElement as HTMLElement | null)?.dataset;
-    const ev = focus?.ev, sel = document.activeElement?.classList.contains('ep-map') ? focus?.i : undefined;
+    // (only focus inside the page is put back, on the same kind of control: a text link and the events list share `data-ev`)
+    const f = document.activeElement as HTMLElement | null;
+    const mine = !!f && this.el.contains(f);
+    const ev = mine ? f.dataset.ev : undefined, evCls = f?.classList.contains('ep-ev') ? 'ep-ev' : 'ep-ref';
+    const sel = mine && f.classList.contains('ep-map') ? f.dataset.i : undefined;
     const at = this.lastP, marked = this.current;
+    const answered = !!this.body.querySelector<HTMLDetailsElement>('.ep-ans')?.open;
     this.render();
+    if (answered) this.body.querySelector<HTMLDetailsElement>('.ep-ans')!.open = true;
     this.body.scrollTop = top;
     // the paragraph being read stays at the reading line in the new language (the text reflows), and keeps the event
     // the reader marked
@@ -120,7 +125,7 @@ export class EpisodeView {
     // (setting scrollTop fires a scroll a frame later, and the new language's text may still reflow: that is the
     // reader's place settling, not reading on, so it keeps the marked event)
     this.holdMark = performance.now() + 500;
-    if (ev) this.el.querySelector<HTMLElement>(`[data-ev="${ev}"]`)?.focus({ preventScroll: true });
+    if (ev) this.el.querySelector<HTMLElement>(`.${evCls}[data-ev="${ev}"]`)?.focus({ preventScroll: true });
     else if (sel != null) this.head.querySelector<HTMLElement>(`.ep-map[data-i="${sel}"]`)?.focus({ preventScroll: true });
   }
 

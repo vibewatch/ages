@@ -42,6 +42,8 @@ export class Annals {
   private sections: { era: Era; el: HTMLElement }[] = [];
   private active = -1;
   private selected: string | null = null;
+  /** the card's event (its row marked; kept through a rebuild) */
+  private marked: string | null = null;
   private open = new Set<string>();
   private chapter: Chapter | null = null;
   /** a scroll position set by the app (not the reader): its scroll event must not move the year again */
@@ -167,7 +169,7 @@ export class Annals {
     const head = h('button', { type: 'button', class: 'an-e-h', 'aria-expanded': 'false' },
       h('time', { text: formatYear(e.year, lang, { short: true }) }),
       h('span', { class: 'an-e-t', text: tr(e.title, lang) }));
-    const el = h('article', { class: `an-e w${e.weight}` + (key ? ' key' : ''), 'data-id': e.id, style: `--k:var(--k-${e.kind})` }, head,
+    const el = h('article', { class: `an-e w${e.weight}` + (key ? ' key' : '') + (e.id === this.marked ? ' sel' : ''), 'data-id': e.id, style: `--k:var(--k-${e.kind})` }, head,
       key ? h('p', { class: 'an-e-sum', text: tr(e.summary, lang) }) : null);
     head.addEventListener('click', () => {
       const on = !this.open.has(e.id);
@@ -241,9 +243,11 @@ export class Annals {
 
   private scrollTo(y: Year): void {
     const top = Math.max(0, Math.round(this.topOf(y) - this.lineAt() + 4));
-    if (Math.abs(top - this.stream.scrollTop) < 1) return;
-    this.expect = top;
-    this.stream.scrollTop = top;
+    if (Math.abs(top - this.stream.scrollTop) >= 1) {
+      this.expect = top;
+      this.stream.scrollTop = top;
+    }
+    // (also when the stream is already there: a rebuilt stream has no row marked at the line yet)
     this.paintRuler();
     this.markActive();
   }
@@ -341,7 +345,7 @@ export class Annals {
 
   /** Marks an event (the card's): its row is the one brought to the line for its year. */
   select(id: string | null): void {
-    this.selected = id;
+    this.selected = this.marked = id;
     for (const r of this.rows) if (r.e) r.el.classList.toggle('sel', r.e.id === id);
     const r = id ? this.rows.find(x => x.e?.id === id) : undefined;
     if (r && r.year === this.year) this.scrollTo(this.year);
@@ -363,14 +367,19 @@ export class Annals {
     this.el.classList.toggle('playing', on);
     this.onPlay(on);
     if (!on) { clearTimeout(this.settle); this.onYear(this.year, true); return; }
-    let last = 0;
+    let last = 0, pos = NaN, at = NaN;
     const tick = (now: number) => {
       if (!this.playing) return;
       const dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
       last = now;
-      const before = this.stream.scrollTop;
-      this.stream.scrollTop += dt * 42 * this.speed;
-      if (dt && this.stream.scrollTop === before) { this.setPlaying(false); return; }
+      // (the browser snaps scrollTop to whole pixels, and a frame's step is under one at 0.5× or on a 120 Hz screen: the
+      // position runs on in `pos`, and starts again from wherever the reader moved the stream)
+      if (this.stream.scrollTop !== at) pos = this.stream.scrollTop;
+      pos += dt * 42 * this.speed;
+      this.stream.scrollTop = Math.round(pos);
+      at = this.stream.scrollTop;
+      // the end of the stream: it no longer follows
+      if (dt && at < pos - 1) { this.setPlaying(false); return; }
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
