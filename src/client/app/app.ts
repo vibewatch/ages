@@ -513,8 +513,10 @@ export class App {
       this.stopStory();
       this.closeCard();
       this.lesson.stop();
+      this.episode.stop();
       this.quiz.startMistakes();
       this.root.classList.add('quiz-on');
+      this.refocus();
     };
     this.atlas.masteryOf = id => level(this.progress.mastery[id]);
     this.report.onEvent = e => this.openEvent(e);
@@ -526,8 +528,9 @@ export class App {
     this.settings.onChange = (k, on) => { this.atlas.setLayer(k, on); save('layers', this.atlas.layers); };
     this.settings.onSurface = s => { this.atlas.setSurface(s); save('surface', s); };
     this.settings.onHelp = () => { this.shell.pop(null); this.help.toggle(true); };
-    this.hub.onPlay = j => this.playJourney(j);
-    this.hub.onTrail = trl => this.trail.start(trl, 0);
+    // (the hub hides itself; the shell's tabs and the annals' covered state follow only through pop)
+    this.hub.onPlay = j => { this.shell.pop(null); void this.playJourney(j); };
+    this.hub.onTrail = trl => { this.shell.pop(null); this.trail.start(trl, 0); };
     this.hub.onEpisode = ep => this.openEpisode(ep);
     this.trail.onStop = (_tl, stop) => {
       if (stop.event && EVENT.has(stop.event)) this.openEvent(EVENT.get(stop.event)!);
@@ -762,7 +765,7 @@ export class App {
     this.chronicle.select(e.id);
     this.card.showEvent(e);
     this.progress.see(e.id);
-    this.root.classList.add('card-on');
+    this.cardOn();
     this.link({ event: e.id });
   }
 
@@ -777,7 +780,7 @@ export class App {
     const cap = era.capital ? PLACE.get(era.capital) : undefined;
     if (cap) this.atlas.flyTo({ lon: cap.lon + 2, lat: cap.lat - 3, dist: 50, tilt: 0.6 }, 1.6);
     this.card.showEra(era);
-    this.root.classList.add('card-on');
+    this.cardOn();
     this.link({ era: era.id, ...(targetYear != null ? { year: y } : {}) });
   }
 
@@ -786,7 +789,7 @@ export class App {
     if (fly) this.atlas.flyTo({ lon: p.lon, lat: p.lat - Math.min(0.6, this.atlas.view.pose().dist * 0.05), dist: Math.min(this.atlas.view.pose().dist, 22), tilt: 0.85 }, 1.2);
     this.card.showPlace(p, this.timeline.year);
     this.atlas.focus(`place:${p.id}`, [p.lon, p.lat]);
-    this.root.classList.add('card-on');
+    this.cardOn();
     this.link({ place: p.id, year: this.timeline.year });
   }
 
@@ -802,7 +805,7 @@ export class App {
     this.atlas.flyTo({ lon: x.lon, lat: x.lat - Math.min(0.6, this.atlas.view.pose().dist * 0.05), dist: Math.min(this.atlas.view.pose().dist, 14), tilt: 0.85 }, 1.2);
     this.card.showLife(x);
     this.atlas.focus(`life:${x.id}`, [x.lon, x.lat]);
-    this.root.classList.add('card-on');
+    this.cardOn();
     this.link({ life: x.id });
   }
 
@@ -813,8 +816,14 @@ export class App {
     this.leaveForCard();
     this.card.showPerson(p);
     this.atlas.focus(`person:${p.id}`);
-    this.root.classList.add('card-on');
+    this.cardOn();
     this.link({ person: p.id });
+  }
+
+  /** A card is shown: a page (本期, 专题, settings) lies over the panel and would hide it, so it gives way. */
+  private cardOn(): void {
+    this.shell?.pop(null);
+    this.root.classList.add('card-on');
   }
 
   closeCard(): void {

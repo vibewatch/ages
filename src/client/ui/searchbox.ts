@@ -32,11 +32,13 @@ export class SearchBox {
     this.input.addEventListener('focus', () => this.update());
     this.input.addEventListener('blur', () => setTimeout(() => { if (document.activeElement !== this.input) this.show(false); }, 150));
     this.input.addEventListener('keydown', e => {
+      e.stopPropagation();
+      // a pinyin IME composing: Enter commits the text, arrows pick a candidate, Esc cancels — none are ours
+      if (e.isComposing || e.keyCode === 229) return;
       if (e.key === 'ArrowDown') { this.move(1); e.preventDefault(); }
       else if (e.key === 'ArrowUp') { this.move(-1); e.preventDefault(); }
       else if (e.key === 'Enter') { const x = this.hits[this.cur]; if (x) this.pick(x); }
       else if (e.key === 'Escape') { this.input.value = ''; this.show(false); this.input.blur(); }
-      e.stopPropagation();
     });
   }
 
