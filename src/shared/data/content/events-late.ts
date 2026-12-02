@@ -27,7 +27,7 @@ const YUAN_M = ms('yuan', [
   [1281, '忽必烈再征日本，元军舰队遭台风覆没', 'Kublai’s second invasion of Japan — a typhoon wrecks the Yuan fleet', '博多湾 · 日本福冈', 'Hakata Bay · Fukuoka, Japan', 130.35, 33.62],
   [1287, '忽必烈亲征，平定东道诸王乃颜之叛', 'Kublai leads an army in person and crushes the revolt of the eastern prince Nayan', '辽河上游 · 吉林、内蒙古交界', 'upper Liao River · Jilin–Inner Mongolia border', 123.5, 43.5],
   [1288, '改总制院为宣政院，掌管全国宗教事务并直接管辖西藏地区', 'The Xuanzheng Yuan is set up to run Buddhist affairs and govern Tibet directly', '大都 · 北京', 'Dadu · Beijing', 116.39, 39.92],
-  [1293, '通惠河凿成，郭守敬主持的大运河漕船可直抵大都', 'The Tonghui canal, laid out by Guo Shoujing, lets Grand Canal barges sail right into Dadu', '大都 · 北京', 'Dadu · Beijing', 116.45, 39.93],
+  [1293, '通惠河凿成（郭守敬主持），大运河漕船可直抵大都', 'The Tonghui canal, laid out by Guo Shoujing, lets Grand Canal barges sail right into Dadu', '大都 · 北京', 'Dadu · Beijing', 116.45, 39.93],
   [1294, '忽必烈去世，皇孙即位，是为元成宗', 'Kublai dies; his grandson Temür succeeds as Emperor Chengzong', '大都 · 北京', 'Dadu · Beijing', 116.39, 39.91],
   [1307, '元成宗死，海山自漠北南下即位，是为元武宗', 'After Chengzong’s death Khayishan comes down from Mongolia to take the throne as Emperor Wuzong', '上都 · 内蒙古正蓝旗', 'Shangdu · Zhenglan Banner, Inner Mongolia', 116.18, 42.36],
   [1313, '元仁宗下诏恢复科举，以朱熹注释的四书取士', 'Emperor Renzong restores the civil examinations, set on the Four Books with Zhu Xi’s commentary', '大都 · 北京', 'Dadu · Beijing', 116.4, 39.9],

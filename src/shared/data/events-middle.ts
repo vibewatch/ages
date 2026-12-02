@@ -123,7 +123,7 @@ export const EVENTS_MIDDLE: HistEvent[] = [
   ev({ id: 'chanyuan', y: 1005, k: 'diplomacy', at: [115.03, 35.76], w: 1, m: 'tent', c: 'g7b.2 hs1.3', who: [['寇准', 'Kou Zhun'], ['宋真宗', 'Emperor Zhenzong']],
     t: ['澶渊之盟', 'Treaty of Chanyuan'],
     s: ['1004年辽军南下，宋真宗在寇准劝说下亲征澶州。1005年宋辽议和：宋每年给辽岁币，此后宋辽长期保持和平，双方贸易发展。',
-      'After Liao invaded in 1004, Song and Liao made peace at Chanyuan (1005): Song paid annual tribute and the two states kept the peace for a century.'],
+      'After Liao invaded in 1004, Song and Liao made peace at Chanyuan (1005): Song paid Liao yearly sums of silver and silk, and the two states kept the peace for a century.'],
     p: [['1005年', '1005'], ['宋给辽岁币', 'annual payments to Liao'], ['此后长期和平', 'long peace afterwards']],
     wiki: ['澶渊之盟', 'Chanyuan Treaty'] }),
   ev({ id: 'jiaozi', y: 1023, k: 'economy', at: 'chengdu', w: 1, m: 'scroll', c: 'g7b.2 hs1.3',
