@@ -64,7 +64,7 @@ export class Panel {
   /**
    * Keyboard focus follows the stack: a view coming on top takes it (its heading), so the next Tab stays in what was
    * just opened; closing the top view hands it to the view beneath, or back to the button that opened the stack once it
-   * is empty. Focus in a field outside the panel or on the timeline's track (where arrows step the years) stays put.
+   * is empty. Focus in a field outside the panel stays put.
    */
   private follow(): void {
     const top = this.top;
@@ -72,7 +72,7 @@ export class Panel {
     const was = this.shownTop;
     this.shownTop = top;
     const at = document.activeElement as HTMLElement | null;
-    const keep = !!at && !this.el.contains(at) && (at.matches('input, select, textarea') || !!at.closest('.tl-track'));
+    const keep = !!at && !this.el.contains(at) && at.matches('input, select, textarea');
     if (!was && top && !keep && at && at !== document.body && !this.el.contains(at)) this.opener = at;
     if (!top) {
       // the stack is empty: the opener is forgotten either way, and gets focus back unless focus moved on to a field

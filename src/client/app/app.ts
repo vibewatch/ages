@@ -11,7 +11,7 @@ import type { Episode, Era, HistEvent, Lesson, Place, Wiki, Year } from '../../s
 import { phaseAt } from '../../shared/lib/chronicle.ts';
 import { addYears, clampYear } from '../../shared/lib/timeline.ts';
 import { lang, onLang, setLang, t } from '../lib/i18n.ts';
-import { readLink, writeLink } from '../lib/link.ts';
+import { readLink, writeLink, type LinkState } from '../lib/link.ts';
 import { canSpeak, hush, speak } from '../lib/speech.ts';
 import { load, Progress, save } from '../lib/storage.ts';
 import { Atlas, type Layers } from '../scene/atlas.ts';
@@ -156,7 +156,7 @@ export class App {
       change: id => {
         if (!id) this.path.refresh();
         this.root.classList.toggle('lesson-on', !!id || this.lesson.open);
-        writeLink(id ? { lesson: id, ...this.linkExtras() } : { year: this.timeline.year, ...this.linkExtras() });
+        this.link(id ? { lesson: id } : { year: this.timeline.year });
         this.refocus();
       },
       moved: () => this.refocus(),
@@ -170,7 +170,7 @@ export class App {
       person: id => { const p = PERSON.get(id); if (p) this.openPerson(p); },
       change: id => {
         this.root.classList.toggle('episode-on', !!id);
-        if (!this.card.open) writeLink(id ? { episode: id, ...this.linkExtras() } : { year: this.timeline.year, ...this.linkExtras() });
+        if (!this.card.open) this.link(id ? { episode: id } : { year: this.timeline.year });
         this.refocus();
       },
       moved: () => this.refocus(),
@@ -257,9 +257,8 @@ export class App {
     this.ready = true;
     intro.finish(this.atlas, subjects.length > 0);
     // a shared classroom playlist (#show=…): open it for the teacher to start
-    const sp = showParams;
-    const show = decodePlaylist(sp.get('show'));
-    if (show.length) { this.showPath(false, false); this.classroom.loadShared({ title: sp.get('st') ?? '', items: show }); this.classroom.toggle(true); }
+    const show = decodePlaylist(showParams.get('show'));
+    if (show.length) { this.showPath(false, false); this.classroom.loadShared({ title: showParams.get('st') ?? '', items: show }); this.classroom.toggle(true); }
   }
 
   // ------------------------------------------------------------------------------------------------ classroom
@@ -289,7 +288,7 @@ export class App {
     this.stopStory();
     this.atlas.select(null, false);
     this.root.classList.remove('present-on');
-    writeLink({ year: this.timeline.year, ...this.linkExtras() });
+    this.link({ year: this.timeline.year });
   }
 
   // ------------------------------------------------------------------------------------------------ navigation
@@ -351,7 +350,6 @@ export class App {
       case 'life': return s.x.id === this.card.life?.id;
       case 'lesson': return s.l.id === this.lesson.id;
       case 'episode': return s.ep.id === this.episode.id && !this.card.open;
-      case 'year': return false;
       default: return false;
     }
   }
@@ -415,14 +413,18 @@ export class App {
   previewChapter(c: Chapter): void {
     this.timeline.setPlaying(false);
     this.timeline.set(EVENT.get(c.keys[0])?.year ?? c.span[0], true);
-    const pts = c.keys.map(id => EVENT.get(id)).filter((e): e is HistEvent => !!e && e.lon > 70 && e.lon < 140 && e.lat > 15 && e.lat < 55);
+    this.flyOver(c.keys.map(id => EVENT.get(id)).filter((e): e is HistEvent => !!e), 60, 0.75);
+  }
+
+  /** Flies the camera over the events that lie on the China map (none there: it stays). */
+  private flyOver(evs: HistEvent[], maxDist: number, tilt: number): void {
+    const pts = evs.filter(e => e.lon > 70 && e.lon < 140 && e.lat > 15 && e.lat < 55);
     if (!pts.length) return;
     const lons = pts.map(e => e.lon), lats = pts.map(e => e.lat);
     const [lo0, lo1, la0, la1] = [Math.min(...lons), Math.max(...lons), Math.min(...lats), Math.max(...lats)];
-    const span = Math.max(lo1 - lo0, (la1 - la0) * 1.4, 6);
-    const dist = Math.min(60, Math.max(24, span * 2.2));
+    const dist = Math.min(maxDist, Math.max(24, Math.max(lo1 - lo0, (la1 - la0) * 1.4, 6) * 2.2));
     // (the column's inset keeps the view centred in the free part of the map)
-    void this.atlas.flyTo({ lon: (lo0 + lo1) / 2, lat: (la0 + la1) / 2 - dist * 0.05, dist, tilt: 0.75 }, 1.6);
+    void this.atlas.flyTo({ lon: (lo0 + lo1) / 2, lat: (la0 + la1) / 2 - dist * 0.05, dist, tilt }, 1.6);
   }
 
   /** Reads an episode: over the annals (and the path), the card and any lesson or quiz closed. */
@@ -443,13 +445,8 @@ export class App {
   /** The episode's one camera move: its own frame, or over its events (those on the China map). */
   private frameEpisode(at: [number, number, number] | null, evs: HistEvent[]): void {
     this.atlas.select(null);
-    if (at) { void this.atlas.flyTo({ lon: at[0], lat: at[1] - at[2] * 0.05, dist: at[2], tilt: 0.7 }, 1.6); return; }
-    const pts = evs.filter(e => e.lon > 70 && e.lon < 140 && e.lat > 15 && e.lat < 55);
-    if (!pts.length) return;
-    const lons = pts.map(e => e.lon), lats = pts.map(e => e.lat);
-    const [lo0, lo1, la0, la1] = [Math.min(...lons), Math.max(...lons), Math.min(...lats), Math.max(...lats)];
-    const dist = Math.min(70, Math.max(24, Math.max(lo1 - lo0, (la1 - la0) * 1.4, 6) * 2.2));
-    void this.atlas.flyTo({ lon: (lo0 + lo1) / 2, lat: (la0 + la1) / 2 - dist * 0.05, dist, tilt: 0.7 }, 1.6);
+    if (at) void this.atlas.flyTo({ lon: at[0], lat: at[1] - at[2] * 0.05, dist: at[2], tilt: 0.7 }, 1.6);
+    else this.flyOver(evs, 70, 0.7);
   }
 
   /** Opens a chapter on the path (from the timeline's chapter row or the period popover). */
@@ -629,11 +626,11 @@ export class App {
 
   private saveYear(y: Year): void {
     save('year', y);
-    if (this.card.place) writeLink({ place: this.card.place.p.id, year: y, ...this.linkExtras() });
-    else if (this.card.era && y >= this.card.era.start && y <= this.card.era.end) writeLink({ era: this.card.era.id, year: y, ...this.linkExtras() });
+    if (this.card.place) this.link({ place: this.card.place.p.id, year: y });
+    else if (this.card.era && y >= this.card.era.start && y <= this.card.era.end) this.link({ era: this.card.era.id, year: y });
     // an open person, life or lesson stays in the link (as syncLink writes it) while the year moves
-    else if (this.card.era || this.card.person || this.card.life || (this.lesson.open && this.lesson.id && !this.lesson.id.startsWith('test:')) || this.episode?.open) this.syncLink();
-    else if (!this.card.event) writeLink({ year: y, ...this.linkExtras() });
+    else if (this.card.era || this.card.person || this.card.life || this.linkedLesson || this.episode?.open) this.syncLink();
+    else if (!this.card.event) this.link({ year: y });
   }
 
   private syncLink(l = lang): void {
@@ -646,10 +643,21 @@ export class App {
       : this.card.place ? { place: this.card.place.p.id, year: this.timeline.year }
       : this.card.person ? { person: this.card.person.id }
       : this.card.life ? { life: this.card.life.id }
-      : this.lesson.open && this.lesson.id && !this.lesson.id.startsWith('test:') ? { lesson: this.lesson.id }
+      : this.linkedLesson ? { lesson: this.linkedLesson }
       : this.episode?.id ? { episode: this.episode.id }
       : { year: this.timeline.year };
+    this.link(subject, l);
+  }
+
+  /** Writes a subject into the address, with the running trail, the compare year and the language. */
+  private link(subject: LinkState, l = lang): void {
     writeLink({ ...subject, ...this.linkExtras(l) });
+  }
+
+  /** The open lesson as the address names it (a unit test is not linkable). */
+  private get linkedLesson(): string | null {
+    const id = this.lesson?.open ? this.lesson.id : null;
+    return id && !id.startsWith('test:') ? id : null;
   }
 
   // ------------------------------------------------------------------------------------------------ the side panel's views
@@ -676,49 +684,41 @@ export class App {
     this.path.toggle(true);
   }
 
-  /** A learning-path chapter's check, over the path; closing it returns to the path. */
-  /** A round of 读图题 on a chapter's maps. */
-  startChapterMaps(c: Chapter): void {
+  /** Stops what a quiz round replaces (and, with `course`, closes the course dialog). */
+  private leaveForQuiz(course = false): void {
     this.timeline.setPlaying(false);
     this.stopStory();
     this.closeCard();
+    if (course) this.learn.toggle(false);
     this.lesson.stop();
     this.episode.stop();
+  }
+
+  /** A round of 读图题 on a chapter's maps. */
+  startChapterMaps(c: Chapter): void {
+    this.leaveForQuiz();
     this.quiz.startMapChapter(c);
     this.root.classList.toggle('quiz-on', this.quiz.open);
   }
 
   /** Today's review from the learning path: the mistakes, then the events falling due. */
   startReview(due: string[]): void {
-    this.timeline.setPlaying(false);
-    this.stopStory();
-    this.closeCard();
-    this.lesson.stop();
-    this.episode.stop();
+    this.leaveForQuiz();
     this.quiz.startReview(due);
     this.root.classList.add('quiz-on');
   }
 
+  /** A learning-path chapter's check, over the path; closing it returns to the path. */
   startChapterCheck(c: Chapter): void {
     if (!this.plan.can('chapterCheck', c.n)) { this.pro.show('chapterCheck'); return; }
-    this.timeline.setPlaying(false);
-    this.stopStory();
-    this.closeCard();
-    this.learn.toggle(false);
-    this.lesson.stop();
-    this.episode.stop();
+    this.leaveForQuiz(true);
     this.quiz.startChapter(c);
     this.root.classList.add('quiz-on');
     this.refocus();
   }
 
   startEraQuiz(eraId: string): void {
-    this.timeline.setPlaying(false);
-    this.stopStory();
-    this.closeCard();
-    this.learn.toggle(false);
-    this.lesson.stop();
-    this.episode.stop();
+    this.leaveForQuiz(true);
     this.quiz.startEra(eraId);
     this.root.classList.add('quiz-on');
     this.refocus();
@@ -739,6 +739,14 @@ export class App {
     this.timeline.setPlaying(false);
   }
 
+  /** Clears the map and the annals' selection for a card that is not an event's. */
+  private leaveForCard(): void {
+    this.stopTimelineAndQuiz();
+    this.stopStory();
+    this.atlas.select(null);
+    this.timeline.select(null);
+  }
+
   private stopTimelineAndQuiz(): void {
     this.timeline.setPlaying(false);
     if (this.quiz.open) this.quiz.toggle(false);
@@ -755,16 +763,13 @@ export class App {
     this.card.showEvent(e);
     this.progress.see(e.id);
     this.root.classList.add('card-on');
-    writeLink({ event: e.id, ...this.linkExtras() });
+    this.link({ event: e.id });
   }
 
   openEra(id: string, targetYear?: Year): void {
     const era = ERAS.find(x => x.id === id) as Era | undefined;
     if (!era) return;
-    this.stopTimelineAndQuiz();
-    this.stopStory();
-    this.atlas.select(null);
-    this.timeline.select(null);
+    this.leaveForCard();
     const defaultY = Math.max(era.start, Math.min(era.end, era.start < -10000 ? era.start : era.start + 1));
     const y = targetYear != null && targetYear >= era.start && targetYear <= era.end ? targetYear : defaultY;
     this.timeline.set(y, true, false);
@@ -773,27 +778,21 @@ export class App {
     if (cap) this.atlas.flyTo({ lon: cap.lon + 2, lat: cap.lat - 3, dist: 50, tilt: 0.6 }, 1.6);
     this.card.showEra(era);
     this.root.classList.add('card-on');
-    writeLink({ era: era.id, ...(targetYear != null ? { year: y } : {}), ...this.linkExtras() });
+    this.link({ era: era.id, ...(targetYear != null ? { year: y } : {}) });
   }
 
   openPlace(p: Place, fly = true): void {
-    this.stopTimelineAndQuiz();
-    this.stopStory();
-    this.atlas.select(null);
-    this.timeline.select(null);
+    this.leaveForCard();
     if (fly) this.atlas.flyTo({ lon: p.lon, lat: p.lat - 0.6, dist: Math.min(this.atlas.view.pose().dist, 22), tilt: 0.85 }, 1.2);
     this.card.showPlace(p, this.timeline.year);
     this.atlas.focus(`place:${p.id}`, [p.lon, p.lat]);
     this.root.classList.add('card-on');
-    writeLink({ place: p.id, year: this.timeline.year, ...this.linkExtras() });
+    this.link({ place: p.id, year: this.timeline.year });
   }
 
   /** A building, custom, food or figure standing on the map: jumps time into its dynasty, flies there and opens its card. */
   openLife(x: LifeItem): void {
-    this.stopTimelineAndQuiz();
-    this.stopStory();
-    this.atlas.select(null);
-    this.timeline.select(null);
+    this.leaveForCard();
     const era = ERAS.find(e => e.id === x.era);
     if (era && (this.timeline.year < era.start || this.timeline.year > era.end)) {
       const y = Math.round((era.start + Math.min(era.end, 2020)) / 2);
@@ -804,21 +803,18 @@ export class App {
     this.card.showLife(x);
     this.atlas.focus(`life:${x.id}`, [x.lon, x.lat]);
     this.root.classList.add('card-on');
-    writeLink({ life: x.id, ...this.linkExtras() });
+    this.link({ life: x.id });
   }
 
   openPerson(p: Person): void {
     // a figure who stands on the map as one of the dynasty's people has a single card: theirs there
     const li = LIFE.find(x => x.person === p);
     if (li) return this.openLife(li);
-    this.stopTimelineAndQuiz();
-    this.stopStory();
-    this.atlas.select(null);
-    this.timeline.select(null);
+    this.leaveForCard();
     this.card.showPerson(p);
     this.atlas.focus(`person:${p.id}`);
     this.root.classList.add('card-on');
-    writeLink({ person: p.id, ...this.linkExtras() });
+    this.link({ person: p.id });
   }
 
   closeCard(): void {
@@ -829,10 +825,9 @@ export class App {
     this.timeline.select(null);
     this.chronicle.select(null);
     this.root.classList.remove('card-on');
-    // back to the lesson underneath, if any
-    const id = this.lesson?.open ? this.lesson.id : null;
-    const ep = this.episode?.id;
-    writeLink(id && !id.startsWith('test:') ? { lesson: id, ...this.linkExtras() } : ep ? { episode: ep, ...this.linkExtras() } : { year: this.timeline.year, ...this.linkExtras() });
+    // back to the lesson or episode underneath, if any
+    const lesson = this.linkedLesson, ep = this.episode?.id;
+    this.link(lesson ? { lesson } : ep ? { episode: ep } : { year: this.timeline.year });
   }
 
   // ------------------------------------------------------------------------------------------------ stories
@@ -850,13 +845,7 @@ export class App {
       this.progress.see(e.id);
       if (this.card.event?.id === e.id) this.card.render();
       this.chronicle.relabel();
-      setTimeout(() => {
-        if (this.player.state !== 'idle') return;
-        const hadFocus = this.caption.el.contains(document.activeElement);
-        this.caption.show(false);
-        this.root.classList.remove('story-on');
-        if (hadFocus) this.card.el.querySelector<HTMLElement>('[data-act=play]')?.focus({ preventScroll: true });
-      }, 2500);
+      setTimeout(() => { if (this.player.state === 'idle') this.hideCaption(); }, 2500);
     }
   }
 
@@ -869,10 +858,10 @@ export class App {
     this.caption.show(true);
     this.root.classList.add('story-on');
     this.caption.pauseBtn.focus({ preventScroll: true });
-    writeLink({ journey: j.id, ...this.linkExtras() });
+    this.link({ journey: j.id });
     const done = await this.player.playSteps(journeyStory(j));
     // finished or stopped (not replaced by another story or a card): the address returns to the year
-    if (readLink().journey === j.id && this.player.state === 'idle') writeLink({ year: this.timeline.year, ...this.linkExtras() });
+    if (readLink().journey === j.id && this.player.state === 'idle') this.link({ year: this.timeline.year });
     if (done) setTimeout(() => {
       if (this.player.state === 'idle') {
         this.caption.show(false);
@@ -885,10 +874,7 @@ export class App {
   stopStory(back = false): void {
     back &&= !!this.player && this.player.state !== 'idle' && !!this.player.event && this.player.event === this.card.event;
     this.player?.stop();
-    const hadFocus = this.caption.el.contains(document.activeElement);
-    this.caption.show(false);
-    this.root.classList.remove('story-on');
-    if (hadFocus) this.card.el.querySelector<HTMLElement>('[data-act=play]')?.focus({ preventScroll: true });
+    this.hideCaption();
     // the selected event's model was cleared by the story; restore it (and, when stopped mid-way, the event's year,
     // so the map is not left in an earlier/later period than the card)
     const e = this.card.event;
@@ -896,6 +882,14 @@ export class App {
       if (back && this.timeline.year !== e.year) { this.timeline.set(e.year, true, false); this.atlas.setYear(e.year); }
       this.atlas.select(e, false);
     }
+  }
+
+  /** Folds the story controls away; focus on them moves to the card's Play button. */
+  private hideCaption(): void {
+    const hadFocus = this.caption.el.contains(document.activeElement);
+    this.caption.show(false);
+    this.root.classList.remove('story-on');
+    if (hadFocus) this.card.el.querySelector<HTMLElement>('[data-act=play]')?.focus({ preventScroll: true });
   }
 
   /** A lost GPU context (driver reset, too many tabs): say so, and offer a reload if three.js cannot restore it. */
@@ -947,12 +941,12 @@ export class App {
       || this.pro.open || this.learn.open || this.player.state !== 'idle' || !!this.trail.active || this.presenter.on;
   }
 
-  /** While something is open, one extra history entry stands in front of the page, so Back closes it instead of
-   * leaving the app; the address keeps following what is open (writeLink replaces the current entry). */
   /** the number of the armed pair (0: none); the page's own entry under it carries it as `agesBase` */
   private backArmed = 0;
   private backSeq = 0;
   private ignoreHashUntil = 0;
+  /** While something is open, one extra history entry stands in front of the page, so Back closes it instead of
+   * leaving the app; the address keeps following what is open (writeLink replaces the current entry). */
   private armBack(): void {
     if (this.backArmed || !this.ready || !this.canGoBack) return;
     const n = ++this.backSeq;
@@ -1017,7 +1011,6 @@ export class App {
       return;
     }
     if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.altKey && !e.metaKey && !e.ctrlKey) {
-      if ((e.target as HTMLElement).closest('.tl-track')) return;
       const dir = e.key === 'ArrowRight' ? 1 : -1;
       if (this.lesson.open && !this.card.open && this.player.state === 'idle') this.lesson.step(dir);
       else if (this.episode.open && !this.card.open) return;
@@ -1059,9 +1052,8 @@ export class App {
     if (!this.inHashChange) this.syncLink(l);
   }
 
-  // ------------------------------------------------------------------------------------------------ test hooks
+  // ------------------------------------------------------------------------------------------------ map geometry & test hooks
 
-  /** Test/automation hook: CSS-pixel position of a map point. */
   /** Whether a point is well inside the part of the map the column leaves free (and not too far away to read). */
   private inView(lon: number, lat: number): boolean {
     const r = this.atlas.view.canvas.getBoundingClientRect();
@@ -1073,6 +1065,7 @@ export class App {
     return this.atlas.view.pose().dist <= 70 && x > r.left + mx && x < right - mx && y > r.top + my && y < bottom - my;
   }
 
+  /** Test/automation hook: CSS-pixel position of a map point. */
   screenOf(lon: number, lat: number): { x: number; y: number } {
     const v = this.atlas.view.project(this.atlas.geo.pos(lon, lat, 0));
     const r = this.atlas.view.canvas.getBoundingClientRect();
