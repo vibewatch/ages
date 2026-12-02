@@ -81,7 +81,7 @@ export const HS1: Lesson[] = [
       { ev: 'xijin_fall' },
       {
         ev: 'dongjin', polity: 'ejin',
-        body: { zh: '北方战乱，大量人口南迁，带来劳动力和先进生产技术；江南自然条件优越、社会相对安定，经济得到开发，为后来经济重心南移奠定了基础。', en: 'War in the north drove many people south with their labour and farming skills. With good land and relative peace, the Yangtze delta was developed, preparing the later shift of China’s economic centre southwards.' },
+        body: { zh: '北方战乱，大量人口南迁，带来劳动力和先进生产技术；江南自然条件优越、社会相对安定，经济得到开发，为后来经济重心南移奠定了基础。', en: 'War in the north drove many people south with their labour and farming skills. With good land and relative peace, the lands south of the lower Yangtze were developed, preparing the later shift of China’s economic centre southwards.' },
       },
       {
         ev: 'xiaowendi', polity: 'beiwei',
@@ -222,7 +222,7 @@ export const HS1: Lesson[] = [
       },
       {
         ev: 'ming_found', polity: 'ming',
-        body: { zh: '明太祖废除丞相和中书省，由六部直接对皇帝负责；地方设三司，分掌行政、司法和军事。皇权空前加强。', en: 'The Hongwu emperor abolished the chancellor and the Secretariat, making the six ministries answer to him directly, and split each province between three offices for administration, justice and the army. Imperial power grew as never before.' },
+        body: { zh: '明太祖在地方废除行中书省，改设承宣布政使司、提刑按察使司和都指挥使司，分掌行政、司法和军事。三司互不统属，分别听命于中央，地方难以形成割据的力量。', en: 'In the provinces the Hongwu emperor abolished the branch secretariats and put three separate offices in their place, for administration, justice and the army. None of the three answered to the others; each took orders from the court, so no province could become a power of its own.' },
       },
       { ev: 'ming_autocracy' },
       {
@@ -378,9 +378,9 @@ export const HS1: Lesson[] = [
         body: { zh: '辛亥革命推翻了清朝统治，结束了两千多年的君主专制制度，使民主共和观念深入人心；但它没有改变中国半殖民地半封建的社会性质，革命果实被袁世凯窃取。', en: 'The revolution overthrew the Qing, ended two thousand years of monarchy and planted the idea of a democratic republic, but it did not change China’s semi-colonial, semi-feudal society, and Yuan Shikai seized its fruits.' },
       },
       {
-        year: 1915, at: [116.4, 39.9, 40],
-        title: { zh: '袁世凯复辟帝制', en: 'Yuan Shikai restores the monarchy' },
-        body: { zh: '袁世凯就任大总统后独揽大权，1915年底复辟帝制，引发护国战争，次年被迫取消帝制，不久死去。此后北洋军阀分裂割据。', en: 'As president Yuan Shikai gathered all power and at the end of 1915 made himself emperor. The National Protection War forced him to give up the throne the next year, and he soon died; the Beiyang warlords then divided the country.' },
+        year: 1913, at: [116.4, 39.9, 40],
+        title: { zh: '袁世凯走向独裁', en: 'Yuan Shikai moves to dictatorship' },
+        body: { zh: '袁世凯在北京就任临时大总统后，1913年派人刺杀宋教仁，又以武力镇压孙中山发动的“二次革命”。此后他解散国会，1914年废除《中华民国临时约法》，把大权集于一身。', en: 'Once provisional president in Beijing, Yuan Shikai had Song Jiaoren assassinated in 1913 and crushed by force the “Second Revolution” Sun Yat-sen launched against him. He then dissolved parliament and in 1914 scrapped the Provisional Constitution, gathering all power into his own hands.' },
       },
       { ev: 'huguo' },
     ],
@@ -488,7 +488,7 @@ export const HS1: Lesson[] = [
     blurb: { zh: '从局部抗战到全民族抗战，正面战场与敌后战场，抗战胜利的意义，人民解放战争的胜利。', en: 'From local to nationwide resistance, the front line and the war behind enemy lines, the meaning of victory in 1945, and the People’s Liberation War.' },
     steps: [
       {
-        year: 1931, at: [118, 38, 60],
+        year: 1931, at: [124, 43, 60],
         title: { zh: '局部抗战的开始', en: 'Resistance begins in the north-east' },
         body: { zh: '1931年日本发动九一八事变，东北人民和爱国官兵奋起抵抗，中国人民的局部抗战由此开始。中国是世界反法西斯战争中开始最早、持续时间最长的国家。', en: 'Japan’s September 18 Incident of 1931 met resistance from the people and patriotic soldiers of the north-east: China’s local War of Resistance had begun, the earliest and longest fight of the world’s anti-fascist war.' },
       },
@@ -505,7 +505,7 @@ export const HS1: Lesson[] = [
       {
         year: 1938, at: [114, 33, 50], polity: 'jp_occ',
         title: { zh: '正面战场与敌后战场', en: 'The front line and behind enemy lines' },
-        body: { zh: '国民党军队担负正面战场作战，进行了淞沪、台儿庄等会战；中国共产党领导八路军、新四军开辟敌后战场，建立抗日根据地。两个战场相互配合，构成中国抗战的整体。', en: 'Kuomintang armies held the front line in battles such as Shanghai and Taierzhuang; the CPC’s Eighth Route and New Fourth Armies opened a front behind enemy lines and built base areas. The two fronts together made up China’s war.' },
+        body: { zh: '国民党军队担负正面战场作战，进行了淞沪、太原、徐州、武汉等会战，取得台儿庄大捷；中国共产党领导八路军、新四军开辟敌后战场，建立抗日根据地。两个战场相互配合，构成中国抗战的整体。', en: 'Kuomintang armies held the front line in the great battles of Shanghai, Taiyuan, Xuzhou and Wuhan and won the victory at Taierzhuang; the CPC’s Eighth Route and New Fourth Armies opened a front behind enemy lines and built base areas. The two fronts together made up China’s war.' },
       },
       { ev: 'baituan' },
       { ev: 'yuanzheng' },

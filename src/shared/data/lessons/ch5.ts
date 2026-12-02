@@ -99,7 +99,7 @@ export const CH5: Lesson[] = [
       },
       {
         ev: 'kaiyuan', polity: 'tang',
-        body: { zh: '唐玄宗前期励精图治，任用贤能，整顿吏治，发展经济，唐朝进入全盛时期，史称“开元盛世”。农民改进了曲辕犁和筒车，长安成为国际性大都市。', en: 'In his early years Emperor Xuanzong ruled diligently, appointed able men, cleaned up officialdom and built up the economy: the Tang reached its height, the Kaiyuan golden age. Farmers used the curved-shaft plough and the bamboo water wheel, and Chang’an became a cosmopolitan city.' },
+        body: { zh: '唐玄宗前期励精图治，任用贤能，整顿吏治，发展经济，唐朝进入全盛时期，史称“开元盛世”。农民制造出曲辕犁、创制了筒车，长安成为国际性大都市。', en: 'In his early years Emperor Xuanzong ruled diligently, appointed able men, cleaned up officialdom and built up the economy: the Tang reached its height, the Kaiyuan golden age. Farmers developed the curved-shaft plough and invented the bucket water wheel, and Chang’an became a cosmopolitan city.' },
         src: { zh: '统编版七年级下册第一单元 · 《新唐书·玄宗本纪》 · 杜甫《忆昔》', en: 'PEP textbook, Grade 7 vol. 2, unit 1 · New Book of Tang, Annals of Xuanzong · Du Fu, Yi Xi' },
       },
     ],
