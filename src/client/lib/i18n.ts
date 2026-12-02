@@ -300,6 +300,7 @@ const S = {
   pgUndoReset: { zh: '撤销重置', en: 'Undo reset' },
   pgImported: { zh: '进度已恢复', en: 'Progress restored' },
   pgInvalid: { zh: '导入失败：备份格式无效或版本不兼容', en: 'Import failed: invalid or incompatible backup' },
+  pgFull: { zh: '导入失败：本设备存储空间不足，原有进度未改动', en: 'Import failed: not enough storage on this device; your progress is unchanged' },
   pgResetDone: { zh: '学习进度已重置（可点击「撤销重置」恢复）', en: 'Progress reset (click Undo reset to restore)' },
   pgExportHint: { zh: '复制下方 JSON 保存进度，或粘贴备份后点击「确认导入」：', en: 'Copy this JSON to back up, or paste a backup and click Restore:' },
   close: { zh: '关闭', en: 'Close' },

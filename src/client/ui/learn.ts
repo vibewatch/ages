@@ -97,7 +97,7 @@ export class Learn {
                 this.render();
                 this.onProgressChange();
               } else {
-                this.backupMsg = { ok: false, text: t('pgInvalid') };
+                this.backupMsg = { ok: false, text: t(this.progress.importFull ? 'pgFull' : 'pgInvalid') };
                 msgEl.textContent = this.backupMsg.text;
                 msgEl.className = 'c-backup-msg bad';
                 msgEl.hidden = false;

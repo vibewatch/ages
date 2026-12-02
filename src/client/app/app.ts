@@ -724,6 +724,9 @@ export class App {
 
   /** A round of 读图题 on a chapter's maps. */
   startChapterMaps(c: Chapter): void {
+    // refused before anything is left: the story, card or lesson open behind the path stays, and an open quiz keeps its
+    // round (the quiz's own check then counts the round)
+    if (!this.plan.can('mapread')) { this.pro.show('mapread'); return; }
     this.leaveForQuiz();
     this.quiz.startMapChapter(c);
     this.root.classList.toggle('quiz-on', this.quiz.open);

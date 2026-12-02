@@ -220,6 +220,52 @@ describe('storage with corrupt or foreign data', () => {
     expect(p.watched.size).toBe(0);
   });
 
+  it('importData restores an older backup whole: parts it lacks (spaced, mastery, days) come back empty', () => {
+    const data = stubStore({});
+    const p = new Progress();
+    p.answer('when:qin_unify', false, ['qin_unify']);
+    expect(Object.keys(p.days).length).toBe(1);
+    const old = { version: 1, exportedAt: '', watched: ['chibi'], learned: [], quizBest: 3, lessons: {}, mistakes: ['x'], lastLesson: null };
+    expect(p.importData(JSON.stringify(old))).toBe(true);
+    expect([p.days, p.mastery, p.spaced]).toEqual([{}, {}, {}]);
+    expect(data['ages:days']).toBe('{}');
+    // a days part of the wrong kind is refused like the other maps, with nothing applied
+    expect(p.importData(JSON.stringify({ ...old, watched: [], days: [1] }))).toBe(false);
+    expect([...p.watched]).toEqual(['chibi']);
+  });
+
+  it('importData puts the earlier progress back when storage takes only part of a backup', () => {
+    const data: Record<string, string> = {};
+    let room = true;
+    vi.stubGlobal('localStorage', {
+      getItem: (k: string) => (k in data ? data[k] : null),
+      setItem: (k: string, v: string) => { if (!room && v.length > 50) throw new Error('quota'); data[k] = v; },
+    });
+    const p = new Progress();
+    p.watch('kept');
+    room = false;
+    const big = { version: 1, exportedAt: '', watched: Array.from({ length: 20 }, (_, i) => `event-${i}`), learned: [], quizBest: 1, lessons: {} };
+    expect(p.importData(JSON.stringify(big))).toBe(false);
+    expect(p.importFull).toBe(true);
+    expect([...p.watched]).toEqual(['kept']);
+    expect(p.best).toBe(0);
+    expect([data['ages:watched'], data['ages:quizBest']]).toEqual(['["kept"]', '0']);
+    room = true;
+    expect(p.importData(JSON.stringify(big))).toBe(true);
+    expect(p.importFull).toBe(false);
+    expect(p.watched.size).toBe(20);
+  });
+
+  it('importData holds for the visit when storage is blocked altogether', () => {
+    vi.stubGlobal('localStorage', {
+      getItem: () => { throw new Error('blocked'); },
+      setItem: () => { throw new Error('blocked'); },
+    });
+    const p = new Progress();
+    expect(p.importData(JSON.stringify({ version: 1, exportedAt: '', watched: ['a'], learned: [], quizBest: 0, lessons: {} }))).toBe(true);
+    expect([...p.watched]).toEqual(['a']);
+  });
+
   it('save then load round-trips through the store', () => {
     const data = stubStore({});
     save('rt', { a: [1, 'b'] });

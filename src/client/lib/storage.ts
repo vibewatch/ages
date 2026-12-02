@@ -79,10 +79,16 @@ const isValidLastLesson = (v: unknown): v is LastLesson | null =>
     && ((v as LastLesson).got === undefined || (Array.isArray((v as LastLesson).got) && (v as LastLesson).got!.every(x => x === null || typeof x === 'boolean')))
     && ((v as LastLesson).seed === undefined || (typeof (v as LastLesson).seed === 'number' && Number.isFinite((v as LastLesson).seed))));
 
-export function save(k: string, v: unknown): void {
+/** Saves a value; false when the device's storage refused it (kept in memory for this visit only). */
+export function save(k: string, v: unknown): boolean {
   const s = JSON.stringify(v);
   mem.set(k, s);
-  try { localStorage.setItem(KEY + k, s); unsaved.delete(k); } catch { unsaved.add(k); }
+  try { localStorage.setItem(KEY + k, s); unsaved.delete(k); return true; } catch { unsaved.add(k); return false; }
+}
+
+interface State {
+  watched: Set<string>; learned: Set<string>; mistakes: Set<string>; best: number; scores: Record<string, [number, number]>;
+  lastLesson: LastLesson | null; spaced: Record<string, Spaced>; mastery: Record<string, MasteryRec>; days: Record<string, number>;
 }
 
 /** Learning progress: events whose story was watched, events marked as learned, missed questions, and the course's best scores. */
@@ -216,44 +222,57 @@ export class Progress {
     return JSON.stringify(payload, null, 2);
   }
 
-  /** Imports a versioned JSON backup; returns false without altering state if the input is invalid or incompatible. */
+  /** Imports a versioned JSON backup, replacing all progress; returns false without altering state if the input is
+   * invalid or incompatible, or if the device's storage took only part of it (the earlier progress is put back and
+   * `importFull` is set). */
   importData(raw: string): boolean {
+    this.importFull = false;
+    let b: Partial<ProgressBackup>;
     try {
       const v: unknown = JSON.parse(raw);
       if (!v || typeof v !== 'object' || Array.isArray(v)) return false;
-      const b = v as Partial<ProgressBackup>;
-      if (b.version !== 1) return false;
-      if (!Array.isArray(b.watched) || !b.watched.every(x => typeof x === 'string')) return false;
-      if (!Array.isArray(b.learned) || !b.learned.every(x => typeof x === 'string')) return false;
-      if (typeof b.quizBest !== 'number' || !Number.isFinite(b.quizBest) || b.quizBest < 0) return false;
-      if (!isMap(b.lessons)) return false;
-      if (b.mistakes !== undefined && (!Array.isArray(b.mistakes) || !b.mistakes.every(x => typeof x === 'string'))) return false;
-      if (b.lastLesson !== undefined && !isValidLastLesson(b.lastLesson)) return false;
-      if (b.spaced !== undefined && !isMap(b.spaced)) return false;
-      if (b.mastery !== undefined && !isMap(b.mastery)) return false;
-
-      this.watched = new Set(b.watched);
-      this.learned = new Set(b.learned);
-      this.mistakes = new Set(b.mistakes ?? []);
-      this.best = b.quizBest;
-      this.scores = entries(b.lessons, isScore);
-      this.lastLesson = b.lastLesson ?? null;
-      this.spaced = entries(b.spaced, isSpaced);
-      this.mastery = entries(b.mastery, isMasteryRec);
-      if (b.days && typeof b.days === 'object' && !Array.isArray(b.days)) this.days = Object.fromEntries(Object.entries(b.days).filter(([, n]) => typeof n === 'number' && Number.isFinite(n)));
-      save('days', this.days);
-      save('spaced', this.spaced);
-      save('mastery', this.mastery);
-      save('watched', [...this.watched]);
-      save('learned', [...this.learned]);
-      save('mistakes', [...this.mistakes]);
-      save('quizBest', this.best);
-      save('lessons', this.scores);
-      save('lastLesson', this.lastLesson);
-      return true;
+      b = v as Partial<ProgressBackup>;
     } catch {
       return false;
     }
+    if (b.version !== 1) return false;
+    if (!Array.isArray(b.watched) || !b.watched.every(x => typeof x === 'string')) return false;
+    if (!Array.isArray(b.learned) || !b.learned.every(x => typeof x === 'string')) return false;
+    if (typeof b.quizBest !== 'number' || !Number.isFinite(b.quizBest) || b.quizBest < 0) return false;
+    if (!isMap(b.lessons)) return false;
+    if (b.mistakes !== undefined && (!Array.isArray(b.mistakes) || !b.mistakes.every(x => typeof x === 'string'))) return false;
+    if (b.lastLesson !== undefined && !isValidLastLesson(b.lastLesson)) return false;
+    if (b.spaced !== undefined && !isMap(b.spaced)) return false;
+    if (b.mastery !== undefined && !isMap(b.mastery)) return false;
+    if (b.days !== undefined && !isMap(b.days)) return false;
+
+    const before = this.snapshot();
+    const wrote = this.apply({
+      watched: new Set(b.watched), learned: new Set(b.learned), mistakes: new Set(b.mistakes ?? []), best: b.quizBest,
+      scores: entries(b.lessons, isScore), lastLesson: b.lastLesson ?? null,
+      // an older backup without a part (spaced, mastery, days) restores it empty, like the rest it replaces
+      spaced: entries(b.spaced, isSpaced), mastery: entries(b.mastery, isMasteryRec), days: entries(b.days, isDay),
+    });
+    // some keys stored and others refused (storage full): put the earlier progress back rather than keep half of each
+    // (when storage refuses everything — blocked, private mode — the import holds for this visit, as all progress does)
+    if (wrote.includes(true) && wrote.includes(false)) { this.apply(before); this.importFull = true; return false; }
+    return true;
+  }
+  /** set by importData when it refused a backup because the device's storage could not hold it */
+  importFull = false;
+
+  private snapshot(): State {
+    return {
+      watched: new Set(this.watched), learned: new Set(this.learned), mistakes: new Set(this.mistakes), best: this.best,
+      scores: { ...this.scores }, lastLesson: this.lastLesson, spaced: { ...this.spaced }, mastery: { ...this.mastery }, days: { ...this.days },
+    };
+  }
+  /** Replaces all progress and stores it; one result per key written (false: storage refused it). */
+  private apply(s: State): boolean[] {
+    Object.assign(this, s);
+    return [save('days', s.days), save('spaced', s.spaced), save('mastery', s.mastery), save('watched', [...s.watched]),
+      save('learned', [...s.learned]), save('mistakes', [...s.mistakes]), save('quizBest', s.best), save('lessons', s.scores),
+      save('lastLesson', s.lastLesson)];
   }
 
   /** Resets all local progress back to empty defaults. */
