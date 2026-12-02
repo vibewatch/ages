@@ -42,7 +42,7 @@ const SUI_M: Row[] = [
   r(587, '隋朝撤销后梁，萧琮入朝，江陵并入隋', 'Emperor Wen abolishes the Later Liang of Xiao Cong and annexes Jiangling', site(['江陵（今湖北荆州）', 'Jiangling (Jingzhou, Hubei)', 112.24, 30.33]), true),
   r(589, '隋军攻破建康，俘陈后主，南北重归统一', 'Sui armies take Jiankang and capture the last Chen ruler; north and south are one again after three centuries', site(['建康（今江苏南京）', 'Jiankang (Nanjing, Jiangsu)', 118.78, 32.06]), true),
   r(604, '杨坚病死于仁寿宫，太子杨广即位', 'Emperor Wen dies at the Renshou Palace and Crown Prince Yang Guang takes the throne', site(['仁寿宫（今陕西麟游）', 'Renshou Palace (Linyou, Shaanxi)', 107.79, 34.68])),
-  r(605, '隋炀帝营建东都洛阳，每月役使丁男二百万人', 'Emperor Yang builds an eastern capital at Luoyang and moves wealthy merchants there', LUOYANG),
+  r(605, '隋炀帝营建东都洛阳，每月役使丁男二百万人', 'Emperor Yang builds an eastern capital at Luoyang, working two million men on it every month', LUOYANG),
   r(609, '隋炀帝西征吐谷浑，在其故地设西海等四郡', 'Emperor Yang campaigns against the Tuyuhun and sets up four commanderies, Xihai among them, on their land', site(['伏俟城（今青海共和西）', 'Fusi (west of Gonghe, Qinghai)', 99.9, 36.6]), true),
   r(611, '王薄在长白山聚众起兵，作歌号召百姓反隋', 'Wang Bo raises a rising in the Changbai hills, rallying the people against the Sui with a song', site(['长白山（今山东邹平）', 'Changbai hills (Zouping, Shandong)', 117.6, 36.9])),
   r(612, '隋炀帝亲率大军征高句丽，大败于萨水而还', 'Emperor Yang leads a vast army against Goguryeo and returns defeated after the rout on the Sal River', site(['辽东城（今辽宁辽阳）', 'Liaodong city (Liaoyang, Liaoning)', 123.17, 41.27])),
@@ -53,7 +53,7 @@ const SUI_M: Row[] = [
 
 const SUI_L: Row[] = [
   r(583, '隋文帝颁行修订后的《开皇律》，废除多种酷刑', 'Emperor Wen issues the revised Kaihuang Code, abolishing many cruel punishments', DAXING),
-  r(586, '隋文帝征发丁男，在朔方、灵武一带修筑长城', 'Emperor Wen calls up labourers to build the Great Wall around Shuofang and Lingwu', site(['灵武（今宁夏灵武）', 'Lingwu (Ningxia)', 106.34, 38.1])),
+  r(585, '隋文帝征发丁男，在朔方、灵武一带修筑长城', 'Emperor Wen calls up labourers to build the Great Wall around Shuofang and Lingwu', site(['灵武（今宁夏灵武）', 'Lingwu (Ningxia)', 106.34, 38.1])),
   r(584, '宇文恺主持开凿广通渠，引渭水通漕', 'Yuwen Kai digs the Guangtong Canal along the Wei River to carry grain to the capital', site(['广通渠（今陕西西安至潼关）', 'Guangtong Canal (Xi’an to Tongguan, Shaanxi)', 109.6, 34.5])),
   r(585, '突厥沙钵略可汗遣使向隋称臣', 'Ishbara Qaghan of the Turks sends envoys and accepts Sui overlordship', site(['白道（今内蒙古呼和浩特北）', 'Baidao (north of Hohhot, Inner Mongolia)', 111.6, 41.0])),
   r(585, '长孙平奏请设义仓，隋文帝诏令各州推行', 'On Zhangsun Ping’s advice Emperor Wen orders charity granaries in every prefecture', site(['大兴城（今陕西西安）', 'Daxing (Xi’an, Shaanxi)', 108.9, 34.2])),
@@ -248,7 +248,7 @@ const WUDAI_L: Row[] = [
 
 const BEISONG_M: Row[] = [
   r(960, '赵匡胤发动陈桥兵变，建立宋朝', 'Zhao Kuangyin is acclaimed by his troops at Chenqiao and founds the Song', site(['陈桥驿（今河南封丘）', 'Chenqiao post (Fengqiu, Henan)', 114.48, 35.0]), true),
-  r(963, '宋军假道收取荆南、湖南', 'Song troops take Jingnan and Hunan in one campaign', site(['江陵（今湖北荆州）', 'Jiangling (Jingzhou, Hubei)', 112.24, 30.33]), true),
+  r(963, '宋军假道收取荆南、湖南', 'Asking passage through Jingnan to reach Hunan, Song troops take both in one campaign', site(['江陵（今湖北荆州）', 'Jiangling (Jingzhou, Hubei)', 112.24, 30.33]), true),
   r(965, '宋军攻灭后蜀，孟昶出降', 'Song armies conquer the Later Shu and Meng Chang surrenders', site(['成都（今四川成都）', 'Chengdu (Sichuan)', 104.07, 30.67]), true),
   r(971, '潘美率军攻灭南汉', 'Pan Mei conquers the Southern Han', site(['广州（今广东广州）', 'Guangzhou (Guangdong)', 113.26, 23.13]), true),
   r(975, '曹彬攻破金陵，李煜出降，南唐灭亡', 'Cao Bin takes Jinling, Li Yu surrenders and the Southern Tang ends', site(['金陵（今江苏南京）', 'Jinling (Nanjing, Jiangsu)', 118.78, 32.06]), true),
