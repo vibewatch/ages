@@ -29,6 +29,9 @@ by DeanChensj (GPL-3.0), which inspired the project; none of that data remains, 
 * Elevation: [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (Mapzen), derived from SRTM, GMTED2010,
   ETOPO1 and other public-domain sources.
 * Background reading: [Wikipedia](https://www.wikipedia.org/), text under CC BY-SA 4.0, fetched live and attributed in the reader.
+* Music (off by default): five guqin recordings (流水, 平沙落雁, 阳关三叠, 醉渔唱晚, 酒狂) streamed live from
+  [Wikimedia Commons](https://commons.wikimedia.org/) and not shipped with the app; each is used under the licence and
+  credit given on its Commons file page (`MUSIC` in `src/shared/data/content/works.ts` lists the files).
 * Fonts: Geist / Geist Mono (Copyright 2023 Vercel, with basement.studio), bundled in `src/client/fonts/` under the
   SIL Open Font License 1.1 (licence text alongside the font files).
 * Low-poly model kit adapted from the pocket-planet (Terrastra) project.

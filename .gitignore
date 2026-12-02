@@ -7,3 +7,4 @@ playwright-report/
 .cache/
 .territory-preview/
 .basemap-cache/
+.claude/

@@ -72,10 +72,8 @@ describe('model worker pool', () => {
     const jobs = ['hut', 'palace', 'army'].map(kind => library.prototype({ kind }));
     TestWorker.instances[0].onerror?.({ preventDefault() {}, message: 'worker crashed' });
 
-    const result = await Promise.race([
-      Promise.all(jobs),
-      new Promise<null>(resolve => setTimeout(() => resolve(null), 2000)),
-    ]);
+    // A stranded job never settles, so the test's own timeout catches it; no wall-clock race needed.
+    const result = await Promise.all(jobs);
     expect(result).toHaveLength(3);
     expect(TestWorker.instances.every(worker => worker.terminated)).toBe(true);
   });
@@ -86,10 +84,7 @@ describe('model worker pool', () => {
     }
     vi.stubGlobal('Worker', PostBlockedWorker);
     const library = await import('../../src/client/models/library.ts');
-    const result = await Promise.race([
-      Promise.all([library.prototype({ kind: 'hut' }), library.prototype({ kind: 'palace' })]),
-      new Promise<null>(resolve => setTimeout(() => resolve(null), 2000)),
-    ]);
+    const result = await Promise.all([library.prototype({ kind: 'hut' }), library.prototype({ kind: 'palace' })]);
     expect(result).toHaveLength(2);
     expect(TestWorker.instances[0].terminated).toBe(true);
   });
