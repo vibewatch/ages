@@ -2,12 +2,15 @@ import type { Book, I18n, Unit } from './types.ts';
 
 /**
  * Textbooks (统编版). Unit-level tags are used because lesson numbers differ between printings. Unit titles follow the
- * current editions (七上 2024, 七下 2025, 八上 2025; 八下 and 《纲要》上 as before). 八上 2025 has seven units and 22 lessons:
+ * current editions (七上 2024, 七下 2025, 八上 2025, 八下 2026; 《纲要》上 as before). 八上 2025 has seven units and 22 lessons:
  * the old unit 8 (近代经济、社会生活与教育文化事业的发展) was folded into the narrative — national capitalism and Zhang Jian
  * into lesson 5, the Tongwen Guan into lesson 4, the Imperial University and the end of the examinations into lesson 6
  * (all unit 2), the Nanjing government's new customs into lesson 9 and the "brief spring" into lesson 10 (unit 3). So its
  * events are tagged g8a.2 / g8a.3; the Beijing–Zhangjiakou railway (1909), whose new place we could not confirm, goes by date
  * to unit 3.
+ * 八下 2026 (first used spring 2026) drops the old six topic units and tells the PRC's history in time order in seven
+ * units: 1–2 socialist revolution and construction, 3–5 reform and opening-up, 6–7 the new era. Material the old topic
+ * units held (ethnic autonomy, Hong Kong and Macao, defence, diplomacy, science, daily life) sits in the unit of its years.
  */
 export const BOOKS: Record<Book, { name: I18n; level: 'middle' | 'high' }> = {
   g7a: { name: { zh: '七年级上册', en: 'Grade 7, Vol. 1' }, level: 'middle' },
@@ -34,12 +37,13 @@ export const UNITS: Unit[] = [
   U('g8a', 5, '从国共合作到农村革命根据地的建立', 'From KMT–CPC cooperation to the rural revolutionary base areas', [1924, 1936]),
   U('g8a', 6, '中华民族的抗日战争', 'The Chinese People’s War of Resistance against Japanese Aggression', [1931, 1945]),
   U('g8a', 7, '人民解放战争', 'The War of Liberation', [1945, 1949]),
-  U('g8b', 1, '中华人民共和国的成立和巩固', 'Founding and consolidation of the People’s Republic of China', [1949, 1953]),
-  U('g8b', 2, '社会主义制度的建立与社会主义建设的探索', 'Establishing socialism and exploring socialist construction', [1953, 1976]),
-  U('g8b', 3, '中国特色社会主义道路', 'The path of socialism with Chinese characteristics', [1978, 2025]),
-  U('g8b', 4, '民族团结与祖国统一', 'Ethnic unity and national reunification', [1947, 2025]),
-  U('g8b', 5, '国防建设与外交成就', 'National defence and diplomatic achievements', [1949, 2025]),
-  U('g8b', 6, '科技文化与社会生活', 'Science, culture and social life', [1949, 2025]),
+  U('g8b', 1, '中华人民共和国成立和社会主义制度建立', 'The founding of the People’s Republic and the establishment of the socialist system', [1949, 1956]),
+  U('g8b', 2, '社会主义建设道路的探索', 'Exploring the road of socialist construction', [1956, 1976]),
+  U('g8b', 3, '改革开放与中国特色社会主义的开创', 'Reform and opening-up: socialism with Chinese characteristics begins', [1976, 1992]),
+  U('g8b', 4, '中国特色社会主义迈向21世纪', 'Socialism with Chinese characteristics into the 21st century', [1992, 2002]),
+  U('g8b', 5, '在新形势下坚持和发展中国特色社会主义', 'Upholding and developing socialism with Chinese characteristics in new conditions', [2002, 2012]),
+  U('g8b', 6, '中国特色社会主义进入新时代', 'Socialism with Chinese characteristics enters a new era', [2012, 2021]),
+  U('g8b', 7, '全面建设社会主义现代化国家', 'Building a modern socialist country in all respects', [2021, 2025]),
   U('hs1', 1, '从中华文明起源到秦汉大一统封建国家的建立与巩固', 'From the origins of Chinese civilisation to the unified Qin–Han empire', [-1_700_000, 220]),
   U('hs1', 2, '三国两晋南北朝的民族交融与隋唐统一多民族封建国家的发展', 'Ethnic integration (220–589) and the Sui–Tang empire', [220, 907]),
   U('hs1', 3, '辽宋夏金多民族政权的并立与元朝的统一', 'Coexisting regimes of Liao, Song, Xia and Jin; Yuan unification', [907, 1368]),

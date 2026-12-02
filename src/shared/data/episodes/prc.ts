@@ -1,6 +1,6 @@
 import type { Episode } from '../types.ts';
 
-/** 中华人民共和国 — Batch H (八下 units 1–6, 纲要上 units 9–10). */
+/** 中华人民共和国 — Batch H (八下 units 1–7, 纲要上 units 9–10). */
 export const PRC: Episode[] = [
   // ------------------------------------------------------------------ 中华人民共和国成立
   {
@@ -336,7 +336,7 @@ export const PRC: Episode[] = [
     ],
     causes: ['prc-consolidate'],
     leads: ['exploration', 'science-life'],
-    textbook: [{ book: 'g8b', unit: 2 }, { book: 'hs1', unit: 9 }],
+    textbook: [{ book: 'g8b', unit: 1 }, { book: 'hs1', unit: 9 }],
     themes: ['change', 'society'],
     checks: [
       {
@@ -710,7 +710,7 @@ export const PRC: Episode[] = [
     ],
     causes: ['reform-opening'],
     leads: [],
-    textbook: [{ book: 'g8b', unit: 3 }, { book: 'hs1', unit: 10 }],
+    textbook: [{ book: 'g8b', unit: 4 }, { book: 'g8b', unit: 5 }, { book: 'g8b', unit: 6 }, { book: 'g8b', unit: 7 }, { book: 'hs1', unit: 10 }],
     themes: ['change', 'exchange'],
     checks: [
       {
@@ -832,7 +832,7 @@ export const PRC: Episode[] = [
     ],
     causes: ['prc-founding'],
     leads: [],
-    textbook: [{ book: 'g8b', unit: 4 }, { book: 'hs1', unit: 9 }, { book: 'hs1', unit: 10 }],
+    textbook: [{ book: 'g8b', unit: 1 }, { book: 'g8b', unit: 4 }, { book: 'hs1', unit: 9 }, { book: 'hs1', unit: 10 }],
     themes: ['unity', 'frontier'],
     checks: [
       {
@@ -966,7 +966,7 @@ export const PRC: Episode[] = [
     ],
     causes: ['prc-founding'],
     leads: [],
-    textbook: [{ book: 'g8b', unit: 5 }, { book: 'hs1', unit: 9 }],
+    textbook: [{ book: 'g8b', unit: 1 }, { book: 'g8b', unit: 2 }, { book: 'hs1', unit: 9 }],
     themes: ['exchange'],
     checks: [
       {
@@ -1094,7 +1094,7 @@ export const PRC: Episode[] = [
     ],
     causes: ['socialist-transform'],
     leads: [],
-    textbook: [{ book: 'g8b', unit: 6 }, { book: 'hs1', unit: 9 }, { book: 'hs1', unit: 10 }],
+    textbook: [{ book: 'g8b', unit: 2 }, { book: 'g8b', unit: 5 }, { book: 'hs1', unit: 9 }, { book: 'hs1', unit: 10 }],
     themes: ['culture', 'society'],
     checks: [
       {
