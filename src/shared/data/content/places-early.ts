@@ -691,6 +691,7 @@ export const SETTLEMENTS_EARLY: Content['settlements'] = [
     ['xiping', 25, 220, '西都', 'Xidu', 'm', '汉末所置西平郡治所。', 'Seat of the Xiping commandery created at the end of Han.'],
     ['loulan', 25, 220, '鄯善', 'Shanshan', 'm'],
     ['qiuci', 91, 220, '龟兹', 'Qiuci (Kucha)', '', '班超任西域都护后驻于龟兹境内。', 'Ban Chao was based in Kucha territory as Protector-General.'],
+    ['jiaohe', 25, 220, '交河', 'Jiaohe', 'm'],
     ['shule', 73, 220, '疏勒', 'Shule (Kashgar)', '', '班超在西域坚守多年的根据地。', 'Ban Chao’s base during his long years in the Western Regions.'],
     ['yutian', 73, 220, '于阗', 'Yutian (Khotan)', 'm', '盛产美玉的绿洲王国，班超使其归附。', 'The jade-rich oasis kingdom that Ban Chao brought over to Han.'],
   ]),
@@ -709,6 +710,7 @@ export const SETTLEMENTS_EARLY: Content['settlements'] = [
     ['xiping', 220, 280, '西平', 'Xiping', 'm'],
     ['loulan', 220, 280, '楼兰', 'Loulan', 'm', '魏晋西域长史驻地，遗址出土大量文书。', 'Seat of the Wei–Jin Chief Clerk for the Western Regions; its ruins have yielded many documents.'],
     ['wandu', 220, 280, '丸都', 'Wandu', 'm', '高句丽都城，244年毌丘俭率魏军攻破。', 'A Goguryeo capital, stormed by the Wei general Guanqiu Jian in 244.'],
+    ['jiaohe', 220, 280, '交河', 'Jiaohe', 'm'],
   ]),
   ...rows('xijin', [
     ['xingyang', 280, 316, '荥阳', 'Xingyang', 'm'],
@@ -722,6 +724,7 @@ export const SETTLEMENTS_EARLY: Content['settlements'] = [
     ['langzhong', 280, 316, '阆中', 'Langzhong', 'm'],
     ['xiping', 280, 316, '西平', 'Xiping', 'm'],
     ['loulan', 280, 316, '楼兰', 'Loulan', 'm'],
+    ['jiaohe', 280, 316, '交河', 'Jiaohe', 'm'],
   ]),
   ...rows('dongjin', [
     ['xingyang', 317, 420, '荥阳', 'Xingyang', 'm'],
@@ -738,6 +741,7 @@ export const SETTLEMENTS_EARLY: Content['settlements'] = [
     ['fuhan', 317, 420, '枹罕', 'Fuhan', 'm', '西秦、南凉等政权反复争夺的河湟要地。', 'A key town of the Huang River lands, fought over by Western Qin, Southern Liang and others.'],
     ['xiping', 317, 420, '西平', 'Xiping', 'm'],
     ['loulan', 317, 376, '楼兰', 'Loulan', 'm', '前凉仍在此驻军，此后渐被流沙湮没。', 'Former Liang still kept a garrison here; afterwards the sands slowly covered it.'],
+    ['jiaohe', 317, 420, '交河', 'Jiaohe', 'm'],
   ]),
   ...rows('nanbei', [
     ['xingyang', 420, 581, '荥阳', 'Xingyang', 'm'],
@@ -754,6 +758,7 @@ export const SETTLEMENTS_EARLY: Content['settlements'] = [
     ['langzhong', 420, 581, '阆中', 'Langzhong', 'm'],
     ['fuhan', 420, 581, '枹罕', 'Fuhan', 'm', '北朝河州治所。', 'Seat of He province under the Northern Dynasties.'],
     ['xiping', 420, 581, '西平', 'Xiping', 'm'],
+    ['jiaohe', 420, 581, '交河', 'Jiaohe', 'm'],
     ['fusi', 540, 581, '伏俟城', 'Fusi', '', '吐谷浑在青海湖西所筑的都城。', 'The capital the Tuyuhun built west of Qinghai Lake.'],
   ]),
 ];
@@ -801,32 +806,32 @@ export const PASSES: Content['passes'] = [
     desc: { zh: '汉中盆地西端的关口，控制由陇南、关中入汉中的道路。215年曹操攻破此关，张鲁投降。219年刘备在附近定军山斩夏侯渊，夺得汉中。', en: 'At the western end of the Hanzhong basin, it controlled the roads from southern Gansu and Guanzhong. Cao Cao forced it in 215 and Zhang Lu surrendered. In 219 Liu Bei’s men killed Xiahou Yuan at nearby Dingjun Mountain and Hanzhong was his.' },
   },
   {
-    id: 'yanmenguan', name: { zh: '雁门关', en: 'Yanmen Pass' }, modern: { zh: '山西代县', en: 'Dai County, Shanxi' }, lon: 112.88, lat: 39.18, focus: 980,
+    id: 'yanmenguan', name: { zh: '雁门关', en: 'Yanmen Pass' }, modern: { zh: '山西代县', en: 'Dai County, Shanxi' }, lon: 112.88, lat: 39.18, from: 618, focus: 980,
     range: { zh: '句注山 · 晋北门户', en: 'Gouzhu Mountains · gate of northern Shanxi' },
     desc: { zh: '位于句注山上，雁群南北迁徙由此飞越，故名。它隔开大同盆地与忻定盆地，是中原防御北方游牧政权的要隘。北宋初杨业守代州，曾在此击败辽军。', en: 'On the Gouzhu range, named for the wild geese said to fly through it, it divides the Datong basin from the plains to the south. It was a chief barrier against the northern nomad states. Early in Song, Yang Ye held Dai prefecture and beat a Liao army here.' },
   },
   {
-    id: 'juyongguan', name: { zh: '居庸关', en: 'Juyong Pass' }, modern: { zh: '北京昌平', en: 'Changping, Beijing' }, lon: 116.07, lat: 40.29, focus: 1213,
+    id: 'juyongguan', name: { zh: '居庸关', en: 'Juyong Pass' }, modern: { zh: '北京昌平', en: 'Changping, Beijing' }, lon: 116.07, lat: 40.29, from: -221, focus: 1213,
     range: { zh: '军都山 · 关沟', en: 'Jundu Mountains · Guangou gorge' },
     desc: { zh: '坐落在长达四十里的关沟之中，是北京西北的屏障。1213年蒙古军正面难下，绕道紫荆关从背后夺取居庸。关内云台的元代石刻上有六种文字的经咒。', en: 'Set in a gorge some twenty kilometres long, it shields Beijing from the northwest. In 1213 the Mongols, unable to take it head-on, went round by Zijing Pass and seized it from behind. The Yuan Cloud Platform inside bears sutras carved in six scripts.' },
   },
   {
-    id: 'zijingguan', name: { zh: '紫荆关', en: 'Zijing Pass' }, modern: { zh: '河北易县', en: 'Yi County, Hebei' }, lon: 115.17, lat: 39.43, focus: 1449,
+    id: 'zijingguan', name: { zh: '紫荆关', en: 'Zijing Pass' }, modern: { zh: '河北易县', en: 'Yi County, Hebei' }, lon: 115.17, lat: 39.43, from: 1200, focus: 1449,
     range: { zh: '太行北端 · 拒马河谷', en: 'N Taihang · Juma valley' },
     desc: { zh: '控扼拒马河谷，是太行山北段通往华北平原的要口，与居庸关、倒马关合称内三关。1449年土木堡之变后，瓦剌军由此攻入，直逼北京城下。', en: 'Commanding the Juma River valley, it opens the northern Taihang onto the North China Plain; with Juyong and Daoma it formed the Inner Three Passes. After the disaster at Tumu in 1449 the Oirats broke in here and marched on Beijing.' },
   },
   {
-    id: 'niangziguan', name: { zh: '娘子关', en: 'Niangzi Pass' }, modern: { zh: '山西平定', en: 'Pingding, Shanxi' }, lon: 113.88, lat: 37.97, focus: 1937,
+    id: 'niangziguan', name: { zh: '娘子关', en: 'Niangzi Pass' }, modern: { zh: '山西平定', en: 'Pingding, Shanxi' }, lon: 113.88, lat: 37.97, from: 618, focus: 1937,
     range: { zh: '太行山 · 井陉西口', en: 'Taihang · western mouth of Jingxing' },
     desc: { zh: '晋冀之间的门户，在井陉道西端。相传唐平阳公主曾率娘子军驻守，因而得名。1937年中国军队在此抗击日军，阻挡其西进太原。', en: 'The door between Shanxi and Hebei, at the west end of the Jingxing road. Tradition says Princess Pingyang of Tang garrisoned it with her women’s army, giving it its name. In 1937 Chinese troops fought here to stop the Japanese advance on Taiyuan.' },
   },
   {
-    id: 'gubeikou', name: { zh: '古北口', en: 'Gubeikou' }, modern: { zh: '北京密云', en: 'Miyun, Beijing' }, lon: 117.15, lat: 40.69, focus: 1933,
+    id: 'gubeikou', name: { zh: '古北口', en: 'Gubeikou' }, modern: { zh: '北京密云', en: 'Miyun, Beijing' }, lon: 117.15, lat: 40.69, from: 900, focus: 1933,
     range: { zh: '燕山 · 京承通道', en: 'Yan Mountains · Beijing–Chengde road' },
     desc: { zh: '燕山中的隘口，自古是北京通往塞外的大道，辽金以来使节往来多经此地。清帝去承德避暑山庄也走这里。1933年长城抗战中中国军队在此苦战。', en: 'A gap in the Yan Mountains, long the main road from Beijing beyond the Wall, used by envoys since Liao and Jin. The Qing emperors took it to their summer palace at Chengde. In 1933 Chinese troops fought hard here in the Great Wall campaign.' },
   },
   {
-    id: 'xifengkou', name: { zh: '喜峰口', en: 'Xifengkou' }, modern: { zh: '河北迁西', en: 'Qianxi, Hebei' }, lon: 118.42, lat: 40.41, focus: 1933,
+    id: 'xifengkou', name: { zh: '喜峰口', en: 'Xifengkou' }, modern: { zh: '河北迁西', en: 'Qianxi, Hebei' }, lon: 118.42, lat: 40.41, from: 1368, focus: 1933,
     range: { zh: '燕山 · 滦河谷', en: 'Yan Mountains · Luan valley' },
     desc: { zh: '滦河穿越长城之处，明代蓟镇的重要关口，也是蒙古各部朝贡入关的通道。1933年第二十九军大刀队在此夜袭日军，名震全国。', en: 'Where the Luan River cuts the Great Wall, a key gate of Ming Jizhen and the route for Mongol tribute missions. In 1933 the broadsword units of the 29th Army raided the Japanese here by night and became national heroes.' },
   },
@@ -851,7 +856,7 @@ export const PASSES: Content['passes'] = [
     desc: { zh: '在玉门关之南，故称阳关，是通往鄯善、于阗的丝路南道起点。两关一北一南，共同守护敦煌西面。王维“西出阳关无故人”使它成为送别的代名词。', en: 'South of Yumen, hence the name, it opened the southern Silk Road toward Shanshan and Khotan. The two passes guarded Dunhuang’s western side together. Wang Wei’s line about leaving Yang Pass with no old friends beyond made it a byword for farewells.' },
   },
   {
-    id: 'wushengguan', name: { zh: '武胜关', en: 'Wusheng Pass' }, modern: { zh: '河南信阳', en: 'Xinyang, Henan' }, lon: 114.13, lat: 31.78, focus: 1938,
+    id: 'wushengguan', name: { zh: '武胜关', en: 'Wusheng Pass' }, modern: { zh: '河南信阳', en: 'Xinyang, Henan' }, lon: 114.13, lat: 31.78, from: 960, focus: 1938,
     range: { zh: '大别山 · 义阳三关', en: 'Dabie Mountains · Three Passes of Yiyang' },
     desc: { zh: '义阳三关之一，横跨豫鄂之间，是中原南下江汉的要道，南北朝时屡为攻守焦点。京汉铁路即由此穿过。1938年武汉会战中日军经此南下。', en: 'One of the Three Passes of Yiyang on the Henan–Hubei border, the road from the Central Plain down to the Han and Yangtze, much fought over in the Northern and Southern Dynasties. The Beijing–Hankou railway runs through it. In 1938 Japanese troops came south this way during the Wuhan campaign.' },
   },
@@ -866,17 +871,17 @@ export const PASSES: Content['passes'] = [
     desc: { zh: '716年张九龄奉命开凿大庾岭新路，从此成为岭南通往中原的主要通道。岭上多植梅花，故称梅岭、梅关。海外货物多由广州翻越此岭运往北方。', en: 'In 716 Zhang Jiuling was ordered to cut a new road over the Dayu range, and it became the main route between Lingnan and the north. Plum trees grew along the ridge, giving the names Mei Ridge and Mei Pass. Goods landed at Guangzhou were carried north over it.' },
   },
   {
-    id: 'loushanguan', name: { zh: '娄山关', en: 'Loushan Pass' }, modern: { zh: '贵州遵义', en: 'Zunyi, Guizhou' }, lon: 106.82, lat: 27.95, focus: 1935,
+    id: 'loushanguan', name: { zh: '娄山关', en: 'Loushan Pass' }, modern: { zh: '贵州遵义', en: 'Zunyi, Guizhou' }, lon: 106.82, lat: 27.95, from: 1368, focus: 1935,
     range: { zh: '大娄山 · 川黔通道', en: 'Dalou Mountains · Sichuan–Guizhou road' },
     desc: { zh: '大娄山的主峰隘口，是遵义以北川黔之间的险要。1935年红军长征中再取娄山关、二占遵义，毛泽东写下《忆秦娥·娄山关》。', en: 'The chief gap in the Dalou Mountains north of Zunyi, guarding the road between Sichuan and Guizhou. In 1935 the Red Army retook it on the Long March and captured Zunyi again, and Mao Zedong wrote a poem on the pass.' },
   },
   {
-    id: 'kunlunguan', name: { zh: '昆仑关', en: 'Kunlun Pass' }, modern: { zh: '广西南宁', en: 'Nanning, Guangxi' }, lon: 108.62, lat: 23.12, focus: 1939,
+    id: 'kunlunguan', name: { zh: '昆仑关', en: 'Kunlun Pass' }, modern: { zh: '广西南宁', en: 'Nanning, Guangxi' }, lon: 108.62, lat: 23.12, from: 960, focus: 1939,
     range: { zh: '桂南山地 · 邕宾通道', en: 'S Guangxi hills · Nanning–Binyang road' },
     desc: { zh: '南宁东北的山间关口。1053年狄青趁上元夜色突袭过关，平定侬智高。1939年至1940年初中国军队在此与日军激战，收复关口。', en: 'A mountain gap northeast of Nanning. In 1053 Di Qing slipped through it on the Lantern Festival night and went on to defeat Nong Zhigao. From late 1939 into 1940 Chinese troops fought a hard battle here and took the pass back from Japan.' },
   },
   {
-    id: 'zhennanguan', name: { zh: '镇南关', en: 'Zhennan Pass' }, modern: { zh: '广西凭祥友谊关', en: 'Youyiguan, Pingxiang, Guangxi' }, lon: 106.76, lat: 22.0, focus: 1885,
+    id: 'zhennanguan', name: { zh: '镇南关', en: 'Zhennan Pass' }, modern: { zh: '广西凭祥友谊关', en: 'Youyiguan, Pingxiang, Guangxi' }, lon: 106.76, lat: 22.0, from: 1368, focus: 1885,
     range: { zh: '中越边境 · 桂越通道', en: 'China–Vietnam border · Guangxi–Vietnam road' },
     desc: { zh: '广西通往越南的陆路门户，今称友谊关。1885年中法战争中老将冯子材在关前率军大败法军。', en: 'The land gate from Guangxi into Vietnam, now called Friendship Pass. In 1885, during the Sino-French War, the veteran general Feng Zicai routed the French in front of it.' },
   },

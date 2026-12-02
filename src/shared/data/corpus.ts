@@ -272,11 +272,26 @@ export function importedPlaces(curated: Place[]): Place[] {
     const notes = g.items.filter(s => s.note).map(s => ({ from: s.from, to: s.to, text: s.note! }));
     const first = g.items[0];
     const c = nearest(g.lon, g.lat, 0.3, curated);
-    const sameLandmark = c && (c.name.zh === first.modern.zh || names.some(s => s.name.zh === c.name.zh || s.name.zh.startsWith(c.name.zh + '（')));
-    if (c?.kind === 'city' || sameLandmark) {
+    // the same place under a name the curated one gives (乌垒 for 轮台), or a town at the curated city's own site; a
+    // neighbouring town (镇江 by 扬州, 邺 by 安阳, 基隆 by 台北) keeps its own label rather than lending its names
+    const known = (zh: string) => !!c && (zh === c.name.zh || zh.startsWith(c.name.zh + '（') || !!c.names?.some(x => x.name.zh === zh || x.name.zh.startsWith(zh + '（')));
+    const sameLandmark = c && (c.name.zh === first.modern.zh || names.some(s => known(s.name.zh)));
+    if ((c?.kind === 'city' && near(c, g, 0.12)) || sameLandmark) {
       // enrich the curated place: periods it lacks, notes
       c.notes = [...(c.notes ?? []), ...notes];
       c.periods = [...(c.periods ?? []), ...names];
+      // and the capital years it lacks (邺 under Northern Qi, 番禺 under Nanyue, 长安 under Western Wei): spans that do
+      // not overlap one it already gives, abutting ones joined so one reign is one entry
+      if (c.kind === 'city' && capital.length) {
+        const own = c.capital ?? [];
+        const extra = capital.filter(([a, b]) => !own.some(([x, y]) => a <= y && b >= x)).sort((x, y) => x[0] - y[0]);
+        const joined: [Year, Year][] = [];
+        for (const s of extra) {
+          const last = joined[joined.length - 1];
+          if (last && s[0] <= last[1] + 1) last[1] = Math.max(last[1], s[1]); else joined.push([s[0], s[1]]);
+        }
+        if (joined.length) c.capital = [...own, ...joined].sort((x, y) => x[0] - y[0]);
+      }
       continue;
     }
     const p: Place = {

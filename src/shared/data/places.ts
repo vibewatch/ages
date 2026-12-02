@@ -30,18 +30,19 @@ const CURATED: Place[] = [
       'Set between the Yi and Luo rivers near Luoyang, Erlitou preserves China’s earliest grid-planned palace complex, bronze foundries, ritual bronze jue, and turquoise dragon mosaic, widely identified with the late Xia capital Zhenxun.'] }),
   pl('zhengzhou', 113.65, 34.76, '郑州', 'Zhengzhou', { tier: 2, names: [[-1600, -1300, '亳', 'Bo']], since: 583 }),
   pl('kaifeng', 114.31, 34.8, '开封', 'Kaifeng', { tier: 1, since: 1368,
-    names: [[-364, -225, '大梁', 'Daliang'], [578, 906, '汴州', 'Bianzhou'], [907, 1127, '东京（汴梁）', 'Bianjing'], [1128, 1367, '汴梁', 'Bianliang']], capital: [[907, 923], [936, 1127]] }),
+    names: [[-361, -225, '大梁', 'Daliang'], [-202, 577, '浚仪', 'Junyi'], [578, 906, '汴州', 'Bianzhou'], [938, 1127, '东京（汴梁）', 'Bianjing'],
+      [1128, 1367, '汴梁', 'Bianliang']], capital: [[907, 923], [936, 1127]] }),
   pl('hangzhou', 120.16, 30.27, '杭州', 'Hangzhou', { tier: 1, names: [[1129, 1276, '临安', 'Lin’an']], capital: [[907, 978], [1138, 1276]], since: 589 }),
   pl('nanjing', 118.78, 32.06, '南京', 'Nanjing', { tier: 1, since: 1421,
     names: [[229, 280, '建业', 'Jianye'], [317, 589, '建康', 'Jiankang'], [937, 975, '金陵', 'Jinling'], [1368, 1420, '应天府', 'Yingtian'],
       [1853, 1864, '天京', 'Tianjing']],
     capital: [[229, 280], [317, 589], [937, 975], [1368, 1420], [1853, 1864], [1912, 1912], [1927, 1949]] }),
   pl('beijing', 116.4, 39.9, '北京', 'Beijing', { tier: 1, since: 1403,
-    names: [[-1045, -222, '蓟', 'Ji'], [-221, 937, '幽州', 'Youzhou'], [938, 1152, '燕京', 'Yanjing'], [1153, 1214, '中都', 'Zhongdu'],
-      [1267, 1368, '大都', 'Dadu'], [1369, 1402, '北平', 'Beiping'], [1928, 1949, '北平', 'Beiping']],
+    names: [[-1045, 580, '蓟', 'Ji'], [938, 1152, '燕京', 'Yanjing'], [1153, 1214, '中都', 'Zhongdu'],
+      [1267, 1368, '大都', 'Dadu'], [1369, 1402, '北平', 'Beiping'], [1928, 1948, '北平', 'Beiping']],
     capital: [[1153, 1214], [1267, 1368], [1421, 1911], [1912, 1927], [1949, 2100]] }),
   pl('datong', 113.3, 40.09, '大同', 'Datong', { tier: 3, names: [[398, 494, '平城', 'Pingcheng']], capital: [[398, 494]], since: 1048 }),
-  pl('shenyang', 123.43, 41.8, '沈阳', 'Shenyang', { tier: 2, names: [[1625, 1911, '盛京', 'Shengjing']], capital: [[1625, 1644]], since: 1296 }),
+  pl('shenyang', 123.43, 41.8, '沈阳', 'Shenyang', { tier: 2, names: [[1634, 1911, '盛京', 'Shengjing']], capital: [[1625, 1644]], since: 1296 }),
   pl('xingqing', 106.23, 38.49, '银川', 'Yinchuan', { tier: 3, names: [[1038, 1227, '兴庆府', 'Xingqing']], capital: [[1038, 1227]], since: 1945 }),
   pl('shangjing', 119.38, 43.95, '辽上京', 'Liao Supreme Capital', { kind: 'site', tier: 3, capital: [[918, 1120]], since: 918, modern: ['赤峰·巴林左旗', 'Bairin Left Banner, Chifeng'],
     lore: ['契丹龙兴 · 南北双城', 'Khitan Imperial Seat · Twin-City Capital',
@@ -51,10 +52,10 @@ const CURATED: Place[] = [
     lore: ['按出虎水 · 女真兴王之地', 'Ashihe Heartland · First Jin Capital',
       '位于阿什河（女真语“按出虎水”，意为金水）流域。1115年完颜阿骨打在此称帝建金，定为上京会宁府，至1153年完颜亮迁都中都（今北京）前为金朝政治中枢。',
       'Beside the Ashihe ("River of Gold" in Jurchen), Wanyan Aguda proclaimed the Jin dynasty here in 1115; Huining Prefecture served as the Jin Supreme Capital until the court moved south to Zhongdu (Beijing) in 1153.'] }),
-  pl('dali', 100.16, 25.69, '大理', 'Dali', { tier: 3, names: [[738, 902, '太和城', 'Taihe']], capital: [[738, 1253]], since: 937 }),
+  pl('dali', 100.16, 25.69, '大理', 'Dali', { tier: 3, names: [[738, 778, '太和城', 'Taihe']], capital: [[738, 1253]], since: 937 }),
   pl('chengdu', 104.07, 30.67, '成都', 'Chengdu', { tier: 1, capital: [[221, 263], [934, 965]], since: -316 }),
   pl('chongqing', 106.55, 29.56, '重庆', 'Chongqing', { tier: 2, capital: [[1937, 1946]], since: 1189 }),
-  pl('wuhan', 114.3, 30.59, '武汉', 'Wuhan', { tier: 1, names: [[1911, 1949, '武昌', 'Wuchang']], since: 1949 }),
+  pl('wuhan', 114.3, 30.59, '武汉', 'Wuhan', { tier: 1, names: [[1911, 1926, '武昌', 'Wuchang']], since: 1949 }),
   pl('changsha', 112.94, 28.23, '长沙', 'Changsha', { tier: 2, since: -221 }),
   pl('guangzhou', 113.26, 23.13, '广州', 'Guangzhou', { tier: 1, names: [[-214, 226, '番禺', 'Panyu']], since: 226 }),
   pl('quanzhou', 118.59, 24.91, '泉州', 'Quanzhou', { tier: 2, since: 711 }),
@@ -64,9 +65,12 @@ const CURATED: Place[] = [
   pl('tianjin', 117.2, 39.13, '天津', 'Tianjin', { tier: 2, since: 1404 }),
   pl('jinan', 117.0, 36.67, '济南', 'Jinan', { tier: 3, since: -153 }),
   pl('qufu', 116.99, 35.6, '曲阜', 'Qufu', { tier: 2, capital: [[-1042, -256]], since: -1100 }),
-  pl('linzi', 118.31, 36.86, '临淄', 'Linzi', { tier: 3, capital: [[-859, -221]], since: -900 }),
+  pl('linzi', 118.31, 36.86, '临淄', 'Linzi', { tier: 3, capital: [[-859, -221]], since: -900, modern: ['淄博·临淄', 'Linzi, Zibo'],
+    lore: ['齐国故都 · 稷下学宫', 'Capital of Qi · Home of the Jixia Academy',
+      '位于淄河西岸（今山东淄博临淄区）。自齐献公迁都于此，到前221年秦灭齐，作为齐国都城六百余年；战国时人口众多、工商繁盛，田齐在城门稷门附近设稷下学宫，各家学者在此讲学争鸣。',
+      'On the west bank of the Zi River (modern Linzi, Zibo), it was the capital of Qi for over six hundred years, from Duke Xian’s move here until Qin conquered Qi in 221 BCE. In the Warring States it was a crowded city of crafts and trade, and the Tian rulers of Qi founded the Jixia Academy by its Ji Gate, where scholars of every school taught and argued.'] }),
   pl('handan', 114.49, 36.6, '邯郸', 'Handan', { tier: 3, capital: [[-386, -228]], since: -500 }),
-  pl('ying', 112.19, 30.35, '郢', 'Ying', { kind: 'site', tier: 3, capital: [[-689, -278]], since: -700, modern: ['荆州·纪南城', 'Jingzhou, Hubei'],
+  pl('ying', 112.19, 30.35, '郢', 'Ying', { tier: 2, capital: [[-689, -278]], since: -700, modern: ['荆州·纪南城', 'Jingzhou, Hubei'],
     lore: ['江汉都会 · 荆楚王都', 'Jianghan Metropolis · Capital of Chu',
       '地处江汉平原腹心（今湖北荆州纪南城遗址）。自楚文王迁都于此至前278年秦将白起拔郢，历二十余王、四百余年，为南方最大都会与楚辞、漆器、青铜文明中心。',
       'Located on the Jianghan Plain at modern Jingzhou, Ying served as the royal capital of Chu for over four centuries until Qin general Bai Qi captured it in 278 BCE, nurturing Chu poetry, lacquerware, and bronze art.'] }),
@@ -78,16 +82,16 @@ const CURATED: Place[] = [
       'Anciently known as Jincheng, Lanzhou commands the narrow valley where the Silk Road crosses the Yellow River into the Hexi Corridor and Qinghai, fortified since Han general Huo Qubing’s western campaigns.'] }),
   pl('xining', 101.78, 36.62, '西宁', 'Xining', { tier: 3, since: 1104 }),
   pl('lhasa', 91.11, 29.65, '拉萨', 'Lhasa', { tier: 1, names: [[600, 1300, '逻些', 'Rasa']], capital: [[633, 842]], since: 1301 }),
-  pl('urumqi', 87.62, 43.83, '乌鲁木齐', 'Ürümqi', { tier: 2, since: 1955, names: [[1763, 1954, '迪化', 'Dihua']] }),
+  pl('urumqi', 87.62, 43.83, '乌鲁木齐', 'Ürümqi', { tier: 2, since: 1954, names: [[1763, 1953, '迪化', 'Dihua']] }),
   pl('kashgar', 75.99, 39.47, '喀什', 'Kashgar', { tier: 2, names: [[-200, 1700, '疏勒', 'Shule']], since: 1701 }),
   pl('luntai', 84.25, 41.78, '轮台', 'Luntai', { tier: 3, names: [[-60, 107, '乌垒（西域都护府）', 'Wulei']], since: -101,
     lore: ['天山南麓 · 西域都护治所', 'Tarim North Rim · Seat of the Western Regions Protectorate',
       '位于天山南麓、塔里木盆地北缘。汉武帝晚年下《轮台罪己诏》息兵屯田；汉宣帝神爵二年（前60）设西域都护府于乌垒城（今轮台策大雅），标志西域正式纳入中央政权管辖。',
       'Along the northern rim of the Tarim Basin, Luntai (Wulei) became the seat of the Han Protectorate of the Western Regions in 60 BCE under Emperor Xuan, bringing the oasis states of Xinjiang under central administration.'] }),
-  pl('turpan', 89.19, 42.95, '吐鲁番', 'Turpan', { tier: 3, names: [[-100, 1300, '高昌', 'Gaochang']], since: 1301 }),
+  pl('turpan', 89.19, 42.95, '吐鲁番', 'Turpan', { tier: 3, since: 1301 }),
   pl('dunhuang', 94.66, 40.14, '敦煌', 'Dunhuang', { tier: 1, since: -111 }),
   pl('jiuquan', 98.49, 39.73, '酒泉', 'Jiuquan', { tier: 3, since: -121 }),
-  pl('hohhot', 111.75, 40.84, '呼和浩特', 'Hohhot', { tier: 2, since: 1954, names: [[1581, 1953, '归化城', 'Guihua']] }),
+  pl('hohhot', 111.75, 40.84, '呼和浩特', 'Hohhot', { tier: 2, since: 1954, names: [[1581, 1912, '归化城', 'Guihua']] }),
   pl('harbin', 126.63, 45.75, '哈尔滨', 'Harbin', { tier: 2, since: 1898,
     lore: ['松花江畔 · 北疆铁路枢纽', 'Songhua River Hub · Northeast Railway Crossroads',
       '地处松花江中游平原，金代故都阿城（上京会宁府）在其东南。1898年中东铁路与南满支线交会于此而迅速崛起为近代东北国际商埠，抗战时期为东北抗日联军重要活动区域。',
@@ -95,7 +99,7 @@ const CURATED: Place[] = [
   pl('changchun', 125.32, 43.82, '长春', 'Changchun', { tier: 3, since: 1800 }),
   pl('dalian', 121.61, 38.91, '大连', 'Dalian', { tier: 3, names: [[1898, 1945, '旅大', 'Port Arthur–Dalny']], since: 1946 }),
   pl('taipei', 121.56, 25.04, '台北', 'Taipei', { tier: 1, since: 1875 }),
-  pl('tainan', 120.2, 22.99, '台南', 'Tainan', { tier: 3, since: 1887, names: [[1624, 1683, '赤嵌', 'Chikan'], [1684, 1886, '台湾府', 'Taiwan-fu']] }),
+  pl('tainan', 120.2, 22.99, '台南', 'Tainan', { tier: 3, since: 1887, names: [[1624, 1660, '赤嵌', 'Chikan'], [1684, 1886, '台湾府', 'Taiwan-fu']] }),
   pl('hongkong', 114.17, 22.32, '香港', 'Hong Kong', { tier: 1, since: 1842 }),
   pl('macao', 113.54, 22.19, '澳门', 'Macao', { tier: 2, since: 1557 }),
   pl('shenzhen', 114.06, 22.54, '深圳', 'Shenzhen', { tier: 2, since: 1979 }),
@@ -144,7 +148,7 @@ const CURATED: Place[] = [
     lore: ['淮畔农庄 · 中国农村改革源头', 'Huai River Village · Birthplace of Rural Reform',
       '位于安徽凤阳县东南部。1978年冬小岗村十八户农民按下红手印，实行“包干到户”，拉开了家庭联产承包责任制与中国农村改革开放的序幕。',
       'In this Fengyang village in late 1978, eighteen farming households signed a secret pact dividing collective land into family contracts, pioneering the household responsibility system that launched China’s rural reforms.'] }),
-  pl('dandong', 124.38, 40.13, '丹东', 'Dandong', { tier: 3, names: [[1876, 1965, '安东', 'Andong']], since: 1966,
+  pl('dandong', 124.38, 40.13, '丹东', 'Dandong', { tier: 3, names: [[1876, 1964, '安东', 'Andong']], since: 1965,
     lore: ['鸭绿江口 · 抗美援朝出征渡口', 'Yalu Estuary · Crossing of the Chinese People’s Volunteers',
       '地处辽东半岛东麓、鸭绿江入海口西岸，旧称安东，为明代九连城及万里长城东端虎山长城所在。1950年10月中国人民志愿军由此跨过鸭绿江赴朝作战。',
       'Located at the mouth of the Yalu River near the eastern terminus of the Ming Great Wall at Hushan, Dandong (formerly Andong) was the main crossing where the Chinese People’s Volunteers marched into Korea in October 1950.'] }),
@@ -306,7 +310,7 @@ const CURATED: Place[] = [
     lore: ['海峡咽喉 · 郑和船队远航中转大本营', 'Strait of Malacca · Forward Staging Base of Zheng He’s Fleet',
       '扼守太平洋与印度洋之间的马六甲海峡要冲。明永乐年间满剌加国王多次访华，郑和下西洋在此设立官厂（仓储城栅），作为船队候风与分航西洋各国的中心基地。',
       'Commanding the strait between the Pacific and Indian oceans, Malacca allied closely with Yongle’s court and hosted Zheng He’s fortified supply depot ("Guan Chang") for fleets waiting on the monsoon winds.'] }),
-  pl('hanoi', 105.85, 21.03, '河内', 'Hanoi', { tier: 3, names: [[-111, 938, '交趾', 'Jiaozhi'], [1010, 1831, '升龙', 'Thăng Long']], since: 1831,
+  pl('hanoi', 105.85, 21.03, '河内', 'Hanoi', { tier: 3, names: [[-111, 617, '交趾', 'Jiaozhi'], [1010, 1831, '升龙', 'Thăng Long']], since: 1831,
     lore: ['红河三角洲 · 汉交趾唐安南都护府治', 'Red River Delta · Seat of Han Jiaozhi & Tang Annan Protectorate',
       '地处红河三角洲腹心，汉代为交趾郡治，唐代置安南都护府（大罗城）。1010年李朝定都改称升龙，1831年改名河内，久为中南半岛北部的政治文化中心。',
       'In the heart of the Red River Delta, it served as the seat of Han Jiaozhi Commandery and the Tang Protectorate General to Pacify the South before becoming the royal capital Thăng Long in 1010 and Hanoi in 1831.'] }),
@@ -342,8 +346,16 @@ export const PLACES: Place[] = [...CURATED, ...importedPlaces(CURATED)];
 
 export const PLACE = new Map(PLACES.map(p => [p.id, p]));
 
-const named = (p: Place, year: Year): I18n | undefined =>
-  (p.names?.find(n => year >= n.from && year <= n.to) ?? p.periods?.find(n => year >= n.from && year <= n.to))?.name;
+/**
+ * The curated name for `year`, else the recorded one. Recorded spans share their boundary year (江宁府 to 1912, 南京
+ * from 1912), and the newer name wins it: a dynasty's first year shows its own names.
+ */
+const latest = (spans: { from: Year; to: Year; name: I18n }[] | undefined, year: Year) => {
+  let best: { from: Year; name: I18n } | undefined;
+  for (const n of spans ?? []) if (year >= n.from && year <= n.to && (!best || n.from > best.from)) best = n;
+  return best?.name;
+};
+const named = (p: Place, year: Year): I18n | undefined => latest(p.names, year) ?? latest(p.periods, year);
 
 /**
  * Bridges unannotated intermediate dynasties in imported settlement spans so cities do not blink off between
