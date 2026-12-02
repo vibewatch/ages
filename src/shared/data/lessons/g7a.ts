@@ -29,7 +29,7 @@ export const G7A: Lesson[] = [
     checks: [
       {
         q: { zh: '已掌握磨光和钻孔技术、会用骨针缝制衣服的远古人类是？', en: 'Which early humans could grind and drill stone and sew with bone needles?' },
-        options: [{ zh: '元谋人', en: 'Yuanmou Man' }, { zh: '北京人', en: 'Peking Man' }, { zh: '山顶洞人', en: 'Upper Cave Man' }, { zh: '半坡居民', en: 'The Banpo villagers' }],
+        options: [{ zh: '元谋人', en: 'Yuanmou Man' }, { zh: '北京人', en: 'Peking Man' }, { zh: '山顶洞人', en: 'Upper Cave Man' }, { zh: '蓝田人', en: 'Lantian Man' }],
         answer: 2, ev: 'shandingdong',
         why: { zh: '约3万年前的山顶洞人会磨光、钻孔，用骨针缝制衣服，还用穿孔的兽牙、贝壳作装饰品；北京人只会制造打制石器。', en: 'Upper Cave Man, about 30,000 years ago, ground and drilled stone, sewed with bone needles and wore pierced teeth and shells; Peking Man made only chipped stone tools.' },
       },

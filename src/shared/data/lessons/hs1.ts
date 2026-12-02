@@ -399,7 +399,7 @@ export const HS1: Lesson[] = [
       },
       {
         q: { zh: '有人说辛亥革命“成功了，也失败了”。说它失败，主要是因为它？', en: 'The 1911 Revolution is said to have both succeeded and failed. In what sense did it fail?' },
-        options: [{ zh: '没有推翻清朝统治', en: 'It did not overthrow the Qing' }, { zh: '没有建立共和政体', en: 'It did not set up a republic' }, { zh: '没有改变中国半殖民地半封建的社会性质', en: 'It did not change China’s semi-colonial, semi-feudal society' }, { zh: '没有颁布宪法性文件', en: 'It issued no constitution' }],
+        options: [{ zh: '没有推翻清朝在全国的统治', en: 'It did not overthrow Qing rule across China' }, { zh: '没有建立资产阶级共和政体', en: 'It did not set up a bourgeois republic' }, { zh: '没有改变半殖民地半封建的社会性质', en: 'It did not change China’s semi-colonial, semi-feudal society' }, { zh: '没有颁布资产阶级宪法性文件', en: 'It issued no republican constitution' }],
         answer: 2, ev: 'wuchang',
         why: { zh: '辛亥革命推翻了清朝、建立了共和、颁布了临时约法，但没有完成反帝反封建的任务，社会性质没有改变，果实被袁世凯窃取。', en: 'It overthrew the Qing, founded a republic and issued a constitution, but did not end imperialist and feudal domination; society was unchanged and Yuan Shikai took power.' },
       },
@@ -468,7 +468,7 @@ export const HS1: Lesson[] = [
       },
       {
         q: { zh: '遵义会议被称为党的历史上“生死攸关的转折点”，主要因为它？', en: 'Why is the Zunyi Conference called a life-or-death turning point?' },
-        options: [{ zh: '确定了土地革命的总方针', en: 'It set the course of land revolution' }, { zh: '实现了第一次国共合作', en: 'It formed the first CPC–Kuomintang alliance' }, { zh: '标志着红军长征的胜利结束', en: 'It marked the end of the Long March' }, { zh: '事实上确立了毛泽东在党中央和红军的领导地位', en: 'It in effect confirmed Mao Zedong’s leadership of the Party and the army' }],
+        options: [{ zh: '确定了土地革命和武装反抗国民党反动派的总方针', en: 'It set the course of land revolution and armed resistance to the Kuomintang' }, { zh: '标志着第一次国共合作正式形成', en: 'It formally began the first CPC–Kuomintang alliance' }, { zh: '标志着红军三大主力会师、长征胜利结束', en: 'It marked the meeting of the three Red armies and the end of the Long March' }, { zh: '事实上确立了毛泽东在党中央和红军的领导地位', en: 'It in effect confirmed Mao Zedong’s leadership of the Party and the army' }],
         answer: 3, ev: 'zunyi',
         why: { zh: '遵义会议纠正了“左”倾错误的军事指挥，在最危急的关头挽救了党、挽救了红军、挽救了中国革命；土地革命方针由八七会议确定。', en: 'Zunyi corrected the leftist military command and saved the Party, the Red Army and the revolution at its darkest hour; the land-revolution course was set at the August 7th meeting.' },
       },
@@ -535,7 +535,7 @@ export const HS1: Lesson[] = [
       },
       {
         q: { zh: '中国人民抗日战争胜利的历史意义是？', en: 'What was the historical significance of victory in the War of Resistance?' },
-        options: [{ zh: '结束了两千多年的君主专制制度', en: 'It ended two thousand years of monarchy' }, { zh: '推翻了国民党在大陆的统治', en: 'It overthrew Kuomintang rule on the mainland' }, { zh: '结束了半殖民地半封建社会', en: 'It ended semi-colonial, semi-feudal society' }, { zh: '是近代以来中国反抗外敌入侵第一次取得完全胜利的民族解放战争', en: 'It was China’s first complete victory over a foreign invader in modern times' }],
+        options: [{ zh: '结束了两千多年的君主专制制度', en: 'It ended two thousand years of monarchy' }, { zh: '推翻了国民党在大陆的统治', en: 'It overthrew Kuomintang rule on the mainland' }, { zh: '结束了半殖民地半封建社会', en: 'It ended semi-colonial, semi-feudal society' }, { zh: '近代以来反抗外敌入侵的第一次完全胜利', en: 'It was China’s first full victory over an invader in modern times' }],
         answer: 3, ev: 'victory1945',
         why: { zh: '抗战胜利洗雪了近代以来的民族耻辱；结束君主专制的是辛亥革命，推翻国民党统治、结束半殖民地半封建社会的是新民主主义革命的胜利（1949年）。', en: 'Victory wiped out a century of national humiliation; monarchy ended in 1911, and Kuomintang rule and the old society ended with the revolution’s victory in 1949.' },
       },

@@ -154,7 +154,7 @@ export const G8A: Lesson[] = [
       },
       {
         q: { zh: '辛亥革命最大的历史功绩是？', en: 'What was the 1911 Revolution’s greatest achievement?' },
-        options: [{ zh: '推翻清朝统治，结束了两千多年的君主专制制度', en: 'Overthrowing the Qing and ending over two thousand years of monarchy' }, { zh: '彻底完成了反帝反封建的任务', en: 'Completing the fight against imperialism and feudalism' }, { zh: '建立了工农民主政权', en: 'Setting up a workers’ and peasants’ government' }, { zh: '使中国实现了完全独立', en: 'Making China fully independent' }],
+        options: [{ zh: '结束了两千多年的君主专制制度', en: 'Ending over two thousand years of monarchy' }, { zh: '彻底完成了反帝反封建的任务', en: 'Completing the fight against imperialism and feudalism' }, { zh: '建立了工农民主政权', en: 'Setting up a workers’ and peasants’ government' }, { zh: '使中国实现了完全独立', en: 'Making China fully independent' }],
         answer: 0, ev: 'wuchang',
         why: { zh: '辛亥革命推翻了清朝统治，结束了统治中国两千多年的君主专制制度，使民主共和观念深入人心；但没有改变中国半殖民地半封建社会的性质。', en: 'It ended the Qing and the age-old monarchy and spread the idea of a republic, but China remained semi-colonial and semi-feudal.' },
       },

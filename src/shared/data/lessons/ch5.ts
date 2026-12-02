@@ -235,7 +235,7 @@ export const CH5: Lesson[] = [
       },
       {
         q: { zh: '世界上现存最早的标有确切日期的雕版印刷品是？', en: 'What is the world’s oldest surviving dated printed book?' },
-        options: [{ zh: '《兰亭序》', en: 'The Orchid Pavilion Preface' }, { zh: '《大唐西域记》', en: 'Great Tang Records on the Western Regions' }, { zh: '唐朝印制的《金刚经》', en: 'The Tang printed Diamond Sutra' }, { zh: '《齐民要术》', en: 'Qimin Yaoshu' }],
+        options: [{ zh: '《兰亭序》', en: 'The Orchid Pavilion Preface' }, { zh: '《大唐西域记》', en: 'Great Tang Records on the Western Regions' }, { zh: '《金刚经》', en: 'The Diamond Sutra' }, { zh: '《齐民要术》', en: 'Qimin Yaoshu' }],
         answer: 2, ev: 'diamond_sutra',
         why: { zh: '敦煌发现的868年印制的《金刚经》是现存最早的标有确切日期的雕版印刷品，证明唐朝已有雕版印刷术。', en: 'The Diamond Sutra printed in 868 and found at Dunhuang is the oldest dated printed book, proof that the Tang had woodblock printing.' },
       },
