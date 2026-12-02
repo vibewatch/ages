@@ -1,6 +1,6 @@
 # Content guide
 
-All content is bilingual TypeScript data in `src/shared/data`. After editing, run `npm test`: the data tests check ids, references, coordinates, translations, curriculum tags and stories.
+All content is bilingual TypeScript data in `src/shared/data`. After editing, run `npm test`: the data tests check ids, references, coordinates, translations, curriculum tags and stories, and `tests/unit/text.test.ts` checks every string (Chinese with full-width punctuation and curly quotes “”, English with curly quotes and no Chinese, balanced brackets, no doubled words, sentences with a capital and a stop).
 
 ## Add an event
 Add an `ev({...})` entry to the file for its period (`events-early.ts` up to the Han, `events-middle.ts` up to the Qing, `events-modern.ts` after 1840):
@@ -23,6 +23,8 @@ ev({ id: 'zhenghe', y: 1405, end: 1433, k: 'diplomacy', at: 'nanjing', w: 1, m: 
 | `m` | model kind (see `MODEL_KINDS` in `event-kit.ts`) or a recipe like `{ kind: 'flag', color: '#c0392b' }` |
 | `t`, `s`, `p`, `who` | title, one-paragraph summary, key points (考点), people as `[zh, en]` pairs |
 | `wiki` | article titles on zh / en Wikipedia (either may be empty; the reader follows interlanguage links) |
+
+People, chronicle entries and places link to the article of their own name. Where that is no article or only a disambiguation page, add the right title to `PERSON_WIKI` (`corpus.ts`) or to the headline / place tables in `wiki-titles.ts`, checked against the live wiki.
 
 Keep summaries to two or three sentences in textbook terms. Key points should be the facts an exam would ask about.
 

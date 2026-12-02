@@ -46,7 +46,7 @@ Ways in — every tab leads to the episodes:
 - 课本: a chapter lists its episodes first ("篇章：先读懂", `chapterEpisodes`), then its events, lessons and check;
 - 专题: the first tab, 篇章专题, opens each theme to its episodes across the eras (`themeEpisodes`);
 - 人物 / events: a person's or an event's card names the episodes that tell them (`personEpisodes`, `episodesOf`);
-- search finds episodes by title, question or year; `#ep=<id>` links.
+- search finds episodes by title, question, key terms or year; `#ep=<id>` links.
 
 ## Writing
 
@@ -56,7 +56,8 @@ Model: src/shared/data/episodes/qin-unify.ts. Rules (checked by tests/unit/episo
 - our own words, for a 13–16-year-old; each paragraph explains why/how and connects cause → effect;
 - 2 background, 2–3 course, 2 impact paragraphs of ~70–140 characters; the last hands on to the next question;
 - zh and en name the same events in the same order; every named event is in `events`;
-- sources only when the exact wording is certain; checks test understanding, not only recall.
+- sources only when the exact wording is certain; checks test understanding, not only recall;
+- the right option must not give itself away by length (the test fails if it is strictly the longest in over 40 % of checks).
 
 Files: one per textbook block in src/shared/data/episodes/ (prehistory-zhou, qin-unify + qinhan, weijin, suitang,
 songyuan, mingqing, lateqing, roc, prc), in the order of the history. Where a core event was missing it was added as
