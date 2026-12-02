@@ -35,7 +35,7 @@ export const UNITS: Unit[] = [
   U('g8a', 3, '资产阶级民主革命与中华民国的建立', 'The bourgeois democratic revolution and the Republic of China', [1894, 1916]),
   U('g8a', 4, '新民主主义革命的兴起', 'The rise of the New Democratic Revolution', [1915, 1921]),
   U('g8a', 5, '从国共合作到农村革命根据地的建立', 'From KMT–CPC cooperation to the rural revolutionary base areas', [1924, 1936]),
-  U('g8a', 6, '中华民族的抗日战争', 'The Chinese People’s War of Resistance against Japanese Aggression', [1931, 1945]),
+  U('g8a', 6, '中华民族的抗日战争', 'The Chinese nation’s War of Resistance against Japanese Aggression', [1931, 1945]),
   U('g8a', 7, '人民解放战争', 'The War of Liberation', [1945, 1949]),
   U('g8b', 1, '中华人民共和国成立和社会主义制度建立', 'The founding of the People’s Republic and the establishment of the socialist system', [1949, 1956]),
   U('g8b', 2, '社会主义建设道路的探索', 'Exploring the road of socialist construction', [1956, 1976]),

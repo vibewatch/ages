@@ -9,11 +9,11 @@ export const G8B: Lesson[] = [
   {
     id: 'g8b-1', book: 'g8b', unit: 1, minutes: 10,
     title: { zh: '中华人民共和国的成立和巩固', en: 'Founding and consolidating the People’s Republic' },
-    blurb: { zh: '开国大典，民族区域自治与西藏和平解放，抗美援朝和土地改革。', en: 'The founding ceremony; regional ethnic autonomy and the peaceful liberation of Tibet; the War to Resist US Aggression and Aid Korea and land reform.' },
+    blurb: { zh: '开国大典，民族区域自治与西藏和平解放，抗美援朝和土地改革。', en: 'The founding ceremony; regional ethnic autonomy and the peaceful liberation of Tibet; the War to Resist US Aggression and Aid Korea; and land reform.' },
     steps: [
       {
         year: 1949, at: [116.4, 39.9, 25],
-        title: { zh: '新政协召开', en: 'The People’s Political Consultative Conference' },
+        title: { zh: '新政协召开', en: 'The Chinese People’s Political Consultative Conference meets' },
         body: { zh: '1949年9月，中国人民政治协商会议第一届全体会议在北平召开，通过了起临时宪法作用的《共同纲领》，选举毛泽东为中央人民政府主席，决定定都北平并改名北京。', en: 'In September 1949 the first plenary session of the Chinese People’s Political Consultative Conference met in Beiping. It adopted the Common Programme as a provisional constitution, elected Mao Zedong chairman of the Central People’s Government and made Beiping, renamed Beijing, the capital.' },
       },
       {
@@ -23,7 +23,7 @@ export const G8B: Lesson[] = [
       {
         year: 1949, at: [116.4, 39.9, 50],
         title: { zh: '钢铁长城', en: 'A great wall of steel' },
-        body: { zh: '1949年4月人民海军成立，11月人民空军成立。人民解放军由单一的陆军逐步发展成为诸军兵种合成的强大军队，成为保卫祖国的钢铁长城。', en: 'The People’s Navy was founded in April 1949 and the Air Force in November. The PLA grew from an army of foot soldiers into combined services – a great wall of steel guarding the country.' },
+        body: { zh: '1949年4月人民海军成立，11月人民空军成立。人民解放军由单一的陆军逐步发展成为诸军兵种合成的强大军队，成为保卫祖国的钢铁长城。', en: 'The People’s Navy was founded in April 1949 and the Air Force in November. The PLA grew from a land army alone into a strong force of combined services – a great wall of steel guarding the country.' },
       },
       {
         ev: 'neimenggu',
@@ -78,7 +78,7 @@ export const G8B: Lesson[] = [
       },
       {
         ev: 'five_year',
-        body: { zh: '1953—1957年“一五”计划集中主要力量发展重工业：长春第一汽车制造厂生产出第一辆国产汽车，武汉长江大桥建成。1957年计划超额完成，我国开始改变工业落后的面貌。', en: 'The First Five-Year Plan of 1953–1957 concentrated on heavy industry: Changchun’s First Automobile Works built China’s first lorry and the Wuhan Yangtze River Bridge was completed. The plan was overfulfilled in 1957 and China’s industrial backwardness began to change.' },
+        body: { zh: '1953—1957年“一五”计划集中主要力量发展重工业：长春第一汽车制造厂生产出第一辆国产汽车，武汉长江大桥建成。1957年计划超额完成，我国开始改变工业落后的面貌。', en: 'The First Five-Year Plan of 1953–1957 concentrated on heavy industry: Changchun’s First Automobile Works built the first Chinese-made lorry and the Wuhan Yangtze River Bridge was completed. The plan was overfulfilled in 1957 and China’s industrial backwardness began to change.' },
       },
       { ev: 'constitution54' },
       { ev: 'bandung' },
@@ -107,7 +107,7 @@ export const G8B: Lesson[] = [
       { order: ['tugai', 'constitution54', 'bandung', 'sanda_gaizao'] },
     ],
     keys: [
-      { zh: '1953—1957年“一五”计划集中主要力量发展重工业；1954年第一部宪法通过，人民代表大会制度成为我国的根本政治制度。', en: 'The First Five-Year Plan (1953–1957) focused on heavy industry; the 1954 Constitution made the people’s congresses China’s fundamental political system.' },
+      { zh: '1953—1957年“一五”计划集中主要力量发展重工业；1954年第一部宪法通过，人民代表大会制度成为我国的根本政治制度。', en: 'The First Five-Year Plan (1953–1957) focused on heavy industry; the 1954 Constitution made the system of people’s congresses China’s fundamental political system.' },
       { zh: '1953年周恩来提出和平共处五项原则；1955年万隆会议上提出“求同存异”方针。', en: 'Zhou Enlai proposed the Five Principles of Peaceful Coexistence in 1953 and “seeking common ground while setting aside differences” at Bandung in 1955.' },
       { zh: '1956年底三大改造基本完成，我国初步建立起社会主义基本制度，进入社会主义初级阶段。', en: 'The socialist transformation was largely complete by the end of 1956; China established the basic socialist system and entered the primary stage of socialism.' },
     ],
@@ -159,7 +159,7 @@ export const G8B: Lesson[] = [
     keys: [
       { zh: '社会主义建设在探索中曲折前进：“大跃进”和“文化大革命”带来严重挫折，同时取得大庆油田等成就，涌现出王进喜、焦裕禄、邓稼先等楷模。', en: 'Socialist construction advanced along a winding path: the Great Leap Forward and the Cultural Revolution were grave setbacks, while the Daqing oilfield and models such as Wang Jinxi, Jiao Yulu and Deng Jiaxian marked its achievements.' },
       { zh: '“两弹一星”：1964年原子弹、1967年氢弹、1970年“东方红一号”卫星；邓稼先被誉为“两弹元勋”。', en: '“Two bombs, one satellite”: the atomic bomb in 1964, the hydrogen bomb in 1967 and Dongfanghong-1 in 1970; Deng Jiaxian is honoured as the founding hero of China’s atomic and hydrogen bombs.' },
-      { zh: '1971年恢复联合国合法席位，1972年尼克松访华，1979年中美正式建交。', en: 'China’s UN seat was restored in 1971, Nixon visited in 1972 and China and the US established relations in 1979.' },
+      { zh: '1971年恢复联合国合法席位，1972年尼克松访华，1979年中美正式建交。', en: 'China’s UN seat was restored in 1971, Nixon visited in 1972 and China and the US established diplomatic relations in 1979.' },
       { zh: '袁隆平培育出籼型杂交水稻，被誉为“杂交水稻之父”；屠呦呦发现青蒿素，2015年获诺贝尔生理学或医学奖。', en: 'Yuan Longping, father of hybrid rice, bred indica hybrid rice; Tu Youyou discovered artemisinin and won the 2015 Nobel Prize in Physiology or Medicine.' },
     ],
   },
@@ -176,7 +176,7 @@ export const G8B: Lesson[] = [
       { ev: 'gaokao' },
       {
         ev: 'third_plenum',
-        body: { zh: '1978年12月中共十一届三中全会重新确立解放思想、实事求是的思想路线，把党和国家的工作中心转移到经济建设上来，作出实行改革开放的历史性决策，是新中国成立以来党的历史上具有深远意义的伟大转折。', en: 'The Third Plenum of the 11th Central Committee in December 1978 re-established the line of emancipating the mind and seeking truth from facts, shifted the focus of the Party’s and the state’s work to economic construction and decided on reform and opening up – a great turning point of far-reaching significance in the Party’s history since 1949.' },
+        body: { zh: '1978年12月中共十一届三中全会重新确立解放思想、实事求是的思想路线，把党和国家的工作中心转移到经济建设上来，作出实行改革开放的历史性决策，是新中国成立以来党的历史上具有深远意义的伟大转折。', en: 'The Third Plenum of the 11th Central Committee in December 1978 re-established the line of emancipating the mind and seeking truth from facts, shifted the focus of the Party’s and the state’s work to economic construction and decided on reform and opening-up – a great turning point of far-reaching significance in the Party’s history since 1949.' },
       },
       { ev: 'xiaogang' },
       { ev: 'shenzhen' },
@@ -202,7 +202,7 @@ export const G8B: Lesson[] = [
         q: { zh: '新中国成立以来党的历史上具有深远意义的伟大转折是？', en: 'Which meeting was the great turning point of far-reaching significance in the Party’s history since 1949?' },
         options: [{ zh: '中共八大', en: 'The Eighth Party Congress' }, { zh: '中共十二届三中全会', en: 'The Third Plenum of the 12th Central Committee' }, { zh: '中共十一届三中全会', en: 'The Third Plenum of the 11th Central Committee' }, { zh: '中共十九大', en: 'The 19th Party Congress' }],
         answer: 2, ev: 'third_plenum',
-        why: { zh: '1978年十一届三中全会把工作中心转移到经济建设上来，作出改革开放的决策，开启了改革开放和社会主义现代化建设新时期。', en: 'The 1978 Third Plenum shifted the focus to economic construction and decided on reform and opening up, beginning a new period of reform, opening up and socialist modernisation.' },
+        why: { zh: '1978年十一届三中全会把工作中心转移到经济建设上来，作出改革开放的决策，开启了改革开放和社会主义现代化建设新时期。', en: 'The 1978 Third Plenum shifted the focus to economic construction and decided on reform and opening-up, beginning a new period of reform, opening-up and socialist modernisation.' },
       },
       {
         q: { zh: '我国农村经济体制改革的主要内容是？', en: 'What was the core of rural economic reform in China?' },
@@ -213,7 +213,7 @@ export const G8B: Lesson[] = [
       { where: 'xiaogang' },
     ],
     keys: [
-      { zh: '1978年十一届三中全会把工作中心转移到经济建设上来，作出改革开放的决策，是新中国成立以来党的历史上具有深远意义的伟大转折。', en: 'The Third Plenum of 1978 shifted the focus to economic construction and decided on reform and opening up – a great turning point in the Party’s history since 1949.' },
+      { zh: '1978年十一届三中全会把工作中心转移到经济建设上来，作出改革开放的决策，是新中国成立以来党的历史上具有深远意义的伟大转折。', en: 'The Third Plenum of 1978 shifted the focus to economic construction and decided on reform and opening-up – a great turning point in the Party’s history since 1949.' },
       { zh: '农村改革以家庭联产承包责任制为主要内容，城市改革的中心环节是增强企业活力；1980年设立深圳、珠海、汕头、厦门四个经济特区。', en: 'Rural reform centred on the household responsibility system and urban reform on invigorating enterprises; in 1980 Shenzhen, Zhuhai, Shantou and Xiamen became special economic zones.' },
     ],
   },
@@ -267,7 +267,7 @@ export const G8B: Lesson[] = [
       { ev: 'change' },
       {
         ev: 'olympics2008',
-        body: { zh: '改革开放以来，人民生活水平显著提高，衣食住行发生巨大变化。2008年北京成功举办第29届奥运会；同年京津城际铁路开通，中国进入高铁时代。', en: 'Since reform and opening up living standards have risen sharply and food, clothing, housing and travel have changed greatly. Beijing hosted the 2008 Olympics, and the Beijing–Tianjin intercity line brought China into the high-speed rail age that year.' },
+        body: { zh: '改革开放以来，人民生活水平显著提高，衣食住行发生巨大变化。2008年北京成功举办第29届奥运会；同年京津城际铁路开通，中国进入高铁时代。', en: 'Since reform and opening-up living standards have risen sharply and food, clothing, housing and travel have changed greatly. Beijing hosted the 2008 Olympics, and the Beijing–Tianjin intercity line brought China into the high-speed rail age that year.' },
       },
       {
         year: 2012, at: [121.61, 38.91, 25],

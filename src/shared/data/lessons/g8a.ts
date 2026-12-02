@@ -337,7 +337,7 @@ export const G8A: Lesson[] = [
   },
   {
     id: 'g8a-6', book: 'g8a', unit: 6, minutes: 14,
-    title: { zh: '中华民族的抗日战争', en: 'The Chinese People’s War of Resistance against Japanese Aggression' },
+    title: { zh: '中华民族的抗日战争', en: 'The Chinese nation’s War of Resistance against Japanese Aggression' },
     blurb: { zh: '从九一八事变到西安事变，全民族抗战，正面战场和敌后战场，抗战胜利。', en: 'From the September 18 Incident to the Xi’an Incident, the nationwide war, the front lines and the enemy rear, and victory.' },
     steps: [
       {
@@ -357,7 +357,7 @@ export const G8A: Lesson[] = [
       },
       {
         ev: 'xian_incident',
-        body: { zh: '1936年12月12日，张学良、杨虎城在西安扣押蒋介石，逼其抗日。中共派周恩来等调停，事变和平解决，成为时局转换的枢纽，十年内战基本结束。', en: 'On 12 December 1936 Zhang Xueliang and Yang Hucheng detained Chiang Kai-shek in Xi’an to force him to fight Japan. The CPC sent Zhou Enlai to mediate; its peaceful settlement was a turning point in the political situation, and the ten-year civil war largely ended.' },
+        body: { zh: '1936年12月12日，张学良、杨虎城在西安扣押蒋介石，逼其抗日。中共派周恩来等调停，事变和平解决，成为时局转换的枢纽，十年内战基本结束。', en: 'On 12 December 1936 Zhang Xueliang and Yang Hucheng detained Chiang Kai-shek in Xi’an to force him to fight Japan. The CPC sent Zhou Enlai and others to mediate, and the incident was settled peacefully – a turning point in the political situation that largely ended the ten-year civil war.' },
       },
       {
         ev: 'july7',
