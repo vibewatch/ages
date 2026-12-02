@@ -118,9 +118,9 @@ export const LATEQING: Episode[] = [
         q: { zh: '《南京条约》中哪一项破坏了中国的关税主权？', en: 'Which term of the Treaty of Nanking broke China’s control of its tariffs?' },
         options: [
           { zh: '割香港岛给英国', en: 'Ceding Hong Kong Island' },
-          { zh: '赔款2100万银元', en: 'The 21-million-dollar indemnity' },
+          { zh: '向英国赔款2100万银元', en: 'Paying Britain an indemnity of 21 million dollars' },
           { zh: '英商进出口货物税率须由双方协商', en: 'Tariffs on British goods to be settled jointly' },
-          { zh: '开放五处通商口岸', en: 'Opening five treaty ports' },
+          { zh: '开放广州、厦门等五处通商口岸', en: 'Opening Guangzhou, Xiamen and three other ports' },
         ],
         answer: 2,
         why: { zh: '“协定关税”使中国不能自主决定税率；割地破坏的是领土主权。', en: 'Agreed tariffs meant China could not set its own rates; ceding land broke its territorial sovereignty.' },
@@ -252,8 +252,8 @@ export const LATEQING: Episode[] = [
         options: [
           { zh: '外国人反对', en: 'Foreigners opposed it' },
           { zh: '绝对平均的设想脱离了社会实际', en: 'Its absolute equality was out of touch with reality' },
-          { zh: '太平天国没有占领任何土地', en: 'The Taiping held no land at all' },
-          { zh: '它主张发展资本主义', en: 'It called for capitalism' },
+          { zh: '太平天国始终没有占领过任何土地', en: 'The Taiping never held any territory of their own' },
+          { zh: '它主张发展资本主义工商业', en: 'It called for building capitalist industry and trade' },
         ],
         answer: 1,
         why: { zh: '它要求一切平均分配，不符合当时生产力的实际；主张发展资本主义的是《资政新篇》。', en: 'Sharing everything out equally did not fit the economy of the time; it was the New Treatise that proposed capitalism.' },
@@ -261,10 +261,10 @@ export const LATEQING: Episode[] = [
       {
         q: { zh: '太平天国运动的失败说明了什么？', en: 'What did the Taiping’s failure show?' },
         options: [
-          { zh: '清朝的统治没有受到任何打击', en: 'Qing rule was not shaken at all' },
-          { zh: '农民阶级无法领导反侵略反封建斗争取得胜利', en: 'The peasantry could not lead the fight against aggression and feudalism to victory' },
-          { zh: '学习西方是错误的', en: 'Learning from the West was wrong' },
-          { zh: '中国已经不存在社会矛盾', en: 'China no longer had social tensions' },
+          { zh: '清朝的统治没有受到任何打击', en: 'Qing rule came through the rising without any blow at all' },
+          { zh: '农民阶级无法领导反侵略反封建斗争取得胜利', en: 'Peasants could not lead the fight against invaders and feudalism to victory' },
+          { zh: '向西方学习的道路在中国根本走不通', en: 'Learning from the West could never work in China' },
+          { zh: '中国社会已经不存在尖锐的阶级矛盾', en: 'China no longer had any sharp class conflict' },
         ],
         answer: 1,
         why: { zh: '运动沉重打击了清朝，但农民阶级的局限使它无法取得最终胜利。', en: 'The movement struck the Qing hard, but the limits of the peasantry kept it from final victory.' },
@@ -363,9 +363,9 @@ export const LATEQING: Episode[] = [
       {
         q: { zh: '第二次鸦片战争可以看作鸦片战争的继续，主要是因为什么？', en: 'Why can the Second Opium War be seen as a continuation of the first?' },
         options: [
-          { zh: '交战双方完全相同', en: 'Exactly the same countries fought' },
-          { zh: '列强的目的同样是扩大在华特权、打开中国市场', en: 'The powers again aimed to widen their privileges and open China’s market' },
-          { zh: '战争都由鸦片走私直接引起', en: 'Both were sparked directly by opium smuggling' },
+          { zh: '交战双方完全相同，都只有英国和中国', en: 'The same two countries, Britain and China alone, fought both' },
+          { zh: '列强同样想扩大在华特权、打开中国市场', en: 'The powers again sought wider privileges and an open Chinese market' },
+          { zh: '两次战争都是由禁烟和鸦片走私直接引起的', en: 'Both were sparked directly by the ban on opium and its smuggling' },
           { zh: '两次战争的主战场都在广州', en: 'Both were fought mainly at Guangzhou' },
         ],
         answer: 1,
@@ -632,10 +632,10 @@ export const LATEQING: Episode[] = [
       {
         q: { zh: '为什么说清朝在中法战争中“不败而败”？', en: 'Why is the Sino-French War called a defeat without being beaten?' },
         options: [
-          { zh: '清军一仗也没有打赢', en: 'The Qing lost every battle' },
-          { zh: '镇南关大捷后，清政府仍签订了有损主权的条约', en: 'After the victory at Zhennan Pass the Qing still signed a treaty that hurt its sovereignty' },
-          { zh: '法国割占了台湾', en: 'France took Taiwan' },
-          { zh: '战争以清朝灭亡告终', en: 'The war ended with the fall of the Qing' },
+          { zh: '清军在陆上和海上一仗也没有打赢', en: 'The Qing lost every battle on land and at sea' },
+          { zh: '取胜后清政府仍签订了有损主权的条约', en: 'Having won, the Qing still signed a treaty that hurt its sovereignty' },
+          { zh: '法国割占了台湾和澎湖列岛', en: 'France took Taiwan and the Penghu Islands as its prize' },
+          { zh: '战争失败直接导致了清朝统治的灭亡', en: 'Defeat in the war brought down Qing rule directly' },
         ],
         answer: 1,
         why: { zh: '清军在镇南关取胜，清政府却“乘胜即收”，签订《中法新约》，法国势力伸入西南。', en: 'The army won at Zhennan Pass, but the court stopped there and signed a treaty that let France into the south-west.' },
@@ -645,7 +645,7 @@ export const LATEQING: Episode[] = [
         options: [
           { zh: '使它们脱离了清朝管辖', en: 'It took them out of Qing control' },
           { zh: '加强了中央对边疆的管辖和防务', en: 'It strengthened central rule and defence of the frontiers' },
-          { zh: '把它们开放为通商口岸', en: 'It opened them as treaty ports' },
+          { zh: '把它们全部开放为对外通商口岸', en: 'It opened them up entirely as treaty ports for trade' },
           { zh: '交给列强共同管理', en: 'It put them under joint foreign control' },
         ],
         answer: 1,
@@ -774,10 +774,10 @@ export const LATEQING: Episode[] = [
       {
         q: { zh: '甲午战争的失败对中国人探索救国道路有什么影响？', en: 'How did defeat in this war change Chinese thinking about saving the country?' },
         options: [
-          { zh: '人们认为应当恢复闭关锁国', en: 'People wanted to close the country again' },
-          { zh: '人们认识到只学技术不够，开始主张学习西方政治制度', en: 'People saw technique was not enough and began to call for Western political institutions' },
+          { zh: '人们认为应当恢复闭关锁国、断绝对外往来', en: 'People wanted to close the country and cut all foreign ties' },
+          { zh: '人们认识到只学技术不够，要求改革政治制度', en: 'People saw technique was not enough and sought political reform' },
           { zh: '人们放弃了一切改革', en: 'People gave up all reform' },
-          { zh: '人们认为洋务运动已经大获成功', en: 'People thought self-strengthening had triumphed' },
+          { zh: '人们认为洋务运动已经大获成功', en: 'People thought self-strengthening had triumphed and should go on' },
         ],
         answer: 1,
         why: { zh: '北洋舰队覆没宣告了洋务运动的破产，维新变法思潮随之兴起。', en: 'The loss of the Beiyang Fleet showed self-strengthening had failed, and the call for reform rose in its place.' },
@@ -895,9 +895,9 @@ export const LATEQING: Episode[] = [
         q: { zh: '戊戌变法失败说明了什么？', en: 'What did the failure of the 1898 reform show?' },
         options: [
           { zh: '中国不需要任何改革', en: 'China needed no reform' },
-          { zh: '依靠没有实权的皇帝自上而下改良，在当时的中国走不通', en: 'Top-down reform relying on a powerless emperor could not work in China then' },
-          { zh: '维新派得到了全国民众的支持', en: 'The reformers had the whole nation behind them' },
-          { zh: '慈禧太后支持变法', en: 'Cixi supported the reform' },
+          { zh: '依靠无实权的皇帝自上而下改良，在当时走不通', en: 'Top-down reform through a powerless emperor could not work then' },
+          { zh: '维新派得到了全国民众的广泛支持，力量强大', en: 'The reformers had wide popular backing and real strength' },
+          { zh: '以慈禧太后为首的守旧势力真心支持变法', en: 'Cixi and the conservatives sincerely backed the reform' },
         ],
         answer: 1,
         why: { zh: '维新派力量弱小、脱离群众，守旧势力强大，改良道路被证明行不通。', en: 'The reformers were weak and isolated and the conservatives strong; the path of reform from above proved closed.' },
@@ -1002,9 +1002,9 @@ export const LATEQING: Episode[] = [
       {
         q: { zh: '义和团兴起的主要原因是什么？', en: 'What was the main cause of the Boxers’ rise?' },
         options: [
-          { zh: '清政府号召民众学习西方', en: 'The Qing urged people to learn from the West' },
-          { zh: '列强瓜分和外国教会势力扩张激起民众反抗', en: 'The scramble for China and spreading foreign missions provoked popular resistance' },
-          { zh: '维新派组织民众发动起义', en: 'The reformers organised a rising' },
+          { zh: '清政府号召民众学习西方、兴办新式学堂', en: 'The Qing urged people to learn from the West and open new schools' },
+          { zh: '列强瓜分和教会势力扩张激起民众反抗', en: 'The scramble for China and the missions’ spread provoked resistance' },
+          { zh: '维新派在山东、直隶组织民众发动起义', en: 'The reformers organised a popular rising in Shandong and Zhili' },
           { zh: '太平天国余部重新起事', en: 'Remnants of the Taiping rose again' },
         ],
         answer: 1,
@@ -1013,8 +1013,8 @@ export const LATEQING: Episode[] = [
       {
         q: { zh: '《辛丑条约》中哪一项使清政府成为替列强镇压人民的工具？', en: 'Which term of the Boxer Protocol made the Qing the powers’ instrument against its own people?' },
         options: [
-          { zh: '赔款4.5亿两', en: 'The 450-million-tael indemnity' },
-          { zh: '划定使馆界', en: 'Creating the Legation Quarter' },
+          { zh: '赔款4.5亿两，以海关等税收作担保', en: 'A 450-million-tael indemnity secured on customs revenue' },
+          { zh: '划定使馆界，允许各国派兵保护', en: 'A Legation Quarter guarded by foreign troops' },
           { zh: '严禁中国人成立或参加反帝组织', en: 'Forbidding Chinese to form or join anti-imperialist groups' },
           { zh: '拆毁大沽炮台', en: 'Razing the Dagu forts' },
         ],
@@ -1024,10 +1024,10 @@ export const LATEQING: Episode[] = [
       {
         q: { zh: '“量中华之物力，结与国之欢心”反映了清政府怎样的态度？', en: 'What attitude does “measure out China’s resources to win the goodwill of the friendly nations” reveal?' },
         options: [
-          { zh: '坚决抵抗列强', en: 'Firm resistance to the powers' },
+          { zh: '坚决抵抗列强，维护国家主权', en: 'Firm resistance to the powers in defence of sovereignty' },
           { zh: '依附列强、出卖国家利益', en: 'Subservience to the powers at the nation’s expense' },
           { zh: '支持义和团到底', en: 'Support for the Boxers to the end' },
-          { zh: '准备变法维新', en: 'Readiness to reform' },
+          { zh: '准备变法维新、学习西方', en: 'Readiness to reform on Western lines' },
         ],
         answer: 1,
         why: { zh: '这道上谕说明清政府已甘心充当“洋人的朝廷”。', en: 'The edict shows the Qing had accepted the role of a “foreigners’ court”.' },

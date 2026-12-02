@@ -229,10 +229,10 @@ export const ROC: Episode[] = [
       {
         q: { zh: '新文化运动兴起的主要原因是什么？', en: 'What mainly gave rise to the New Culture Movement?' },
         options: [
-          { zh: '巴黎和会上中国外交失败', en: 'China’s diplomatic failure at Paris' },
-          { zh: '尊孔复古之风盛行，知识分子认识到必须清除旧思想', en: 'The revival of Confucian worship made intellectuals see that old ideas had to go' },
+          { zh: '巴黎和会上中国外交失败，激起民愤', en: 'China’s failure at the Paris Peace Conference roused public anger' },
+          { zh: '尊孔复古之风盛行，旧思想亟待清除', en: 'A Confucian revival showed old ideas still had to be cleared away' },
           { zh: '中国共产党的领导', en: 'Leadership by the Communist Party' },
-          { zh: '清政府宣布废除科举', en: 'The Qing abolished the examinations' },
+          { zh: '清政府宣布废除科举，兴办新式学堂', en: 'The Qing abolished the examinations and set up new schools' },
         ],
         answer: 1,
         why: { zh: '袁世凯尊孔复古、复辟帝制，促使知识分子发动思想革命。巴黎和会是1919年五四运动的导火线，共产党1921年才成立。', en: 'Yuan’s Confucian revival and restored monarchy drove intellectuals to a revolution in ideas. Paris sparked May Fourth in 1919; the Party was founded only in 1921.' },
@@ -382,8 +382,8 @@ export const ROC: Episode[] = [
         q: { zh: '中共一大最后一天为什么转到嘉兴南湖的游船上举行？', en: 'Why was the last day of the First Congress held on a boat at Jiaxing?' },
         options: [
           { zh: '会议遭到巡捕搜查，为了安全转移', en: 'Police had searched the meeting, so it moved for safety' },
-          { zh: '嘉兴是早期组织最多的地方', en: 'Jiaxing had the most early groups' },
-          { zh: '为了与国民党代表会面', en: 'To meet Kuomintang delegates' },
+          { zh: '嘉兴是早期共产党组织最多的地方', en: 'Jiaxing had more early communist groups than anywhere' },
+          { zh: '为了与国民党派来的代表会面', en: 'To meet delegates sent by the Kuomintang' },
           { zh: '南湖是孙中山就职的地方', en: 'Sun Yat-sen had taken office there' },
         ],
         answer: 0,
@@ -509,7 +509,7 @@ export const ROC: Episode[] = [
         options: [
           { zh: '列强出兵援助北伐军', en: 'Foreign powers sent troops to help' },
           { zh: '国共合作，工农群众大力支持', en: 'The alliance, and strong support from workers and peasants' },
-          { zh: '北洋军阀主动投降', en: 'The warlords surrendered of their own accord' },
+          { zh: '北洋军阀主动投降，交出了地盘', en: 'The warlords surrendered and handed over their lands' },
           { zh: '清政府提供了武器', en: 'The Qing supplied weapons' },
         ],
         answer: 1,
@@ -520,8 +520,8 @@ export const ROC: Episode[] = [
         options: [
           { zh: '北伐军被吴佩孚击败', en: 'Wu Peifu defeated the expedition' },
           { zh: '孙中山反对北伐', en: 'Sun Yat-sen opposed the expedition' },
-          { zh: '中国共产党退出了国民革命', en: 'The Communists left the revolution' },
-          { zh: '国民党右派叛变革命，国共合作破裂', en: 'The Kuomintang right turned on the revolution and the alliance broke' },
+          { zh: '中国共产党主动退出了国民革命', en: 'The Communists left the revolution of their own accord' },
+          { zh: '国民党右派叛变革命，国共合作破裂', en: 'The KMT right turned on the revolution, breaking the alliance' },
         ],
         answer: 3,
         why: { zh: '四一二政变和七一五政变使国共合作全面破裂，大批共产党员和革命群众被杀害。', en: 'The April 12 and July 15 coups broke the alliance and killed many Communists and activists.' },
@@ -643,9 +643,9 @@ export const ROC: Episode[] = [
       {
         q: { zh: '秋收起义攻打长沙受挫后，毛泽东率部转向井冈山，这说明了什么？', en: 'After failing before Changsha, Mao turned to Jinggangshan. What does this show?' },
         options: [
-          { zh: '城市已被共产党控制', en: 'The Communists already held the cities' },
-          { zh: '在敌人力量薄弱的农村建立根据地更符合中国国情', en: 'Bases in the weakly held countryside suited China better' },
-          { zh: '国民政府支持红军上山', en: 'The Nationalist government backed the move' },
+          { zh: '大城市已经被共产党牢牢控制', en: 'The Communists already held the big cities firmly' },
+          { zh: '在敌人薄弱的农村建立根据地更符合国情', en: 'Bases in the weakly held countryside suited China better' },
+          { zh: '国民政府同意并支持红军上井冈山', en: 'The Nationalist government agreed to the move and backed it' },
           { zh: '井冈山工业发达', en: 'Jinggangshan was industrialised' },
         ],
         answer: 1,
@@ -654,10 +654,10 @@ export const ROC: Episode[] = [
       {
         q: { zh: '为什么说遵义会议是党的历史上生死攸关的转折点？', en: 'Why is the Zunyi Meeting called a life-or-death turning point?' },
         options: [
-          { zh: '它宣告了中华苏维埃共和国成立', en: 'It proclaimed the Chinese Soviet Republic' },
+          { zh: '它在瑞金宣告了中华苏维埃共和国的成立', en: 'It proclaimed the Chinese Soviet Republic at Ruijin' },
           { zh: '它实现了第二次国共合作', en: 'It made the second KMT–CPC alliance' },
-          { zh: '它在危急关头确立了毛泽东的领导地位，挽救了党和红军', en: 'In a crisis it put Mao in the lead and saved the party and army' },
-          { zh: '它宣布长征结束', en: 'It ended the Long March' },
+          { zh: '在危急关头确立毛泽东的领导，挽救了党和红军', en: 'In a crisis it put Mao in the lead and saved the party and army' },
+          { zh: '它宣布长征胜利结束，三大主力会师', en: 'It declared the Long March over as the three armies met' },
         ],
         answer: 2,
         why: { zh: '第五次反“围剿”失败后红军损失惨重，遵义会议纠正了错误的军事指挥，红军从此转危为安。', en: 'After the fifth campaign’s heavy losses, Zunyi corrected the wrong military command and the army came through.' },
@@ -776,7 +776,7 @@ export const ROC: Episode[] = [
         q: { zh: '西安事变和平解决的主要意义是什么？', en: 'What was the main significance of the peaceful settlement at Xi’an?' },
         options: [
           { zh: '十年内战基本结束，成为时局转换的枢纽', en: 'It all but ended ten years of civil war and turned the course of events' },
-          { zh: '标志着全民族抗战开始', en: 'It began the national war of resistance' },
+          { zh: '标志着全民族抗战开始，国共第二次合作形成', en: 'It began the national war and formed the second KMT–CPC alliance' },
           { zh: '东北三省被收复', en: 'The Northeast was recovered' },
           { zh: '抗日战争取得胜利', en: 'The war against Japan was won' },
         ],
@@ -788,8 +788,8 @@ export const ROC: Episode[] = [
         options: [
           { zh: '学生要求恢复帝制', en: 'Students wanted the monarchy back' },
           { zh: '民族危机加深，全国人民要求团结抗日', en: 'As the national crisis deepened, the people demanded unity against Japan' },
-          { zh: '国共两党已经合作抗日', en: 'The two parties were already allied against Japan' },
-          { zh: '日本已停止侵华', en: 'Japan had stopped its aggression' },
+          { zh: '国共两党已经正式合作，共同抗日', en: 'The two parties had already formally allied against Japan' },
+          { zh: '日本已经停止了对华北的侵略', en: 'Japan had already halted its advance into North China' },
         ],
         answer: 1,
         why: { zh: '华北事变后中日民族矛盾上升，团结抗日成为全国人民最迫切的要求。', en: 'After the North China Incident the conflict with Japan came first, and unity against it was the people’s most urgent demand.' },
@@ -909,9 +909,9 @@ export const ROC: Episode[] = [
         q: { zh: '中国人民抗日战争胜利最主要的原因是什么？', en: 'What was the main reason China won the war?' },
         options: [
           { zh: '日本主动撤军', en: 'Japan withdrew of its own accord' },
-          { zh: '中国武器装备比日本先进', en: 'China’s weapons were better than Japan’s' },
+          { zh: '中国的武器装备和工业实力超过日本', en: 'China’s arms and industry outmatched Japan’s' },
           { zh: '以国共合作为基础的全民族团结抗战', en: 'National unity in resistance, built on KMT–CPC cooperation' },
-          { zh: '国民政府单独作战', en: 'The Nationalist government fought alone' },
+          { zh: '国民政府单独作战，没有外援', en: 'The Nationalist government fought alone, without help' },
         ],
         answer: 2,
         why: { zh: '中国共产党发挥了中流砥柱作用，正面战场和敌后战场相互配合，全民族团结持久作战，是胜利的根本；国际援助也起了重要作用。', en: 'With the Communist Party as the mainstay, both theatres working together and a whole nation fighting a long war were the root of victory; foreign aid also mattered.' },
@@ -922,7 +922,7 @@ export const ROC: Episode[] = [
           { zh: '近代以来中国反抗外敌入侵第一次取得完全胜利', en: 'China’s first complete victory over a foreign invader in modern times' },
           { zh: '台湾回到祖国怀抱', en: 'Taiwan returned to the motherland' },
           { zh: '为世界反法西斯战争胜利作出重大贡献', en: 'A great contribution to the world’s victory over fascism' },
-          { zh: '中国从此彻底结束了半殖民地半封建社会', en: 'China at once ended its semi-colonial, semi-feudal condition' },
+          { zh: '中国从此彻底结束了半殖民地半封建社会', en: 'China thereby ended its semi-colonial, semi-feudal condition for good' },
         ],
         answer: 3,
         why: { zh: '抗战胜利后中国仍处于半殖民地半封建社会，直到1949年新中国成立才结束。', en: 'China stayed semi-colonial and semi-feudal after 1945; that ended only with the People’s Republic in 1949.' },
@@ -1031,9 +1031,9 @@ export const ROC: Episode[] = [
         q: { zh: '揭开人民解放军战略进攻序幕的是哪一事件？', en: 'Which event opened the PLA’s strategic offensive?' },
         options: [
           { zh: '重庆谈判', en: 'The Chongqing talks' },
-          { zh: '辽沈战役', en: 'The Liaoshen campaign' },
+          { zh: '辽沈战役解放东北', en: 'The Liaoshen campaign freeing the Northeast' },
           { zh: '刘邓大军挺进大别山', en: 'Liu and Deng’s march into the Dabie Mountains' },
-          { zh: '渡江战役', en: 'The Yangtze crossing' },
+          { zh: '渡江战役解放南京', en: 'The Yangtze crossing that took Nanjing' },
         ],
         answer: 2,
         why: { zh: '1947年6月刘邓大军千里跃进大别山，把战争引向国民党统治区。', en: 'In June 1947 Liu and Deng carried the war into Kuomintang territory.' },
@@ -1054,8 +1054,8 @@ export const ROC: Episode[] = [
         options: [
           { zh: '美国援助太少', en: 'Too little American aid' },
           { zh: '坚持独裁和内战，失去了民心', en: 'Dictatorship and civil war cost it the people’s support' },
-          { zh: '军队人数比解放军少', en: 'It had fewer troops than the PLA' },
-          { zh: '国民党主动让出了政权', en: 'It handed over power willingly' },
+          { zh: '军队人数始终比解放军少', en: 'It had fewer troops than the PLA from the start' },
+          { zh: '国民党主动把政权让给了共产党', en: 'It handed over power to the Communists willingly' },
         ],
         answer: 1,
         why: { zh: '国民党军队起初人数和装备都占优，美国也给予大量援助；它失败的根本在于失去了人民的支持。', en: 'It began with more men and arms and much American aid; it lost because it lost the people.' },
@@ -1161,9 +1161,9 @@ export const ROC: Episode[] = [
       {
         q: { zh: '京张铁路在中国近代史上有什么特殊意义？', en: 'What is special about the Beijing–Zhangjiakou railway?' },
         options: [
-          { zh: '中国境内的第一条铁路', en: 'The first railway in China' },
-          { zh: '中国人自行设计和建造的第一条铁路干线', en: 'The first trunk line designed and built by Chinese' },
-          { zh: '由外国工程师主持修建', en: 'Built under foreign engineers' },
+          { zh: '中国境内修建的第一条营运铁路', en: 'The first working railway ever built in China' },
+          { zh: '中国人自行设计建造的第一条铁路干线', en: 'The first trunk line designed and built by Chinese' },
+          { zh: '由英国工程师主持设计和修建', en: 'Designed and built under British engineers' },
           { zh: '连接广州和武汉', en: 'It linked Guangzhou and Wuhan' },
         ],
         answer: 1,
@@ -1172,10 +1172,10 @@ export const ROC: Episode[] = [
       {
         q: { zh: '第一次世界大战期间，中国民族工业出现“短暂的春天”，主要原因是什么？', en: 'Why did native industry enjoy a “brief spring” during the First World War?' },
         options: [
-          { zh: '清政府大力扶持', en: 'The Qing government backed it strongly' },
+          { zh: '清政府大力扶持民族工业发展', en: 'The Qing government strongly backed native industry' },
           { zh: '中国废除了全部不平等条约', en: 'China had abolished all the unequal treaties' },
-          { zh: '欧洲列强忙于战争，暂时放松了对中国的经济侵略', en: 'The European powers, busy at war, eased their economic aggression against China' },
-          { zh: '外国资本全部撤出中国', en: 'All foreign capital had left China' },
+          { zh: '欧洲列强忙于战争，暂时放松了经济侵略', en: 'The European powers, busy at war, eased their economic grip on China' },
+          { zh: '在华外国资本全部撤出了中国市场', en: 'All foreign capital had pulled out of the Chinese market' },
         ],
         answer: 2,
         why: { zh: '一战时清朝已经灭亡，不平等条约也没有废除；列强无暇东顾，民族工业才得到了发展的空间。', en: 'The Qing had already fallen and the treaties stood; the powers were simply distracted, which gave native industry room.' },
@@ -1183,9 +1183,9 @@ export const ROC: Episode[] = [
       {
         q: { zh: '近代中国社会生活的变化有什么特点？', en: 'What marked the changes in modern Chinese social life?' },
         options: [
-          { zh: '主要发生在沿海和大城市，农村变化较少', en: 'They came mostly to the coast and big cities; the countryside changed little' },
-          { zh: '城市和农村同步发生变化', en: 'Cities and countryside changed together' },
-          { zh: '变化主要发生在内地农村', en: 'They came mainly to inland villages' },
+          { zh: '主要发生在沿海和大城市，农村变化较少', en: 'Mostly on the coast and in big cities; villages changed little' },
+          { zh: '城市和农村几乎同步发生了巨大变化', en: 'Cities and countryside changed greatly and at the same pace' },
+          { zh: '变化主要发生在内地广大农村地区', en: 'Change came mainly to the villages of the interior' },
           { zh: '1949年以前完全没有变化', en: 'Nothing changed before 1949' },
         ],
         answer: 0,

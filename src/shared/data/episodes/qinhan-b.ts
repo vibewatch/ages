@@ -104,9 +104,9 @@ export const QINHAN_B: Episode[] = [
       {
         q: { zh: '推恩令为什么能削弱诸侯王，又不容易引起反抗？', en: 'Why could the Edict of Grace weaken the princes without easily provoking revolt?' },
         options: [
-          { zh: '它直接没收了诸侯王的全部封地', en: 'It took away all the princes’ land at once' },
-          { zh: '它让王国在子孙之间越分越小，表面上还是施恩', en: 'It split the kingdoms among the sons over time while looking like a favour' },
-          { zh: '它把诸侯王都迁到了长安居住', en: 'It moved all the princes to live in Chang’an' },
+          { zh: '它直接收回王国封地，另给诸侯王俸禄', en: 'It took back the kingdoms’ land outright and paid the princes a salary' },
+          { zh: '王国在子孙间越分越小，名义上却是施恩', en: 'Kingdoms shrank as the sons shared them, yet it looked like a favour' },
+          { zh: '它把诸侯王迁到长安居住，便于朝廷监视', en: 'It moved the princes to Chang’an where the court could watch them' },
           { zh: '它允许诸侯王自己铸造钱币', en: 'It let the princes mint their own coins' },
         ],
         answer: 1,
@@ -115,10 +115,10 @@ export const QINHAN_B: Episode[] = [
       {
         q: { zh: '汉武帝实行盐铁官营、统一铸造五铢钱，主要目的是什么？', en: 'What was the main purpose of the salt and iron monopolies and the standard wuzhu coin?' },
         options: [
-          { zh: '鼓励商人自由经商', en: 'To encourage free trade by merchants' },
+          { zh: '放开盐铁经营，鼓励商人自由经商', en: 'To open salt and iron to merchants and encourage free trade' },
           { zh: '减轻农民的赋税', en: 'To lower farmers’ taxes' },
-          { zh: '把财权集中到中央，增强国家财力', en: 'To gather financial power to the centre and strengthen the state’s means' },
-          { zh: '方便与西域各国交换货物', en: 'To make trade with the Western Regions easier' },
+          { zh: '把财权集中到中央，增强国家财力', en: 'To gather revenue at the centre and strengthen state finances' },
+          { zh: '方便商人与西域各国交换货物', en: 'To make it easier for merchants to trade with the Western Regions' },
         ],
         answer: 2,
         why: { zh: '这两项措施把最赚钱的行业和铸币权收归中央，削弱了富商和诸侯，为北击匈奴等提供了财力。', en: 'Both took the most profitable trades and the right to mint for the centre, weakening merchants and princes and paying for wars such as those against the Xiongnu.' },
@@ -373,9 +373,9 @@ export const QINHAN_B: Episode[] = [
       {
         q: { zh: '王莽改制失败的主要原因是什么？', en: 'Why did Wang Mang’s reforms fail?' },
         options: [
-          { zh: '匈奴大举入侵中原', en: 'A great Xiongnu invasion' },
-          { zh: '改革照搬古制、脱离实际，反而加剧了社会矛盾', en: 'They copied ancient models, ignored reality and made tensions worse' },
-          { zh: '改革只在长安一地推行', en: 'They were only carried out in Chang’an' },
+          { zh: '匈奴趁乱大举入侵，打断了改革', en: 'A great Xiongnu invasion cut the reforms short' },
+          { zh: '照搬古制、脱离实际，加剧了社会矛盾', en: 'They copied ancient models, ignored reality and worsened tensions' },
+          { zh: '改革只在长安一地推行，没有推广到全国', en: 'They were tried only in Chang’an and never reached the provinces' },
           { zh: '刘秀在改革开始时就推翻了新朝', en: 'Liu Xiu overthrew Xin as soon as they began' },
         ],
         answer: 1,
@@ -386,7 +386,7 @@ export const QINHAN_B: Episode[] = [
         options: [
           { zh: '皇帝多幼年即位，皇权需要依靠身边的人', en: 'Emperors were often children and depended on those around them' },
           { zh: '儒家经典规定由外戚执政', en: 'The Confucian classics said consort kin should rule' },
-          { zh: '诸侯王的势力过于强大', en: 'The princes were too powerful' },
+          { zh: '诸侯王的势力过于强大，朝廷无力控制', en: 'The princes were too powerful for the court to control' },
           { zh: '宦官都通过科举考试进入朝廷', en: 'Eunuchs entered the court through the civil examinations' },
         ],
         answer: 0,
@@ -395,9 +395,9 @@ export const QINHAN_B: Episode[] = [
       {
         q: { zh: '黄巾起义后东汉名存实亡，主要是因为', en: 'Why was the Eastern Han a dynasty in name only after the Yellow Turban rising?' },
         options: [
-          { zh: '黄巾军建立了新的王朝', en: 'The Yellow Turbans founded a new dynasty' },
-          { zh: '外国军队占领了洛阳', en: 'Foreign armies occupied Luoyang' },
-          { zh: '地方长官和豪强拥兵割据，朝廷失去控制', en: 'Governors and magnates held their own armies and the court lost control' },
+          { zh: '黄巾军攻占洛阳，建立了新的王朝', en: 'The Yellow Turbans took Luoyang and founded a new dynasty' },
+          { zh: '外族军队乘乱南下，占领了都城洛阳', en: 'Foreign armies swept south in the chaos and took Luoyang' },
+          { zh: '地方长官和豪强拥兵割据，朝廷失去控制', en: 'Armed governors and magnates broke away from the court' },
           { zh: '汉献帝主动让出了皇位', en: 'Emperor Xian willingly gave up the throne' },
         ],
         answer: 2,
@@ -507,8 +507,8 @@ export const QINHAN_B: Episode[] = [
       {
         q: { zh: '蔡伦改进造纸术，最直接的原因是', en: 'What most directly led Cai Lun to improve papermaking?' },
         options: [
-          { zh: '朝廷禁止使用竹简', en: 'The court banned bamboo slips' },
-          { zh: '竹简笨重、缣帛昂贵，书写很不方便', en: 'Slips were heavy and silk costly, so writing was inconvenient' },
+          { zh: '朝廷禁止使用竹简', en: 'The court had banned the use of bamboo slips' },
+          { zh: '竹简笨重、缣帛昂贵，书写很不方便', en: 'Slips were heavy and silk dear, so writing was awkward' },
           { zh: '西域传来了造纸的方法', en: 'Papermaking arrived from the Western Regions' },
           { zh: '印刷术已经发明，需要大量用纸', en: 'Printing had been invented and needed paper' },
         ],
@@ -518,10 +518,10 @@ export const QINHAN_B: Episode[] = [
       {
         q: { zh: '《史记》在史学上的重要地位在于', en: 'Why does the Records of the Grand Historian matter so much in historical writing?' },
         options: [
-          { zh: '它是第一部只记一个朝代的史书', en: 'It was the first history of a single dynasty' },
-          { zh: '它是我国第一部纪传体通史，成为后世正史的榜样', en: 'It was China’s first general history in biographical form, the model for later official histories' },
+          { zh: '它是第一部只记一个朝代的史书，开创了断代史', en: 'It was the first single-dynasty history, founding that form' },
+          { zh: '它是第一部纪传体通史，为后世正史所效法', en: 'It was the first biographical general history, a model for later ones' },
           { zh: '它是用纸写成的第一本书', en: 'It was the first book written on paper' },
-          { zh: '它记录了佛教传入中国的经过', en: 'It recorded how Buddhism reached China' },
+          { zh: '它详细记录了佛教从西域传入中原的经过', en: 'It told in detail how Buddhism came from the west into China' },
         ],
         answer: 1,
         why: { zh: '只记一个朝代的是班固的《汉书》；《史记》贯通古今，开创了纪传体。', en: 'The single-dynasty history is Ban Gu’s History of the Han; the Records spans the ages and began the biographical form.' },

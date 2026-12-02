@@ -98,9 +98,9 @@ export const SUITANG: Episode[] = [
       {
         q: { zh: '隋朝开凿大运河，最主要的目的是什么？', en: 'What was the main purpose of the Sui Grand Canal?' },
         options: [
-          { zh: '方便皇帝到江南游玩', en: 'To let the emperor sightsee in the south' },
-          { zh: '把江南的粮食物资运到北方，加强对南方的控制', en: 'To carry southern grain north and tighten control of the south' },
-          { zh: '修建通往西域的道路', en: 'To build a road to the Western Regions' },
+          { zh: '方便皇帝乘龙舟到江南游玩享乐', en: 'So the emperor could tour the south for pleasure by dragon boat' },
+          { zh: '把江南粮食北运，加强对南方的控制', en: 'To ship southern grain north and tighten hold on the south' },
+          { zh: '开辟一条通往西域的水上商路', en: 'To open a waterway trade route to the Western Regions' },
           { zh: '抵御北方突厥的进攻', en: 'To hold off Turkic attacks from the north' },
         ],
         answer: 1,
@@ -109,8 +109,8 @@ export const SUITANG: Episode[] = [
       {
         q: { zh: '科举制与魏晋以来的选官办法相比，最大的变化是什么？', en: 'Compared with how officials had been chosen since the Wei and Jin, what was the biggest change brought by the examinations?' },
         options: [
-          { zh: '官员全部由皇帝亲自挑选', en: 'The emperor picked every official himself' },
-          { zh: '只有贵族子弟可以做官', en: 'Only nobles’ sons could hold office' },
+          { zh: '官员不再由各州推荐，全部由皇帝亲自挑选', en: 'Officials were no longer recommended but all picked by the emperor' },
+          { zh: '只有贵族子弟可以参加考试、做官', en: 'Only nobles’ sons could sit the exams and hold office' },
           { zh: '选官主要看考试成绩，不再主要看门第', en: 'Officials were chosen mainly by examination, not by family rank' },
           { zh: '官职可以花钱购买', en: 'Offices could be bought' },
         ],
@@ -121,9 +121,9 @@ export const SUITANG: Episode[] = [
         q: { zh: '皮日休说大运河“共禹论功不较多”，他想表达的是？', en: 'Pi Rixiu says the canal’s merit would “rank close to Yu’s”. What does he mean?' },
         options: [
           { zh: '运河是大禹开凿的', en: 'Yu dug the canal' },
-          { zh: '运河对后世贡献巨大，隋亡不能全怪运河本身', en: 'The canal did later ages great good; the Sui’s fall was not the canal’s own fault' },
+          { zh: '运河功劳巨大，隋亡不能归罪于运河', en: 'The canal did great good; the Sui did not fall because of it' },
           { zh: '运河的工程量比大禹治水小', en: 'The canal was a smaller work than Yu’s flood control' },
-          { zh: '隋朝因运河而强盛', en: 'The canal made the Sui strong' },
+          { zh: '隋朝因开凿运河而强盛，功劳胜过大禹', en: 'The canal made the Sui strong, a feat greater than Yu’s' },
         ],
         answer: 1,
         why: { zh: '诗人肯定了运河长久的作用，把隋亡归于“水殿龙舟”式的奢侈，而不是运河本身。', en: 'The poet praises the canal’s lasting use and blames the fall on luxury like the “water-palaces and dragon boats”, not on the canal.' },
@@ -226,7 +226,7 @@ export const SUITANG: Episode[] = [
       {
         q: { zh: '隋朝迅速灭亡的根本原因是什么？', en: 'What was the root cause of the Sui’s rapid fall?' },
         options: [
-          { zh: '国家贫穷，粮食不足', en: 'The state was poor and short of grain' },
+          { zh: '国家贫穷，粮仓空虚，百姓缺粮', en: 'The state was poor and its granaries empty, so people starved' },
           { zh: '隋炀帝滥用民力，百姓无法生存', en: 'Emperor Yang overused the people until they could not survive' },
           { zh: '北方游牧民族攻入中原', en: 'Nomads from the north invaded the heartland' },
           { zh: '大运河的开通', en: 'The opening of the Grand Canal' },
@@ -237,10 +237,10 @@ export const SUITANG: Episode[] = [
       {
         q: { zh: '王薄作《无向辽东浪死歌》号召百姓反隋，反映出隋末起义的直接导火线是？', en: 'Wang Bo’s song “Do Not Go to Liaodong to Die in Vain” called people to rise against the Sui. What did this show was the spark of the late-Sui risings?' },
         options: [
-          { zh: '征讨高句丽的沉重兵役', en: 'The crushing conscription for the Goguryeo wars' },
-          { zh: '科举考试不公平', en: 'Unfair examinations' },
+          { zh: '征讨高句丽的沉重兵役', en: 'Heavy conscription for the Goguryeo wars' },
+          { zh: '新设科举考试不公平', en: 'Unfairness in the new examinations' },
           { zh: '迁都大兴城', en: 'The move to Daxing' },
-          { zh: '突厥的侵扰', en: 'Turkic raids' },
+          { zh: '突厥对北方边境的侵扰', en: 'Turkic raids on the northern frontier' },
         ],
         answer: 0,
         why: { zh: '辽东是征讨高句丽的战场，大批百姓被征去当兵运粮、死伤无数，这直接激起了起义。', en: 'Liaodong was the front against Goguryeo; masses of people were conscripted to fight and carry grain and died there, which directly set off the risings.' },
@@ -248,10 +248,10 @@ export const SUITANG: Episode[] = [
       {
         q: { zh: '下列关于隋朝的说法，正确的是？', en: 'Which statement about the Sui is correct?' },
         options: [
-          { zh: '隋朝短暂，没有留下什么影响', en: 'The Sui was brief and left nothing behind' },
+          { zh: '隋朝短暂，制度和工程都随之废弃', en: 'The Sui was brief, and its institutions and works died with it' },
           { zh: '隋朝亡于外族入侵', en: 'The Sui fell to foreign invasion' },
-          { zh: '隋朝虽短，但其统一、制度和运河为唐朝繁荣奠定了基础', en: 'Brief as it was, its unity, institutions and canal laid foundations for the Tang' },
-          { zh: '李渊推翻隋朝后建都洛阳', en: 'Li Yuan made Luoyang his capital after overthrowing the Sui' },
+          { zh: '其统一、制度和运河为唐朝繁荣奠定了基础', en: 'Its unity, institutions and canal laid foundations for the Tang' },
+          { zh: '李渊推翻隋朝后，建都于东都洛阳', en: 'Li Yuan overthrew the Sui and made Luoyang his capital' },
         ],
         answer: 2,
         why: { zh: '唐朝继承了隋朝的统一局面、三省六部制、科举制和大运河，李渊定都长安。', en: 'The Tang inherited the Sui’s unity, its government system, the examinations and the canal; Li Yuan’s capital was Chang’an.' },
@@ -361,7 +361,7 @@ export const SUITANG: Episode[] = [
       {
         q: { zh: '唐太宗实行轻徭薄赋、虚心纳谏等措施，主要是吸取了什么教训？', en: 'Taizong lightened labour and taxes and welcomed criticism. What lesson was he chiefly drawing?' },
         options: [
-          { zh: '秦朝因焚书坑儒而亡', en: 'Qin fell because it burned books' },
+          { zh: '秦朝因焚书坑儒、钳制思想而亡', en: 'Qin fell for burning books and silencing scholars' },
           { zh: '隋朝因滥用民力、不听劝谏而速亡', en: 'The Sui fell fast for overusing the people and ignoring advice' },
           { zh: '汉朝因外戚专权而亡', en: 'The Han fell to the power of consorts’ kin' },
           { zh: '东突厥强大', en: 'The Eastern Turks were strong' },
@@ -379,9 +379,9 @@ export const SUITANG: Episode[] = [
         q: { zh: '北方各族首领尊唐太宗为“天可汗”，说明了什么？', en: 'Northern chiefs hailed Taizong as “Heavenly Qaghan”. What does this show?' },
         options: [
           { zh: '唐太宗出身于突厥', en: 'Taizong was of Turkic birth' },
-          { zh: '唐朝国力强盛，在周边各族中威望很高', en: 'The Tang was strong and held great prestige among its neighbours' },
+          { zh: '唐朝强盛，在各族中威望很高', en: 'The Tang was strong and widely respected by its neighbours' },
           { zh: '唐朝被突厥征服', en: 'The Tang had been conquered by the Turks' },
-          { zh: '唐太宗放弃了皇帝称号', en: 'Taizong gave up the title of emperor' },
+          { zh: '唐太宗放弃皇帝称号，改称可汗', en: 'Taizong dropped the title of emperor for that of qaghan' },
         ],
         answer: 1,
         why: { zh: '击败东突厥后，各族首领把唐太宗看作共同的君主，这是唐朝强大和民族政策开明的体现。', en: 'After the Turks’ defeat the chiefs saw Taizong as their common lord, a sign of Tang strength and an open policy towards other peoples.' },
@@ -504,7 +504,7 @@ export const SUITANG: Episode[] = [
         q: { zh: '杜甫《忆昔》中“公私仓廪俱丰实”反映的是？', en: 'Du Fu’s line “granaries public and private were all full” reflects what?' },
         options: [
           { zh: '开元年间农业发达、国富民足', en: 'Thriving farming and prosperity in the Kaiyuan years' },
-          { zh: '安史之乱后经济凋敝', en: 'Ruin after the An Lushan rebellion' },
+          { zh: '安史之乱后百姓困苦、经济凋敝', en: 'Hardship and ruin after the An Lushan rebellion' },
           { zh: '隋朝末年的饥荒', en: 'Famine at the end of the Sui' },
           { zh: '唐朝商业衰落', en: 'The decline of Tang trade' },
         ],
@@ -610,8 +610,8 @@ export const SUITANG: Episode[] = [
       {
         q: { zh: '文成公主入藏的主要意义是？', en: 'What was the chief significance of Princess Wencheng’s marriage into Tibet?' },
         options: [
-          { zh: '使吐蕃成为唐朝的一个州', en: 'Tibet became a Tang prefecture' },
-          { zh: '促进了唐蕃友好和吐蕃经济文化的发展', en: 'It furthered Tang–Tibetan friendship and Tibet’s economic and cultural growth' },
+          { zh: '使吐蕃归入唐朝版图，成为一个州', en: 'It brought Tibet into the empire as a Tang prefecture' },
+          { zh: '促进唐蕃友好和吐蕃经济文化发展', en: 'It furthered Tang–Tibet friendship and Tibet’s development' },
           { zh: '结束了唐与突厥的战争', en: 'It ended the Tang’s war with the Turks' },
           { zh: '使佛教第一次传入中国', en: 'It brought Buddhism to China for the first time' },
         ],
@@ -749,7 +749,7 @@ export const SUITANG: Episode[] = [
         q: { zh: '日本大化改新以唐朝制度为蓝本，这说明了什么？', en: 'Japan’s Taika reforms took Tang institutions as their model. What does this show?' },
         options: [
           { zh: '唐朝统治了日本', en: 'The Tang ruled Japan' },
-          { zh: '唐朝文化对日本产生了深远影响', en: 'Tang culture deeply influenced Japan' },
+          { zh: '唐文化对日本影响深远', en: 'Tang culture deeply influenced Japan' },
           { zh: '日本向唐朝输出了制度', en: 'Japan exported its institutions to the Tang' },
           { zh: '鉴真主持了大化改新', en: 'Jianzhen led the Taika reforms' },
         ],
@@ -761,8 +761,8 @@ export const SUITANG: Episode[] = [
         options: [
           { zh: '都去了天竺', en: 'Both went to India' },
           { zh: '都是日本人', en: 'Both were Japanese' },
-          { zh: '都不畏艰险，促进了中外文化交流', en: 'Both braved great hardship and furthered cultural exchange' },
-          { zh: '都在唐朝做过大官', en: 'Both held high Tang office' },
+          { zh: '都历尽艰险，促进了中外交流', en: 'Both braved hardship and furthered cultural exchange' },
+          { zh: '都在唐朝做过大官，受到皇帝重用', en: 'Both held high Tang office and enjoyed the emperor’s favour' },
         ],
         answer: 2,
         why: { zh: '玄奘西行求法、鉴真东渡传法，方向不同，却都历尽艰险，推动了中外交流。', en: 'One went west to seek the teaching, the other east to give it; both endured great hardship to bring cultures together.' },
@@ -870,7 +870,7 @@ export const SUITANG: Episode[] = [
       {
         q: { zh: '唐玄宗时进士科以诗赋为主要考试内容，这对唐诗的影响是？', en: 'Under Xuanzong the jinshi examination tested mainly poetry. How did this affect Tang poetry?' },
         options: [
-          { zh: '限制了诗歌的发展', en: 'It held poetry back' },
+          { zh: '束缚了诗人的创作，限制了诗歌发展', en: 'It fettered poets and held poetry back' },
           { zh: '促使读书人钻研诗歌，推动诗歌繁荣', en: 'It drove scholars to master poetry and helped it flourish' },
           { zh: '使诗歌只在宫廷流传', en: 'It kept poetry inside the palace' },
           { zh: '与诗歌的繁荣无关', en: 'It had nothing to do with poetry’s flowering' },
@@ -881,9 +881,9 @@ export const SUITANG: Episode[] = [
       {
         q: { zh: '杜甫的诗被称为“诗史”，主要是因为？', en: 'Why are Du Fu’s poems called “history in verse”?' },
         options: [
-          { zh: '他专门写历史人物', en: 'He wrote only about historical figures' },
+          { zh: '他的诗专门歌颂前代历史人物', en: 'His poems sang only of historical heroes of the past' },
           { zh: '他担任过史官', en: 'He served as an official historian' },
-          { zh: '他的诗真实反映了唐朝由盛转衰时的社会现实', en: 'His poems faithfully show society as the Tang went from glory to decline' },
+          { zh: '他的诗真实记录了唐朝由盛转衰的社会', en: 'His poems truly record society as the Tang declined' },
           { zh: '他的诗都按年代排列', en: 'His poems are arranged by date' },
         ],
         answer: 2,
@@ -893,9 +893,9 @@ export const SUITANG: Episode[] = [
         q: { zh: '敦煌发现的868年《金刚经》在世界史上的意义是？', en: 'What is the world significance of the 868 Diamond Sutra found at Dunhuang?' },
         options: [
           { zh: '最早的手抄佛经', en: 'The earliest hand-copied sutra' },
-          { zh: '现存最早的标有确切日期的雕版印刷品', en: 'The oldest surviving dated printed work' },
+          { zh: '现存最早的有确切日期的雕版印刷品', en: 'The oldest surviving dated printed work' },
           { zh: '最早的活字印刷品', en: 'The earliest work printed with movable type' },
-          { zh: '玄奘从天竺带回的原本', en: 'The original Xuanzang brought from India' },
+          { zh: '玄奘从天竺带回的梵文佛经原本', en: 'The Sanskrit original Xuanzang brought from India' },
         ],
         answer: 1,
         why: { zh: '它证明唐朝已经掌握成熟的雕版印刷术；活字印刷是宋朝毕昇发明的。', en: 'It proves the Tang had mature woodblock printing; movable type came later, from Bi Sheng in the Song.' },
@@ -1006,8 +1006,8 @@ export const SUITANG: Episode[] = [
       {
         q: { zh: '安禄山能够发动叛乱，最主要的制度原因是？', en: 'What was the main institutional reason An Lushan was able to rebel?' },
         options: [
-          { zh: '科举制不完善', en: 'Flaws in the examinations' },
-          { zh: '节度使掌握军政财权，形成外重内轻', en: 'Governors held army, government and revenue, so the provinces outweighed the centre' },
+          { zh: '科举制不完善，胡人将领无法做官', en: 'Flawed examinations kept non-Han generals out of office' },
+          { zh: '节度使掌握军政财权，形成外重内轻', en: 'Governors held army, government and revenue; the centre was outweighed' },
           { zh: '唐朝没有军队', en: 'The Tang had no army' },
           { zh: '三省六部制被废除', en: 'The three departments and six ministries had been abolished' },
         ],
@@ -1018,9 +1018,9 @@ export const SUITANG: Episode[] = [
         q: { zh: '安史之乱被称为唐朝由盛转衰的转折点，因为它？', en: 'The rebellion is called the turning point of the Tang because it…' },
         options: [
           { zh: '使唐朝立即灭亡', en: 'ended the Tang at once' },
-          { zh: '使北方经济遭到破坏，此后出现藩镇割据', en: 'ruined the northern economy and led to regional separatism' },
-          { zh: '使唐朝迁都江南', en: 'moved the Tang capital to the south' },
-          { zh: '使回纥统治了中原', en: 'put the Uyghurs in charge of the heartland' },
+          { zh: '破坏了北方经济，此后藩镇割据', en: 'ruined the northern economy and led to regional separatism' },
+          { zh: '使唐朝放弃长安，迁都江南', en: 'made the Tang abandon Chang’an for the south' },
+          { zh: '使回纥借平叛之机统治了中原', en: 'let the Uyghurs use the war to rule the heartland' },
         ],
         answer: 1,
         why: { zh: '唐朝在乱后又存在了一百多年，但北方残破、中央衰弱、藩镇割据，再也没有恢复盛世。', en: 'The Tang lasted another century and more, but with the north ruined, the centre weak and the governors independent it never regained its glory.' },
@@ -1138,8 +1138,8 @@ export const SUITANG: Episode[] = [
         q: { zh: '五代时期北方政权更替频繁的主要原因是？', en: 'Why did regimes change so often in the north during the Five Dynasties?' },
         options: [
           { zh: '科举制被废除', en: 'The examinations had been abolished' },
-          { zh: '武将拥兵自重，常常发动兵变夺取皇位', en: 'Generals with their own armies often seized the throne by mutiny' },
-          { zh: '南方各国不断北伐', en: 'The southern states kept attacking north' },
+          { zh: '武将拥兵自重，常以兵变夺取皇位', en: 'Generals with their own armies often seized the throne by mutiny' },
+          { zh: '南方各国不断北伐，攻占中原都城', en: 'The southern states kept marching north and taking the capital' },
           { zh: '大运河被破坏', en: 'The Grand Canal had been destroyed' },
         ],
         answer: 1,
@@ -1148,10 +1148,10 @@ export const SUITANG: Episode[] = [
       {
         q: { zh: '石敬瑭割让燕云十六州，带来的严重后果是？', en: 'What serious consequence followed Shi Jingtang’s cession of the Sixteen Prefectures?' },
         options: [
-          { zh: '契丹从此不再南下', en: 'The Khitan stopped coming south' },
-          { zh: '中原失去北方屏障，契丹骑兵可以长驱南下', en: 'The heartland lost its northern barrier, opening the way for Khitan cavalry' },
+          { zh: '契丹得到土地后满足，从此不再南下', en: 'Satisfied with the land, the Khitan stopped coming south' },
+          { zh: '中原失去北方屏障，契丹可长驱南下', en: 'The heartland lost its northern shield against Khitan cavalry' },
           { zh: '南方各国被统一', en: 'The southern states were united' },
-          { zh: '后晋国力大增', en: 'The Later Jin became much stronger' },
+          { zh: '后晋得到契丹支持，国力大增', en: 'Backed by the Khitan, the Later Jin grew much stronger' },
         ],
         answer: 1,
         why: { zh: '燕云地区有长城和山地险要，失去它，中原无险可守；947年契丹就攻入了开封。', en: 'The region held the Great Wall and mountain passes; without it the heartland had no defensible line, and in 947 the Khitan took Kaifeng.' },
@@ -1159,9 +1159,9 @@ export const SUITANG: Episode[] = [
       {
         q: { zh: '五代十国时期南方相对安定，这对中国经济的影响是？', en: 'The south was comparatively calm in this period. How did that affect China’s economy?' },
         options: [
-          { zh: '经济重心南移的趋势更加明显', en: 'The southward shift of the economic centre became clearer' },
+          { zh: '经济重心南移的趋势更加明显', en: 'The economic centre’s shift south became clearer' },
           { zh: '南方经济全面衰退', en: 'The southern economy collapsed' },
-          { zh: '北方经济超过南方', en: 'The north overtook the south' },
+          { zh: '北方经济恢复并重新超过南方', en: 'The northern economy recovered and overtook the south' },
           { zh: '对经济没有影响', en: 'It had no effect' },
         ],
         answer: 0,

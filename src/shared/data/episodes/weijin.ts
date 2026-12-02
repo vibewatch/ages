@@ -112,7 +112,7 @@ export const WEIJIN: Episode[] = [
       {
         q: { zh: '曹操在官渡之战中能以少胜多，关键在于', en: 'What was the key to Cao Cao’s victory against greater numbers at Guandu?' },
         options: [
-          { zh: '孙权出兵相助', en: 'Sun Quan sent troops to help him' },
+          { zh: '孙权从江东出兵，袭击袁绍后方', en: 'Sun Quan attacked Yuan Shao’s rear from the east' },
           { zh: '利用长江天险防守', en: 'He defended behind the Yangtze' },
           { zh: '偷袭乌巢，烧毁袁军粮草', en: 'He raided Wuchao and burned Yuan Shao’s grain' },
           { zh: '袁绍主动投降', en: 'Yuan Shao surrendered' },
@@ -123,10 +123,10 @@ export const WEIJIN: Episode[] = [
       {
         q: { zh: '诸葛亮主张刘备“外结好孙权”，主要是因为', en: 'Why did Zhuge Liang urge Liu Bei to ally with Sun Quan?' },
         options: [
-          { zh: '孙权根基稳固，只能联合，共同对付强大的曹操', en: 'Sun Quan was firmly established, so he could only be an ally against the mighty Cao Cao' },
+          { zh: '孙权据有江东、根基稳固，只宜联合抗曹', en: 'Sun Quan was firmly rooted in the east: an ally against Cao, not a target' },
           { zh: '孙权是汉朝的皇帝', en: 'Sun Quan was the Han emperor' },
-          { zh: '刘备已经统一了北方', en: 'Liu Bei had already united the north' },
-          { zh: '孙权愿意把江东让给刘备', en: 'Sun Quan was willing to give his lands to Liu Bei' },
+          { zh: '曹操已经同意与刘备平分天下', en: 'Cao Cao had already agreed to share the realm with Liu Bei' },
+          { zh: '孙权兵力弱小，可以先联合再吞并', en: 'Sun Quan was weak, so Liu Bei could ally first and swallow him later' },
         ],
         answer: 0,
         why: { zh: '隆中对指出孙权“可以为援而不可图”，弱小的刘备只有联吴才能抗曹。', en: 'The Longzhong Plan said Sun Quan could be “an ally, but not a target”; only with Wu could the weak Liu Bei resist Cao Cao.' },
@@ -239,7 +239,7 @@ export const WEIJIN: Episode[] = [
         q: { zh: '三国时期，北方经济能逐渐恢复，主要得益于', en: 'What chiefly helped the northern economy recover in the Three Kingdoms period?' },
         options: [
           { zh: '曹魏推行屯田、兴修水利', en: 'Wei’s state farms and irrigation works' },
-          { zh: '大批北方人南迁', en: 'Mass migration from north to south' },
+          { zh: '大批北方人南迁，开垦江南荒地', en: 'Northerners moving south to clear land there' },
           { zh: '卫温到达夷洲', en: 'Wei Wen reaching Yizhou' },
           { zh: '诸葛亮南征', en: 'Zhuge Liang’s southern campaign' },
         ],
@@ -250,9 +250,9 @@ export const WEIJIN: Episode[] = [
         q: { zh: '诸葛亮南征后改善与西南各族关系，其意义是', en: 'Why did it matter that Zhuge Liang improved relations with the southwestern peoples?' },
         options: [
           { zh: '使蜀汉统一了全国', en: 'It let Shu Han unite the country' },
-          { zh: '稳定了蜀汉后方，促进了西南地区的开发', en: 'It secured Shu Han’s rear and helped develop the southwest' },
+          { zh: '稳定了蜀汉后方，促进了西南开发', en: 'It secured Shu Han’s rear and helped develop the southwest' },
           { zh: '使蜀汉与吴国断绝了关系', en: 'It broke Shu Han’s ties with Wu' },
-          { zh: '使魏国放弃了进攻', en: 'It made Wei give up attacking' },
+          { zh: '使魏国不敢进攻，蜀汉从此无需北伐', en: 'It deterred Wei, so Shu Han no longer needed to march north' },
         ],
         answer: 1,
         why: { zh: '南中安定后，蜀汉才能北伐；先进技术的传入也推动了西南的开发。蜀汉并未统一全国。', en: 'With Nanzhong at peace Shu Han could march north, and new farming methods helped the southwest develop. Shu Han never united the country.' },
@@ -261,7 +261,7 @@ export const WEIJIN: Episode[] = [
         q: { zh: '230年卫温到达夷洲，这一史实可以用来说明', en: 'What does Wei Wen’s voyage to Yizhou in 230 show?' },
         options: [
           { zh: '孙吴统一了中国', en: 'Wu had united China' },
-          { zh: '三国时开辟了通往欧洲的航线', en: 'A sea route to Europe was opened' },
+          { zh: '三国时开辟了通往欧洲的航线', en: 'In the Three Kingdoms a sea route to Europe was opened' },
           { zh: '大陆与台湾地区很早就有联系', en: 'The mainland and Taiwan were linked from early times' },
           { zh: '曹魏的造船业最发达', en: 'Wei had the best shipbuilding' },
         ],
@@ -380,7 +380,7 @@ export const WEIJIN: Episode[] = [
         options: [
           { zh: '赤壁之战失败', en: 'Defeat at Chibi' },
           { zh: '八王之乱耗尽国力，内迁各族起兵', en: 'The Eight Princes drained it and the frontier peoples rose' },
-          { zh: '淝水之战失败', en: 'Defeat at the Fei River' },
+          { zh: '淝水之战失败，北方各族乘机南下', en: 'Defeat at the Fei River let northern peoples pour south' },
           { zh: '孝文帝迁都洛阳', en: 'Emperor Xiaowen moving the capital to Luoyang' },
         ],
         answer: 1,
@@ -389,9 +389,9 @@ export const WEIJIN: Episode[] = [
       {
         q: { zh: '永嘉之乱后，大批北方人南迁，这对南方产生了什么影响？', en: 'After the Yongjia catastrophe many northerners moved south. What did this do for the south?' },
         options: [
-          { zh: '南方人口减少，经济衰退', en: 'The south lost people and declined' },
-          { zh: '南方从此统一了北方', en: 'The south soon reunited the north' },
-          { zh: '为东晋的建立和江南开发提供了人力', en: 'It gave the Eastern Jin and the development of the south their manpower' },
+          { zh: '南方人口骤增，粮食不足，经济衰退', en: 'The south was overcrowded, short of grain and declined' },
+          { zh: '东晋凭借南迁人口很快统一了北方', en: 'With the migrants the Eastern Jin soon reunited the north' },
+          { zh: '为东晋的建立和江南开发提供了人力', en: 'It gave the Eastern Jin its backing and the south its labour' },
           { zh: '没有产生影响', en: 'It had no effect' },
         ],
         answer: 2,
@@ -509,7 +509,7 @@ export const WEIJIN: Episode[] = [
           { zh: '皇帝大权独揽', en: 'The emperor held all power' },
           { zh: '士族势力强大，皇权依靠士族', en: 'Great clans were strong and the throne depended on them' },
           { zh: '各族平等共治', en: 'All peoples ruled as equals' },
-          { zh: '王氏建立了新王朝', en: 'The Wang clan founded a new dynasty' },
+          { zh: '王氏取代司马氏，建立了新王朝', en: 'The Wang clan replaced the Sima and founded a new dynasty' },
         ],
         answer: 1,
         why: { zh: '东晋建立离不开王导等士族的支持，士族权势之大，甚至能与皇族并称。', en: 'The Eastern Jin was founded with the help of clans like Wang Dao’s, so powerful that they were named alongside the royal house.' },
@@ -624,10 +624,10 @@ export const WEIJIN: Episode[] = [
       {
         q: { zh: '淝水之战后前秦迅速瓦解，这说明', en: 'Former Qin fell apart quickly after the Fei River. What does this show?' },
         options: [
-          { zh: '前秦的统一靠武力拼合，内部并不稳固', en: 'Its unity was pieced together by force and was not solid inside' },
-          { zh: '东晋军队统一了北方', en: 'The Jin army had united the north' },
+          { zh: '前秦靠武力拼合，内部并不稳固', en: 'Its unity was forced together and not solid inside' },
+          { zh: '东晋军队乘胜北上，统一了北方', en: 'The Jin army pressed north and united the north itself' },
           { zh: '北方各族已经完全融合', en: 'The northern peoples were already fully merged' },
-          { zh: '前秦的经济已经崩溃', en: 'Its economy had already collapsed' },
+          { zh: '前秦长期战乱，经济早已崩溃', en: 'Years of war had already wrecked Former Qin’s economy' },
         ],
         answer: 0,
         why: { zh: '被征服的各族贵族保留着实力，一遇大败就纷纷自立。东晋并没有统一北方。', en: 'Conquered nobles had kept their followers and broke away as soon as Qin was beaten. The Jin never united the north.' },
@@ -646,9 +646,9 @@ export const WEIJIN: Episode[] = [
       {
         q: { zh: '淝水之战对南方的影响是', en: 'What did the Fei River battle mean for the south?' },
         options: [
-          { zh: '南方被前秦统一', en: 'The south was conquered by Former Qin' },
+          { zh: '前秦攻占江南，统一了南北', en: 'Former Qin took the south and united north and south' },
           { zh: '东晋迁都洛阳', en: 'The Jin moved its capital to Luoyang' },
-          { zh: '东晋保住了江南，南方得以继续发展', en: 'The Jin kept the south, which could go on developing' },
+          { zh: '东晋保住江南，南方继续发展', en: 'The Jin kept the south, which went on developing' },
           { zh: '南北方从此统一', en: 'North and south were reunited' },
         ],
         answer: 2,
@@ -770,7 +770,7 @@ export const WEIJIN: Episode[] = [
       {
         q: { zh: '北魏实行均田制的作用是', en: 'What did the Northern Wei’s equal-field system do?' },
         options: [
-          { zh: '使豪强占有更多土地', en: 'It gave magnates more land' },
+          { zh: '使豪强兼并更多土地，农民失去田产', en: 'Magnates seized more land and farmers lost theirs' },
           { zh: '让农民得到土地，增加了国家的赋税', en: 'It gave farmers land and raised state revenue' },
           { zh: '废除了一切赋税', en: 'It abolished all taxes' },
           { zh: '使鲜卑人恢复游牧', en: 'It returned the Xianbei to herding' },
@@ -878,10 +878,10 @@ export const WEIJIN: Episode[] = [
       {
         q: { zh: '南朝朝代更替频繁，但江南经济仍在发展，主要是因为', en: 'Dynasties changed often, yet the southern economy grew. Chiefly because' },
         options: [
-          { zh: '战乱多集中在都城一带，江南大部分地区较为安定', en: 'Fighting centred on the capital and most of the south stayed fairly peaceful' },
+          { zh: '战乱多在都城一带，江南大部较安定', en: 'Fighting stayed near the capital; most of the south was calm' },
           { zh: '南朝统一了北方', en: 'The south had united the north' },
-          { zh: '南朝废除了赋税', en: 'The south abolished taxes' },
-          { zh: '北方人全部迁到了南方', en: 'All northerners had moved south' },
+          { zh: '南朝各代都废除了农民的赋税', en: 'Each southern dynasty abolished the farmers’ taxes' },
+          { zh: '北方人口全部南迁，北方从此荒废', en: 'Every northerner had moved south, leaving the north empty' },
         ],
         answer: 0,
         why: { zh: '朝代更替多是上层的权力争夺，加上东晋以来积累的人口和技术，江南生产得以持续发展。', en: 'Changes of dynasty were mostly struggles at the top; with the people and skills gathered since the Eastern Jin, production kept rising.' },
@@ -889,8 +889,8 @@ export const WEIJIN: Episode[] = [
       {
         q: { zh: '侯景之乱对江南造成的主要影响是', en: 'What was the main effect of Hou Jing’s rebellion on the south?' },
         options: [
-          { zh: '促进了南北统一', en: 'It brought north and south together' },
-          { zh: '建康及周围地区遭到严重破坏，梁朝衰落', en: 'Jiankang and its region were ravaged and Liang declined' },
+          { zh: '梁朝借机北伐，促进了南北统一', en: 'Liang used it to march north and reunite the country' },
+          { zh: '建康一带遭严重破坏，梁朝衰落', en: 'Jiankang and its region were ravaged and Liang declined' },
           { zh: '使江南经济超过北方', en: 'It made the south richer than the north' },
           { zh: '使北魏迁都洛阳', en: 'It made the Wei move to Luoyang' },
         ],
@@ -1014,8 +1014,8 @@ export const WEIJIN: Episode[] = [
         q: { zh: '祖冲之、贾思勰、郦道元的成就有一个共同点，那就是', en: 'What do the achievements of Zu Chongzhi, Jia Sixie and Li Daoyuan have in common?' },
         options: [
           { zh: '都是佛教经典', en: 'They are all Buddhist scriptures' },
-          { zh: '都建立在长期观察、计算和实践的基础上', en: 'All rested on long observation, calculation and practice' },
-          { zh: '都是在统一王朝时完成的', en: 'All were made under a unified dynasty' },
+          { zh: '都建立在长期观察、计算和实践上', en: 'All rested on long observation, calculation and practice' },
+          { zh: '都是在统一王朝的支持下完成的', en: 'All were made with the backing of a unified dynasty' },
           { zh: '都是从外国传入的', en: 'All came from abroad' },
         ],
         answer: 1,
@@ -1025,9 +1025,9 @@ export const WEIJIN: Episode[] = [
         q: { zh: '云冈石窟、龙门石窟的开凿，主要反映了', en: 'What chiefly does the cutting of the Yungang and Longmen caves reflect?' },
         options: [
           { zh: '道教的兴起', en: 'The rise of Daoism' },
-          { zh: '北魏时佛教盛行，并吸收融合外来艺术', en: 'Buddhism flourishing under the Northern Wei, absorbing and blending foreign art' },
-          { zh: '南朝经济的繁荣', en: 'The wealth of the Southern Dynasties' },
-          { zh: '西晋的统一', en: 'The Western Jin unification' },
+          { zh: '北魏佛教盛行，吸收融合外来艺术', en: 'Buddhism thriving under the Northern Wei, blending in foreign art' },
+          { zh: '南朝经济繁荣，帝王竞相建造寺院', en: 'Southern wealth, with rulers vying to build temples' },
+          { zh: '西晋统一后国力强盛，大兴土木', en: 'A strong Western Jin building after it united the country' },
         ],
         answer: 1,
         why: { zh: '两处石窟都始凿于北魏，佛像风格既有外来影响，又逐渐中国化。', en: 'Both were begun under the Northern Wei; their statues show foreign influence becoming steadily Chinese.' },
@@ -1035,10 +1035,10 @@ export const WEIJIN: Episode[] = [
       {
         q: { zh: '魏晋南北朝战乱频繁，文化却很繁荣，下列解释最合理的是', en: 'The age was full of war yet culture flourished. Which explanation is best?' },
         options: [
-          { zh: '战争本身直接产生了文化成就', en: 'War itself produced the achievements' },
+          { zh: '战争本身直接产生了科技和文化成就', en: 'War itself directly produced the advances in science and culture' },
           { zh: '这一时期完全没有战争', en: 'There was in fact no war' },
-          { zh: '各族交融、南北交流和佛教传入带来了新的内容', en: 'The blending of peoples, north–south contact and Buddhism brought new content' },
-          { zh: '只有北方取得了成就', en: 'Only the north achieved anything' },
+          { zh: '各族交融、南北交流和佛教传入带来新内容', en: 'Peoples mixing, north–south contact and Buddhism brought new ideas' },
+          { zh: '只有北方取得了成就，南方文化停滞', en: 'Only the north achieved anything; southern culture stood still' },
         ],
         answer: 2,
         why: { zh: '不同民族、地区和外来文化在交流中相互融合，使这一时期的科技与文化更加丰富。南北方都取得了成就。', en: 'Peoples, regions and foreign cultures met and mixed, enriching science and culture; both north and south contributed.' },

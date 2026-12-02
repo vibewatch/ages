@@ -113,7 +113,7 @@ export const QINHAN_A: Episode[] = [
       {
         q: { zh: '秦统一文字、货币和度量衡，最重要的意义是什么？', en: 'Why did standardising script, coinage and measures matter most?' },
         options: [
-          { zh: '扩大了秦的疆域', en: 'It enlarged Qin’s territory' },
+          { zh: '帮助秦向南北扩大了疆域', en: 'It helped Qin enlarge its territory north and south' },
           { zh: '便利了各地的交流，巩固了统一', en: 'It eased contact between regions and secured unity' },
           { zh: '消灭了诸子百家的思想', en: 'It wiped out the hundred schools of thought' },
           { zh: '使各地保留自己的标准', en: 'It let each region keep its own standards' },
@@ -125,9 +125,9 @@ export const QINHAN_A: Episode[] = [
         q: { zh: '秦开凿灵渠，主要是为了什么？', en: 'Why did Qin dig the Lingqu Canal?' },
         options: [
           { zh: '灌溉关中平原', en: 'To water the Guanzhong plain' },
-          { zh: '抵御北方的匈奴', en: 'To hold off the Xiongnu in the north' },
-          { zh: '沟通湘江和漓江，为统一岭南运送兵员粮草', en: 'To link the Xiang and Li rivers and supply the conquest of Lingnan' },
-          { zh: '连接黄河与长江', en: 'To join the Yellow River and the Yangtze' },
+          { zh: '运送兵员粮草，抵御北方的匈奴', en: 'To carry men and grain north against the Xiongnu' },
+          { zh: '沟通湘江和漓江，向岭南运送兵员粮草', en: 'To link the Xiang and Li rivers and supply the Lingnan campaign' },
+          { zh: '连接黄河与长江，方便南北漕运', en: 'To join the Yellow River and Yangtze for grain transport' },
         ],
         answer: 2,
         why: { zh: '灵渠连接了长江和珠江两大水系，船只可以把兵员和粮食运到岭南前线。灌溉关中的是郑国渠。', en: 'Lingqu joined the Yangtze and Pearl river systems so boats could carry men and grain to the Lingnan front. The canal that watered Guanzhong was the Zhengguo Canal.' },
@@ -258,8 +258,8 @@ export const QINHAN_A: Episode[] = [
       {
         q: { zh: '下列哪一项最能说明刘邦能战胜项羽的原因？', en: 'Which best explains why Liu Bang beat Xiang Yu?' },
         options: [
-          { zh: '刘邦的军队一开始就比项羽强大', en: 'Liu Bang’s army was stronger from the start' },
-          { zh: '刘邦约法三章争取民心，并善于用人', en: 'Liu Bang won the people with three simple laws and used able men well' },
+          { zh: '刘邦的军队一开始就比项羽强大', en: 'Liu Bang’s army was stronger than Xiang Yu’s from the start' },
+          { zh: '刘邦约法三章争取民心，并善于用人', en: 'Liu Bang won hearts with three simple laws and used able men' },
           { zh: '刘邦得到了匈奴骑兵的援助', en: 'Liu Bang had the help of Xiongnu cavalry' },
           { zh: '项羽没有参加反秦战争', en: 'Xiang Yu took no part in the war on Qin' },
         ],
@@ -373,9 +373,9 @@ export const QINHAN_A: Episode[] = [
       {
         q: { zh: '汉初实行休养生息政策，最主要的原因是什么？', en: 'Why, above all, did the early Han choose rest and recovery?' },
         options: [
-          { zh: '匈奴已经被彻底打败', en: 'The Xiongnu had been completely defeated' },
+          { zh: '匈奴已被彻底打败，边境无战事', en: 'The Xiongnu had been crushed and the border was quiet' },
           { zh: '吸取秦亡教训，恢复残破的经济', en: 'To learn from Qin’s fall and restore a ruined economy' },
-          { zh: '儒家思想已成为正统', en: 'Confucianism had become the official orthodoxy' },
+          { zh: '儒家思想已成为朝廷的正统思想', en: 'Confucianism had become the court’s official orthodoxy' },
           { zh: '诸侯王要求减轻赋税', en: 'The kings demanded lower taxes' },
         ],
         answer: 1,
@@ -384,8 +384,8 @@ export const QINHAN_A: Episode[] = [
       {
         q: { zh: '前154年的七国之乱反映了汉初的什么问题？', en: 'What problem of early Han did the revolt of the seven kingdoms in 154 BCE reveal?' },
         options: [
-          { zh: '农民负担过重', en: 'Peasants were overburdened' },
-          { zh: '匈奴威胁边境', en: 'The Xiongnu threatened the border' },
+          { zh: '农民赋役负担过重，无法生活', en: 'Peasants’ taxes and labour service were crushing' },
+          { zh: '匈奴屡次南下，威胁北方边境', en: 'Xiongnu raids threatened the northern border' },
           { zh: '诸侯王势力过大，威胁中央', en: 'The kings had grown strong enough to threaten the centre' },
           { zh: '郡县长官世袭', en: 'Commandery officials inherited their posts' },
         ],
@@ -395,9 +395,9 @@ export const QINHAN_A: Episode[] = [
       {
         q: { zh: '《史记》说汉武帝初年京城的钱“贯朽而不可校”，这说明了什么？', en: 'The Records say that early in Emperor Wu’s reign the capital’s coin strings “had rotted and could not be counted”. What does this show?' },
         options: [
-          { zh: '汉朝铸币质量很差', en: 'Han coins were badly made' },
-          { zh: '汉初休养生息使国家财富充实', en: 'Rest and recovery had filled the state’s coffers' },
-          { zh: '汉朝官员贪污严重', en: 'Han officials were deeply corrupt' },
+          { zh: '汉朝铸币质量很差，容易朽坏', en: 'Han coins were badly made and soon decayed' },
+          { zh: '经过休养生息，国家财富充实', en: 'Rest and recovery had filled the state’s coffers' },
+          { zh: '汉朝官员贪污严重，私藏大量钱财', en: 'Han officials were corrupt and hoarded coin' },
           { zh: '百姓不再使用钱币', en: 'People had stopped using money' },
         ],
         answer: 1,

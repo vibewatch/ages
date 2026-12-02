@@ -101,7 +101,7 @@ export const MINGQING: Episode[] = [
         q: { zh: '明太祖废除丞相，最主要的目的是什么？', en: 'What was the main purpose of the Hongwu Emperor’s abolition of the chancellor?' },
         options: [
           { zh: '减轻皇帝处理政务的负担', en: 'To lighten the emperor’s workload' },
-          { zh: '防止大臣专权，加强皇权', en: 'To stop ministers monopolising power and strengthen the emperor' },
+          { zh: '防止大臣专权，加强皇权', en: 'To stop ministers seizing power and strengthen the throne' },
           { zh: '让六部官员互相监督', en: 'To make the ministries spy on each other' },
           { zh: '为科举出身的人提供更多官职', en: 'To create more posts for examination graduates' },
         ],
@@ -230,10 +230,10 @@ export const MINGQING: Episode[] = [
       {
         q: { zh: '明成祖迁都北京，最主要的考虑是', en: 'What was the chief reason Yongle moved the capital to Beijing?' },
         options: [
-          { zh: '北京经济比南京发达', en: 'Beijing was richer than Nanjing' },
+          { zh: '北京经济比南京发达，物产丰富', en: 'Beijing was richer and better supplied than Nanjing' },
           { zh: '便于控制北方、加强对蒙古的防御', en: 'To control the north and defend against the Mongols' },
           { zh: '方便郑和船队出海', en: 'To make it easier for Zheng He’s fleets to sail' },
-          { zh: '南京被战火完全毁坏', en: 'Nanjing had been wholly destroyed in the war' },
+          { zh: '南京在靖难之役中被完全毁坏', en: 'Nanjing had been wholly destroyed in the Jingnan war' },
         ],
         answer: 1,
         why: { zh: '北京是他的根据地，又靠近北方前线。北京的粮食还要靠大运河从南方运来，可见它并不比南方富庶。', en: 'Beijing was his base and close to the front. Its grain still had to come up the canal from the south, so it was not the richer region.' },
@@ -243,7 +243,7 @@ export const MINGQING: Episode[] = [
         options: [
           { zh: '重开会通河，使大运河南北畅通', en: 'Reopened the Huitong Canal so the Grand Canal ran through' },
           { zh: '在东北设立奴儿干都司', en: 'Set up the Nurgan Command in the northeast' },
-          { zh: '派郑和下西洋采购粮食', en: 'Sent Zheng He overseas to buy grain' },
+          { zh: '派郑和下西洋，从海外采购粮食', en: 'Sent Zheng He’s fleets to buy grain from overseas' },
           { zh: '编纂《永乐大典》', en: 'Compiled the Yongle Encyclopedia' },
         ],
         answer: 0,
@@ -252,9 +252,9 @@ export const MINGQING: Episode[] = [
       {
         q: { zh: '关于郑和下西洋，下列说法正确的是', en: 'Which statement about Zheng He’s voyages is correct?' },
         options: [
-          { zh: '目的是寻找新大陆、建立殖民地', en: 'They aimed to find new lands and found colonies' },
-          { zh: '一共进行了三次', en: 'There were three voyages in all' },
-          { zh: '加强了中国与亚非各国的联系，早于欧洲人的远航', en: 'They tied China to Asia and Africa, and came before the European voyages' },
+          { zh: '目的是寻找新大陆，在海外建立殖民地', en: 'They aimed to find new lands and found colonies overseas' },
+          { zh: '一共进行了三次，最远到达印度', en: 'There were three voyages, reaching no further than India' },
+          { zh: '加强了与亚非各国的联系，早于欧洲人远航', en: 'They tied China to Asia and Africa, before Europe’s great voyages' },
           { zh: '最远到达了美洲', en: 'They reached as far as the Americas' },
         ],
         answer: 2,
@@ -360,10 +360,10 @@ export const MINGQING: Episode[] = [
       {
         q: { zh: '土木之变后，明朝在北方防御上的主要变化是', en: 'After the Tumu crisis, how did Ming defence in the north change?' },
         options: [
-          { zh: '多次出兵远征漠北', en: 'It sent repeated expeditions deep into the steppe' },
+          { zh: '多次出兵远征漠北，消灭蒙古', en: 'It sent repeated expeditions to wipe out the Mongols' },
           { zh: '转向以守为主，大规模修筑长城', en: 'It turned to defence and rebuilt the Wall on a vast scale' },
           { zh: '把都城迁回南京', en: 'It moved the capital back to Nanjing' },
-          { zh: '放弃北方边境', en: 'It abandoned the northern frontier' },
+          { zh: '放弃北方边境，退守黄河一线', en: 'It abandoned the frontier and fell back to the Yellow River' },
         ],
         answer: 1,
         why: { zh: '明成祖以后明朝已无力远征，土木之变更暴露了防御的薄弱，于是明朝不断修筑长城。', en: 'After Yongle the Ming could no longer campaign far; Tumu showed how thin its defences were, so it kept building the Wall.' },
@@ -372,9 +372,9 @@ export const MINGQING: Episode[] = [
         q: { zh: '戚继光能够平定倭患，关键在于', en: 'What was the key to Qi Jiguang’s success against the pirates?' },
         options: [
           { zh: '请外国军队帮忙', en: 'He called in foreign troops' },
-          { zh: '与倭寇签订和约', en: 'He made a treaty with the pirates' },
+          { zh: '与倭寇签订和约，开放沿海贸易', en: 'He made a treaty with the pirates and opened coastal trade' },
           { zh: '招募民众，训练出纪律严明的军队', en: 'He recruited ordinary people and trained a disciplined army' },
-          { zh: '修筑海上长城', en: 'He built a wall along the sea' },
+          { zh: '沿海岸修筑一道海上长城', en: 'He built a great wall along the coast' },
         ],
         answer: 2,
         why: { zh: '戚继光招募农民、矿工，严格训练，戚家军纪律严明、作战勇敢，屡战屡胜。', en: 'Qi recruited farmers and miners and drilled them hard; his disciplined, brave army won battle after battle.' },
@@ -384,8 +384,8 @@ export const MINGQING: Episode[] = [
         options: [
           { zh: '长城已经完全挡住了蒙古骑兵', en: 'The Wall had completely stopped the Mongol cavalry' },
           { zh: '蒙古已被明朝消灭', en: 'The Mongols had been destroyed by the Ming' },
-          { zh: '和平交往、开放互市有利于边疆稳定和民族交融', en: 'Peaceful contact and open markets helped frontier stability and ethnic integration' },
-          { zh: '明朝放弃了北方的防御', en: 'The Ming gave up defending the north' },
+          { zh: '和平交往、开放互市有利于边疆安定', en: 'Peaceful contact and open markets kept the frontier stable' },
+          { zh: '明朝放弃了北方的防御，不再修长城', en: 'The Ming gave up defending the north and stopped building the Wall' },
         ],
         answer: 2,
         why: { zh: '1550年俺答还围攻过北京；正是封贡和互市满足了双方的需要，才换来长期的和平。', en: 'Altan had besieged Beijing in 1550; it was the title and the markets, meeting both sides’ needs, that brought lasting peace.' },
@@ -505,8 +505,8 @@ export const MINGQING: Episode[] = [
         q: { zh: '明朝后期《西游记》等小说能广泛流传，主要原因是', en: 'Why could novels such as Journey to the West spread so widely in the late Ming?' },
         options: [
           { zh: '科举考试要考小说', en: 'Novels were set in the examinations' },
-          { zh: '皇帝下令推广', en: 'The emperor ordered them spread' },
-          { zh: '商品经济发展，城市繁荣，市民有阅读需求', en: 'Trade and cities flourished and townsfolk wanted to read' },
+          { zh: '皇帝下令各地官府刊印推广', en: 'The emperor ordered officials everywhere to print them' },
+          { zh: '城市繁荣，市民有了阅读需求', en: 'Cities flourished and townsfolk wanted to read' },
           { zh: '活字印刷在明朝才发明', en: 'Movable type was first invented in the Ming' },
         ],
         answer: 2,
@@ -515,7 +515,7 @@ export const MINGQING: Episode[] = [
       {
         q: { zh: '王守仁提出“知行合一”，李贽反对以孔子的是非为唯一标准。他们的共同之处是', en: 'Wang Shouren taught the unity of knowing and acting; Li Zhi rejected Confucius as the only test of right and wrong. What did they share?' },
         options: [
-          { zh: '都主张废除科举', en: 'Both wanted the examinations abolished' },
+          { zh: '都主张立即废除科举制度', en: 'Both wanted the examinations abolished at once' },
           { zh: '都冲击了僵化的正统思想', en: 'Both challenged rigid orthodox thinking' },
           { zh: '都主张重农抑商', en: 'Both favoured farming over trade' },
           { zh: '都是西方传教士', en: 'Both were Western missionaries' },
@@ -624,9 +624,9 @@ export const MINGQING: Episode[] = [
         q: { zh: '张居正推行一条鞭法，把赋役合并、折银征收。这一改革', en: 'Zhang Juzheng merged taxes and labour dues into one payment in silver. This reform' },
         options: [
           { zh: '彻底挽救了明朝的统治', en: 'saved the Ming for good' },
-          { zh: '简化了征收，反映出商品经济的发展', en: 'simplified collection and reflected the growth of the money economy' },
-          { zh: '废除了一切赋税', en: 'abolished all taxes' },
-          { zh: '是为了对付李自成起义', en: 'was meant to fight Li Zicheng’s rising' },
+          { zh: '简化了征收，反映出商品经济的发展', en: 'simplified collection and showed the money economy’s growth' },
+          { zh: '废除了一切赋税，减轻农民负担', en: 'abolished all taxes to lighten the farmers’ load' },
+          { zh: '是为了筹集军饷，镇压李自成起义', en: 'was meant to pay for the war on Li Zicheng’s rising' },
         ],
         answer: 1,
         why: { zh: '赋役能折成银两征收，说明白银已广泛使用。张居正死后改革多被废除，没能挽救明朝。', en: 'Paying in silver shows silver was in wide use. Most reforms were undone after Zhang died, so they did not save the Ming.' },
@@ -762,8 +762,8 @@ export const MINGQING: Episode[] = [
         options: [
           { zh: '三藩拥兵自重，威胁中央集权', en: 'They held their own armies and threatened central rule' },
           { zh: '三藩勾结荷兰殖民者', en: 'They were in league with the Dutch' },
-          { zh: '三藩发动了农民起义', en: 'They led peasant risings' },
-          { zh: '三藩要求迁都', en: 'They demanded the capital be moved' },
+          { zh: '三藩在南方发动了农民起义', en: 'They stirred up peasant risings in the south' },
+          { zh: '三藩要求把都城迁回南京', en: 'They demanded the capital move back to Nanjing' },
         ],
         answer: 0,
         why: { zh: '三藩各据一方，掌握军队和财政，与中央集权的要求相冲突，所以康熙帝决心撤藩。', en: 'Each held a region with its own army and revenue, at odds with central rule, so Kangxi resolved to remove them.' },
@@ -772,9 +772,9 @@ export const MINGQING: Episode[] = [
         q: { zh: '1684年清政府设置台湾府，其意义是', en: 'What was the significance of creating Taiwan Prefecture in 1684?' },
         options: [
           { zh: '台湾从此单独建省', en: 'Taiwan became a province of its own' },
-          { zh: '加强了中央对台湾的管辖，密切了两岸联系', en: 'It strengthened central rule over Taiwan and bound it to the mainland' },
+          { zh: '加强了中央对台湾的管辖', en: 'It strengthened central rule over Taiwan' },
           { zh: '把台湾租给了荷兰', en: 'It leased Taiwan to the Dutch' },
-          { zh: '结束了清朝的海禁', en: 'It ended the Qing sea ban' },
+          { zh: '把台湾划归广东省管辖', en: 'It placed Taiwan under Guangdong province' },
         ],
         answer: 1,
         why: { zh: '台湾府隶属福建省，由中央派官驻兵管理。台湾单独建省要到1885年。', en: 'The prefecture came under Fujian, with officials and troops sent by the court. Taiwan became a province only in 1885.' },
@@ -883,8 +883,8 @@ export const MINGQING: Episode[] = [
         q: { zh: '1689年中俄《尼布楚条约》的意义是', en: 'What was the significance of the 1689 Treaty of Nerchinsk?' },
         options: [
           { zh: '中国把黑龙江以北割让给俄国', en: 'China ceded the land north of the Heilongjiang to Russia' },
-          { zh: '从法律上肯定了黑龙江和乌苏里江流域是中国领土', en: 'It confirmed in law that the Heilongjiang and Ussuri basins were Chinese' },
-          { zh: '划定了中俄西段边界', en: 'It fixed the western part of the border' },
+          { zh: '确认黑龙江、乌苏里江流域属于中国', en: 'It confirmed the Heilongjiang and Ussuri basins as Chinese' },
+          { zh: '划定了中俄两国西段的边界', en: 'It fixed the western part of the Sino-Russian border' },
           { zh: '开放广州与俄国通商', en: 'It opened Guangzhou to Russian trade' },
         ],
         answer: 1,
@@ -904,9 +904,9 @@ export const MINGQING: Episode[] = [
       {
         q: { zh: '土尔扈特部万里东归，反映了', en: 'The Torghuts’ long journey home shows' },
         options: [
-          { zh: '清朝出兵把他们强行迁回', en: 'that the Qing forced them back by arms' },
-          { zh: '沙俄主动送他们回国', en: 'that Russia sent them home of its own accord' },
-          { zh: '他们对祖国的认同和清朝民族政策的吸引力', en: 'their attachment to their homeland and the pull of Qing policy towards its peoples' },
+          { zh: '清朝出兵把他们强行迁回', en: 'that the Qing sent an army to force them back' },
+          { zh: '沙俄主动派兵护送他们回国', en: 'that Russia escorted them home of its own accord' },
+          { zh: '他们心向祖国，清朝政策有吸引力', en: 'their attachment to their homeland and the pull of Qing policy' },
           { zh: '清朝与俄国划定了西段边界', en: 'that the Qing and Russia fixed the western border' },
         ],
         answer: 2,
@@ -1031,7 +1031,7 @@ export const MINGQING: Episode[] = [
         options: [
           { zh: '彻底阻止了西方的侵略', en: 'It stopped Western aggression for good' },
           { zh: '促进了中国的工业革命', en: 'It sped up China’s industrialisation' },
-          { zh: '一定程度上起了自卫作用，但使中国逐渐落后于世界', en: 'It gave some self-defence but left China falling behind the world' },
+          { zh: '有一定自卫作用，但使中国逐渐落后', en: 'It gave some self-defence but left China behind' },
           { zh: '使中国的对外贸易全部停止', en: 'It ended China’s foreign trade entirely' },
         ],
         answer: 2,
@@ -1041,8 +1041,8 @@ export const MINGQING: Episode[] = [
         q: { zh: '乾隆帝说“天朝物产丰盈，无所不有”，拒绝英国的通商要求。这反映出', en: 'Qianlong said his empire “lacks nothing” and refused Britain’s trade requests. This reflects' },
         options: [
           { zh: '清朝已经完成了工业革命', en: 'that the Qing had already industrialised' },
-          { zh: '清朝统治者妄自尊大，对世界大势缺乏了解', en: 'the Qing rulers’ arrogance and ignorance of world trends' },
-          { zh: '英国无力与中国开展贸易', en: 'that Britain could not trade with China' },
+          { zh: '清朝统治者妄自尊大，不了解世界大势', en: 'the Qing rulers’ arrogance and ignorance of world trends' },
+          { zh: '英国国力弱小，无力与中国开展贸易', en: 'that Britain was too weak to trade with China' },
           { zh: '中国当时的人口很少', en: 'that China’s population was small' },
         ],
         answer: 1,

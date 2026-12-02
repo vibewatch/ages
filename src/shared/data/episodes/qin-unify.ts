@@ -106,7 +106,7 @@ export const QIN_UNIFY: Episode = {
         { zh: '商鞅变法后国力强盛', en: 'Its strength after Shang Yang’s reforms' },
         { zh: '兴修水利，粮食充足', en: 'Irrigation works and plentiful grain' },
         { zh: '广泛任用各国人才', en: 'Employing talent from every state' },
-        { zh: '六国共同推举秦王为天子', en: 'The six states chose the king of Qin as Son of Heaven' },
+        { zh: '六国共同推举秦王为天子', en: 'The six states chose Qin’s king as Son of Heaven' },
       ],
       answer: 3,
       why: { zh: '六国是被秦逐一攻灭的，并没有推举秦王。其余三项都是秦强大的原因。', en: 'Qin conquered the six states one by one; none chose its king. The other three are all reasons for Qin’s strength.' },
@@ -122,7 +122,7 @@ export const QIN_UNIFY: Episode = {
       options: [
         { zh: '秦始皇统治了六十年', en: 'The First Emperor ruled for sixty years' },
         { zh: '统一是几代人积累国力的结果', en: 'Unification rested on strength built up over generations' },
-        { zh: '秦经历了六次变法', en: 'Qin went through six reforms' },
+        { zh: '秦先后经历了六次大规模变法', en: 'Qin went through six great reforms in turn' },
         { zh: '秦灭六国用了六年', en: 'Qin took six years to conquer the six states' },
       ],
       answer: 1,

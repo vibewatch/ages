@@ -97,9 +97,9 @@ export const PREHISTORY_ZHOU: Episode[] = [
       {
         q: { zh: '我们了解北京人的生活，主要依靠什么？', en: 'How do we mainly know about the life of Peking Man?' },
         options: [
-          { zh: '史书的记载', en: 'Records in history books' },
+          { zh: '商周史书中关于他们的记载', en: 'What Shang and Zhou histories recorded of them' },
           { zh: '化石、石器、灰烬等考古发现', en: 'Archaeological finds: fossils, stone tools, ash' },
-          { zh: '北京人留下的文字', en: 'Writing left by Peking Man' },
+          { zh: '北京人在洞壁上刻下的文字', en: 'Writing Peking Man carved on the cave walls' },
           { zh: '代代相传的歌谣', en: 'Songs handed down the generations' },
         ],
         answer: 1,
@@ -108,8 +108,8 @@ export const PREHISTORY_ZHOU: Episode[] = [
       {
         q: { zh: '北京人洞穴中厚厚的灰烬层说明了什么？', en: 'What do the thick ash layers in Peking Man’s cave show?' },
         options: [
-          { zh: '他们会人工取火', en: 'They could make fire themselves' },
-          { zh: '他们会使用天然火并长期保存火种', en: 'They used natural fire and kept it alight for long periods' },
+          { zh: '他们已会钻木、击石人工取火', en: 'They could already make fire by drilling wood or striking stone' },
+          { zh: '他们能长期保存天然火种', en: 'They kept natural fire alight for long periods' },
           { zh: '周口店曾经发生火山爆发', en: 'A volcano once erupted at Zhoukoudian' },
           { zh: '他们会烧制陶器', en: 'They fired pottery' },
         ],
@@ -119,10 +119,10 @@ export const PREHISTORY_ZHOU: Episode[] = [
       {
         q: { zh: '山顶洞人佩戴装饰品、埋葬死者，这反映了什么变化？', en: 'Upper Cave people wore ornaments and buried their dead. What change does this show?' },
         options: [
-          { zh: '他们已经开始种植庄稼', en: 'They had begun to farm' },
+          { zh: '他们已经开始种植庄稼', en: 'They had already begun to grow crops' },
           { zh: '他们建立了国家', en: 'They had founded a state' },
           { zh: '他们有了爱美观念和精神生活', en: 'They had a sense of beauty and an inner life' },
-          { zh: '他们学会了冶炼青铜', en: 'They had learned to cast bronze' },
+          { zh: '他们学会了冶炼青铜', en: 'They had learned to smelt and cast bronze' },
         ],
         answer: 2,
         why: { zh: '装饰品和葬俗与吃饱穿暖无关，说明人们开始追求美、思考生死。农耕、国家和青铜都出现得晚得多。', en: 'Ornaments and burials do nothing for food or warmth: they show people caring about beauty and death. Farming, states and bronze came much later.' },
@@ -247,9 +247,9 @@ export const PREHISTORY_ZHOU: Episode[] = [
         q: { zh: '大汶口文化晚期墓葬大小悬殊，说明了什么？', en: 'What do the very unequal later Dawenkou graves show?' },
         options: [
           { zh: '那时已经出现了文字', en: 'Writing had appeared' },
-          { zh: '那时人们已不再种田', en: 'People had stopped farming' },
+          { zh: '那时人们已不再种田', en: 'By then people had stopped farming' },
           { zh: '社会出现了贫富分化', en: 'Society had divided into rich and poor' },
-          { zh: '那里发生过一场大地震', en: 'An earthquake had struck' },
+          { zh: '那里发生过一场大地震', en: 'A great earthquake had struck the area' },
         ],
         answer: 2,
         why: { zh: '随葬品的多少反映了生前财富的多少。农业有了剩余，财富开始集中到少数人手中。', en: 'Grave goods reflect wealth in life. Farming made surplus, and wealth began to gather in a few hands.' },
@@ -370,10 +370,10 @@ export const PREHISTORY_ZHOU: Episode[] = [
       {
         q: { zh: '良渚古城的大型水利系统，最能说明什么？', en: 'What does Liangzhu’s great system of dams best show?' },
         options: [
-          { zh: '当时已能组织大量人力长期协作，出现了强大的权力', en: 'Society could organise huge labour over years under strong authority' },
+          { zh: '已能长期组织大量人力，出现了强大的权力', en: 'Strong authority could organise huge labour for years' },
           { zh: '当时人们已经使用铁器', en: 'People already used iron' },
           { zh: '当时已经实行禅让', en: 'Abdication was already practised' },
-          { zh: '当时人们以捕鱼为主要生活来源', en: 'People lived mainly by fishing' },
+          { zh: '当时人们以捕鱼为主，修坝是为了围湖养鱼', en: 'People lived mainly by fishing and dammed lakes to farm fish' },
         ],
         answer: 0,
         why: { zh: '大工程要有人规划、指挥和调动人力，这正是早期国家形态的表现；铁农具要到春秋时期才出现。', en: 'Great works need planning, command and labour: the mark of an early state. Iron tools came only in the Spring and Autumn period.' },
@@ -381,8 +381,8 @@ export const PREHISTORY_ZHOU: Episode[] = [
       {
         q: { zh: '对炎帝、黄帝和尧舜禹的故事，正确的看法是：', en: 'How should we treat the stories of the Yan and Yellow Emperors and of Yao, Shun and Yu?' },
         options: [
-          { zh: '都是有文字记录的确切历史', en: 'As exact history with written records' },
-          { zh: '完全是编造的，毫无价值', en: 'As pure invention, of no value' },
+          { zh: '都是当时用文字记录下来的确切历史', en: 'As exact history written down at the time' },
+          { zh: '完全是后人编造的，对了解历史毫无价值', en: 'As pure later invention, of no use for knowing the past' },
           { zh: '是传说，但反映了部落联盟发展的一些情况', en: 'As legends that still reflect how tribal alliances grew' },
           { zh: '是外国人写下的', en: 'As stories written by foreigners' },
         ],
@@ -495,9 +495,9 @@ export const PREHISTORY_ZHOU: Episode[] = [
       {
         q: { zh: '禹死后启继承王位，这一变化的实质是：', en: 'Qi succeeded his father Yu. In essence this meant:' },
         options: [
-          { zh: '禅让制更加完善', en: 'Abdication was perfected' },
+          { zh: '禅让制更加完善，首领仍由推举产生', en: 'Abdication was perfected, leaders still chosen' },
           { zh: '王位世袭制代替了禅让制', en: 'Hereditary kingship replaced abdication' },
-          { zh: '部落联盟解散', en: 'The tribal alliance broke up' },
+          { zh: '部落联盟解散，各部落各自为政', en: 'The tribal alliance broke up into separate tribes' },
           { zh: '实行了郡县制', en: 'Commanderies and counties were set up' },
         ],
         answer: 1,
@@ -506,9 +506,9 @@ export const PREHISTORY_ZHOU: Episode[] = [
       {
         q: { zh: '下列哪一项最能说明夏朝已经是国家，而不只是部落联盟？', en: 'Which best shows Xia was a state, not just a tribal alliance?' },
         options: [
-          { zh: '夏人会种植粟', en: 'Xia people grew millet' },
+          { zh: '夏人已经会种植粟、黍等农作物', en: 'Xia people already grew millet and other crops' },
           { zh: '夏朝有官吏、军队、刑罚和监狱', en: 'Xia had officials, an army, punishments and prisons' },
-          { zh: '禹曾经治理洪水', en: 'Yu had tamed the floods' },
+          { zh: '禹曾经带领各部落治理洪水', en: 'Yu had led the tribes in taming the floods' },
           { zh: '夏人住在房屋里', en: 'Xia people lived in houses' },
         ],
         answer: 1,
@@ -630,10 +630,10 @@ export const PREHISTORY_ZHOU: Episode[] = [
       {
         q: { zh: '为什么说甲骨文的发现意义重大？', en: 'Why does the discovery of oracle bones matter so much?' },
         options: [
-          { zh: '它是商朝人自己写下的记录，使商朝历史有文字可考', en: 'It is the Shang’s own writing, so their history can be checked in writing' },
-          { zh: '它记录了夏朝的全部历史', en: 'It records the whole history of Xia' },
+          { zh: '它是商朝当时的文字记录，使商史有据可查', en: 'It is the Shang’s own record, so their history can be checked' },
+          { zh: '它完整记录了夏朝四百多年的历史', en: 'It records the whole four centuries of Xia history' },
           { zh: '它是用毛笔写在纸上的', en: 'It was written with brush on paper' },
-          { zh: '它证明了商朝已使用铁器', en: 'It proves Shang used iron' },
+          { zh: '它证明了商朝已经普遍使用铁制农具', en: 'It proves the Shang already used iron farm tools widely' },
         ],
         answer: 0,
         why: { zh: '甲骨文是商朝当时的文字，证实了商王世系，历史从此有了当时人的记录。纸到汉代才发明。', en: 'Oracle bones are the Shang’s own records and confirm the line of kings. Paper came only in the Han.' },
@@ -641,10 +641,10 @@ export const PREHISTORY_ZHOU: Episode[] = [
       {
         q: { zh: '盘庚迁殷的主要作用是：', en: 'The main effect of Pangeng’s move to Yin was:' },
         options: [
-          { zh: '商朝从此灭亡', en: 'Shang fell' },
-          { zh: '商朝统治趋于稳定，二百多年不再迁都', en: 'Shang rule steadied; the capital stayed put for over two centuries' },
-          { zh: '开始实行分封制', en: 'Enfeoffment began' },
-          { zh: '商朝统一了长江流域', en: 'Shang united the Yangtze valley' },
+          { zh: '商朝从此衰落，不久就灭亡了', en: 'Shang declined from then and soon fell' },
+          { zh: '商朝政局稳定，此后不再迁都', en: 'Shang rule steadied and the capital moved no more' },
+          { zh: '商朝从此开始实行分封制', en: 'Shang began to enfeoff lords from then' },
+          { zh: '商朝借此统一了整个长江流域', en: 'Shang went on to unite the whole Yangtze valley' },
         ],
         answer: 1,
         why: { zh: '迁殷之后商朝不再迁都，政局稳定，经济文化发展，殷墟由此形成。分封制是西周的制度。', en: 'After the move the capital stayed and Shang flourished; enfeoffment was a Zhou system.' },
@@ -652,10 +652,10 @@ export const PREHISTORY_ZHOU: Episode[] = [
       {
         q: { zh: '三星堆青铜器与中原风格很不相同，又有相似之处，说明了什么？', en: 'Sanxingdui bronzes differ greatly from those of the Central Plain yet share some features. What does this show?' },
         options: [
-          { zh: '三星堆是商朝的都城', en: 'Sanxingdui was the Shang capital' },
-          { zh: '长江上游有独特的文明，并与中原有交流', en: 'The upper Yangtze had its own civilisation in contact with the Central Plain' },
-          { zh: '三星堆青铜器是外国传入的', en: 'The bronzes came from abroad' },
-          { zh: '中原的青铜技术是从三星堆学来的', en: 'The Central Plain learned bronze from Sanxingdui' },
+          { zh: '三星堆是商朝的都城', en: 'Sanxingdui was the capital of the Shang kings' },
+          { zh: '长江上游有独特的文明，并与中原有交流', en: 'A distinct upper-Yangtze civilisation in contact with the Central Plain' },
+          { zh: '三星堆青铜器是外国传入的', en: 'The bronzes were brought in from foreign lands' },
+          { zh: '中原的青铜技术是从三星堆学来的', en: 'The Central Plain learned its bronze casting from Sanxingdui' },
         ],
         answer: 1,
         why: { zh: '独特的造型说明它有自己的文明，相似的礼器说明它与中原有往来，这也是“多元一体”的体现。商都在殷。', en: 'Its distinct forms show a culture of its own, the shared vessels show contact: “many sources, one whole”. The Shang capital was Yin.' },
@@ -766,10 +766,10 @@ export const PREHISTORY_ZHOU: Episode[] = [
       {
         q: { zh: '西周实行分封制的主要目的是：', en: 'The main purpose of Western Zhou enfeoffment was:' },
         options: [
-          { zh: '让诸侯独立建国', en: 'To let the lords found independent countries' },
+          { zh: '让诸侯各自独立建国，不再听命周王', en: 'To let the lords found countries free of the king' },
           { zh: '巩固周王对广大地区的统治', en: 'To secure the king’s rule over a wide land' },
           { zh: '废除王位世袭', en: 'To end hereditary kingship' },
-          { zh: '发展对外贸易', en: 'To develop foreign trade' },
+          { zh: '发展与周边各族的贸易往来', en: 'To develop trade with the surrounding peoples' },
         ],
         answer: 1,
         why: { zh: '周无法从镐京直接控制远方，就分派亲族和功臣去镇守各地，拱卫王室。', en: 'Zhou could not rule distant lands directly from Hao, so it sent kin and allies to hold them for the king.' },
@@ -777,10 +777,10 @@ export const PREHISTORY_ZHOU: Episode[] = [
       {
         q: { zh: '宗法制的核心是：', en: 'The heart of the lineage system was:' },
         options: [
-          { zh: '嫡长子继承', en: 'Succession by the eldest son of the principal wife' },
-          { zh: '选贤任能', en: 'Choosing the worthy and able' },
-          { zh: '按军功授爵', en: 'Ranks granted for merit in war' },
-          { zh: '科举考试', en: 'Civil examinations' },
+          { zh: '嫡长子继承', en: 'Succession by the principal wife’s eldest son' },
+          { zh: '选贤任能', en: 'Choosing the worthiest and ablest as heir' },
+          { zh: '按军功授爵', en: 'Noble ranks granted for merit in war' },
+          { zh: '科举考试', en: 'Selection by civil examinations' },
         ],
         answer: 0,
         why: { zh: '宗法制按血缘确定继承，嫡长子继承最重要；按军功授爵是商鞅变法的内容，科举出现在隋朝。', en: 'Kinship fixed succession through the eldest son; merit ranks came with Shang Yang, examinations with the Sui.' },
@@ -788,9 +788,9 @@ export const PREHISTORY_ZHOU: Episode[] = [
       {
         q: { zh: '分封制后来为什么会导致王室衰落？', en: 'Why did enfeoffment in the end weaken the royal house?' },
         options: [
-          { zh: '诸侯都是外国人', en: 'The lords were foreigners' },
+          { zh: '受封的诸侯都是与周无关的外族人', en: 'The lords enfeoffed were all outsiders unrelated to Zhou' },
           { zh: '诸侯拥有土地和军队，血缘关系又日益疏远', en: 'The lords had land and armies, and kinship grew thin' },
-          { zh: '周王不允许诸侯有军队', en: 'The king forbade the lords armies' },
+          { zh: '周王不允许诸侯拥有军队，诸侯无力拱卫王室', en: 'The king forbade the lords armies, so they could not defend him' },
           { zh: '分封制只实行了一年', en: 'Enfeoffment lasted only a year' },
         ],
         answer: 1,
@@ -903,9 +903,9 @@ export const PREHISTORY_ZHOU: Episode[] = [
       {
         q: { zh: '齐桓公提出“尊王攘夷”，主要是为了：', en: 'Duke Huan proclaimed “honour the king, repel the barbarians” mainly to:' },
         options: [
-          { zh: '恢复周天子的实际权力', en: 'Restore the Zhou king’s real power' },
+          { zh: '真心恢复周天子号令天下的实际权力', en: 'To truly restore the Zhou king’s real power over the realm' },
           { zh: '借天子名义号令诸侯，争当霸主', en: 'Command the lords in the king’s name and become hegemon' },
-          { zh: '把戎狄全部消灭', en: 'Wipe out the Rong and Di entirely' },
+          { zh: '把中原周边的戎狄全部消灭', en: 'To wipe out every Rong and Di people around the Plain' },
           { zh: '推翻周王室', en: 'Overthrow the Zhou' },
         ],
         answer: 1,
@@ -914,9 +914,9 @@ export const PREHISTORY_ZHOU: Episode[] = [
       {
         q: { zh: '春秋争霸对民族关系的积极影响是：', en: 'A positive effect of the contest for hegemony on relations between peoples was:' },
         options: [
-          { zh: '各族完全隔绝', en: 'Peoples were cut off from each other' },
-          { zh: '楚、秦、吴、越等与中原交往，促进了民族交融', en: 'Chu, Qin, Wu and Yue mixed with the Central Plain, mingling peoples' },
-          { zh: '周王室重新统一天下', en: 'The Zhou court reunited the realm' },
+          { zh: '华夏与戎狄等各族从此完全隔绝', en: 'Huaxia and the Rong and Di were cut off from each other' },
+          { zh: '各诸侯国交往频繁，促进了民族交融', en: 'Close contact among the states furthered the mingling of peoples' },
+          { zh: '周王室借霸主之力重新统一了天下', en: 'The Zhou court reunited the realm with the hegemons’ help' },
           { zh: '诸侯国数量增加', en: 'The number of states rose' },
         ],
         answer: 1,
@@ -926,9 +926,9 @@ export const PREHISTORY_ZHOU: Episode[] = [
         q: { zh: '楚庄王“问鼎”反映了当时怎样的局面？', en: 'What does King Zhuang’s “asking about the cauldrons” reveal?' },
         options: [
           { zh: '周王室权威衰落，强大诸侯野心膨胀', en: 'Royal authority had faded and strong lords grew ambitious' },
-          { zh: '楚国想学习铸造青铜器', en: 'Chu wanted to learn bronze casting' },
+          { zh: '楚国想学习铸造青铜器', en: 'Chu wanted to learn how to cast great bronze vessels' },
           { zh: '周王把九鼎送给了楚国', en: 'The king gave Chu the cauldrons' },
-          { zh: '楚国是周王室最忠诚的诸侯', en: 'Chu was the most loyal state' },
+          { zh: '楚国是周王室最忠诚的诸侯', en: 'Chu was the most loyal of the Zhou king’s lords' },
         ],
         answer: 0,
         why: { zh: '九鼎是天子权力的象征，打听它的轻重，暗含取而代之的意思。', en: 'The cauldrons symbolised royal power; asking their weight hinted at taking it.' },
@@ -1041,8 +1041,8 @@ export const PREHISTORY_ZHOU: Episode[] = [
         q: { zh: '铁农具和牛耕的推广，最直接的影响是：', en: 'The most direct effect of spreading iron tools and ox ploughs was:' },
         options: [
           { zh: '提高了生产力，个体农户可以独立耕种', en: 'Output rose and single households could farm alone' },
-          { zh: '周王室重新强大', en: 'The Zhou court grew strong again' },
-          { zh: '分封制更加稳固', en: 'Enfeoffment grew firmer' },
+          { zh: '周王室重新强大，恢复了对诸侯的控制', en: 'The Zhou court regained strength and control of the lords' },
+          { zh: '井田制和分封制更加稳固', en: 'Well fields and enfeoffment grew firmer' },
           { zh: '人们不再需要耕种', en: 'People no longer needed to farm' },
         ],
         answer: 0,
@@ -1051,9 +1051,9 @@ export const PREHISTORY_ZHOU: Episode[] = [
       {
         q: { zh: '战国时期各国变法的共同目的是：', en: 'The common aim of the Warring States reforms was:' },
         options: [
-          { zh: '恢复西周的分封制', en: 'To restore Western Zhou enfeoffment' },
+          { zh: '恢复西周的分封制和井田制', en: 'To restore Western Zhou enfeoffment and well fields' },
           { zh: '富国强兵，在兼并战争中生存和壮大', en: 'To grow rich and strong and survive the wars of conquest' },
-          { zh: '扩大旧贵族的特权', en: 'To widen the nobles’ privileges' },
+          { zh: '扩大旧贵族的特权，维护世卿世禄', en: 'To widen the old nobles’ privileges and hereditary posts' },
           { zh: '废除国君', en: 'To abolish rulers' },
         ],
         answer: 1,
@@ -1062,10 +1062,10 @@ export const PREHISTORY_ZHOU: Episode[] = [
       {
         q: { zh: '吴起在楚国的变法失败了，商鞅在秦国的变法却坚持下来，这说明了什么？', en: 'Wu Qi’s reform in Chu failed, while Shang Yang’s in Qin was kept up. What does this suggest?' },
         options: [
-          { zh: '变法不需要国君支持', en: 'Reform needs no ruler’s backing' },
+          { zh: '变法成败与国君是否支持没有关系', en: 'Whether the ruler backed reform made no difference' },
           { zh: '变法能否坚持和是否彻底，决定了国家的强弱', en: 'Whether reform is sustained and thorough decides a state’s strength' },
           { zh: '楚国比秦国更强大', en: 'Chu was stronger than Qin' },
-          { zh: '旧贵族都支持变法', en: 'The old nobles all backed reform' },
+          { zh: '旧贵族普遍支持变法，变法容易成功', en: 'The old nobles generally backed reform, so it came easily' },
         ],
         answer: 1,
         why: { zh: '吴起因楚悼王去世、旧贵族反扑而失败；秦国坚持推行新法，国力最终超过各国。', en: 'Wu Qi fell when his king died and the nobles struck back; Qin kept the new laws and outgrew every rival.' },
@@ -1189,9 +1189,9 @@ export const PREHISTORY_ZHOU: Episode[] = [
         q: { zh: '最适应战国兼并战争和建立统一国家需要的是哪一家的主张？', en: 'Which school’s ideas best suited the wars of conquest and the building of a unified state?' },
         options: [
           { zh: '道家的“无为”', en: 'Daoist “non-action”' },
-          { zh: '墨家的“非攻”', en: 'Mohist “no aggression”' },
-          { zh: '法家的以法治国、加强君主集权', en: 'Legalist rule by law and a strong ruler' },
-          { zh: '儒家的“仁政”', en: 'Confucian “benevolent government”' },
+          { zh: '墨家的“兼爱”“非攻”', en: 'Mohist “universal love” and “no aggression”' },
+          { zh: '法家的以法治国、君主集权', en: 'Legalist rule by law and a strong ruler' },
+          { zh: '儒家的“仁政”“德治”', en: 'Confucian “benevolence” and “rule by virtue”' },
         ],
         answer: 2,
         why: { zh: '法家主张以法治国、奖励耕战、集中君权，被秦采用并帮助它统一六国。', en: 'Legalism, with law, rewards for farming and war and a strong ruler, was taken up by Qin and helped it unite the states.' },
@@ -1199,9 +1199,9 @@ export const PREHISTORY_ZHOU: Episode[] = [
       {
         q: { zh: '孔子提出“有教无类”，它的意义在于：', en: 'Confucius taught “all without distinction”. Its significance was that:' },
         options: [
-          { zh: '只有贵族子弟才能读书', en: 'Only nobles’ sons could study' },
-          { zh: '打破贵族对教育的垄断，扩大了受教育的范围', en: 'It broke the nobles’ hold on learning and opened it to more people' },
-          { zh: '规定所有人都学法律', en: 'Everyone had to study law' },
+          { zh: '规定只有贵族子弟才能进入学校读书', en: 'Only the sons of nobles could enter school and study' },
+          { zh: '打破贵族垄断教育，扩大了受教育范围', en: 'It broke the nobles’ hold on learning and opened it wider' },
+          { zh: '所有人都必须到官府学校学习法令', en: 'Everyone had to study the laws at official schools' },
           { zh: '取消了一切学校', en: 'All schools were abolished' },
         ],
         answer: 1,
