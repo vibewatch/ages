@@ -299,8 +299,10 @@ h2, h3 { font-weight: 700; }
 /* centered cinematic title plaque while a story plays (no top/bottom black letterbox bars) */
 .cine {
   --cut: 14px;
-  position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); z-index: 7; pointer-events: none; text-align: center; color: #fff;
-  width: fit-content; min-width: min(380px, 84vw); max-width: min(680px, 90vw);
+  /* centred in the part of the map the column leaves free (--col-r beside it, --col-b under it on phones) */
+  --free-w: calc(100% - var(--col-r, 0px));
+  position: absolute; left: calc(var(--free-w) / 2); top: calc((100% - var(--col-b, 0px)) * 0.44); transform: translate(-50%, -50%); z-index: 7; pointer-events: none; text-align: center; color: #fff;
+  width: fit-content; min-width: min(380px, calc(var(--free-w) * 0.84)); max-width: min(680px, calc(var(--free-w) * 0.9));
   opacity: 0; transition: opacity 0.9s; padding: 20px 44px 22px;
   background: rgba(20, 19, 17, 0.62); clip-path: var(--pp-clip);
   -webkit-backdrop-filter: blur(12px) saturate(1.3); backdrop-filter: blur(12px) saturate(1.3);
@@ -454,7 +456,7 @@ b.w { font-family: 'Linux Libertine', 'Times New Roman', serif; font-weight: 700
 @keyframes beat { 50% { transform: scale(1.15) rotate(-6deg); } }
 
 /* level 3 — popovers under the tools */
-.menu { position: absolute; top: 46px; right: 0; width: min(340px, calc(100vw - 16px)); max-height: calc(100vh - 220px); overflow: auto; z-index: 12; padding: 14px 16px 16px; animation: drop .2s var(--ease-out); }
+.menu { position: absolute; top: 46px; right: 0; width: min(340px, calc(100vw - 16px)); max-height: calc(100dvh - 220px); overflow: auto; z-index: 12; padding: 14px 16px 16px; animation: drop .2s var(--ease-out); }
 @keyframes drop { from { opacity: 0; transform: translateY(-6px) scale(0.98); } }
 .menu h3 { display: flex; align-items: baseline; gap: 8px; font-size: var(--t-xs); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); margin: 2px 2px 8px; }
 .menu h3 i { font-style: normal; font-weight: 700; color: var(--zhu-ink); font-variant-numeric: tabular-nums; }
@@ -716,8 +718,8 @@ details.sec > :last-child { margin-bottom: 8px; }
 .card-world .cw-note { margin: 0; color: var(--ink-2); }
 .card .world-list li { align-items: flex-start; padding: 5px 6px; }
 .card .world-list .wl-body { min-width: 0; }
-.card .world-list .wl-sum { margin: 2px 0 0; font-size: var(--t-2xs); color: var(--ink-2); line-height: 1.5; }
-.pv-world { margin-top: 8px; padding: 7px 9px; background: var(--well); font-size: var(--t-2xs); line-height: 1.55; color: var(--ink-2); }
+.card .world-list .wl-sum { margin: 2px 0 0; font-size: var(--t-xs); color: var(--ink-2); line-height: 1.5; }
+.pv-world { margin-top: 8px; padding: 7px 9px; background: var(--well); font-size: var(--t-xs); line-height: 1.55; color: var(--ink-2); }
 .pv-world-h { display: block; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
 .pv-world-item { margin: 2px 0 0; }
 .pv-world-item b { color: var(--ink); }
@@ -776,19 +778,19 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 .pv-changes summary { cursor: pointer; color: var(--ink-2); font-weight: 600; }
 .pv-changes ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; max-height: 220px; overflow: auto; }
 .pv-changes li b { font-weight: 600; }
-.pv-changes li small { display: block; color: var(--ink-2); font-size: 11.5px; }
+.pv-changes li small { display: block; color: var(--ink-2); font-size: var(--t-xs); }
 .pv-cmp-sel { flex: 1; min-width: 140px; font: inherit; font-size: var(--t-xs); padding: 6px 8px; border: 0; background: var(--well); color: var(--ink); }
 .pv-cmp-card { margin-top: 8px; padding: 8px 10px; background: var(--well); }
 .pv-cmp-delta { margin-top: 6px; font-size: var(--t-2xs); color: var(--ink-2); }
 .pv-q { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--rule); }
 .pv-q-prompt { margin: 4px 0 6px; font-size: var(--t-xs); font-weight: 700; color: var(--ink); line-height: 1.5; }
 .pv-q-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
-.pv-q-opt { border: 1px solid var(--rule); background: var(--well); padding: 6px 8px; font: inherit; font-size: var(--t-2xs); text-align: left; color: var(--ink); cursor: pointer; line-height: 1.4; }
+.pv-q-opt { border: 1px solid var(--rule); background: var(--well); padding: 6px 8px; font: inherit; font-size: var(--t-xs); text-align: left; color: var(--ink); cursor: pointer; line-height: 1.4; }
 .pv-q-opt:hover:not(:disabled) { background: var(--well-2); border-color: var(--gold); }
 .pv-q-opt:disabled { opacity: 0.55; cursor: default; }
 .pv-q-opt.ok { background: rgba(29, 145, 82, 0.14); border-color: var(--ok-ink); color: var(--ok-ink); opacity: 1; font-weight: 700; }
 .pv-q-opt.no { background: var(--zhu-fill); border-color: var(--zhu-ink); color: var(--zhu-ink); opacity: 1; }
-.pv-q-why { margin: 6px 0 0; padding: 6px 8px; background: var(--well); font-size: var(--t-2xs); line-height: 1.55; color: var(--ink-2); }
+.pv-q-why { margin: 6px 0 0; padding: 6px 8px; background: var(--well); font-size: var(--t-xs); line-height: 1.55; color: var(--ink-2); }
 
 /* ================================================================ reader — unfolds to the right of the card */
 .card .reader { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; background: var(--well); animation: rd-in .35s var(--ease-out); }
@@ -840,7 +842,7 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 .u-mk { flex: none; width: 14px; font-style: normal; font-size: var(--t-xs); color: var(--zhu-ink); text-align: center; }
 .u-rt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
 .u-rt b { font-size: var(--t-s); font-weight: 700; line-height: 1.4; }
-.u-rt small { font-size: var(--t-2xs); line-height: 1.5; color: var(--ink-3); }
+.u-rt small { font-size: var(--t-xs); line-height: 1.5; color: var(--ink-3); }
 .u-best { flex: none; font-size: var(--t-2xs); color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .u-best.ok { color: var(--ok-ink); font-weight: 600; }
 .u-ok { flex: none; font-style: normal; font-size: var(--t-xs); font-weight: 700; color: var(--ok-ink); }
@@ -1087,7 +1089,9 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 /* ================================================================ phones: the side panel becomes a bottom sheet over the timeline;
    reading, the article takes the card's place */
 @media (max-width: 720px) {
-  .boot-chronicle { gap: 6px; padding: 5px 12px; font-size: 12px; }
+  /* a long English era (Eastern Jin & Sixteen Kingdoms · 317 CE · Capital · Jiankang) wraps instead of running off a phone */
+  .boot-chronicle { gap: 2px 6px; padding: 5px 12px; font-size: 12px; max-width: 100%; flex-wrap: wrap; justify-content: center; white-space: normal; }
+  .cine { padding: 16px 22px 18px; }
   .card-main { flex: 1 1 auto; width: auto; }
   .card.reading .card-main, .card.reading .sheet-grip { display: none; }
   /* the sheet's handle stays put over the scrolling card */
@@ -1111,6 +1115,12 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 }
 @media (max-width: 350px) {
   .brand b { display: none; }
+}
+/* a phone held sideways: the boot's title block fits the short screen (the dynasty strip steps aside) */
+@media (max-height: 560px) {
+  .boot-center { gap: 6px; padding: 12px; }
+  .boot-wheel { width: clamp(160px, 44vh, 276px); height: clamp(160px, 44vh, 276px); }
+  .boot-dynasties { display: none; }
 }
 /* ================================================================ phones and short (landscape) screens: the card scrolls as
    a whole; on short screens its 3D view collapses into a strip that keeps the card's buttons at hand (phones float it
@@ -1507,7 +1517,7 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 /* presenting: the map for a projector — no side panel or toolbar, one big caption */
 #app.present-on .app-col { display: none; }
 #app.present-on .hud-bl { visibility: hidden; }
-.present { position: absolute; z-index: 12; left: 24px; bottom: 24px; width: min(620px, 46vw); padding: 20px 24px 18px; background: var(--panel); -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18); display: flex; flex-direction: column; gap: 8px; }
+.present { position: absolute; z-index: 12; left: max(24px, env(safe-area-inset-left)); bottom: max(24px, env(safe-area-inset-bottom)); width: min(620px, 46vw); padding: 20px 24px 18px; background: var(--panel); -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18); display: flex; flex-direction: column; gap: 8px; }
 .present[hidden] { display: none; }
 .pr-top { display: flex; justify-content: space-between; gap: 12px; font-size: var(--t-s); color: var(--ink-3); }
 .pr-n { font-variant-numeric: tabular-nums; font-weight: 600; }
@@ -1523,7 +1533,7 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 .pr-bar { display: block; height: 3px; background: var(--well-2); }
 .pr-bar b { display: block; height: 100%; background: var(--zhu); transition: width .3s var(--ease-out); }
 @media (max-width: 720px) {
-  .present { left: 8px; right: 8px; width: auto; padding: 14px 16px 12px; }
+  .present { left: 8px; right: 8px; bottom: max(24px, calc(env(safe-area-inset-bottom) + 8px)); width: auto; padding: 14px 16px 12px; }
   .pr-sum { font-size: var(--t-m); max-height: 7.5em; overflow: auto; }
 }
 
@@ -1549,7 +1559,8 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 .brand-k { color: var(--ink-2); font-family: var(--serif); font-weight: 700; letter-spacing: .1em; }
 
 .app-col {
-  position: absolute; z-index: 8; top: 12px; right: 12px; bottom: 12px; width: var(--cw); display: flex; flex-direction: column;
+  position: absolute; z-index: 8; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom));
+  width: var(--cw); display: flex; flex-direction: column;
   background: var(--panel); -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass);
   border-radius: var(--r); box-shadow: var(--shadow-2); outline: 1px solid var(--card-line); outline-offset: -1px;
 }
@@ -1663,20 +1674,24 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 .app-col .sheet-grip { display: none !important; }
 
 /* the map's own overlays sit in the part the column leaves free */
-.hud-bot { left: 18px; right: calc(var(--col-r, 0px) + 18px); bottom: calc(var(--col-b, 0px) + 12px); grid-template-columns: auto minmax(0, 1fr); }
+.hud-bot { left: max(18px, env(safe-area-inset-left)); right: calc(var(--col-r, 0px) + 18px); bottom: calc(var(--col-b, 0px) + 12px); grid-template-columns: auto minmax(0, 1fr); }
 .hud-bc { align-items: center; }
 
 /* phones: the column is a bottom sheet — peek (the now), half, full */
 @media (max-width: 720px) {
-  .app-col { top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 52%; border-radius: 14px 14px 0 0; transition: height .25s var(--ease-out); }
-  .app-col[data-sheet=peek] { height: 118px; }
-  .app-col[data-sheet=full] { height: calc(100% - 40px); }
+  /* the sheet's content stays above the home bar, and a full sheet below the notch */
+  .app-col { top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 52%; padding-bottom: env(safe-area-inset-bottom); border-radius: 14px 14px 0 0; transition: height .25s var(--ease-out); }
+  .app-col[data-sheet=peek] { height: calc(118px + env(safe-area-inset-bottom)); }
+  .app-col[data-sheet=full] { height: calc(100% - max(40px, env(safe-area-inset-top) + 8px)); }
   .col-grip { display: block; flex: none; width: 100%; height: 18px; border: 0; padding: 0; background: none; touch-action: none; cursor: pointer; }
   .col-grip::before { content: ''; display: block; width: 40px; height: 4px; margin: 6px auto 0; border-radius: 2px; background: var(--rule-2); }
   .col-head { order: 4; padding: 6px 8px 4px 10px; }
   .col-head .brand { display: none; }
   .col-head .search, .col-head .search:focus-within { max-width: none; }
-  .col-head .hits { right: 0; left: 0; width: auto; }
+  /* the search sits low in a half sheet: its results open upwards over the "now" and the map, not off the screen's foot
+     (and stay above the on-screen keyboard); in a full sheet they open downwards */
+  .col-head .hits { right: 0; left: 0; width: auto; top: auto; bottom: calc(100% + 6px); max-height: min(60vh, 46dvh); }
+  .app-col[data-sheet=full] .col-head .hits { top: calc(100% + 6px); bottom: auto; max-height: 50dvh; }
   .col-now { order: 1; padding-top: 0; }
   .col-tabs { order: 2; }
   .col-body { order: 5; }
@@ -1687,7 +1702,11 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
   .tl-ctl > .tl-speed, .tl-ctl > .tl-detail { display: none; }
   .col-tabs .tab .ic { display: none; }
   .hud-bl { display: none; }
-  .hud-bot { left: 8px; right: 8px; bottom: calc(var(--col-b, 0px) + 8px); }
+  .hud-bot { left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right)); bottom: calc(var(--col-b, 0px) + 8px); }
+}
+/* four English tabs (Annals · Textbook · Themes · Period) share a 320px phone's 304px: they may shrink, not overflow */
+@media (max-width: 350px) {
+  .col-tabs .tab { min-width: 0; padding: 0 3px; }
 }
 /* a story: the card steps aside and the annals show through, following the story's years */
 .story-on .app-col .panel { opacity: 0; pointer-events: none; }
@@ -1801,6 +1820,18 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
   .ep-evs .ep-play { width: 40px; height: 40px; }
   .ep-ppl li { padding: 0; }
   .ep-who { padding: 8px 0; }
+}
+
+/* a phone held sideways (the column at the right, 300-odd px tall): reading an episode, the column's search, tabs and
+   reign / area lines step aside as on phones and the episode's head is tighter, so the text keeps more than a few lines */
+@media (min-width: 721px) and (max-height: 560px) {
+  #app.episode-on:not(.card-on) .app-col .col-head, #app.episode-on:not(.card-on) .app-col .col-tabs { display: none; }
+  #app.episode-on:not(.card-on) .app-col .col-now > :not(.tl-head) { display: none; }
+  #app.episode-on:not(.card-on) .app-col .col-now { padding-top: 8px; }
+  .view-head h2.ep-title { font-size: 19px; }
+  .ep-head { padding: 6px 12px 8px; }
+  .ep-q { margin-top: 6px; padding: 6px 10px; }
+  .ep-maps { margin-top: 6px; }
 }
 
 /* an event card: the episodes that tell it */

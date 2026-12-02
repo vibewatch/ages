@@ -192,8 +192,10 @@ export class Shell {
     const { atlas } = this.p;
     const r = this.col.getBoundingClientRect(), box = this.root.getBoundingClientRect();
     const phone = matchMedia('(max-width: 720px)').matches;
-    const right = phone ? 0 : Math.max(0, box.right - r.left);
-    const bottom = phone ? Math.max(0, box.bottom - r.top) : 0;
+    // (a hidden column, as while presenting, has an empty box at 0,0: it covers nothing, not the whole screen)
+    const shown = r.width > 0 && r.height > 0;
+    const right = phone || !shown ? 0 : Math.max(0, box.right - r.left);
+    const bottom = phone && shown ? Math.max(0, box.bottom - r.top) : 0;
     this.root.style.setProperty('--col-r', `${Math.round(right)}px`);
     this.root.style.setProperty('--col-b', `${Math.round(bottom)}px`);
     if (this.root.classList.contains('story-on') && !phone) return atlas.view.setInset(0, right, 0);
