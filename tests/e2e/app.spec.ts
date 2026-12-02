@@ -707,6 +707,69 @@ test.describe('Ages atlas', () => {
     await other.close();
   });
 
+  test('keeps to the content security policy, keeps a shared playlist apart from the teacher’s own, and searches traditional characters and apostrophes', async ({ page }) => {
+    const errs = watchErrors(page);
+    // every CSP violation the page reports, and a playlist of the teacher's own already saved on the device
+    await page.addInitScript(() => {
+      const w = window as unknown as { __csp: string[] };
+      w.__csp = [];
+      document.addEventListener('securitypolicyviolation', e => w.__csp.push(`${e.violatedDirective} ${e.blockedURI}`));
+      try { if (!localStorage.getItem('ages:playlist')) localStorage.setItem('ages:playlist', JSON.stringify({ title: 'Mine', items: [{ k: 'e', id: 'zhenghe' }, { k: 'e', id: 'keju' }] })); } catch { /* about:blank */ }
+    });
+    const csp = () => page.evaluate(() => (window as unknown as { __csp: string[] }).__csp);
+    const saved = () => page.evaluate(() => JSON.parse(localStorage.getItem('ages:playlist') ?? 'null'));
+    await mockWikipedia(page);
+    await openApp(page, 'y=-225&lang=zh');
+    expect(await csp()).toEqual([]);
+
+    // (a) an episode, an event card and the Wikipedia reader load nothing the policy forbids
+    await page.locator('.b-annals').click();
+    const ep = page.locator('[data-testid=episode]');
+    const item = page.locator('.an-era[data-era=zhanguo] .an-ep[data-ep=qin-unify]');
+    await item.scrollIntoViewIfNeeded();
+    await item.click();
+    await expect(ep).toBeVisible();
+    await expect(ep.locator('.ep-title')).toHaveText('秦灭六国');
+    await page.evaluate(() => { location.hash = 'e=zhenghe&lang=zh'; });
+    const card = page.locator('.card');
+    await expect(card).toBeVisible();
+    await expect.poll(async () => (await state(page)).event).toBe('zhenghe');
+    await card.locator('[data-act=wiki]').click();
+    const reader = page.locator('.reader');
+    await expect(reader).toBeVisible();
+    await expect(reader).toContainText(/是一个用于测试的条目|is a mock article used in tests/);
+    expect(await csp()).toEqual([]);
+
+    // (b) a shared playlist pasted into the open tab: shown in the dialog, the teacher's own list left as it was
+    await page.evaluate(() => { location.hash = 'show=e.qin_unify~e.opium_war~e.shiji&st=Shared&lang=zh'; });
+    const dlg = page.locator('[data-testid=classroom]');
+    await expect(dlg).toBeVisible();
+    await expect(dlg.locator('[data-testid=classroom-shared]')).toBeVisible();
+    await expect(dlg.locator('[data-testid=classroom-title]')).toHaveValue('Shared');
+    await expect(dlg.locator('[data-testid=classroom-list] li')).toHaveCount(3);
+    expect(await saved()).toEqual({ title: 'Mine', items: [{ k: 'e', id: 'zhenghe' }, { k: 'e', id: 'keju' }] });
+    // 保存为我的列表 makes it the teacher's own
+    await dlg.getByRole('button', { name: '保存为我的列表' }).click();
+    await expect(dlg.locator('[data-testid=classroom-shared]')).toBeHidden();
+    await expect(dlg.locator('[data-testid=classroom-list] li')).toHaveCount(3);
+    expect(await saved()).toEqual({ title: 'Shared', items: [{ k: 'e', id: 'qin_unify' }, { k: 'e', id: 'opium_war' }, { k: 'e', id: 'shiji' }] });
+    await page.keyboard.press('Escape');
+    await expect(dlg).toBeHidden();
+
+    // (c) search: traditional 漢朝 finds both Han eras; Xi'an finds the city ahead of people named Xiang/Xian
+    const q = page.locator('.search .q');
+    const hits = () => page.locator('.search .hits li').evaluateAll(els => els.map(li => `${li.querySelector('.ty')?.className.replace(/.*\bty-(\w+).*/, '$1')}:${li.querySelector('.lb')?.firstChild?.textContent}`));
+    await q.fill('漢朝');
+    await expect.poll(async () => (await hits()).slice(0, 2).sort()).toEqual(['era:东汉', 'era:西汉']);
+    await q.fill("Xi'an");
+    await expect.poll(async () => (await hits()).slice(0, 2)).toContain('place:西安');
+    const xian = await hits();
+    const firstPerson = xian.findIndex(x => x.startsWith('person:'));
+    expect(firstPerson === -1 || xian.indexOf('place:西安') < firstPerson).toBe(true);
+    expect(await csp()).toEqual([]);
+    expect(errs).toEqual([]);
+  });
+
   test('journeys play as 3D stories; places and people open their own cards', async ({ page }) => {
     const errs = watchErrors(page);
     await openApp(page, 'y=1085&lang=zh');
