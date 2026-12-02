@@ -783,7 +783,7 @@ export class App {
 
   openPlace(p: Place, fly = true): void {
     this.leaveForCard();
-    if (fly) this.atlas.flyTo({ lon: p.lon, lat: p.lat - 0.6, dist: Math.min(this.atlas.view.pose().dist, 22), tilt: 0.85 }, 1.2);
+    if (fly) this.atlas.flyTo({ lon: p.lon, lat: p.lat - Math.min(0.6, this.atlas.view.pose().dist * 0.05), dist: Math.min(this.atlas.view.pose().dist, 22), tilt: 0.85 }, 1.2);
     this.card.showPlace(p, this.timeline.year);
     this.atlas.focus(`place:${p.id}`, [p.lon, p.lat]);
     this.root.classList.add('card-on');
@@ -799,7 +799,7 @@ export class App {
       this.timeline.set(y, true, false);
       this.atlas.setYear(y);
     }
-    this.atlas.flyTo({ lon: x.lon, lat: x.lat - 0.6, dist: Math.min(this.atlas.view.pose().dist, 14), tilt: 0.85 }, 1.2);
+    this.atlas.flyTo({ lon: x.lon, lat: x.lat - Math.min(0.6, this.atlas.view.pose().dist * 0.05), dist: Math.min(this.atlas.view.pose().dist, 14), tilt: 0.85 }, 1.2);
     this.card.showLife(x);
     this.atlas.focus(`life:${x.id}`, [x.lon, x.lat]);
     this.root.classList.add('card-on');

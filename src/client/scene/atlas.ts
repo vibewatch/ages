@@ -166,6 +166,11 @@ export class Atlas {
   private hiTex: THREE.Texture | null = null;
   private eraId = '';
   private pendingYear: Year | null = null;
+  /** the polity held highlighted (hold) and one to frame once the year's map arrives (flyToPolity while it loads) */
+  private held: { polity: string; color?: string } | null = null;
+  private flyPending: string | null = null;
+  /** the year's map is still loading and the borders (and `snapshot`) on screen are an earlier year's */
+  private snapStale = false;
 
   constructor(readonly host: HTMLElement, readonly lowfx: boolean, stage: StageId = 'china') {
     this.geo = new Geo(STAGES[stage]);
@@ -181,7 +186,17 @@ export class Atlas {
     this.shapes = shapes;
     // a chapter's maps arrived in the background: repaint if the year shown (or its dashed comparison) was waiting
     // (a scrub queued for the next frame wins over the year on screen)
-    if (shapes) shapes.onPart = () => { if (this.shapesPending) { this.shapesPending = false; this.setYear(this.pendingYear ?? this.year, true); this.onShapes(); } };
+    if (shapes) shapes.onPart = () => {
+      if (!this.shapesPending) return;
+      this.shapesPending = false;
+      this.setYear(this.pendingYear ?? this.year, true);
+      // a polity framed or held while its year's map was still on its way was looked up in the old snapshot
+      const fly = this.flyPending, held = this.held;
+      this.flyPending = null;
+      if (fly && !this.snapStale) this.flyToPolity(fly);
+      if (held && !this.snapStale) { this.highlight(held.polity, 1e9, held.color); this.held = held; }
+      this.onShapes();
+    };
     this.geo.setHeightmap(hm.rgba, hm.w, hm.h);
     const canvas = document.createElement('canvas');
     canvas.className = 'gl';
@@ -215,6 +230,8 @@ export class Atlas {
     this.tip.innerHTML = '<span class="ic"></span><b></b><small></small>';
     this.host.append(this.tip);
     this.view.onFrame((dt, t) => this.frame(dt, t));
+    // the visitor takes the camera: a framing still waiting for its map is dropped
+    this.view.controls.addEventListener('start', () => { this.flyPending = null; });
     this.bindPointer(canvas);
     this.buildPlaces();
     this.buildRivers();
@@ -779,6 +796,7 @@ export class Atlas {
   setYear(y: Year, instant = false): void {
     this.view.wake();
     this.pendingYear = null;
+    if (y !== this.year) this.flyPending = null;
     this.year = y;
     this.fx.year = y;
     this.layoutDirty = true;
@@ -793,6 +811,7 @@ export class Atlas {
     // the dashed outline joins once its own chapter lands
     if (!ghostOk) ghost = null;
     this.shapesPending = !snapOk || !ghostOk;
+    this.snapStale = !snapOk && !!this.texA;
     // a paint made before its shapes arrived (the very first one) is keyed apart, so it is redone — and never reused
     const key = [snap?.id + (snapOk ? '' : '~'), ghost?.id, lakes.length, lakes.map(l => l.from).join(), this.layers.admin, this.layers.modern, this.painter.light].join('|');
     if ((key !== this.paintKey || !this.texA) && !(!snapOk && this.texA)) {
@@ -882,6 +901,7 @@ export class Atlas {
 
   /** Pulses a polity's area for `dur` seconds. */
   highlight(polity: string, dur = 3, color?: string): void {
+    this.held = null;
     if (!this.snapshot || !this.snapshot.regions.some(r => polityMatches(r.polity, polity))) return;
     this.hiTex?.dispose();
     this.hiTex = texture(this.painter.mask(this.snapshot, polity));
@@ -894,12 +914,14 @@ export class Atlas {
 
   /** Holds a polity highlighted (legend hover) until released with null. */
   hold(polity: string | null, color?: string): void {
-    if (polity) { this.highlight(polity, 1e9, color); return; }
+    if (polity) { this.highlight(polity, 1e9, color); this.held = { polity, color }; return; }
+    this.held = null;
     if (this.hiT >= 0 && this.hiDur > 1e8) this.hiDur = this.hiT;
   }
 
-  /** Frames a polity's regions in the current snapshot. */
+  /** Frames a polity's regions in the current snapshot (again once the year's map lands, if it is still loading). */
   flyToPolity(polity: string): void {
+    this.flyPending = this.snapStale ? polity : null;
     let w = Infinity, e = -Infinity, s = Infinity, n = -Infinity;
     for (const r of this.snapshot?.regions ?? []) {
       if (!polityMatches(r.polity, polity)) continue;
@@ -911,7 +933,7 @@ export class Atlas {
     if (!isFinite(w)) return;
     const a = this.geo.pos(w, s, 0), b = this.geo.pos(e, n, 0);
     const span = Math.max(Math.abs(b.x - a.x), Math.abs(b.z - a.z) * 1.4);
-    this.flyTo({ lon: (w + e) / 2, lat: (s + n) / 2 - (n - s) * 0.08, dist: Math.max(10, Math.min(120, span * 1.2)), tilt: 0.6 }, 1.6);
+    this.view.flyTo({ lon: (w + e) / 2, lat: (s + n) / 2 - (n - s) * 0.08, dist: Math.max(10, Math.min(120, span * 1.2)), tilt: 0.6 }, 1.6);
     this.highlight(polity, 2.5);
   }
 
@@ -1360,7 +1382,12 @@ export class Atlas {
         });
       });
     }
-    if (fly) this.view.flyTo({ lon: e.lon, lat: e.lat - 1.2, dist: Math.min(this.view.pose().dist, 26), tilt: 0.85 }, 1.6);
+    // the target sits a little south so the event stands above centre; the shift scales with the distance, or close
+    // up (dist ≈ 2) a fixed 1.2° would put the event above the top of the view
+    if (!fly) return;
+    this.flyPending = null;
+    const d = Math.min(this.view.pose().dist, 26);
+    void this.view.flyTo({ lon: e.lon, lat: e.lat - Math.min(1.2, d * 0.05), dist: d, tilt: 0.85 }, 1.6);
   }
 
   // ------------------------------------------------------------ settings
@@ -1464,10 +1491,12 @@ export class Atlas {
   }
 
   home(): Promise<void> {
+    this.flyPending = null;
     return this.view.flyTo(this.geo.stage.home, 1.6);
   }
 
   flyTo(p: CamPose, dur?: number): Promise<void> {
+    this.flyPending = null;
     return this.view.flyTo(p, dur);
   }
 }
