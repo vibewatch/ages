@@ -26,7 +26,7 @@ const RENAME: Record<string, Partial<Seat> & { zh?: string; en?: string }> = {
   chengdu: { zh: '成都府', en: 'Chengdu', b: 30 },
   jiangling: { zh: '江陵府', en: 'Jiangling', b: 10 },
   fengxiang: { zh: '凤翔府（岐）', en: 'Fengxiang (Qi)', b: 15 },
-  qidan: { zh: '上京临潢府', en: 'Upper Capital (Linhuang)', r: 500, b: 30 },
+  qidan: { zh: '上京临潢府', en: 'Supreme Capital (Linhuang)', r: 500, b: 30 },
   xi: { zh: '奚（中京地）', en: 'Xi (later Central Capital)', r: 350 },
   liaodong: { zh: '辽阳（东京）', en: 'Liaoyang (Eastern Capital)', r: 300 },
   fuyu_b: { zh: '扶余府（黄龙府）', en: 'Buyeo (Huanglong)' },

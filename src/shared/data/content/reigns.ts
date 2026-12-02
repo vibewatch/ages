@@ -222,7 +222,7 @@ export const REIGNS: Content['reigns'] = [
   ...R('宋端宗', 'Emperor Duanzong of Song', [[1276, '景炎', 'Jingyan']]),
   ...R('宋帝昺', 'Zhao Bing, last emperor of Song', [[1278, '祥兴', 'Xiangxing']]),
   // 元 (orthodox from the fall of the Song, 1279)
-  ...R('元世祖', 'Emperor Shizu of Yuan (Khubilai)', [[1279, '至元', 'Zhiyuan', 16]]),
+  ...R('元世祖', 'Emperor Shizu of Yuan (Kublai)', [[1279, '至元', 'Zhiyuan', 16]]),
   ...R('元成宗', 'Emperor Chengzong of Yuan', [[1295, '元贞', 'Yuanzhen'], [1297, '大德', 'Dade']]),
   ...R('元武宗', 'Emperor Wuzong of Yuan', [[1308, '至大', 'Zhida']]),
   ...R('元仁宗', 'Emperor Renzong of Yuan', [[1312, '皇庆', 'Huangqing'], [1314, '延祐', 'Yanyou']]),
@@ -462,7 +462,7 @@ export const REGIONAL: Content['regional'] = [
     ...R('元定宗贵由', 'Güyük Khan', [[1246, '', '']]),
     ...R('海迷失后称制', 'Oghul Qaimish (regent)', [[1249, '', '']]),
     ...R('元宪宗蒙哥', 'Möngke Khan', [[1251, '', '']]),
-    ...R('元世祖忽必烈', 'Khubilai Khan (Shizu of Yuan)', [[1260, '中统', 'Zhongtong'], [1264, '至元', 'Zhiyuan']]),
+    ...R('元世祖忽必烈', 'Kublai Khan (Shizu of Yuan)', [[1260, '中统', 'Zhongtong'], [1264, '至元', 'Zhiyuan']]),
   ]),
   // 明末清初
   G('后金', 'Later Jin', ['后金', '清'], 1643, [

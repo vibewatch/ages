@@ -208,8 +208,8 @@ const QING_M = ms('qing', [
   [1860, '英法联军攻陷北京，焚毁圆明园，清政府签订《北京条约》', 'Anglo-French forces take Beijing and burn the Yuanmingyuan; the Qing signs the Conventions of Peking', '北京 · 北京', 'Beijing', 116.3, 40.01, true],
   [1861, '慈禧太后发动辛酉政变，开始垂帘听政', 'Empress Dowager Cixi seizes power in the Xinyou coup and begins to rule from behind the curtain', '北京 · 北京', 'Beijing', 116.39, 39.92],
   [1864, '湘军攻陷天京，太平天国运动失败', 'The Hunan Army storms the Heavenly Capital and the Taiping movement is defeated', '天京 · 江苏南京', 'Tianjing · Nanjing, Jiangsu', 118.78, 32.05, true],
-  [1878, '左宗棠率军西征，收复新疆大部分地区', 'Zuo Zongtang’s army recovers most of Xinjiang', '迪化 · 新疆乌鲁木齐', 'Dihua · Urumqi, Xinjiang', 87.62, 43.83, true],
-  [1884, '新疆建省，刘锦棠任首任巡抚', 'Xinjiang becomes a province, with Liu Jintang as its first governor', '迪化 · 新疆乌鲁木齐', 'Dihua · Urumqi, Xinjiang', 87.6, 43.8],
+  [1878, '左宗棠率军西征，收复新疆大部分地区', 'Zuo Zongtang’s army recovers most of Xinjiang', '迪化 · 新疆乌鲁木齐', 'Dihua · Ürümqi, Xinjiang', 87.62, 43.83, true],
+  [1884, '新疆建省，刘锦棠任首任巡抚', 'Xinjiang becomes a province, with Liu Jintang as its first governor', '迪化 · 新疆乌鲁木齐', 'Dihua · Ürümqi, Xinjiang', 87.6, 43.8],
   [1885, '镇南关大捷，冯子材击败法军', 'Victory at Zhennan Pass — Feng Zicai defeats the French', '镇南关 · 广西凭祥友谊关', 'Zhennan Pass · Friendship Pass, Pingxiang, Guangxi', 106.75, 22.0],
   [1894, '日本挑起甲午中日战争，北洋舰队在黄海海战中遭日舰围攻受重创', 'Japan launches the Sino-Japanese War of 1894; the Beiyang Fleet is badly mauled in the Yellow Sea battle', '大东沟 · 辽宁东港', 'Dadonggou · Donggang, Liaoning', 123.6, 39.5],
   [1895, '清政府被迫签订《马关条约》，割让台湾全岛及澎湖列岛', 'The Qing is forced to sign the Treaty of Shimonoseki, ceding Taiwan and Penghu to Japan', '马关 · 日本下关', 'Shimonoseki, Japan', 130.94, 33.96, true],
@@ -339,7 +339,7 @@ const ROC_L = ls('roc', [
 // ------------------------------------------------------------------ 中华人民共和国 People's Republic of China (1949–)
 
 const PRC_M = ms('prc', [
-  [1949, '中华人民共和国成立，毛泽东在天安门城楼宣告中央人民政府成立', 'The People’s Republic of China is founded; Mao Zedong proclaims the Central People’s Government from Tian’anmen', '北京 · 北京', 'Beijing', 116.39, 39.91, true],
+  [1949, '中华人民共和国成立，毛泽东在天安门城楼宣告中央人民政府成立', 'The People’s Republic of China is founded; Mao Zedong proclaims the Central People’s Government from Tiananmen', '北京 · 北京', 'Beijing', 116.39, 39.91, true],
   [1950, '中国人民志愿军跨过鸭绿江，开始抗美援朝', 'The Chinese People’s Volunteers cross the Yalu River to resist US aggression and aid Korea', '鸭绿江 · 辽宁丹东', 'Yalu River · Dandong, Liaoning', 124.38, 40.12],
   [1951, '西藏和平解放', 'The peaceful liberation of Tibet', '拉萨 · 西藏拉萨', 'Lhasa, Tibet', 91.13, 29.65, true],
   [1953, '第一个五年计划开始实施，重点发展重工业', 'The First Five-Year Plan begins, putting heavy industry first', '北京 · 北京', 'Beijing', 116.4, 39.9],
@@ -355,7 +355,7 @@ const PRC_M = ms('prc', [
 const PRC_L = ls('prc', [
   [1, 1950, '颁布《中华人民共和国土地改革法》，土地改革在全国展开', 'The Agrarian Reform Law is issued and land reform spreads across the country', '北京 · 北京', 'Beijing', 116.39, 39.9],
   [2, 1953, '抗美援朝战争胜利，朝鲜停战协定签订', 'Victory in the War to Resist US Aggression and Aid Korea — the armistice is signed', '板门店 · 朝鲜开城', 'Panmunjom · Kaesong, Korea', 126.68, 37.96],
-  [3, 1955, '新疆维吾尔自治区成立', 'The Xinjiang Uygur Autonomous Region is established', '乌鲁木齐 · 新疆乌鲁木齐', 'Urumqi, Xinjiang', 87.62, 43.83],
+  [3, 1955, '新疆维吾尔自治区成立', 'The Xinjiang Uygur Autonomous Region is established', '乌鲁木齐 · 新疆乌鲁木齐', 'Ürümqi, Xinjiang', 87.62, 43.83],
   [4, 1956, '长春第一汽车制造厂生产出第一辆国产汽车', 'The First Automobile Works in Changchun produces China’s first domestically built trucks', '长春 · 吉林长春', 'Changchun, Jilin', 125.32, 43.82],
   [5, 1957, '武汉长江大桥建成通车', 'The Wuhan Yangtze River Bridge opens to traffic', '武汉 · 湖北武汉', 'Wuhan, Hubei', 114.29, 30.55],
   [6, 1960, '大庆油田开始大规模开发，王进喜等石油工人艰苦创业', 'Development of the Daqing oilfield begins, with oil workers such as Wang Jinxi building from nothing', '大庆 · 黑龙江大庆', 'Daqing, Heilongjiang', 125.1, 46.59],

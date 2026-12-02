@@ -541,7 +541,7 @@ export const ROC: Episode[] = [
     },
     answer: {
       zh: '南昌起义打响武装反抗的第一枪，八七会议确定土地革命和武装反抗的方针。毛泽东率秋收起义部队转向农村，建立井冈山根据地，开辟了农村包围城市、武装夺取政权的道路。第五次反“围剿”失败后红军长征，遵义会议挽救了党和红军，三大主力会师，革命转危为安。',
-      en: 'The Nanchang Uprising fired the first shot of armed resistance, and the August 7 Meeting set the line of land revolution and armed struggle. Mao Zedong led the Autumn Harvest troops into the countryside and built the Jinggangshan base, opening the road of encircling the cities from the countryside and seizing power by arms. When the fifth campaign against encirclement failed the Red Army set out on the Long March; the Zunyi Meeting saved the party and army, and the three main forces joined up. The revolution came through.',
+      en: 'The Nanchang Uprising fired the first shot of armed resistance, and the August 7 Meeting set the line of land revolution and armed struggle. Mao Zedong led the Autumn Harvest troops into the countryside and built the Jinggangshan base, opening the road of encircling the cities from the countryside and seizing power by arms. When the fifth campaign against encirclement failed the Red Army set out on the Long March; the Zunyi Conference saved the party and army, and the three main forces joined up. The revolution came through.',
     },
     maps: [
       { year: 1927, label: { zh: '1927年 · 南昌起义', en: '1927 · Nanchang Uprising' } },
@@ -582,7 +582,7 @@ export const ROC: Episode[] = [
         year: 1935,
         text: {
           zh: '由于“左”倾错误的领导，第五次反“围剿”失败，1934年10月中央红军被迫[[long_march|开始长征]]。1935年1月[[zunyi|遵义会议]]事实上确立了毛泽东在党中央和红军的领导地位。此后红军四渡赤水、飞夺泸定桥、爬雪山过草地，1936年10月三大主力[[l-roc-18|在会宁等地会师]]。',
-          en: 'Because of the leadership’s “Left” errors the fifth campaign against encirclement was lost, and in October 1934 the Central Red Army had to [[long_march|begin the Long March]]. In January 1935 [[zunyi|the Zunyi Meeting]] in effect placed Mao at the head of the party centre and the army. The Red Army then crossed the Chishui River four times, took the Luding Bridge and crossed snow mountains and grasslands; in October 1936 the three main forces [[l-roc-18|joined up at Huining and nearby]].',
+          en: 'Because of the leadership’s “Left” errors the fifth campaign against encirclement was lost, and in October 1934 the Central Red Army had to [[long_march|begin the Long March]]. In January 1935 [[zunyi|the Zunyi Conference]] in effect placed Mao at the head of the party centre and the army. The Red Army then crossed the Chishui River four times, took the Luding Bridge and crossed snow mountains and grasslands; in October 1936 the three main forces [[l-roc-18|joined up at Huining and nearby]].',
         },
       },
     ],
@@ -590,7 +590,7 @@ export const ROC: Episode[] = [
       {
         text: {
           zh: '遵义会议在最危急的关头挽救了党、挽救了红军、挽救了中国革命，是党的历史上一个生死攸关的转折点。长征的胜利保存了革命的骨干力量，不怕牺牲、艰苦奋斗的长征精神成为宝贵的精神财富。',
-          en: 'At the moment of greatest danger the Zunyi Meeting saved the party, the Red Army and the revolution: a life-or-death turning point in the party’s history. The Long March’s success preserved the revolution’s core, and its spirit of sacrifice and endurance became a lasting inheritance.',
+          en: 'At the moment of greatest danger the Zunyi Conference saved the party, the Red Army and the revolution: a life-or-death turning point in the party’s history. The Long March’s success preserved the revolution’s core, and its spirit of sacrifice and endurance became a lasting inheritance.',
         },
       },
       {
@@ -635,7 +635,7 @@ export const ROC: Episode[] = [
           { zh: '南昌起义', en: 'The Nanchang Uprising' },
           { zh: '秋收起义', en: 'The Autumn Harvest Uprising' },
           { zh: '八七会议', en: 'The August 7 Meeting' },
-          { zh: '遵义会议', en: 'The Zunyi Meeting' },
+          { zh: '遵义会议', en: 'The Zunyi Conference' },
         ],
         answer: 0,
         why: { zh: '1927年8月1日南昌起义打响了第一枪，8月1日后来成为中国人民解放军建军节。', en: 'Nanchang on 1 August 1927 fired the first shot; 1 August became the army’s founding day.' },
@@ -652,7 +652,7 @@ export const ROC: Episode[] = [
         why: { zh: '敌强我弱，城市是敌人统治的中心。转向农村，才能保存力量、发动农民，这是农村包围城市道路的起点。', en: 'The enemy was strong and held the cities; in the countryside the army could survive and rouse the peasants — the start of the rural road.' },
       },
       {
-        q: { zh: '为什么说遵义会议是党的历史上生死攸关的转折点？', en: 'Why is the Zunyi Meeting called a life-or-death turning point?' },
+        q: { zh: '为什么说遵义会议是党的历史上生死攸关的转折点？', en: 'Why is the Zunyi Conference called a life-or-death turning point?' },
         options: [
           { zh: '它在瑞金宣告了中华苏维埃共和国的成立', en: 'It proclaimed the Chinese Soviet Republic at Ruijin' },
           { zh: '它实现了第二次国共合作', en: 'It made the second KMT–CPC alliance' },

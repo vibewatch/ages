@@ -84,7 +84,7 @@ export const CH5: Lesson[] = [
       },
       {
         ev: 'm-tang-630',
-        body: { zh: '630年唐朝大将李靖打败东突厥，北方和西北各族首领尊称唐太宗为“天可汗”。', en: 'In 630 the Tang general Li Jing defeated the Eastern Turks, and the chiefs of the northern and north-western peoples hailed Emperor Taizong as the Heavenly Khan.' },
+        body: { zh: '630年唐朝大将李靖打败东突厥，北方和西北各族首领尊称唐太宗为“天可汗”。', en: 'In 630 the Tang general Li Jing defeated the Eastern Turks, and the chiefs of the northern and north-western peoples hailed Emperor Taizong as the Heavenly Qaghan.' },
         src: { zh: '《旧唐书·太宗本纪》 · 《资治通鉴》', en: 'Old Book of Tang, Annals of Taizong · Zizhi Tongjian' },
       },
       {
@@ -148,8 +148,8 @@ export const CH5: Lesson[] = [
       },
       {
         ev: 'wencheng', polity: 'tubo',
-        body: { zh: '7世纪前期松赞干布统一青藏高原，建立吐蕃政权。641年唐太宗把文成公主嫁给松赞干布，她带去了中原的生产技术和书籍，促进了唐蕃友好。', en: 'Early in the 7th century Songtsen Gampo united the Tibetan plateau and founded the Tubo kingdom. In 641 Taizong married Princess Wencheng to him; she took Central Plains crafts and books with her, furthering Tang–Tibetan friendship.' },
-        src: { zh: '统编版七年级下册第一单元 · 《旧唐书·吐蕃传》', en: 'PEP textbook, Grade 7 vol. 2, unit 1 · Old Book of Tang, Account of Tubo' },
+        body: { zh: '7世纪前期松赞干布统一青藏高原，建立吐蕃政权。641年唐太宗把文成公主嫁给松赞干布，她带去了中原的生产技术和书籍，促进了唐蕃友好。', en: 'Early in the 7th century Songtsen Gampo united the Tibetan plateau and founded the Tibetan kingdom. In 641 Taizong married Princess Wencheng to him; she took Central Plains crafts and books with her, furthering Tang–Tibetan friendship.' },
+        src: { zh: '统编版七年级下册第一单元 · 《旧唐书·吐蕃传》', en: 'PEP textbook, Grade 7 vol. 2, unit 1 · Old Book of Tang, Account of Tibet' },
       },
       {
         ev: 'tang_poetry',

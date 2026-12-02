@@ -432,7 +432,7 @@ F('shuanrou', ['涮羊肉', 'Mutton hotpot'], [111.7, 40.8], hero(FD + 'lf_hotpo
   ['蒙古人带来的吃法，铜锅炭火涮薄切羊肉。', 'A Mongol way of eating: thin-sliced mutton swished in a charcoal brass pot.'], { wiki: ['涮羊肉', 'Instant-boiled mutton'], tier: 2 });
 C('naadam', ['那达慕', 'Naadam'], [116.18, 42.36], hero('festivals/fs_naadam', 'yurt'),
   ['蒙古族的赛马、摔跤、射箭盛会，上都草原年年举行。', 'The Mongol festival of horse racing, wrestling and archery on the grasslands of Shangdu.'], { wiki: ['那达慕', 'Naadam'], tier: 2 });
-P('脱脱', [118.8, 42.2], { en: 'Toqto\'a', role: 'scholar', year: 1344, prop: 'book', tier: 2,
+P('脱脱', [118.8, 42.2], { en: 'Toqto’a', role: 'scholar', year: 1344, prop: 'book', tier: 2,
   desc: ['元朝中书右丞相，主持纂修《辽史》《金史》《宋史》三部正史，并治理黄河。', 'Yuan Grand Chancellor who served as chief editor of the official Histories of Liao, Jin and Song.'], wiki: ['脱脱', 'Toqto\'a (Yuan dynasty)'] });
 
 era('ming');
@@ -495,7 +495,7 @@ F('hybridrice', ['杂交水稻', 'Hybrid rice'], [111.3, 27.3], hero(FD + 'lf_ri
   ['1973年籼型杂交水稻研制成功，单产大幅提高。', 'Indica hybrid rice succeeded in 1973, raising yields dramatically.'], { wiki: ['杂交水稻', 'Hybrid rice'] });
 B('sanxia', ['三峡大坝', 'Three Gorges Dam'], [111.0, 30.82], { kind: 'dam' },
   ['世界最大水电站，2006年大坝建成。', 'The world\'s largest hydropower station; the dam was finished in 2006.'], { wiki: ['三峡大坝', 'Three Gorges Dam'] });
-C('dongfanghong', ['东方红一号', 'Dong Fang Hong I'], [100.3, 40.96], { kind: 'rocket' },
+C('dongfanghong', ['东方红一号', 'Dongfanghong-1'], [100.3, 40.96], { kind: 'rocket' },
   ['1970年长征一号从酒泉发射中国第一颗人造卫星。', 'In 1970 a Long March 1 from Jiuquan put China\'s first satellite in orbit.'], { wiki: ['东方红一号', 'Dong Fang Hong I'] });
 B('pudong', ['浦东陆家嘴', 'Lujiazui'], [121.52, 31.22], { kind: 'skyline' },
   ['改革开放后崛起的金融城，东方明珠与上海中心大厦。', 'The finance district risen since reform: the Oriental Pearl and Shanghai Tower.'], { wiki: ['陆家嘴金融贸易区', 'Lujiazui'] });

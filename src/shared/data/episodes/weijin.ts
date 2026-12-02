@@ -13,11 +13,11 @@ export const WEIJIN: Episode[] = [
     },
     answer: {
       zh: '官渡之战让曹操统一了北方，但赤壁之战的失败使他无力南下。孙权凭借长江守住江东，刘备占据荆州、益州。三方各有地盘和天险，谁也吃不掉谁，三国鼎立由此形成。',
-      en: 'Guandu gave Cao Cao the north, but defeat at Chibi left him unable to push south. Sun Quan held the lands south of the Yangtze behind the river, and Liu Bei took Jing and Yi provinces. Each had its own territory and natural defences, and none could swallow the others: so three kingdoms stood.',
+      en: 'Guandu gave Cao Cao the north, but defeat at Red Cliffs left him unable to push south. Sun Quan held the lands south of the Yangtze behind the river, and Liu Bei took Jing and Yi provinces. Each had its own territory and natural defences, and none could swallow the others: so three kingdoms stood.',
     },
     maps: [
       { year: 200, label: { zh: '200年 · 官渡之战', en: '200 CE · Guandu' } },
-      { year: 208, label: { zh: '208年 · 赤壁之战', en: '208 CE · Chibi' } },
+      { year: 208, label: { zh: '208年 · 赤壁之战', en: '208 CE · Red Cliffs' } },
       { year: 229, label: { zh: '229年 · 三国鼎立', en: '229 CE · three kingdoms' } },
     ],
     at: [112, 31.5, 42],
@@ -48,13 +48,13 @@ export const WEIJIN: Episode[] = [
         year: 208,
         text: {
           zh: '公元208年，曹操率大军南下，想一举平定南方。孙权与刘备结成联盟，在[[chibi|赤壁之战]]中由周瑜指挥，用火攻大破曹军。曹军多是北方人，不习水战，军中又流行疾病，只得退回北方。',
-          en: 'In 208 Cao Cao led a great army south to finish off the southern powers. Sun Quan and Liu Bei allied, and at [[chibi|Chibi]], under Zhou Yu’s command, they used fire to smash Cao Cao’s army. His men were northerners unused to fighting on water, and sickness was spreading among them; he had to withdraw north.',
+          en: 'In 208 Cao Cao led a great army south to finish off the southern powers. Sun Quan and Liu Bei allied, and at [[chibi|Red Cliffs]], under Zhou Yu’s command, they used fire to smash Cao Cao’s army. His men were northerners unused to fighting on water, and sickness was spreading among them; he had to withdraw north.',
         },
       },
       {
         text: {
           zh: '赤壁战后，刘备占据荆州的一部分，又[[m-donghan-214|攻取益州]]。孙、刘两家后来争夺荆州：[[m-donghan-219|吕蒙袭取荆州]]，关羽兵败被杀；刘备出兵报复，在[[l-sanguo-1|夷陵之战]]中被陆逊打败。三方的地盘从此大体稳定下来。',
-          en: 'After Chibi Liu Bei held part of Jing province and went on to [[m-donghan-214|take Yi province]]. The two allies later fought over Jing: [[m-donghan-219|Lü Meng seized it]] and Guan Yu was defeated and killed; Liu Bei struck back and was beaten by Lu Xun at [[l-sanguo-1|Yiling]]. From then on the three sides’ territories were roughly fixed.',
+          en: 'After Red Cliffs Liu Bei held part of Jing province and went on to [[m-donghan-214|take Yi province]]. The two allies later fought over Jing: [[m-donghan-219|Lü Meng seized it]] and Guan Yu was defeated and killed; Liu Bei struck back and was beaten by Lu Xun at [[l-sanguo-1|Yiling]]. From then on the three sides’ territories were roughly fixed.',
         },
       },
     ],
@@ -79,18 +79,18 @@ export const WEIJIN: Episode[] = [
       { name: { zh: '刘备', en: 'Liu Bei' }, role: { zh: '蜀汉开国皇帝', en: 'Founding emperor of Shu Han' }, person: 'liubei' },
       { name: { zh: '孙权', en: 'Sun Quan' }, role: { zh: '据有江东，吴国开国皇帝', en: 'Ruler of the lower Yangtze, founding emperor of Wu' }, person: 'sunquan' },
       { name: { zh: '诸葛亮', en: 'Zhuge Liang' }, role: { zh: '刘备的谋士，提出“隆中对”', en: 'Liu Bei’s strategist, author of the Longzhong Plan' }, person: 'zhugeliang' },
-      { name: { zh: '周瑜', en: 'Zhou Yu' }, role: { zh: '孙吴将领，赤壁之战的指挥者', en: 'Wu general who commanded at Chibi' }, person: 'zhouyu' },
+      { name: { zh: '周瑜', en: 'Zhou Yu' }, role: { zh: '孙吴将领，赤壁之战的指挥者', en: 'Wu general who commanded at Red Cliffs' }, person: 'zhouyu' },
     ],
     terms: [
       { term: { zh: '挟天子以令诸侯', en: 'Holding the emperor to command the lords' }, def: { zh: '控制皇帝，借皇帝的名义向各地势力发号施令，使自己的行动显得名正言顺。', en: 'Controlling the emperor and giving orders to others in his name, so that one’s own actions looked lawful.' } },
-      { term: { zh: '以少胜多', en: 'The few defeating the many' }, def: { zh: '兵力较少的一方抓住对手弱点取胜，官渡之战、赤壁之战都是著名战例。', en: 'A smaller army winning by striking at its enemy’s weak point; Guandu and Chibi are famous examples.' } },
+      { term: { zh: '以少胜多', en: 'The few defeating the many' }, def: { zh: '兵力较少的一方抓住对手弱点取胜，官渡之战、赤壁之战都是著名战例。', en: 'A smaller army winning by striking at its enemy’s weak point; Guandu and Red Cliffs are famous examples.' } },
       { term: { zh: '鼎立', en: 'Standing like a tripod (dingli)' }, def: { zh: '像鼎的三只脚一样，三方势力并立、相互制约。', en: 'Three powers standing side by side and holding each other in check, like the three legs of a ding vessel.' } },
     ],
     sources: [
       {
         quote: { zh: '今操已拥百万之众，挟天子而令诸侯，此诚不可与争锋。孙权据有江东，已历三世，国险而民附，贤能为之用，此可以为援而不可图也。', en: 'Cao Cao now commands a host of a million and holds the emperor to command the lords; truly he cannot be challenged head-on. Sun Quan holds the lands east of the river, his family has ruled there for three generations, the country is defensible and the people loyal, and able men serve him: he can be an ally, but not a target.' },
         cite: { zh: '《三国志·蜀书·诸葛亮传》（隆中对）', en: 'Records of the Three Kingdoms, Shu, Biography of Zhuge Liang (the Longzhong Plan)' },
-        gloss: { zh: '诸葛亮早在赤壁之战前就看出：曹操不可力敌，孙权只能联合，刘备要另找立足之地，三分之势已经出现。', en: 'Even before Chibi, Zhuge Liang saw that Cao Cao could not be fought head-on and Sun Quan could only be an ally, so Liu Bei needed ground of his own: a three-way split was already in view.' },
+        gloss: { zh: '诸葛亮早在赤壁之战前就看出：曹操不可力敌，孙权只能联合，刘备要另找立足之地，三分之势已经出现。', en: 'Even before Red Cliffs, Zhuge Liang saw that Cao Cao could not be fought head-on and Sun Quan could only be an ally, so Liu Bei needed ground of his own: a three-way split was already in view.' },
       },
     ],
     causes: ['han-decline'],
@@ -102,12 +102,12 @@ export const WEIJIN: Episode[] = [
         q: { zh: '对三国鼎立局面的形成起决定作用的战役是', en: 'Which battle did most to decide that there would be three kingdoms?' },
         options: [
           { zh: '官渡之战', en: 'Guandu' },
-          { zh: '赤壁之战', en: 'Chibi' },
+          { zh: '赤壁之战', en: 'Red Cliffs' },
           { zh: '夷陵之战', en: 'Yiling' },
           { zh: '淝水之战', en: 'The Fei River' },
         ],
         answer: 1,
-        why: { zh: '官渡之战让曹操统一北方；赤壁之战使他无力南下，孙、刘得以发展，奠定了鼎立的基础。淝水之战发生在东晋时。', en: 'Guandu won Cao Cao the north; Chibi stopped him going south and let Sun and Liu grow, laying the base for three kingdoms. The Fei River battle came much later, under the Eastern Jin.' },
+        why: { zh: '官渡之战让曹操统一北方；赤壁之战使他无力南下，孙、刘得以发展，奠定了鼎立的基础。淝水之战发生在东晋时。', en: 'Guandu won Cao Cao the north; Red Cliffs stopped him going south and let Sun and Liu grow, laying the base for three kingdoms. The Fei River battle came much later, under the Eastern Jin.' },
       },
       {
         q: { zh: '曹操在官渡之战中能以少胜多，关键在于', en: 'What was the key to Cao Cao’s victory against greater numbers at Guandu?' },
@@ -378,7 +378,7 @@ export const WEIJIN: Episode[] = [
       {
         q: { zh: '西晋灭亡的直接原因是', en: 'What directly brought down the Western Jin?' },
         options: [
-          { zh: '赤壁之战失败', en: 'Defeat at Chibi' },
+          { zh: '赤壁之战失败', en: 'Defeat at Red Cliffs' },
           { zh: '八王之乱耗尽国力，内迁各族起兵', en: 'The Eight Princes drained it and the frontier peoples rose' },
           { zh: '淝水之战失败，北方各族乘机南下', en: 'Defeat at the Fei River let northern peoples pour south' },
           { zh: '孝文帝迁都洛阳', en: 'Emperor Xiaowen moving the capital to Luoyang' },

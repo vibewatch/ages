@@ -192,7 +192,7 @@ export const CH6: Lesson[] = [
       },
       {
         ev: 'genghis',
-        body: { zh: '1206年铁木真统一蒙古各部，建立蒙古政权，被尊为“成吉思汗”。此后蒙古先后灭西夏（1227年）和金（1234年）。', en: 'In 1206 Temujin united the Mongol tribes, founded a Mongol state and was hailed as Genghis Khan. The Mongols went on to destroy Western Xia in 1227 and the Jin in 1234.' },
+        body: { zh: '1206年铁木真统一蒙古各部，建立蒙古政权，被尊为“成吉思汗”。此后蒙古先后灭西夏（1227年）和金（1234年）。', en: 'In 1206 Temüjin united the Mongol tribes, founded a Mongol state and was hailed as Genghis Khan. The Mongols went on to destroy Western Xia in 1227 and the Jin in 1234.' },
         src: { zh: '统编版七年级下册第二单元 · 《元史·太祖纪》 · 《蒙古秘史》', en: 'PEP textbook, Grade 7 vol. 2, unit 2 · Yuanshi, Annals of Taizu · Secret History' },
       },
       {
@@ -228,7 +228,7 @@ export const CH6: Lesson[] = [
       { where: 'yuan_found', tol: 300 },
     ],
     keys: [
-      { zh: '1206年铁木真统一蒙古，被尊为成吉思汗；1271年忽必烈建立元朝，1279年统一全国。', en: 'Temujin united the Mongols in 1206 as Genghis Khan; Kublai founded the Yuan in 1271 and reunited China in 1279.' },
+      { zh: '1206年铁木真统一蒙古，被尊为成吉思汗；1271年忽必烈建立元朝，1279年统一全国。', en: 'Temüjin united the Mongols in 1206 as Genghis Khan; Kublai founded the Yuan in 1271 and reunited China in 1279.' },
       { zh: '元朝实行行省制度，是我国省制的开端；设宣政院管辖西藏，设澎湖巡检司管辖澎湖和台湾。', en: 'The Yuan created provinces, the origin of China’s provincial system; it governed Tibet through the Xuanzheng Yuan and Penghu and Taiwan through the Penghu Inspectorate.' },
     ],
   },

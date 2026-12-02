@@ -104,7 +104,7 @@ export const MILESTONES_EARLY: Content['milestones'] = [
   m('donghan', 190, '董卓焚毁洛阳，挟汉献帝迁都长安', 'Dong Zhuo burns Luoyang and moves the court of Emperor Xian to Chang’an', CHANGAN),
   m('donghan', 196, '曹操迎汉献帝迁都许县，挟天子以令诸侯', 'Cao Cao brings Emperor Xian to Xu and makes it the capital, ruling in the emperor’s name', XU),
   m('donghan', 200, '官渡之战，曹操以少胜多击败袁绍', 'At Guandu, Cao Cao defeats the larger army of Yuan Shao', site('官渡（今河南中牟）', 'Guandu (modern Zhongmou, Henan)', 114.00, 34.75), true),
-  m('donghan', 208, '赤壁之战，孙权、刘备联军火攻大败曹操', 'At the Red Cliffs, the allied armies of Sun Quan and Liu Bei rout Cao Cao with fire', site('赤壁（今湖北赤壁）', 'Chibi (modern Chibi, Hubei)', 113.65, 29.87), true),
+  m('donghan', 208, '赤壁之战，孙权、刘备联军火攻大败曹操', 'At the Red Cliffs, the allied armies of Sun Quan and Liu Bei rout Cao Cao with fire', site('赤壁（今湖北赤壁）', 'Red Cliffs (modern Chibi, Hubei)', 113.65, 29.87), true),
   m('donghan', 214, '刘备攻取益州，刘璋出降', 'Liu Bei takes Yi province; Liu Zhang surrenders at Chengdu', CHENGDU, true),
   m('donghan', 219, '吕蒙白衣渡江攻取荆州，关羽兵败被杀', 'Lü Meng crosses the river in disguise and takes Jing province; Guan Yu is defeated and killed', JIANGLING, true),
 

@@ -441,7 +441,7 @@ export const HS1: Lesson[] = [
       },
       {
         ev: 'nanchang',
-        body: { zh: '1927年蒋介石、汪精卫先后叛变革命，国民大革命失败。南昌起义打响了武装反抗国民党反动派的第一枪，八七会议确定了土地革命和武装反抗国民党反动派的总方针。', en: 'In 1927 Chiang Kai-shek and Wang Jingwei betrayed the revolution and the National Revolution failed. The Nanchang Uprising fired the first shot of armed resistance to the Kuomintang reactionaries, and the August 7th meeting set the course of land revolution and armed resistance to them.' },
+        body: { zh: '1927年蒋介石、汪精卫先后叛变革命，国民大革命失败。南昌起义打响了武装反抗国民党反动派的第一枪，八七会议确定了土地革命和武装反抗国民党反动派的总方针。', en: 'In 1927 Chiang Kai-shek and Wang Jingwei betrayed the revolution and the National Revolution failed. The Nanchang Uprising fired the first shot of armed resistance to the Kuomintang reactionaries, and the August 7 Meeting set the course of land revolution and armed resistance to them.' },
       },
       {
         ev: 'jinggang',
@@ -463,7 +463,7 @@ export const HS1: Lesson[] = [
       },
       {
         q: { zh: '中国共产党探索农村包围城市、武装夺取政权道路的开端是？', en: 'Where did the CPC begin the road of surrounding the cities from the countryside?' },
-        options: [{ zh: '南昌起义', en: 'The Nanchang Uprising' }, { zh: '八七会议', en: 'The August 7th meeting' }, { zh: '井冈山革命根据地的创建', en: 'Founding the Jinggangshan base' }, { zh: '遵义会议', en: 'The Zunyi Conference' }],
+        options: [{ zh: '南昌起义', en: 'The Nanchang Uprising' }, { zh: '八七会议', en: 'The August 7 Meeting' }, { zh: '井冈山革命根据地的创建', en: 'Founding the Jinggangshan base' }, { zh: '遵义会议', en: 'The Zunyi Conference' }],
         answer: 2, ev: 'jinggang',
         why: { zh: '井冈山革命根据地是第一个农村革命根据地，由此开辟了农村包围城市、武装夺取政权的道路；南昌起义是武装反抗的第一枪。', en: 'Jinggangshan was the first rural base and opened that road; Nanchang was the first shot of armed resistance.' },
       },
@@ -471,7 +471,7 @@ export const HS1: Lesson[] = [
         q: { zh: '遵义会议被称为党的历史上“生死攸关的转折点”，主要因为它？', en: 'Why is the Zunyi Conference called a life-or-death turning point?' },
         options: [{ zh: '确定了土地革命和武装反抗国民党反动派的总方针', en: 'It set the course of land revolution and armed resistance to the Kuomintang' }, { zh: '标志着第一次国共合作正式形成', en: 'It formally began the first CPC–Kuomintang alliance' }, { zh: '标志着红军三大主力会师、长征胜利结束', en: 'It marked the meeting of the three Red armies and the end of the Long March' }, { zh: '事实上确立了毛泽东在党中央和红军的领导地位', en: 'It in effect established Mao Zedong’s leadership of the Party and the army' }],
         answer: 3, ev: 'zunyi',
-        why: { zh: '遵义会议纠正了“左”倾错误的军事指挥，在最危急的关头挽救了党、挽救了红军、挽救了中国革命；土地革命方针由八七会议确定。', en: 'Zunyi corrected the leftist military command and saved the Party, the Red Army and the revolution at its darkest hour; the land-revolution course was set at the August 7th meeting.' },
+        why: { zh: '遵义会议纠正了“左”倾错误的军事指挥，在最危急的关头挽救了党、挽救了红军、挽救了中国革命；土地革命方针由八七会议确定。', en: 'Zunyi corrected the leftist military command and saved the Party, the Red Army and the revolution at its darkest hour; the land-revolution course was set at the August 7 Meeting.' },
       },
       { order: ['may4', 'cpc_found', 'huangpu', 'nanchang', 'zunyi'] },
       { where: 'jinggang', tol: 300 },

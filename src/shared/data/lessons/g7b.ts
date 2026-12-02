@@ -87,7 +87,7 @@ export const G7B: Lesson[] = [
       },
       {
         ev: 'yuan_found', polity: 'yuan',
-        body: { zh: '1206年铁木真统一蒙古，被尊为“成吉思汗”。1271年忽必烈定国号为元，次年定都大都；1276年元军攻占临安，1279年南宋灭亡，元朝统一全国。', en: 'Temujin united the Mongols in 1206 and was hailed as Genghis Khan. In 1271 Kublai named his dynasty Yuan and next year made Dadu his capital; the Yuan took Lin’an in 1276 and ended the Southern Song in 1279, reuniting China.' },
+        body: { zh: '1206年铁木真统一蒙古，被尊为“成吉思汗”。1271年忽必烈定国号为元，次年定都大都；1276年元军攻占临安，1279年南宋灭亡，元朝统一全国。', en: 'Temüjin united the Mongols in 1206 and was hailed as Genghis Khan. In 1271 Kublai named his dynasty Yuan and next year made Dadu his capital; the Yuan took Lin’an in 1276 and ended the Southern Song in 1279, reuniting China.' },
       },
       {
         ev: 'xingsheng',

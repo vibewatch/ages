@@ -123,7 +123,7 @@ export const WORKS: Content['works'] = [
     name: { zh: '金界壕', en: 'Jin Border Trenches' },
     summary: {
       zh: '金朝为防蒙古诸部，在大兴安岭以西的草原上掘壕筑墙，主线自嫩江畔西南行至阴山以北，绵延数千里，章宗时最为完备。它没有挡住蒙古铁骑，1211年成吉思汗越壕南下，金朝从此一败再败。',
-      en: 'To hold off the Mongol tribes, Jin dug trenches and raised earth walls across the grasslands west of the Greater Khingan, the main line running south-west from the Nen River to north of the Yin Mountains; it was completed under Emperor Zhangzong. It did not stop the Mongols: Chinggis Khan crossed it in 1211, and Jin never recovered.',
+      en: 'To hold off the Mongol tribes, Jin dug trenches and raised earth walls across the grasslands west of the Greater Khingan, the main line running south-west from the Nen River to north of the Yin Mountains; it was completed under Emperor Zhangzong. It did not stop the Mongols: Genghis Khan crossed it in 1211, and Jin never recovered.',
     },
     label: [117.6, 45.25],
     lines: [
@@ -546,7 +546,7 @@ export const DYNASTIES: Content['dynasties'] = [
     seat: { zh: '临安（杭州）', en: "Lin'an (Hangzhou)" },
     summary: {
       zh: '宋高宗在江南重建宋朝，定都临安，岳飞等将领抗金，最终以淮河—大散关一线与金对峙。经济重心完成南移，海外贸易兴盛，泉州成为大港，朱熹集理学之大成。蒙古灭金后南下，1279年崖山之战后南宋灭亡。',
-      en: "Emperor Gaozong rebuilt the Song south of the Yangtze with its capital at Lin'an; generals such as Yue Fei fought Jin, and the border settled on the Huai River and Dasan Pass. The economic heart of China moved south for good, overseas trade boomed through great ports like Quanzhou, and Zhu Xi gave Neo-Confucianism its classic form. After the Mongols destroyed Jin they turned south, and the Southern Song ended at the sea battle of Yamen in 1279.",
+      en: "Emperor Gaozong rebuilt the Song south of the Yangtze with its capital at Lin'an; generals such as Yue Fei fought Jin, and the border settled on the Huai River and Dasan Pass. The economic heart of China moved south for good, overseas trade boomed through great ports like Quanzhou, and Zhu Xi gave Neo-Confucianism its classic form. After the Mongols destroyed Jin they turned south, and the Southern Song ended at the sea battle of Yashan in 1279.",
     },
   },
   {
@@ -554,7 +554,7 @@ export const DYNASTIES: Content['dynasties'] = [
     seat: { zh: '大都（北京），夏季驻上都', en: 'Dadu (Beijing), with Shangdu as summer capital' },
     summary: {
       zh: '忽必烈定国号为元，灭南宋后统一全国，疆域北越大漠、西南包括吐蕃。元朝设行省制度，在澎湖设巡检司，开通京杭运河与海运，东西方往来频繁，马可·波罗等人留下了游记。元末政治腐败、黄河泛滥，红巾军起义后被明朝取代。',
-      en: 'Khubilai named his dynasty Yuan and, after conquering the Southern Song, ruled a realm reaching beyond the Gobi and taking in Tibet. Yuan created the provincial system, posted officials on Penghu, and opened the Beijing–Hangzhou canal and sea transport, while travellers such as Marco Polo carried word between east and west. Misrule and Yellow River floods led to the Red Turban risings, and the Ming replaced it.',
+      en: 'Kublai named his dynasty Yuan and, after conquering the Southern Song, ruled a realm reaching beyond the Gobi and taking in Tibet. Yuan created the provincial system, posted officials on Penghu, and opened the Beijing–Hangzhou canal and sea transport, while travellers such as Marco Polo carried word between east and west. Misrule and Yellow River floods led to the Red Turban risings, and the Ming replaced it.',
     },
   },
   {

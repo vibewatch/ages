@@ -307,7 +307,7 @@ export const QINHAN_B: Episode[] = [
       {
         text: {
           zh: '走投无路的农民纷纷起义：王匡、王凤[[l-xihan-29|聚众绿林山]]，樊崇[[l-xihan-30|在莒县起兵]]，部众用红色涂眉，号称赤眉。公元23年，刘秀在[[l-xihan-31|昆阳之战]]中以少胜多，击溃王莽大军；同年[[m-xihan-23|绿林军攻入长安]]，王莽被杀，新朝灭亡。',
-          en: 'Farmers with nowhere to turn rose up: Wang Kuang and Wang Feng [[l-xihan-29|gathered followers on Mount Lulin]], and Fan Chong [[l-xihan-30|rose at Ju]], whose men painted their eyebrows red and were called the Red Eyebrows. In 23 CE Liu Xiu won [[l-xihan-31|the battle of Kunyang]] against far larger numbers and broke Wang Mang’s army; the same year [[m-xihan-23|the Lulin army took Chang’an]], Wang Mang was killed and Xin ended.',
+          en: 'Farmers with nowhere to turn rose up: Wang Kuang and Wang Feng [[l-xihan-29|gathered followers on Mount Lülin]], and Fan Chong [[l-xihan-30|rose at Ju]], whose men painted their eyebrows red and were called the Red Eyebrows. In 23 CE Liu Xiu won [[l-xihan-31|the battle of Kunyang]] against far larger numbers and broke Wang Mang’s army; the same year [[m-xihan-23|the Lülin army took Chang’an]], Wang Mang was killed and Xin ended.',
         },
       },
       {
@@ -379,7 +379,7 @@ export const QINHAN_B: Episode[] = [
           { zh: '刘秀在改革开始时就推翻了新朝', en: 'Liu Xiu overthrew Xin as soon as they began' },
         ],
         answer: 1,
-        why: { zh: '王田、私属和多次改币都不切实际，豪强和农民都受损，最终引发绿林、赤眉起义。', en: 'The king’s fields, the renamed slaves and constant new coins were unworkable, hurt magnates and farmers alike and led to the Lulin and Red Eyebrows risings.' },
+        why: { zh: '王田、私属和多次改币都不切实际，豪强和农民都受损，最终引发绿林、赤眉起义。', en: 'The king’s fields, the renamed slaves and constant new coins were unworkable, hurt magnates and farmers alike and led to the Lülin and Red Eyebrows risings.' },
       },
       {
         q: { zh: '东汉中后期外戚、宦官交替专权，根本原因在于', en: 'Why did consort kin and eunuchs take turns ruling in the later Eastern Han?' },

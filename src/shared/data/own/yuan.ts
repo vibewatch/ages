@@ -541,7 +541,7 @@ export const YUAN: OwnEra = {
     { id: 'o_yuan_7', from: 1367, to: 1368, at: 1367, title: { zh: '吴灭张士诚、降方国珍，北伐出师（1367年）', en: 'Wu ends Zhang Shicheng, takes Fang Guozhen’s surrender and marches north (1367)' } },
   ],
   sources: {
-    'ys.shizu': { zh: '《元史·世祖纪》', en: 'Yuanshi, Annals of Shizu (Khubilai)' },
+    'ys.shizu': { zh: '《元史·世祖纪》', en: 'Yuanshi, Annals of Shizu (Kublai)' },
     'ys.chengzong': { zh: '《元史·成宗纪》', en: 'Yuanshi, Annals of Chengzong' },
     'ys.wuzong': { zh: '《元史·武宗纪》', en: 'Yuanshi, Annals of Wuzong' },
     'ys.shundi': { zh: '《元史·顺帝纪》', en: 'Yuanshi, Annals of Shundi (Toghon Temür)' },

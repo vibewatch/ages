@@ -272,7 +272,7 @@ export const TRAILS: Trail[] = [
         event: 'wencheng',
         year: 641,
         title: { zh: '唐太宗“天可汗”与文成公主入藏', en: 'Tang “Heavenly Qaghan” & Princess Wencheng' },
-        note: { zh: '唐朝以开放政策处理民族关系，设安西、北庭都护府，641年文成公主入藏促进唐蕃亲善。', en: 'Honored as “Heavenly Qaghan” by northern peoples, Tang Taizong also sent Princess Wencheng to Tibet in 641, strengthening Tang–Tubo ties.' },
+        note: { zh: '唐朝以开放政策处理民族关系，设安西、北庭都护府，641年文成公主入藏促进唐蕃亲善。', en: 'Honored as “Heavenly Qaghan” by northern peoples, Tang Taizong also sent Princess Wencheng to Tibet in 641, strengthening Tang–Tibet ties.' },
       },
       {
         event: 'chanyuan',

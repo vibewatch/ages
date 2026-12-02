@@ -95,9 +95,9 @@ export const STORIES: Record<string, StoryStep[]> = {
   ],
 
   pangeng: [
-    year(-1300), title('盘庚迁殷', 'Pan Geng Moves to Yin', '约前1300年 · 殷墟甲骨与青铜文明', 'c. 1300 BCE · Yinxu oracle bones & bronzes'),
+    year(-1300), title('盘庚迁殷', 'Pangeng Moves to Yin', '约前1300年 · 殷墟甲骨与青铜文明', 'c. 1300 BCE · Yinxu oracle bones & bronzes'),
     fly(114.2, 35.4, 22, 0.86),
-    cap('商朝前期因水患与内乱多次迁都，约前1300年商王盘庚迁都于殷（今河南安阳）。', 'After repeated capital moves, King Pan Geng relocates the Shang court to Yin (modern Anyang).'),
+    cap('商朝前期因水患与内乱多次迁都，约前1300年商王盘庚迁都于殷（今河南安阳）。', 'After repeated capital moves, King Pangeng relocates the Shang court to Yin (modern Anyang).'),
     { do: 'route', model: { kind: 'chariot' }, dur: 4.5, color: '#9c6b30', keep: true, label: lbl('盘庚迁殷', 'Move to Yin'),
       pts: [[113.65, 34.76], [113.9, 35.2], [114.15, 35.65], [114.35, 36.12]] },
     { do: 'spawn', lon: 114.35, lat: 36.12, model: { kind: 'palace', hero: 'capitals/cap_yinxu', style: 'story_yinxu' }, label: lbl('殷墟宫殿与甲骨', 'Yinxu & Oracle Bones') },
@@ -639,16 +639,16 @@ export const STORIES: Record<string, StoryStep[]> = {
   ],
 
   wencheng: [
-    title('文成公主入藏', 'Princess Wencheng', '641年 · 唐蕃和亲 · 促进吐蕃经济社会发展', '641 · Tang–Tubo marriage alliance'), year(640), fly(100, 33, 40, 0.85),
-    cap('641年，唐太宗以文成公主远嫁吐蕃赞普松赞干布，从长安踏上唐蕃古道。', '641: Princess Wencheng sets out from Chang’an along the Tang–Tubo road to wed Songtsen Gampo.'),
-    { do: 'route', model: { kind: 'tent' }, dur: 7, color: '#c0392b', keep: true, label: lbl('唐蕃古道', 'Tang–Tubo Ancient Road'),
+    title('文成公主入藏', 'Princess Wencheng', '641年 · 唐蕃和亲 · 促进吐蕃经济社会发展', '641 · Tang–Tibet marriage alliance'), year(640), fly(100, 33, 40, 0.85),
+    cap('641年，唐太宗以文成公主远嫁吐蕃赞普松赞干布，从长安踏上唐蕃古道。', '641: Princess Wencheng sets out from Chang’an along the Tang–Tibet road to wed Songtsen Gampo.'),
+    { do: 'route', model: { kind: 'tent' }, dur: 7, color: '#c0392b', keep: true, label: lbl('唐蕃古道', 'Tang–Tibet Ancient Road'),
       pts: [[108.94, 34.27], [105.7, 34.6], [103.8, 36.06], [101.78, 36.62], [101.1, 36.4], [99.6, 35.3], [97.0, 33.0], [94.0, 31.5], [92.0, 30.8], [91.11, 29.65]] },
     year(641),
     { do: 'spawn', lon: 91.11, lat: 29.65, model: { kind: 'temple', hero: 'sites-a/st_jokhang' }, label: lbl('逻些（拉萨）', 'Rasa (Lhasa)') },
     { do: 'fx', lon: 91.11, lat: 29.65, fx: 'glow', color: '#f1c40f', dur: 3 },
     banner(91.11, 29.65, '和同为一家', 'United as One Family', '#c0392b', lbl('谷物种子 · 历法医书 · 百工技艺', 'seeds, calendars, medicine & crafts')),
     orbit(35, 4, true),
-    cap('她带去谷物种子、药材、历法典籍与百工匠人，极大促进了吐蕃经济社会发展和汉藏友好关系。', 'She brings seeds, medical texts, calendars and artisans, fostering Tibetan development and lasting Tang–Tubo amity.', 4),
+    cap('她带去谷物种子、药材、历法典籍与百工匠人，极大促进了吐蕃经济社会发展和汉藏友好关系。', 'She brings seeds, medical texts, calendars and artisans, fostering Tibetan development and lasting Tang–Tibet amity.', 4),
   ],
 
   kaiyuan: [
@@ -801,11 +801,11 @@ export const STORIES: Record<string, StoryStep[]> = {
     { do: 'clash', lon: 114.37, lat: 33.0, a: '#1e8449', b: '#b7950b', winner: 'a', angle: 90, dur: 4, count: 22, units: ['horse', 'mixed'], formations: ['wings', 'circle'] },
     year(1234), banner(114.37, 33.0, '金亡', 'Jin falls', '#1e8449', lbl('1234年', '1234')),
     fly(112, 32, 52, 0.84),
-    { do: 'fleet', pts: [[114.2, 22.0], [113.4, 21.9], [113.08, 22.1]], model: 'warship', color: '#2471a3', count: 6, dur: 3, label: lbl('崖山', 'Yamen') },
+    { do: 'fleet', pts: [[114.2, 22.0], [113.4, 21.9], [113.08, 22.1]], model: 'warship', color: '#2471a3', count: 6, dur: 3, label: lbl('崖山', 'Yashan') },
     { do: 'fx', lon: 113.08, lat: 22.1, fx: 'fire', dur: 3, par: true },
     wipe(1280, 116.4, 39.9, '#1e8449', 4),
     year(1330), { do: 'highlight', polity: 'yuan', dur: 3, par: true }, orbit(30, 4, true),
-    cap('1279年崖山海战后南宋灭亡，元朝疆域空前辽阔。', '1279: the Southern Song falls after its last stand at Yamen; the Yuan rules a territory vaster than any before it.', 4),
+    cap('1279年崖山海战后南宋灭亡，元朝疆域空前辽阔。', '1279: the Southern Song falls after its last stand at Yashan; the Yuan rules a territory vaster than any before it.', 4),
   ],
 
   yuan_found: [
@@ -1080,9 +1080,9 @@ export const STORIES: Record<string, StoryStep[]> = {
   zuo_xinjiang: [
     year(1876), title('左宗棠收复新疆', 'Zuo Zongtang Recovers Xinjiang', '1876—1878年 · 抬棺出征 · 1884年新疆建省', '1876–1884 CE · “First the North, Then the South” & Xinjiang Province'),
     fly(92.0, 40.5, 42, 0.84),
-    cap('1865年阿古柏入侵新疆，1871年沙俄强占伊犁；1875年清廷命年逾六旬的左宗棠为钦差大臣，督办新疆军务。', 'Yakub Beg invades Xinjiang in 1865 and Russia seizes Ili in 1871; in 1875 the court sends the sixty-three-year-old Zuo Zongtang to recover the region.'),
+    cap('1865年阿古柏入侵新疆，1871年沙俄强占伊犁；1875年清廷命年逾六旬的左宗棠为钦差大臣，督办新疆军务。', 'Yaqub Beg invades Xinjiang in 1865 and Russia seizes Ili in 1871; in 1875 the court sends the sixty-three-year-old Zuo Zongtang to recover the region.'),
     { do: 'army', pts: [[103.8, 36.06], [98.5, 39.7], [93.5, 42.8], [87.62, 43.82]], color: '#8e44ad', dur: 4.5, count: 36, unit: 'mixed', label: lbl('左宗棠·刘锦棠西征军', 'Zuo Zongtang’s Army'), keep: true, follow: true },
-    banner(87.62, 43.82, '先北后南 · 缓进急战', 'North First, Then South', '#8e44ad', lbl('1876年收复乌鲁木齐', '1876 · Urumqi recovered')),
+    banner(87.62, 43.82, '先北后南 · 缓进急战', 'North First, Then South', '#8e44ad', lbl('1876年收复乌鲁木齐', '1876 · Ürümqi recovered')),
     { do: 'army', pts: [[87.62, 43.82], [86.15, 41.77], [80.26, 41.17], [75.99, 39.47]], color: '#8e44ad', dur: 4, count: 32, unit: 'horse', keep: true, follow: true },
     year(1878),
     { do: 'fx', lon: 75.99, lat: 39.47, fx: 'flag', color: '#8e44ad' },

@@ -367,7 +367,7 @@ const seats: Seat[] = [
   S('wansan', '完山州', 'Wansan', 127.15, 35.82, '韩国全州', { r: 200 }),
   S('mujin', '武珍州', 'Mujin', 126.85, 35.16, '韩国光州', { r: 220 }),
   S('bohai_old', '旧国（敖东城）', 'Old capital of Balhae', 128.23, 43.37, '吉林敦化', { r: 400 }),
-  S('bohai_up', '上京龙泉府', 'Upper capital of Balhae', 129.00, 44.00, '黑龙江宁安', { r: 450 }),
+  S('bohai_up', '上京龙泉府', 'Supreme Capital of Balhae', 129.00, 44.00, '黑龙江宁安', { r: 450 }),
   S('bohai_e', '率宾府', 'Solbin', 131.95, 43.80, '俄罗斯乌苏里斯克', { r: 350 }),
   S('fuyu_b', '扶余府', 'Buyeo prefecture', 125.17, 44.43, '吉林农安', { r: 380 }),
   // 日本 · 南海

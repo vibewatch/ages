@@ -45,7 +45,7 @@ export const EVENTS_MODERN: HistEvent[] = [
   ev({ id: 'zuo_xinjiang', y: 1876, end: 1884, k: 'war', at: 'urumqi', w: 2, m: 'army', c: 'g8a.2 hs1.5', who: [['左宗棠', 'Zuo Zongtang']],
     t: ['左宗棠收复新疆', 'Zuo Zongtang recovers Xinjiang'],
     s: ['中亚浩罕国阿古柏入侵新疆。1876年左宗棠率军收复新疆大部分地区，1881年通过谈判收回伊犁，1884年清政府设新疆省。',
-      'Zuo Zongtang recovered Xinjiang from Yakub Beg from 1876; Ili was returned by treaty in 1881 and Xinjiang became a province in 1884.'],
+      'Zuo Zongtang recovered Xinjiang from Yaqub Beg from 1876; Ili was returned by treaty in 1881 and Xinjiang became a province in 1884.'],
     p: [['1884年设新疆省', 'Xinjiang Province 1884'], ['抬棺出征', 'marched with his coffin']],
     wiki: ['左宗棠', 'Zuo Zongtang'] }),
   ev({ id: 'sino_french', y: 1883, end: 1885, k: 'war', at: [106.75, 21.97], w: 2, m: 'army', c: 'g8a.2 hs1.5', who: [['冯子材', 'Feng Zicai']],

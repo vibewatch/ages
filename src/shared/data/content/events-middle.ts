@@ -73,7 +73,7 @@ const SUI_L: Row[] = [
 const TANG_M: Row[] = [
   r(618, '李渊在长安称帝，建立唐朝', 'Li Yuan proclaims himself emperor at Chang’an and founds the Tang', CHANGAN, true),
   r(621, '李世民虎牢之战擒窦建德，王世充出洛阳投降', 'Li Shimin captures Dou Jiande at Hulao and Wang Shichong surrenders Luoyang', site(['虎牢关（今河南荥阳汜水镇）', 'Hulao Pass (Sishui, Xingyang, Henan)', 113.22, 34.83]), true),
-  r(624, '唐军平定辅公祏，江南归唐', 'Tang armies put down Fu Gongshi and the lower Yangzi comes under Tang rule', site(['丹阳（今江苏南京）', 'Danyang (Nanjing, Jiangsu)', 118.78, 32.06]), true),
+  r(624, '唐军平定辅公祏，江南归唐', 'Tang armies put down Fu Gongshi and the lower Yangtze comes under Tang rule', site(['丹阳（今江苏南京）', 'Danyang (Nanjing, Jiangsu)', 118.78, 32.06]), true),
   r(626, '李世民发动玄武门之变，随后即位为唐太宗', 'Li Shimin strikes at the Xuanwu Gate and soon takes the throne as Emperor Taizong', site(['玄武门（今陕西西安）', 'Xuanwu Gate (Xi’an, Shaanxi)', 108.94, 34.3])),
   r(628, '唐灭梁师都，完成全国统一', 'The Tang destroys Liang Shidu, the last rival regime, and completes the reunification', site(['朔方（今陕西靖边北）', 'Shuofang (north of Jingbian, Shaanxi)', 108.86, 37.99]), true),
   r(630, '李靖率军大破东突厥，擒颉利可汗；唐太宗被尊为“天可汗”', 'Li Jing crushes the Eastern Turks and captures the Illig Qaghan; Taizong is hailed as Heavenly Qaghan', site(['定襄（今内蒙古和林格尔）', 'Dingxiang (Horinger, Inner Mongolia)', 111.82, 40.38]), true),
@@ -117,7 +117,7 @@ const TANG_M: Row[] = [
   r(880, '黄巢攻入长安，称帝建国号大齐', 'Huang Chao takes Chang’an and proclaims himself emperor of Great Qi', site(['长安（今陕西西安）', 'Chang’an (Xi’an, Shaanxi)', 108.94, 34.26]), true),
   r(884, '黄巢兵败，死于狼虎谷', 'Huang Chao is defeated and dies at Langhu Valley', site(['狼虎谷（今山东莱芜）', 'Langhu Valley (Laiwu, Shandong)', 117.6, 36.2])),
   r(891, '王建攻取成都，据有西川', 'Wang Jian takes Chengdu and holds western Sichuan', site(['成都（今四川成都）', 'Chengdu (Sichuan)', 104.07, 30.67]), true),
-  r(902, '唐封杨行密为吴王，割据江淮', 'The Tang names Yang Xingmi Prince of Wu, master of the Yangzi–Huai lands', site(['扬州（今江苏扬州）', 'Yangzhou (Jiangsu)', 119.42, 32.39]), true),
+  r(902, '唐封杨行密为吴王，割据江淮', 'The Tang names Yang Xingmi Prince of Wu, master of the Yangtze–Huai lands', site(['扬州（今江苏扬州）', 'Yangzhou (Jiangsu)', 119.42, 32.39]), true),
   r(904, '朱全忠挟唐昭宗迁都洛阳，随即弑帝', 'Zhu Quanzhong forces Emperor Zhaozong to move the capital to Luoyang, then has him killed', LUOYANG),
 ];
 
@@ -175,7 +175,7 @@ const TANG_L: Row[] = [
   r(759, '杜甫途经新安、石壕，写下“三吏”“三别”', 'Passing through Xin’an and Shihao, Du Fu writes his Three Officers and Three Partings', site(['石壕村（今河南三门峡陕州）', 'Shihao (Shanzhou, Sanmenxia, Henan)', 111.6, 34.7])),
   r(762, '诗人李白病逝于当涂', 'Li Bai dies at Dangtu', site(['当涂（今安徽当涂）', 'Dangtu (Anhui)', 118.49, 31.55])),
   r(763, '吐蕃攻入长安，唐代宗出逃陕州', 'The Tibetans enter Chang’an and Emperor Daizong flees to Shanzhou', CHANGAN),
-  r(764, '刘晏整顿漕运，江淮粮米直达长安', 'Liu Yan reorganises grain shipping so that rice from the Yangzi and Huai reaches Chang’an', site(['扬州（今江苏扬州）', 'Yangzhou (Jiangsu)', 119.42, 32.39])),
+  r(764, '刘晏整顿漕运，江淮粮米直达长安', 'Liu Yan reorganises grain shipping so that rice from the Yangtze and Huai reaches Chang’an', site(['扬州（今江苏扬州）', 'Yangzhou (Jiangsu)', 119.42, 32.39])),
   r(765, '郭子仪单骑入回纥营，说动回纥共击吐蕃', 'Guo Ziyi rides alone into the Uyghur camp and wins them over against the Tibetans', site(['泾阳（今陕西泾阳）', 'Jingyang (Shaanxi)', 108.84, 34.53])),
   r(780, '唐德宗采纳杨炎建议，推行两税法', 'Emperor Dezong adopts Yang Yan’s two-tax system', CHANGAN),
   r(780, '陆羽撰成《茶经》，总结种茶、制茶和饮茶之法', 'Lu Yu completes the Classic of Tea on growing, making and drinking tea', site(['湖州（今浙江湖州）', 'Huzhou (Zhejiang)', 120.09, 30.89])),
@@ -224,7 +224,7 @@ const WUDAI_M: Row[] = [
   r(947, '契丹攻入开封灭后晋，改国号辽；刘知远在太原称帝建后汉', 'The Khitan take Kaifeng and end the Later Jin, renaming their state Liao; Liu Zhiyuan founds the Later Han', site(['开封（今河南开封）', 'Kaifeng (Henan)', 114.31, 34.8]), true),
   r(951, '郭威称帝建立后周；刘崇在太原建立北汉', 'Guo Wei founds the Later Zhou; Liu Chong founds the Northern Han at Taiyuan', site(['开封（今河南开封）', 'Kaifeng (Henan)', 114.31, 34.8]), true),
   r(951, '南唐攻灭马楚', 'The Southern Tang conquers the Chu of the Ma family', site(['潭州（今湖南长沙）', 'Tanzhou (Changsha, Hunan)', 112.94, 28.23]), true, 'm-wudai-951b'),
-  r(958, '后周世宗攻取南唐江北十四州', 'Emperor Shizong of the Later Zhou takes the fourteen Southern Tang prefectures north of the Yangzi', site(['扬州（今江苏扬州）', 'Yangzhou (Jiangsu)', 119.42, 32.39]), true),
+  r(958, '后周世宗攻取南唐江北十四州', 'Emperor Shizong of the Later Zhou takes the fourteen Southern Tang prefectures north of the Yangtze', site(['扬州（今江苏扬州）', 'Yangzhou (Jiangsu)', 119.42, 32.39]), true),
   r(959, '后周世宗北伐契丹，收复瓦桥、益津、淤口三关', 'Emperor Shizong marches against the Liao and recovers the three passes of Waqiao, Yijin and Yukou', site(['瓦桥关（今河北雄县）', 'Waqiao Pass (Xiong county, Hebei)', 116.1, 38.99]), true),
 ];
 
@@ -290,7 +290,7 @@ const BEISONG_L: Row[] = [
   r(1004, '宋真宗赐昌南镇名景德镇，此地以瓷器闻名', 'Emperor Zhenzong names Changnan town Jingdezhen after his era; it becomes famous for porcelain', site(['景德镇（今江西景德镇）', 'Jingdezhen (Jiangxi)', 117.18, 29.27])),
   r(1008, '宋真宗东封泰山', 'Emperor Zhenzong performs the feng sacrifice on Mount Tai', site(['泰山（今山东泰安）', 'Mount Tai (Tai’an, Shandong)', 117.1, 36.2])),
   r(1009, '应天府书院获朝廷赐额，成为著名书院', 'The court honours the Yingtian academy, which grows into a leading academy', site(['应天府（今河南商丘）', 'Yingtian (Shangqiu, Henan)', 115.65, 34.41])),
-  r(1012, '宋真宗从福建取占城稻种，分给江淮两浙推广', 'Emperor Zhenzong has Champa rice seed brought from Fujian and spread through the Yangzi and Huai lands', site(['福州（今福建福州）', 'Fuzhou (Fujian)', 119.3, 26.08])),
+  r(1012, '宋真宗从福建取占城稻种，分给江淮两浙推广', 'Emperor Zhenzong has Champa rice seed brought from Fujian and spread through the Yangtze and Huai lands', site(['福州（今福建福州）', 'Fuzhou (Fujian)', 119.3, 26.08])),
   r(1023, '宋在益州设交子务，发行官办纸币交子', 'The Song sets up a jiaozi office at Yizhou and issues official paper money', site(['益州（今四川成都）', 'Yizhou (Chengdu, Sichuan)', 104.07, 30.67])),
   r(1036, '李元昊命野利仁荣创制西夏文字', 'Li Yuanhao has Yeli Renrong devise the Tangut script', site(['兴庆府（今宁夏银川）', 'Xingqing (Yinchuan, Ningxia)', 106.23, 38.49])),
   r(1040, '西夏在三川口击败宋军', 'The Tanguts rout a Song army at Sanchuankou', site(['三川口（今陕西延安西北）', 'Sanchuankou (northwest of Yan’an, Shaanxi)', 109.4, 36.65])),
@@ -335,7 +335,7 @@ const BEISONG_L: Row[] = [
 
 const NANSONG_M: Row[] = [
   r(1127, '赵构在应天府即位，建立南宋', 'Zhao Gou takes the throne at Yingtian and the Southern Song begins', site(['应天府（今河南商丘）', 'Yingtian (Shangqiu, Henan)', 115.65, 34.41]), true),
-  r(1129, '完颜宗弼渡江攻宋，宋高宗逃往海上', 'Wanyan Zongbi crosses the Yangzi and Emperor Gaozong flees out to sea', site(['明州（今浙江宁波）', 'Mingzhou (Ningbo, Zhejiang)', 121.55, 29.87])),
+  r(1129, '完颜宗弼渡江攻宋，宋高宗逃往海上', 'Wanyan Zongbi crosses the Yangtze and Emperor Gaozong flees out to sea', site(['明州（今浙江宁波）', 'Mingzhou (Ningbo, Zhejiang)', 121.55, 29.87])),
   r(1130, '金立刘豫为帝，建立伪齐', 'The Jin set up Liu Yu as puppet emperor of Qi', site(['大名府（今河北大名）', 'Daming (Hebei)', 115.15, 36.28]), true),
   r(1132, '辽宗室大石在叶密立称帝，建立西辽', 'Yelü Dashi proclaims himself emperor and founds the Western Liao (Qara Khitai)', site(['叶密立（今新疆额敏）', 'Emil (Emin, Xinjiang)', 83.6, 46.5]), true),
   r(1138, '宋高宗定临安为行在，以此为都', 'Emperor Gaozong makes Lin’an his capital in all but name', LINAN),
@@ -357,12 +357,12 @@ const NANSONG_M: Row[] = [
   r(1271, '忽必烈定国号为大元', 'Kublai names his dynasty the Great Yuan', site(['大都（今北京）', 'Dadu (Beijing)', 116.4, 39.9])),
   r(1273, '元军攻破樊城，吕文焕以襄阳降元', 'Yuan forces take Fancheng and Lü Wenhuan surrenders Xiangyang', site(['襄阳（今湖北襄阳）', 'Xiangyang (Hubei)', 112.14, 32.04]), true),
   r(1276, '伯颜率元军攻入临安，宋恭帝出降', 'Bayan’s army enters Lin’an and the child emperor Gong surrenders', LINAN, true),
-  r(1279, '崖山海战宋军覆没，陆秀夫背负幼帝投海，南宋灭亡', 'The Song fleet is destroyed at Yamen; Lu Xiufu leaps into the sea with the boy emperor and the Southern Song ends', site(['崖山（今广东江门新会）', 'Yamen (Xinhui, Jiangmen, Guangdong)', 113.07, 22.33]), true),
+  r(1279, '崖山海战宋军覆没，陆秀夫背负幼帝投海，南宋灭亡', 'The Song fleet is destroyed at Yashan; Lu Xiufu leaps into the sea with the boy emperor and the Southern Song ends', site(['崖山（今广东江门新会）', 'Yashan (Xinhui, Jiangmen, Guangdong)', 113.07, 22.33]), true),
 ];
 
 const NANSONG_L: Row[] = [
   r(1128, '宗泽留守东京，连上奏章请宋高宗还都', 'Zong Ze holds Kaifeng and petitions again and again for Gaozong to return', BIANJING),
-  r(1130, '韩世忠率水师在黄天荡围困金兵', 'Han Shizhong traps the Jin fleet at Huangtiandang', site(['黄天荡（今江苏南京东北江面）', 'Huangtiandang (Yangzi northeast of Nanjing, Jiangsu)', 119.0, 32.2])),
+  r(1130, '韩世忠率水师在黄天荡围困金兵', 'Han Shizhong traps the Jin fleet at Huangtiandang', site(['黄天荡（今江苏南京东北江面）', 'Huangtiandang (Yangtze northeast of Nanjing, Jiangsu)', 119.0, 32.2])),
   r(1130, '钟相、杨幺在洞庭湖起兵', 'Zhong Xiang and Yang Yao rise on the Dongting lake', site(['洞庭湖（今湖南常德）', 'Dongting lake (Changde, Hunan)', 111.9, 29.0])),
   r(1131, '吴玠在和尚原击败金军', 'Wu Jie defeats the Jin at Heshangyuan', site(['和尚原（今陕西宝鸡）', 'Heshangyuan (Baoji, Shaanxi)', 107.1, 34.3])),
   r(1134, '岳飞北伐，收复襄阳等六郡', 'Yue Fei marches north and recovers Xiangyang and five other prefectures', site(['襄阳（今湖北襄阳）', 'Xiangyang (Hubei)', 112.14, 32.04])),

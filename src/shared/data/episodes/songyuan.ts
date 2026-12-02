@@ -160,7 +160,7 @@ export const SONGYUAN: Episode[] = [
         year: 916,
         text: {
           zh: '契丹人长期在辽河上游一带游牧渔猎。唐末中原大乱，首领耶律阿保机统一契丹各部，916年[[liao_found|建立契丹国]]，又命人[[l-wudai-5|创制契丹文字]]，向东[[m-wudai-926|攻灭渤海]]。契丹从此成为北方最强大的力量。',
-          en: 'The Khitans had long herded, hunted and fished along the upper Liao River. As the Tang heartland fell into chaos, their leader Yelü Abaoji united the Khitan tribes, [[liao_found|founded the Khitan state]] in 916, had a [[l-wudai-5|Khitan script created]] and [[m-wudai-926|destroyed Bohai]] to the east. The Khitans became the strongest power in the north.',
+          en: 'The Khitans had long herded, hunted and fished along the upper Liao River. As the Tang heartland fell into chaos, their leader Yelü Abaoji united the Khitan tribes, [[liao_found|founded the Khitan state]] in 916, had a [[l-wudai-5|Khitan script created]] and [[m-wudai-926|destroyed Balhae]] to the east. The Khitans became the strongest power in the north.',
         },
       },
       {
@@ -248,7 +248,7 @@ export const SONGYUAN: Episode[] = [
         q: { zh: '契丹能居高临下威胁中原，主要是因为得到了什么？', en: 'What above all let the Khitans threaten the Central Plain from strength?' },
         options: [
           { zh: '燕云十六州', en: 'The Sixteen Prefectures of Yan and Yun' },
-          { zh: '渤海国的旧地', en: 'The old lands of the Bohai kingdom' },
+          { zh: '渤海国的旧地', en: 'The old lands of the Balhae kingdom' },
           { zh: '西北的河西走廊', en: 'The Hexi Corridor in the northwest' },
           { zh: '都城开封', en: 'The capital Kaifeng' },
         ],
@@ -330,7 +330,7 @@ export const SONGYUAN: Episode[] = [
         year: 1227,
         text: {
           zh: '西夏立国近一百九十年。13世纪初，北方草原上的蒙古兴起，[[l-nansong-23|成吉思汗进攻西夏]]，1227年[[m-nansong-1227|蒙古灭西夏]]。西夏留下的文字和典籍保存至今，成为研究这段历史的珍贵资料。',
-          en: 'Western Xia lasted nearly 190 years. Early in the 13th century the Mongols rose on the steppe; [[l-nansong-23|Chinggis Khan attacked Xia]], and in 1227 [[m-nansong-1227|the Mongols destroyed it]]. The Tangut script and books that survive are precious evidence for this history.',
+          en: 'Western Xia lasted nearly 190 years. Early in the 13th century the Mongols rose on the steppe; [[l-nansong-23|Genghis Khan attacked Xia]], and in 1227 [[m-nansong-1227|the Mongols destroyed it]]. The Tangut script and books that survive are precious evidence for this history.',
         },
       },
     ],
@@ -1070,7 +1070,7 @@ export const SONGYUAN: Episode[] = [
     },
     answer: {
       zh: '1206年铁木真统一蒙古各部，建立蒙古政权。蒙古骑兵先后灭西夏、金，忽必烈即位后改国号为元、定都大都，又攻破襄阳、临安，1279年崖山一战，南宋灭亡。元朝结束了五代以来三百多年多个政权并立的局面，实现了空前规模的统一。',
-      en: 'In 1206 Temüjin united the Mongol tribes and founded the Mongol state. Mongol cavalry destroyed Xia and then Jin; Khubilai named his dynasty Yuan and made Dadu his capital, took Xiangyang and Lin’an, and in 1279 the battle of Yashan ended Southern Song. Yuan ended more than three centuries of rival regimes since the Five Dynasties and united the land on an unprecedented scale.',
+      en: 'In 1206 Temüjin united the Mongol tribes and founded the Mongol state. Mongol cavalry destroyed Xia and then Jin; Kublai named his dynasty Yuan and made Dadu his capital, took Xiangyang and Lin’an, and in 1279 the battle of Yashan ended Southern Song. Yuan ended more than three centuries of rival regimes since the Five Dynasties and united the land on an unprecedented scale.',
     },
     maps: [
       { year: 1206, label: { zh: '1206年 · 蒙古兴起', en: '1206 · the Mongols rise' } },
@@ -1083,14 +1083,14 @@ export const SONGYUAN: Episode[] = [
         year: 1206,
         text: {
           zh: '蒙古族很早就生活在额尔古纳河流域，后来西迁到蒙古草原。辽金时期，草原上各部互相攻杀，又受金的压制。铁木真经过多年征战统一了蒙古各部，1206年被推举为大汗，尊号[[genghis|成吉思汗]]，建立蒙古政权。',
-          en: 'The Mongols lived early on by the Ergune River and later moved west onto the Mongolian steppe. Under Liao and Jin the steppe tribes fought one another and were held down by Jin. After years of war Temüjin united the Mongol tribes; in 1206 he was raised as great khan with the title [[genghis|Chinggis Khan]], founding the Mongol state.',
+          en: 'The Mongols lived early on by the Ergune River and later moved west onto the Mongolian steppe. Under Liao and Jin the steppe tribes fought one another and were held down by Jin. After years of war Temüjin united the Mongol tribes; in 1206 he was raised as great khan with the title [[genghis|Genghis Khan]], founding the Mongol state.',
         },
       },
       {
         year: 1215,
         text: {
           zh: '成吉思汗把蒙古各部编成千户，平时放牧，战时出征，组成了强大的骑兵。他先[[l-nansong-23|进攻西夏]]，又南下攻金，1215年[[m-nansong-1215|攻占金中都]]。1219年起他又[[l-nansong-26|西征中亚]]，蒙古的势力远达欧亚各地。',
-          en: 'Chinggis Khan organised the tribes into units of a thousand households that herded in peace and rode to war together — a formidable cavalry. He [[l-nansong-23|attacked Xia]], then turned on Jin and in 1215 [[m-nansong-1215|took the Jin Central Capital]]. From 1219 he [[l-nansong-26|campaigned west into Central Asia]], and Mongol power reached across Eurasia.',
+          en: 'Genghis Khan organised the tribes into units of a thousand households that herded in peace and rode to war together — a formidable cavalry. He [[l-nansong-23|attacked Xia]], then turned on Jin and in 1215 [[m-nansong-1215|took the Jin Central Capital]]. From 1219 he [[l-nansong-26|campaigned west into Central Asia]], and Mongol power reached across Eurasia.',
         },
       },
     ],
@@ -1099,14 +1099,14 @@ export const SONGYUAN: Episode[] = [
         year: 1234,
         text: {
           zh: '1227年，蒙古[[m-nansong-1227|灭西夏]]，成吉思汗也在这一年病死。他的继承者联合南宋夹攻金，1234年[[m-nansong-1234|攻破蔡州]]，金朝灭亡。此后蒙古与南宋的战争展开。1253年，忽必烈[[m-nansong-1253|攻灭大理]]，从西南包抄南宋。',
-          en: 'In 1227 the Mongols [[m-nansong-1227|destroyed Xia]], and Chinggis Khan died that same year. His successors joined Southern Song to attack Jin, and in 1234 [[m-nansong-1234|took Caizhou]]: Jin was gone. War between the Mongols and Song followed. In 1253 Khubilai [[m-nansong-1253|conquered Dali]], outflanking Song from the southwest.',
+          en: 'In 1227 the Mongols [[m-nansong-1227|destroyed Xia]], and Genghis Khan died that same year. His successors joined Southern Song to attack Jin, and in 1234 [[m-nansong-1234|took Caizhou]]: Jin was gone. War between the Mongols and Song followed. In 1253 Kublai [[m-nansong-1253|conquered Dali]], outflanking Song from the southwest.',
         },
       },
       {
         year: 1271,
         text: {
           zh: '南宋军民顽强抵抗，1259年蒙哥汗[[m-nansong-1259|在钓鱼城下受挫]]，死于军中。忽必烈[[m-nansong-1260|即位为大汗]]，重用汉族儒士，采用汉法治理中原。1271年他[[yuan_found|定国号为元]]，次年定都大都。元军围困襄阳、樊城多年，1273年[[m-nansong-1273|攻破樊城]]，襄阳守将投降，南下的门户被打开。',
-          en: 'Song resisted stubbornly: in 1259 Möngke Khan [[m-nansong-1259|was halted before Diaoyu Fortress]] and died in the field. Khubilai [[m-nansong-1260|became great khan]], took Han Confucian scholars into his service and governed the Central Plain by Chinese methods. In 1271 he [[yuan_found|named his dynasty Yuan]] and the next year made Dadu his capital. After a siege of years, Yuan [[m-nansong-1273|took Fancheng]] in 1273, Xiangyang’s commander surrendered, and the road south lay open.',
+          en: 'Song resisted stubbornly: in 1259 Möngke Khan [[m-nansong-1259|was halted before Diaoyu Fortress]] and died in the field. Kublai [[m-nansong-1260|became great khan]], took Han Confucian scholars into his service and governed the Central Plain by Chinese methods. In 1271 he [[yuan_found|named his dynasty Yuan]] and the next year made Dadu his capital. After a siege of years, Yuan [[m-nansong-1273|took Fancheng]] in 1273, Xiangyang’s commander surrendered, and the road south lay open.',
         },
       },
       {
@@ -1133,21 +1133,21 @@ export const SONGYUAN: Episode[] = [
     ],
     events: ['genghis', 'l-nansong-23', 'm-nansong-1215', 'l-nansong-26', 'm-nansong-1227', 'm-nansong-1234', 'm-nansong-1253', 'm-nansong-1259', 'm-nansong-1260', 'yuan_found', 'm-nansong-1273', 'm-nansong-1276', 'l-nansong-49', 'm-nansong-1279'],
     people: [
-      { name: { zh: '成吉思汗（铁木真）', en: 'Chinggis Khan (Temüjin)' }, role: { zh: '统一蒙古各部，建立蒙古政权', en: 'United the Mongol tribes and founded the Mongol state' }, person: 'genghiskhan' },
-      { name: { zh: '忽必烈', en: 'Khubilai' }, role: { zh: '元世祖，建立元朝，统一全国', en: 'Emperor Shizu, founder of Yuan, who united China' }, person: 'kublaikhan' },
+      { name: { zh: '成吉思汗（铁木真）', en: 'Genghis Khan (Temüjin)' }, role: { zh: '统一蒙古各部，建立蒙古政权', en: 'United the Mongol tribes and founded the Mongol state' }, person: 'genghiskhan' },
+      { name: { zh: '忽必烈', en: 'Kublai' }, role: { zh: '元世祖，建立元朝，统一全国', en: 'Emperor Shizu, founder of Yuan, who united China' }, person: 'kublaikhan' },
       { name: { zh: '文天祥', en: 'Wen Tianxiang' }, role: { zh: '南宋大臣，起兵抗元，被俘不屈', en: 'Song minister who fought Yuan and would not yield when captured' }, person: 'wentianxiang' },
       { name: { zh: '陆秀夫', en: 'Lu Xiufu' }, role: { zh: '南宋大臣，崖山战败后背帝投海', en: 'Song minister who drowned with the child emperor at Yashan' }, person: 'luxiufu' },
     ],
     terms: [
-      { term: { zh: '成吉思汗', en: 'Chinggis Khan' }, def: { zh: '1206年蒙古各部推举铁木真为大汗时给他的尊号。', en: 'The title given to Temüjin when the Mongol tribes raised him as great khan in 1206.' } },
-      { term: { zh: '千户制', en: 'Thousand-household system' }, def: { zh: '成吉思汗把蒙古百姓编为千户，平时生产、战时出征的军政合一制度。', en: 'Chinggis Khan’s grouping of his people into units of a thousand households, at once civil and military.' } },
-      { term: { zh: '汉法', en: 'Chinese methods (hanfa)' }, def: { zh: '中原王朝传统的统治制度和方法，忽必烈用来治理汉地。', en: 'The traditional institutions of Chinese dynasties, which Khubilai used to govern the Han lands.' } },
+      { term: { zh: '成吉思汗', en: 'Genghis Khan' }, def: { zh: '1206年蒙古各部推举铁木真为大汗时给他的尊号。', en: 'The title given to Temüjin when the Mongol tribes raised him as great khan in 1206.' } },
+      { term: { zh: '千户制', en: 'Thousand-household system' }, def: { zh: '成吉思汗把蒙古百姓编为千户，平时生产、战时出征的军政合一制度。', en: 'Genghis Khan’s grouping of his people into units of a thousand households, at once civil and military.' } },
+      { term: { zh: '汉法', en: 'Chinese methods (hanfa)' }, def: { zh: '中原王朝传统的统治制度和方法，忽必烈用来治理汉地。', en: 'The traditional institutions of Chinese dynasties, which Kublai used to govern the Han lands.' } },
     ],
     sources: [
       {
         quote: { zh: '可建国号曰大元，盖取《易经》“乾元”之义。', en: 'Let the dynasty be named Great Yuan, taking the meaning of “qian yuan”, the great origin, in the Book of Changes.' },
-        cite: { zh: '忽必烈《建国号诏》（1271年），见《元史·世祖本纪》', en: 'Khubilai, Edict naming the dynasty (1271), in History of Yuan, Annals of Shizu' },
-        gloss: { zh: '忽必烈从儒家经典中选取国号，表明他要以中原王朝的身份统治天下。', en: 'Khubilai took his dynasty’s name from a Confucian classic: he meant to rule as a Chinese dynasty.' },
+        cite: { zh: '忽必烈《建国号诏》（1271年），见《元史·世祖本纪》', en: 'Kublai, Edict naming the dynasty (1271), in History of Yuan, Annals of Shizu' },
+        gloss: { zh: '忽必烈从儒家经典中选取国号，表明他要以中原王朝的身份统治天下。', en: 'Kublai took his dynasty’s name from a Confucian classic: he meant to rule as a Chinese dynasty.' },
       },
       {
         quote: { zh: '人生自古谁无死？留取丹心照汗青。', en: 'Since ancient times, who has not died? Let me leave a loyal heart to shine in the annals.' },
@@ -1163,8 +1163,8 @@ export const SONGYUAN: Episode[] = [
       {
         q: { zh: '1206年发生的重大事件是什么？', en: 'What happened in 1206?' },
         options: [
-          { zh: '铁木真统一蒙古，号成吉思汗', en: 'Temüjin united the Mongols as Chinggis Khan' },
-          { zh: '忽必烈改国号为元，并定都大都', en: 'Khubilai named his state Yuan and made Dadu its capital' },
+          { zh: '铁木真统一蒙古，号成吉思汗', en: 'Temüjin united the Mongols as Genghis Khan' },
+          { zh: '忽必烈改国号为元，并定都大都', en: 'Kublai named his state Yuan and made Dadu its capital' },
           { zh: '崖山一战，南宋灭亡', en: 'Southern Song fell after the battle of Yashan' },
           { zh: '金灭辽', en: 'Jin destroyed Liao' },
         ],
@@ -1183,7 +1183,7 @@ export const SONGYUAN: Episode[] = [
         why: { zh: '西夏亡于1227年，金亡于1234年，南宋亡于1279年。', en: 'Xia fell in 1227, Jin in 1234, Southern Song in 1279.' },
       },
       {
-        q: { zh: '忽必烈取《易经》“乾元”之义定国号为元，说明了什么？', en: 'Khubilai named Yuan after “qian yuan” in the Book of Changes. What does this show?' },
+        q: { zh: '忽必烈取《易经》“乾元”之义定国号为元，说明了什么？', en: 'Kublai named Yuan after “qian yuan” in the Book of Changes. What does this show?' },
         options: [
           { zh: '他接受中原文化，以中原王朝自居', en: 'He embraced Chinese culture and ruled as a Chinese dynasty' },
           { zh: '他准备放弃中原退回草原', en: 'He planned to leave China for the steppe' },
@@ -1219,14 +1219,14 @@ export const SONGYUAN: Episode[] = [
         year: 1280,
         text: {
           zh: '元朝的疆域“北逾阴山，西极流沙，东尽辽左，南越海表”，超过以往任何朝代，生活着蒙古、汉、藏、畏兀儿等众多民族。草原的旧制度和中原的郡县制度怎样结合，是元朝统治者面临的难题。忽必烈采用汉法，同时保留了许多蒙古旧俗。',
-          en: 'Yuan’s territory “passed the Yin Mountains in the north, reached the shifting sands in the west, took in all of Liaodong in the east and crossed the seas in the south” — larger than any dynasty before, home to Mongols, Han, Tibetans, Uyghurs and many more. How to join steppe ways with China’s system of counties was the rulers’ problem; Khubilai used Chinese methods while keeping many Mongol customs.',
+          en: 'Yuan’s territory “passed the Yin Mountains in the north, reached the shifting sands in the west, took in all of Liaodong in the east and crossed the seas in the south” — larger than any dynasty before, home to Mongols, Han, Tibetans, Uyghurs and many more. How to join steppe ways with China’s system of counties was the rulers’ problem; Kublai used Chinese methods while keeping many Mongol customs.',
         },
       },
       {
         year: 1247,
         text: {
           zh: '早在1247年，西藏萨迦派首领萨迦班智达就与蒙古宗王阔端[[m-nansong-1247|在凉州会谈]]，西藏归附蒙古。忽必烈即位后，尊萨迦派的八思巴为国师，后来又尊为帝师，让他统领全国佛教和西藏事务；八思巴还奉命创制了蒙古新字。',
-          en: 'As early as 1247 Sakya Pandita, head of the Sakya school in Tibet, [[m-nansong-1247|met the Mongol prince Köden at Liangzhou]], and Tibet submitted to the Mongols. Khubilai made the Sakya lama Phagpa his State Preceptor and later Imperial Preceptor, in charge of Buddhism across the realm and of Tibetan affairs; Phagpa also created a new script for Mongolian at his command.',
+          en: 'As early as 1247 Sakya Pandita, head of the Sakya school in Tibet, [[m-nansong-1247|met the Mongol prince Köden at Liangzhou]], and Tibet submitted to the Mongols. Kublai made the Sakya lama Phagpa his State Preceptor and later Imperial Preceptor, in charge of Buddhism across the realm and of Tibetan affairs; Phagpa also created a new script for Mongolian at his command.',
         },
       },
     ],
@@ -1270,7 +1270,7 @@ export const SONGYUAN: Episode[] = [
     ],
     events: ['m-nansong-1247', 'xingsheng', 'm-yuan-1288', 'l-yuan-2', 'm-yuan-1344', 'l-yuan-17', 'm-yuan-1351', 'm-yuan-1356', 'm-yuan-1363', 'm-yuan-1368'],
     people: [
-      { name: { zh: '忽必烈', en: 'Khubilai' }, role: { zh: '元世祖，确立行省制度', en: 'Emperor Shizu, who set up the provincial system' }, person: 'kublaikhan' },
+      { name: { zh: '忽必烈', en: 'Kublai' }, role: { zh: '元世祖，确立行省制度', en: 'Emperor Shizu, who set up the provincial system' }, person: 'kublaikhan' },
       { name: { zh: '萨迦班智达', en: 'Sakya Pandita' }, role: { zh: '西藏萨迦派首领，凉州会谈促成西藏归附', en: 'Head of the Sakya school, whose Liangzhou meeting brought Tibet into the Mongol realm' }, person: 'sabanzhida' },
       { name: { zh: '八思巴', en: 'Phagpa' }, role: { zh: '元朝帝师，统领佛教和西藏事务，创制蒙古新字', en: 'Yuan Imperial Preceptor over Buddhism and Tibet, creator of a new Mongolian script' }, person: 'basiba' },
       { name: { zh: '朱元璋', en: 'Zhu Yuanzhang' }, role: { zh: '在元末起义中崛起，建立明朝', en: 'Rose in the late Yuan revolts and founded Ming' }, person: 'zhuyuanzhang' },
@@ -1356,7 +1356,7 @@ export const SONGYUAN: Episode[] = [
         year: 1267,
         text: {
           zh: '忽必烈决定把统治中心移到燕京一带。1267年，刘秉忠[[l-nansong-43|规划营建大都]]：城市方正，街道笔直，宫城坐落在全城的中轴线上，规模宏大。1272年元朝[[yuan_found|定都大都]]。大都既靠近蒙古草原，又便于控制中原，很快成为全国的政治中心和繁华的商业都市。',
-          en: 'Khubilai decided to move his seat to the Yanjing area. In 1267 Liu Bingzhong [[l-nansong-43|laid out Dadu]]: a square city of straight streets with the palace on its central axis, built on a grand scale. In 1272 Yuan [[yuan_found|made Dadu its capital]]. Close to the steppe yet able to command the Central Plain, it soon became the political centre and a thriving commercial city.',
+          en: 'Kublai decided to move his seat to the Yanjing area. In 1267 Liu Bingzhong [[l-nansong-43|laid out Dadu]]: a square city of straight streets with the palace on its central axis, built on a grand scale. In 1272 Yuan [[yuan_found|made Dadu its capital]]. Close to the steppe yet able to command the Central Plain, it soon became the political centre and a thriving commercial city.',
         },
       },
       {

@@ -189,9 +189,9 @@ const seats: Seat[] = [
   S('gumo', '姑墨', 'Gumo', 80.26, 41.17, '新疆阿克苏', { r: 340 }),
   S('qiuci', '延城（龟兹）', 'Yancheng (Kucha)', 82.96, 41.70, '新疆库车', { r: 380 }),
   S('wulei', '乌垒（都护治）', 'Wulei (seat of the Protector General)', 84.35, 41.75, '新疆轮台东', { r: 360, b: 20 }),
-  S('yanqi', '员渠（焉耆）', 'Yuanqu (Karasahr)', 86.57, 42.06, '新疆焉耆', { r: 340 }),
+  S('yanqi', '员渠（焉耆）', 'Yuanqu (Karashahr)', 86.57, 42.06, '新疆焉耆', { r: 340 }),
   // neighbours
-  S('xiongnu', '匈奴（阴山以北）', 'Xiongnu (north of the Yin Shan)', 107.00, 42.30, '内蒙古阴山以北', { r: 800 }),
+  S('xiongnu', '匈奴（阴山以北）', 'Xiongnu (north of the Yin Mountains)', 107.00, 42.30, '内蒙古阴山以北', { r: 800 }),
   S('xiongnu_n', '单于庭', 'Court of the Chanyu', 103.00, 47.30, '蒙古国中部', { r: 1100 }),
   S('xiongnu_e', '匈奴左地', 'Xiongnu, left (eastern) lands', 114.50, 46.50, '蒙古国东部', { r: 900 }),
   S('xiongnu_w', '匈奴右地', 'Xiongnu, right (western) lands', 94.00, 45.50, '蒙古国西部', { r: 900 }),

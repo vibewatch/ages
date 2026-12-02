@@ -524,7 +524,7 @@ export const SUITANG: Episode[] = [
     },
     answer: {
       zh: '唐朝对各族采取比较开明的政策：通过和亲加深与吐蕃的友好，通过册封把回纥、渤海、南诏的首领纳入唐朝体系，在西域设都护府进行管辖。虽然也有战争，但和平交往是主流，各族之间的经济文化交流和民族交融不断加深。',
-      en: 'The Tang followed a fairly open policy towards other peoples: marriage alliances deepened friendship with Tibet, granting titles brought the rulers of the Uyghurs, Bohai and Nanzhao into the Tang order, and protectorates governed the Western Regions. There were wars too, but peaceful contact was the main current, and trade, culture and the mixing of peoples grew ever deeper.',
+      en: 'The Tang followed a fairly open policy towards other peoples: marriage alliances deepened friendship with Tibet, granting titles brought the rulers of the Uyghurs, Balhae and Nanzhao into the Tang order, and protectorates governed the Western Regions. There were wars too, but peaceful contact was the main current, and trade, culture and the mixing of peoples grew ever deeper.',
     },
     maps: [
       { year: 641, label: { zh: '641年 · 文成公主入藏', en: '641 · Princess Wencheng goes to Tibet' } },
@@ -557,7 +557,7 @@ export const SUITANG: Episode[] = [
       {
         text: {
           zh: '对北方和东北，唐朝多用册封。744年[[m-tang-744|回纥统一各部]]，唐玄宗封其首领为怀仁可汗；回纥后来出兵帮助唐朝平定安史之乱，788年[[l-tang-59|请求改称回鹘]]。靺鞨首领大祚荣[[m-tang-698|建立政权]]，713年[[l-tang-31|被唐朝封为渤海郡王]]，渤海仿照唐朝制度，被称为“海东盛国”。',
-          en: 'To the north and north-east the Tang mostly granted titles. When [[m-tang-744|the Uyghurs united their tribes]] in 744, Xuanzong named their leader the Huairen Qaghan; Uyghur troops later helped the Tang put down the An Lushan rebellion, and in 788 [[l-tang-59|they asked that their name be written Huihu instead of Huihe]]. The Mohe leader Da Zuorong [[m-tang-698|founded a state]] and in 713 [[l-tang-31|was made Prince of Bohai by the Tang]]; Bohai copied Tang institutions and was called “the flourishing state east of the sea”.',
+          en: 'To the north and north-east the Tang mostly granted titles. When [[m-tang-744|the Uyghurs united their tribes]] in 744, Xuanzong named their leader the Huairen Qaghan; Uyghur troops later helped the Tang put down the An Lushan rebellion, and in 788 [[l-tang-59|they asked that their name be written Huihu instead of Huihe]]. The Mohe leader Da Zuorong [[m-tang-698|founded a state]] and in 713 [[l-tang-31|was made Prince of Bohai by the Tang]]; Balhae copied Tang institutions and was called “the flourishing state east of the sea”.',
         },
       },
       {
@@ -587,7 +587,7 @@ export const SUITANG: Episode[] = [
       { name: { zh: '唐太宗', en: 'Emperor Taizong' }, role: { zh: '被北方各族尊为“天可汗”', en: 'Hailed by the northern peoples as “Heavenly Qaghan”' }, person: 'lishimin' },
       { name: { zh: '松赞干布', en: 'Songtsen Gampo' }, role: { zh: '吐蕃赞普，统一青藏高原', en: 'Tibetan king who united the plateau' }, person: 'songzanganbu' },
       { name: { zh: '文成公主', en: 'Princess Wencheng' }, role: { zh: '远嫁吐蕃，促进唐蕃友好', en: 'Married into Tibet, furthering Tang–Tibetan friendship' }, person: 'wencheng' },
-      { name: { zh: '大祚荣', en: 'Da Zuorong' }, role: { zh: '靺鞨首领，渤海政权建立者', en: 'Mohe leader who founded Bohai' }, person: 'dazuorong' },
+      { name: { zh: '大祚荣', en: 'Da Zuorong' }, role: { zh: '靺鞨首领，渤海政权建立者', en: 'Mohe leader who founded Balhae' }, person: 'dazuorong' },
       { name: { zh: '皮逻阁', en: 'Piluoge' }, role: { zh: '南诏首领，统一六诏', en: 'Nanzhao ruler who united the Six Zhao' }, person: 'piluoge' },
     ],
     terms: [

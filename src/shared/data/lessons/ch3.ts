@@ -143,7 +143,7 @@ export const CH3: Lesson[] = [
       {
         year: 9, at: [111, 34, 40],
         title: { zh: '西汉的衰落', en: 'The decline of the Western Han' },
-        body: { zh: '西汉后期土地兼并严重，外戚专权。公元9年外戚王莽夺取皇位，建立新朝；他的改制失败，引发绿林、赤眉起义，新朝很快灭亡。', en: 'Late in the Western Han the rich swallowed up land and consort clans held power. In 9 CE the consort-clan regent Wang Mang took the throne and founded the Xin; his reforms failed, the Lulin and Red Eyebrows rose, and Xin soon fell.' },
+        body: { zh: '西汉后期土地兼并严重，外戚专权。公元9年外戚王莽夺取皇位，建立新朝；他的改制失败，引发绿林、赤眉起义，新朝很快灭亡。', en: 'Late in the Western Han the rich swallowed up land and consort clans held power. In 9 CE the consort-clan regent Wang Mang took the throne and founded the Xin; his reforms failed, the Lülin and Red Eyebrows rose, and Xin soon fell.' },
         src: { zh: '统编版七年级上册第三单元 · 《汉书·王莽传》', en: 'PEP textbook, Grade 7 vol. 1, unit 3 · Hanshu, Biography of Wang Mang' },
       },
       {

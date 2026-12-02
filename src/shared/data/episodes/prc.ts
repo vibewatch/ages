@@ -46,7 +46,7 @@ export const PRC: Episode[] = [
       {
         text: {
           zh: '1949年10月1日下午，北京天安门广场举行[[founding|开国大典]]。毛泽东在城楼上宣告中华人民共和国中央人民政府成立，并按动电钮升起第一面五星红旗，随后朱德总司令检阅了受阅部队。当天，周恩来被任命为政务院总理兼外交部长。新中国成立后，解放军继续进军，到1950年，除西藏等地外，大陆基本获得解放。',
-          en: 'On the afternoon of 1 October 1949 the [[founding|founding ceremony]] was held in Tian’anmen Square. From the gate tower Mao Zedong proclaimed the founding of the Central People’s Government of the People’s Republic of China and pressed the button that raised the first five-star red flag; then the commander-in-chief Zhu De reviewed the parade. That day Zhou Enlai was appointed premier of the Government Administration Council and foreign minister. The PLA kept advancing, and by 1950 the mainland, apart from Tibet and a few other areas, had been liberated.',
+          en: 'On the afternoon of 1 October 1949 the [[founding|founding ceremony]] was held in Tiananmen Square. From the gate tower Mao Zedong proclaimed the founding of the Central People’s Government of the People’s Republic of China and pressed the button that raised the first five-star red flag; then the commander-in-chief Zhu De reviewed the parade. That day Zhou Enlai was appointed premier of the Government Administration Council and foreign minister. The PLA kept advancing, and by 1950 the mainland, apart from Tibet and a few other areas, had been liberated.',
         },
       },
     ],

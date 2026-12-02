@@ -482,7 +482,7 @@ export const NEIGHBOUR_SEATS: Seat[] = [
   S('kerulen', '克鲁伦河诸部', 'Kherlen tribes', 113.50, 47.50, '蒙古国东方省', { r: 750 }),
   S('naiman', '乃蛮（阿尔泰）', 'Naiman (Altai)', 91.60, 48.00, '蒙古国科布多', { r: 1100 }),
   S('mieerqi', '蔑儿乞（色楞格河）', 'Merkit (Selenga)', 106.00, 50.50, '俄罗斯布里亚特南部', { r: 1000 }),
-  S('wanggu', '汪古（阴山北）', 'Ongud (north of Yinshan)', 110.50, 42.00, '内蒙古达茂旗', { r: 450 }),
+  S('wanggu', '汪古（阴山北）', 'Ongud (north of the Yin Mountains)', 110.50, 42.00, '内蒙古达茂旗', { r: 450 }),
   S('huining', '按出虎水（会宁）', 'Anchuhu river (Huining)', 126.95, 45.52, '黑龙江哈尔滨阿城', { r: 500 }),
   S('hulan', '蒲与路（女真北部）', 'Puyu (northern Jurchen)', 126.25, 48.03, '黑龙江克东', { r: 700 }),
   S('suping', '恤品（速频）', 'Xupin (Supin)', 131.95, 43.80, '俄罗斯乌苏里斯克', { r: 650 }),
