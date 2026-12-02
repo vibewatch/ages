@@ -109,7 +109,7 @@ export const TRAILS: Trail[] = [
         event: 'jianzhen',
         year: 753,
         title: { zh: '鉴真东渡与海上交通', en: 'Jianzhen Sails to Japan' },
-        note: { zh: '唐代海陆并举：西通波斯大食，东连日本新罗，鉴真六次东渡传播医药与建筑技艺。', en: 'Tang maritime routes linked Yangzhou and Guangzhou with Japan and the Persian Gulf; Jianzhen reached Nara in 753.' },
+        note: { zh: '唐代海陆并举：西通波斯大食，东连日本新罗，鉴真六次东渡传播医药与建筑技艺。', en: 'Tang maritime routes linked Yangzhou and Guangzhou with Japan and the Persian Gulf; Jianzhen reached Japan at the end of 753.' },
       },
       {
         event: 'south_shift',
@@ -272,7 +272,7 @@ export const TRAILS: Trail[] = [
         event: 'wencheng',
         year: 641,
         title: { zh: '唐太宗“天可汗”与文成公主入藏', en: 'Tang “Heavenly Qaghan” & Princess Wencheng' },
-        note: { zh: '唐朝以开放政策处理民族关系，设安西、北庭都护府，641年文成公主入藏促进唐蕃亲善。', en: 'Honored as “Heavenly Qaghan” by northern peoples, Tang Taizong also sent Princess Wencheng to Tibet in 641, inaugurating Tang–Tuban ties.' },
+        note: { zh: '唐朝以开放政策处理民族关系，设安西、北庭都护府，641年文成公主入藏促进唐蕃亲善。', en: 'Honored as “Heavenly Qaghan” by northern peoples, Tang Taizong also sent Princess Wencheng to Tibet in 641, strengthening Tang–Tubo ties.' },
       },
       {
         event: 'chanyuan',

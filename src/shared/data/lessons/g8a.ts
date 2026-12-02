@@ -51,7 +51,7 @@ export const G8A: Lesson[] = [
   },
   {
     id: 'g8a-2', book: 'g8a', unit: 2, minutes: 14,
-    title: { zh: '近代化的早期探索与民族危机的加剧', en: 'Early modernisation and a deepening national crisis' },
+    title: { zh: '早期现代化的初步探索和民族危机加剧', en: 'First steps towards modernisation and a deepening national crisis' },
     blurb: { zh: '洋务运动、甲午战争、戊戌变法和八国联军侵华。', en: 'The Self-Strengthening Movement, the war of 1894, the 1898 reform and the Eight-Nation Alliance.' },
     steps: [
       {
@@ -169,7 +169,7 @@ export const G8A: Lesson[] = [
   },
   {
     id: 'g8a-4', book: 'g8a', unit: 4, minutes: 12,
-    title: { zh: '新民主主义革命的开始', en: 'The beginning of the New Democratic Revolution' },
+    title: { zh: '新民主主义革命的兴起', en: 'The rise of the New Democratic Revolution' },
     blurb: { zh: '新文化运动、五四运动和中国共产党的诞生。', en: 'The New Culture Movement, the May Fourth Movement and the founding of the Communist Party of China.' },
     steps: [
       {
@@ -219,7 +219,7 @@ export const G8A: Lesson[] = [
   },
   {
     id: 'g8a-5', book: 'g8a', unit: 5, minutes: 14,
-    title: { zh: '从国共合作到国共对立', en: 'From KMT–CPC cooperation to confrontation' },
+    title: { zh: '从国共合作到农村革命根据地的建立', en: 'From KMT–CPC cooperation to the rural revolutionary base areas' },
     blurb: { zh: '国共合作与北伐，南昌起义与井冈山道路，红军长征。', en: 'The first united front and the Northern Expedition, the Nanchang Uprising and the Jinggangshan road, and the Long March.' },
     steps: [
       {

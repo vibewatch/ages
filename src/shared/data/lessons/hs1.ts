@@ -350,7 +350,7 @@ export const HS1: Lesson[] = [
   {
     id: 'hs1-6', book: 'hs1', unit: 6, minutes: 12,
     title: { zh: '辛亥革命与中华民国的建立', en: 'The 1911 Revolution and the Republic of China' },
-    blurb: { zh: '清末新政与预备立宪，同盟会与三民主义，武昌起义和中华民国成立，辛亥革命的意义与局限。', en: 'Late Qing reforms, the Tongmenghui (Revolutionary Alliance) and the Three Principles, the Wuchang Uprising and the Republic: what 1911 achieved and what it did not.' },
+    blurb: { zh: '清末新政与预备立宪，同盟会与三民主义，武昌起义和中华民国成立，辛亥革命的意义与局限，北洋统治与新文化运动。', en: 'Late Qing reforms, the Tongmenghui (Revolutionary Alliance) and the Three Principles, the Wuchang Uprising and the Republic: what 1911 achieved and what it did not; then Beiyang rule and the New Culture Movement.' },
     steps: [
       {
         year: 1901, at: [116, 34, 55],
@@ -383,6 +383,15 @@ export const HS1: Lesson[] = [
         body: { zh: '袁世凯在北京就任临时大总统后，1913年派人刺杀宋教仁，又以武力镇压孙中山发动的“二次革命”。此后他解散国会，1914年废除《中华民国临时约法》，把大权集于一身。', en: 'Once provisional president in Beijing, Yuan Shikai had Song Jiaoren assassinated in 1913 and crushed by force the “Second Revolution” Sun Yat-sen launched against him. He then dissolved parliament and in 1914 scrapped the Provisional Constitution, gathering all power into his own hands.' },
       },
       { ev: 'huguo' },
+      {
+        year: 1914, at: [112, 33, 70],
+        title: { zh: '北洋统治下的中国', en: 'China under the Beiyang warlords' },
+        body: { zh: '第一次世界大战期间，欧洲列强暂时放松对华经济侵略，民族资本主义进入发展的“短暂的春天”，工人阶级队伍壮大；北洋政府则掀起尊孔复古逆流。', en: 'During the First World War the European powers eased their economic grip on China; Chinese industry enjoyed a brief spring and the working class grew, while the Beiyang government promoted a return to Confucian orthodoxy.' },
+      },
+      {
+        ev: 'xinwenhua',
+        body: { zh: '新文化运动高举民主和科学两面大旗，是一次空前的思想解放运动。俄国十月革命后，李大钊等开始在中国宣传马克思主义。', en: 'The New Culture Movement raised the banners of democracy and science, an unprecedented liberation of thought. After the October Revolution Li Dazhao and others began to spread Marxism in China.' },
+      },
     ],
     checks: [
       {
@@ -410,22 +419,14 @@ export const HS1: Lesson[] = [
       { zh: '同盟会是第一个全国性的资产阶级革命政党，三民主义是资产阶级民主革命纲领。', en: 'The Revolutionary Alliance was the first nationwide bourgeois revolutionary party, and the Three Principles its democratic programme.' },
       { zh: '辛亥革命推翻了清朝统治，结束了两千多年的君主专制制度，使民主共和观念深入人心。', en: 'The 1911 Revolution overthrew the Qing, ended two thousand years of monarchy and made democratic republicanism take root.' },
       { zh: '《临时约法》是第一部资产阶级共和国性质的宪法文件；辛亥革命没有改变中国社会性质，果实被袁世凯窃取。', en: 'The Provisional Constitution was the first of a bourgeois republic; but the revolution left society unchanged and Yuan Shikai seized its fruits.' },
+      { zh: '新文化运动高举民主和科学两面大旗，是一次空前的思想解放运动。', en: 'The New Culture Movement raised the banners of democracy and science: an unprecedented liberation of thought.' },
     ],
   },
   {
     id: 'hs1-7', book: 'hs1', unit: 7, minutes: 15,
     title: { zh: '中国共产党成立与新民主主义革命兴起', en: 'The founding of the CPC and the rise of the New Democratic Revolution' },
-    blurb: { zh: '新文化运动与五四运动，中国共产党诞生，国共合作与国民革命，土地革命和农村包围城市道路，长征与遵义会议。', en: 'New Culture and May Fourth, the birth of the CPC, the National Revolution, the agrarian revolution and its rural road to power, the Long March and Zunyi.' },
+    blurb: { zh: '五四运动，中国共产党诞生，国共合作与国民革命，土地革命和农村包围城市道路，长征与遵义会议。', en: 'May Fourth, the birth of the CPC, the National Revolution, the agrarian revolution and its rural road to power, the Long March and Zunyi.' },
     steps: [
-      {
-        year: 1914, at: [112, 33, 70],
-        title: { zh: '北洋统治下的中国', en: 'China under the Beiyang warlords' },
-        body: { zh: '第一次世界大战期间，欧洲列强暂时放松对华经济侵略，民族资本主义进入发展的“短暂的春天”，工人阶级队伍壮大；北洋政府则掀起尊孔复古逆流。', en: 'During the First World War the European powers eased their economic grip on China; Chinese industry enjoyed a brief spring and the working class grew, while the Beiyang government promoted a return to Confucian orthodoxy.' },
-      },
-      {
-        ev: 'xinwenhua',
-        body: { zh: '新文化运动高举民主和科学两面大旗，是一次空前的思想解放运动。俄国十月革命后，李大钊等开始在中国宣传马克思主义。', en: 'The New Culture Movement raised the banners of democracy and science, an unprecedented liberation of thought. After the October Revolution Li Dazhao and others began to spread Marxism in China.' },
-      },
       {
         ev: 'may4',
         body: { zh: '五四运动是一次彻底反帝反封建的爱国运动，中国工人阶级开始登上政治舞台，是中国新民主主义革命的开端。', en: 'The May Fourth Movement was a thoroughly anti-imperialist, anti-feudal patriotic movement; the working class entered politics, and it marks the start of the New Democratic Revolution.' },
@@ -472,11 +473,11 @@ export const HS1: Lesson[] = [
         answer: 3, ev: 'zunyi',
         why: { zh: '遵义会议纠正了“左”倾错误的军事指挥，在最危急的关头挽救了党、挽救了红军、挽救了中国革命；土地革命方针由八七会议确定。', en: 'Zunyi corrected the leftist military command and saved the Party, the Red Army and the revolution at its darkest hour; the land-revolution course was set at the August 7th meeting.' },
       },
-      { order: ['xinwenhua', 'may4', 'cpc_found', 'huangpu', 'nanchang'] },
+      { order: ['may4', 'cpc_found', 'huangpu', 'nanchang', 'zunyi'] },
       { where: 'jinggang', tol: 300 },
     ],
     keys: [
-      { zh: '新文化运动是思想解放运动，五四运动是新民主主义革命的开端。', en: 'New Culture liberated thought; May Fourth began the New Democratic Revolution.' },
+      { zh: '五四运动是新民主主义革命的开端。', en: 'May Fourth began the New Democratic Revolution.' },
       { zh: '中国共产党的成立是开天辟地的大事变，中国革命从此面目焕然一新。', en: 'The founding of the CPC was epoch-making and transformed the Chinese revolution.' },
       { zh: '国民大革命失败后，中国共产党开辟了农村包围城市、武装夺取政权的革命道路。', en: 'After 1927 the CPC opened the road of surrounding the cities from the countryside and seizing power by arms.' },
       { zh: '遵义会议是党的历史上一个生死攸关的转折点。', en: 'The Zunyi Conference was a life-or-death turning point in Party history.' },

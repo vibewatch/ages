@@ -58,7 +58,7 @@ export const CHAPTERS: Chapter[] = [
   }, ['paleo', 'neo'], ['peking_man', 'hemudu', 'banpo', 'liangzhu', 'huangdi'], ['g7a-1']),
   C(2, 'early-states', '夏商周：早期国家', 'Xia, Shang and Zhou: the first states', [-2070, -221], {
     zh: '王朝出现，青铜与甲骨文兴起；周的分封制瓦解后，春秋战国在变法与百家争鸣中走向统一。',
-    en: 'Dynasties appear, with bronze and the first writing; as Zhou’s feudal order breaks down, reforms and the Hundred Schools of Thought push the warring states towards unity.',
+    en: 'Dynasties appear, with bronze and oracle-bone writing; as Zhou’s feudal order breaks down, reforms and the Hundred Schools of Thought push the warring states towards unity.',
   }, ['xia', 'shang', 'wzhou', 'chunqiu', 'zhanguo'], ['xia_found', 'pangeng', 'fenfeng', 'confucius', 'shangyang', 'baijia'], ['g7a-2']),
   C(3, 'qin-han', '秦汉：大一统', 'Qin and Han: one empire', [-221, 220], {
     zh: '秦建立第一个统一的中央集权国家，统一文字、货币和度量衡；汉巩固大一统，并经丝绸之路连通西域。',

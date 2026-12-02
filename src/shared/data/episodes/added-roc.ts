@@ -3,7 +3,7 @@ import type { HistEvent } from '../types.ts';
 
 /** Events the Republic episodes (roc.ts) name that the corpus lacked (八上 units 4–5). */
 export const ADDED_ROC: HistEvent[] = [
-  ev({ id: 'ep-kuangren', y: 1918, k: 'culture', at: [116.4, 39.93], w: 2, m: 'scroll', c: 'g8a.4 hs1.7',
+  ev({ id: 'ep-kuangren', y: 1918, k: 'culture', at: [116.4, 39.93], w: 2, m: 'scroll', c: 'g8a.4 hs1.6',
     t: ['鲁迅发表《狂人日记》', 'Lu Xun publishes A Madman’s Diary'],
     s: ['1918年，鲁迅在《新青年》上发表《狂人日记》，这是我国第一篇现代白话小说，借“狂人”之口揭露旧礼教“吃人”的本质。',
       'In 1918 Lu Xun published A Madman’s Diary in New Youth, China’s first modern vernacular short story, exposing the old ritual code as something that “ate people”.'],

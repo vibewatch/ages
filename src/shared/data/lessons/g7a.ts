@@ -4,7 +4,7 @@ import type { Lesson } from '../types.ts';
 export const G7A: Lesson[] = [
   {
     id: 'g7a-1', book: 'g7a', unit: 1, minutes: 12,
-    title: { zh: '史前时期：远古人类与文明起源', en: 'Prehistory: early humans and the dawn of civilisation' },
+    title: { zh: '史前时期：原始社会与中华文明的起源', en: 'Prehistory: primitive society and the dawn of Chinese civilisation' },
     blurb: { zh: '从元谋人、北京人到河姆渡、半坡的农耕村落，再到良渚古城与炎黄、尧舜禹的传说。', en: 'From Yuanmou and Peking Man to the farming villages of Hemudu and Banpo, the city of Liangzhu and the legends of the first rulers.' },
     steps: [
       {
@@ -56,7 +56,7 @@ export const G7A: Lesson[] = [
   },
   {
     id: 'g7a-2', book: 'g7a', unit: 2, minutes: 12,
-    title: { zh: '夏商周：早期国家与社会变革', en: 'Xia, Shang and Zhou: early states and social change' },
+    title: { zh: '夏商周：王朝更替和向封建社会的过渡', en: 'Xia, Shang and Zhou: changing dynasties and the move to feudal society' },
     blurb: { zh: '夏朝建立，商朝留下甲骨文和青铜器，西周实行分封制；春秋争霸、战国变法与百家争鸣推动社会变革。', en: 'The Xia founds the first dynasty, the Shang leaves oracle bones and bronzes, the Zhou rules by enfeoffment; then rival lords, reforms and the Hundred Schools transform society.' },
     steps: [
       {
@@ -117,7 +117,7 @@ export const G7A: Lesson[] = [
   },
   {
     id: 'g7a-3', book: 'g7a', unit: 3, minutes: 12,
-    title: { zh: '秦汉：大一统国家的建立和巩固', en: 'Qin and Han: building and securing a unified state' },
+    title: { zh: '秦汉：统一多民族封建国家的建立和巩固', en: 'Qin and Han: building and securing a unified multi-ethnic state' },
     blurb: { zh: '秦统一六国，汉朝巩固大一统，张骞打通西域。', en: 'Qin unites the Warring States, Han secures the empire and Zhang Qian opens the Western Regions.' },
     steps: [
       {
