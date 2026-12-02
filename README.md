@@ -47,7 +47,7 @@ npm run dev            # http://localhost:5174
 npm run build          # typecheck (app config) + production build → dist/
 npm run preview        # serve dist/ on http://localhost:4173
 ```
-The app is fully static: deploy `dist/` to any static host. Pushes to `main` publish to GitHub Pages (`https://ages.genisisiq.com/`) via `.github/workflows/pages.yml`; `.github/workflows/ci.yml` typechecks, unit-tests, builds and runs the Playwright suite on every push and pull request. Wikipedia, fine terrain tiles and music require network access; Wikipedia calls the public MediaWiki API directly from the browser.
+The app is fully static: deploy `dist/` to any static host. `.github/workflows/ci.yml` typechecks, unit-tests, builds and runs the Playwright suite on every push and pull request. When CI passes on `main`, `.github/workflows/pages.yml` publishes that commit to GitHub Pages (`https://ages.genisisiq.com/`); a failing commit is never deployed. Wikipedia, fine terrain tiles and music require network access; Wikipedia calls the public MediaWiki API directly from the browser.
 
 `index.html` sets a strict Content-Security-Policy (the site itself, the Wikipedia API, Wikimedia images and recordings, the terrain tiles; no eval, no plugins, no inline script but the boot script, allowed by its hash) and `no-referrer`. A new outside host must be added there. If you edit the inline boot script, replace its `sha256-…` in `script-src` too: `tests/unit/csp.test.ts` fails and prints the value it expected, or compute it from the exact text between `<script>` and `</script>`:
 ```bash

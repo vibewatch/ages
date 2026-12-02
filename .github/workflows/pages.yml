@@ -1,7 +1,10 @@
 name: Deploy to GitHub Pages
 
+# Deploys only a commit that passed CI (typecheck, unit tests, build and the e2e suite) on main.
 on:
-  push:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
     branches: [main]
   workflow_dispatch:
 
@@ -10,15 +13,19 @@ permissions:
   pages: write
   id-token: write
 
+# A newer passing commit waits for the running deploy rather than cancelling it half-way.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
@@ -26,8 +33,6 @@ jobs:
       - run: npm ci
       - id: pages
         uses: actions/configure-pages@v5
-      - run: npm run typecheck
-      - run: npm test
       - run: npm run build
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
