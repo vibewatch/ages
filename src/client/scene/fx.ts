@@ -481,10 +481,13 @@ export class Fx {
     const tmp = new THREE.Vector3();
     let k = 0;
     it.update = (_dt, t, sc) => {
-      line.frame(k, sc, !!carrier);
-      if (o.sea && it.label && k < 1) { it.label.pos.copy(this.at(path, k, tmp).pos).setY(1.3 * sc); this.boundsDirty = true; }
+      // a hidden stroke (a sea leg) needs no re-laying or head placement
+      if (!o.sea) line.frame(k, sc, !!carrier);
+      const seaLabel = o.sea && k < 1 ? it.label : undefined;
+      if (!carrier && !seaLabel) return;
+      const a = this.at(path, k, tmp);
+      if (seaLabel) { seaLabel.pos.copy(a.pos).setY(1.3 * sc); this.boundsDirty = true; }
       if (carrier) {
-        const a = this.at(path, k, tmp);
         carrier.position.copy(a.pos);
         carrier.position.y = Math.max(a.pos.y - 0.03, -0.02);
         carrier.rotation.y = Math.atan2(a.dir.x, a.dir.z);
@@ -620,11 +623,14 @@ export class Fx {
    */
   async army(o: ArmyOpts, layer: Layer = 'story'): Promise<void> {
     const s = scaleFor(this.view.goalDist);
-    const pts = o.pts && o.pts.length >= 2 ? o.pts : bow(o.from ?? o.pts![0], o.to ?? o.pts![o.pts!.length - 1]);
+    const bowed = !(o.pts && o.pts.length >= 2);
+    const pts = bowed ? bow(o.from ?? o.pts![0], o.to ?? o.pts![o.pts!.length - 1]) : o.pts!;
     const path = this.path(pts, 0.035);
     const line = this.trailArrow(path, o.color, { dim: o.retreat, weight: o.trail ? 1 : 1.15 });
-    // no line across the sea: a sea leg, or a short approach arrow (from → to) whose bow runs over water
-    line.obj.visible = !o.sea && !(!(o.pts && o.pts.length >= 2) && pts.slice(1, -1).some(([lon, lat]) => !this.geo.isLand(lon, lat)));
+    // no line across the sea: a sea leg, or a short approach arrow (from → to) whose bow runs over water (the land
+    // mask is loaded before any Fx exists; without it isLand says land, so the arrow would be drawn)
+    const drawn = !o.sea && !(bowed && pts.slice(1, -1).some(([lon, lat]) => !this.geo.isLand(lon, lat)));
+    line.obj.visible = drawn;
     const n = Math.min(48, o.count ?? 30);
     const unit = o.unit ?? 'foot';
     const troops = this.formation(deploy(o.formation ?? 'column', unit, n, this.year), o.color, unit);
@@ -641,7 +647,7 @@ export class Fx {
     const q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), v = new THREE.Vector3(), sc = new THREE.Vector3(), tmp = new THREE.Vector3();
     it.update = (_dt, t, scale) => {
       const z = Math.min(scale, s * 1.5);
-      line.frame(k, scale, false);
+      if (drawn) line.frame(k, scale, false);
       const hd = this.at(path, k, tmp);
       const yaw = Math.atan2(hd.dir.x, hd.dir.z);
       q.setFromAxisAngle(up, yaw);
@@ -995,7 +1001,7 @@ export class Fx {
     let k = 0, sailing = true;
     const up = new THREE.Vector3(0, 1, 0), tmp = new THREE.Vector3(), v = new THREE.Vector3();
     it.update = (_dt, t, scale) => {
-      line.frame(k, scale, true);
+      if (o.river) line.frame(k, scale, true);
       const z = Math.min(scale, s * 1.4), gap = 0.75 * z;
       const hd = this.at(path, k, tmp);
       const sideV = new THREE.Vector3().crossVectors(up, hd.dir).normalize();

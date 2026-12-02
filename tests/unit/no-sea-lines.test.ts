@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { JOURNEYS, WORKS } from '../../src/shared/data/corpus.ts';
-import { STORIES, drawnLine, journeyLegs, journeyStory } from '../../src/shared/data/stories.ts';
+import type { JourneyStop } from '../../src/shared/data/corpus.ts';
+import { STORIES, drawnLine, journeyLegs, journeyStory, legPoints, runDurations } from '../../src/shared/data/stories.ts';
 import type { LonLat, StoryStep } from '../../src/shared/data/types.ts';
 
 /**
@@ -92,6 +93,65 @@ describe('no line is drawn across the sea', () => {
       const labelled = journeyStory(j).filter(s => (s.do === 'route' || s.do === 'army') && s.label);
       expect(labelled.length, j.id).toBe(1);
       expect('sea' in labelled[0] && labelled[0].sea, j.id).toBeFalsy();
+    }
+  });
+});
+
+describe('journey legs split into land and sea runs', () => {
+  const at = (lon: number, lat: number, more: Partial<JourneyStop> = {}) => ({ lon, lat, ...more }) as JourneyStop;
+  const A = at(110, 30);
+
+  it('splits [start, ...via, stop] by segment, runs sharing their joining point', () => {
+    const s = at(116, 30, { via: [[112, 30], [113, 30], [114, 30]], sea: [1, 2] });
+    expect(journeyLegs(A, s)).toEqual([
+      { pts: [[110, 30], [112, 30]], sea: false },
+      { pts: [[112, 30], [113, 30], [114, 30]], sea: true },
+      { pts: [[114, 30], [116, 30]], sea: false },
+    ]);
+    expect(journeyLegs(A, at(116, 30, { via: [[112, 30]], sea: true }))).toEqual([{ pts: [[110, 30], [112, 30], [116, 30]], sea: true }]);
+    expect(journeyLegs(A, at(116, 30, { via: [[112, 30]] }))).toEqual([{ pts: [[110, 30], [112, 30], [116, 30]], sea: false }]);
+    // the last segment alone; `from` replaces the previous stop as the start
+    expect(journeyLegs(A, at(116, 30, { from: [111, 31], via: [[112, 30]], sea: [1] }))).toEqual([
+      { pts: [[111, 31], [112, 30]], sea: false },
+      { pts: [[112, 30], [116, 30]], sea: true },
+    ]);
+  });
+
+  it('flags only segments that exist', () => {
+    for (const j of JOURNEYS) j.stops.forEach((s, i) => {
+      if (i === 0 || !Array.isArray(s.sea)) return;
+      const segs = legPoints(j.stops[i - 1], s).length - 1;
+      expect(s.sea.length, `${j.id} ${s.name.zh}`).toBeGreaterThan(0);
+      for (const k of s.sea) expect(Number.isInteger(k) && k >= 0 && k < segs, `${j.id} ${s.name.zh} segment ${k} of ${segs}`).toBe(true);
+    });
+  });
+
+  it('shares a leg’s time by length, with a short beat at least, adding up to the whole', () => {
+    const sum = (xs: number[]) => xs.reduce((a, x) => a + x, 0);
+    expect(runDurations([{ pts: [[0, 0], [5, 0]] }], 4)).toEqual([4]);
+    // a narrow strait between two long land runs still gets its beat, and the total is unchanged
+    const d = runDurations([{ pts: [[0, 0], [6, 0]] }, { pts: [[6, 0], [6.1, 0]] }, { pts: [[6.1, 0], [10, 0]] }], 7);
+    expect(sum(d)).toBeCloseTo(7, 9);
+    expect(d[1]).toBeGreaterThanOrEqual(0.8);
+    expect(d[0]).toBeGreaterThan(d[2]);
+    // many runs in a short leg: the beat shrinks rather than overrunning the leg
+    const many = runDurations(Array.from({ length: 5 }, (_, i) => ({ pts: [[i, 0], [i + 0.01, 0]] as LonLat[] })), 2.5);
+    expect(sum(many)).toBeCloseTo(2.5, 9);
+    for (const x of many) expect(x).toBeGreaterThan(0);
+    // zero-length runs: an even split, never NaN
+    expect(runDurations([{ pts: [[1, 1], [1, 1]] }, { pts: [[1, 1], [1, 1]] }], 3)).toEqual([1.5, 1.5]);
+  });
+
+  it('a journey story travels every run in order, each with a finite time', () => {
+    for (const j of JOURNEYS) {
+      const moves = journeyStory(j).filter(s => s.do === 'route' || s.do === 'army');
+      const runs = j.stops.slice(1).flatMap((s, i) => journeyLegs(j.stops[i], s));
+      expect(moves.length, j.id).toBe(runs.length);
+      moves.forEach((m, i) => {
+        expect(m.do === 'route' || m.do === 'army' ? m.pts : null, j.id).toEqual(runs[i].pts);
+        expect(!!('sea' in m && m.sea), `${j.id} run ${i}`).toBe(runs[i].sea);
+        expect(m.do === 'route' || m.do === 'army' ? Number.isFinite(m.dur) && m.dur > 0 : false, j.id).toBe(true);
+      });
     }
   });
 });

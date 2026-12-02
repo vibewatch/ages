@@ -1765,12 +1765,16 @@ export function drawnLine(st: StoryStep): LonLat[] | null {
 
 const pathLength = (pts: LonLat[]): number => pts.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]), 0);
 
+/** The points of the leg into stop `s`: from the previous stop (or `s.from`) through `s.via` to `s`. */
+export const legPoints = (prev: JourneyStop, s: JourneyStop): LonLat[] => [s.from ?? [prev.lon, prev.lat], ...(s.via ?? []), [s.lon, s.lat]];
+
 /**
  * The leg from `prev` to stop `s`, as [start, ...via, stop], split into runs over land and by sea (`s.sea`: the whole
- * leg, or the listed segments). Sea runs are travelled without a line: no line is drawn across the sea.
+ * leg, or the listed segments). Sea runs are travelled without a line: no line is drawn across the sea. Consecutive
+ * runs share their joining point.
  */
 export function journeyLegs(prev: JourneyStop, s: JourneyStop): { pts: LonLat[]; sea: boolean }[] {
-  const pts: LonLat[] = [s.from ?? [prev.lon, prev.lat], ...(s.via ?? []), [s.lon, s.lat]];
+  const pts = legPoints(prev, s);
   const atSea = (k: number) => s.sea === true || (Array.isArray(s.sea) && s.sea.includes(k));
   const runs: { pts: LonLat[]; sea: boolean }[] = [];
   for (let k = 0; k < pts.length - 1; k++) {
@@ -1779,6 +1783,16 @@ export function journeyLegs(prev: JourneyStop, s: JourneyStop): { pts: LonLat[];
     else runs.push({ pts: [pts[k], pts[k + 1]], sea: atSea(k) });
   }
   return runs;
+}
+
+/**
+ * A leg's time (`dur` seconds) shared among its runs by length, each run getting at least a short beat (0.8 s, less when
+ * there are many runs) so a narrow strait is still seen being crossed; the shares always add up to `dur`.
+ */
+export function runDurations(runs: { pts: LonLat[] }[], dur: number): number[] {
+  const n = runs.length, floor = Math.min(0.8, dur / (2 * n));
+  const lens = runs.map(r => pathLength(r.pts)), total = lens.reduce((a, l) => a + l, 0);
+  return lens.map(l => floor + (dur - n * floor) * (total > 0 ? l / total : 1 / n));
 }
 
 /**
@@ -1799,7 +1813,7 @@ export function journeyStory(j: Journey): StoryStep[] {
   st.forEach((s, i) => {
     if (i > 0) {
       const prev = st[i - 1];
-      const pts: LonLat[] = [s.from ?? [prev.lon, prev.lat], ...(s.via ?? []), [s.lon, s.lat]];
+      const pts = legPoints(prev, s);
       const lons = pts.map(p => p[0]), lats = pts.map(p => p[1]);
       const span = Math.max((Math.max(...lons) - Math.min(...lons)) * 0.8, Math.max(...lats) - Math.min(...lats));
       const dur = Math.min(7, Math.max(2.5, span * 0.6));
@@ -1807,16 +1821,15 @@ export function journeyStory(j: Journey): StoryStep[] {
         dist: Math.min(56, Math.max(16, span * 2.2 + 10)), tilt: 0.85, dur: 2, par: true });
       if (s.year !== prev.year) steps.push({ do: 'year', year: s.year });
       // a leg in runs over land (drawn) and by sea (the traveller moves on, no line), each taking its share of the time
-      const runs = journeyLegs(prev, s), total = runs.reduce((a, r) => a + pathLength(r.pts), 0) || 1;
-      let labelled = i !== named;
-      for (const r of runs) {
-        const d = Math.max(0.8, (dur * pathLength(r.pts)) / total), sea = r.sea ? { sea: true } : {};
-        const label = !labelled && !r.sea ? { label: j.short } : {};
-        if (!r.sea) labelled = true;
+      const runs = journeyLegs(prev, s), durs = runDurations(runs, dur);
+      // the named leg carries the journey's name on its first run over land
+      const lab = i === named ? runs.findIndex(r => !r.sea) : -1;
+      runs.forEach((r, ri) => {
+        const extra = { ...(r.sea ? { sea: true } : {}), ...(ri === lab ? { label: j.short } : {}) };
         steps.push(who === 'army' || 'army' in who
-          ? { do: 'army', pts: r.pts, color: j.color, dur: d, count: 26, unit: who === 'army' ? 'mixed' : who.army as Troops, keep: true, trail: true, ...sea, ...label }
-          : { do: 'route', pts: r.pts, color: j.color, dur: d, keep: true, trail: true, model: { kind: 'traveller', year: s.year, ...who }, ...sea, ...label });
-      }
+          ? { do: 'army', pts: r.pts, color: j.color, dur: durs[ri], count: 26, unit: who === 'army' ? 'mixed' : who.army as Troops, keep: true, trail: true, ...extra }
+          : { do: 'route', pts: r.pts, color: j.color, dur: durs[ri], keep: true, trail: true, model: { kind: 'traveller', year: s.year, ...who }, ...extra });
+      });
     }
     steps.push(
       { do: 'banner', lon: s.lon, lat: s.lat, text: s.name, sub: s.title, color: j.color, dur: 6 },
