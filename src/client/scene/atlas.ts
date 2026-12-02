@@ -820,8 +820,9 @@ export class Atlas {
     const snapOk = this.shapes ? this.shapes.hydrate(snap) : true;
     const lakes = this.shapes?.lakes(y) ?? [];
     const cmpSnap = this.compareYear != null ? snapshotAt(this.compareYear) : null;
-    // the compared phase's borders (or the previous phase's borders) as a dashed outline, so the change is visible
-    let ghost = this.layers.territory ? (cmpSnap ?? (this.layers.ghost ? previousSnap(snap) : null)) : null;
+    // the compared phase's borders (or the previous phase's borders) as a dashed outline, so the change is visible; none
+    // before the first phase, where the period page (and its 关闭对比) is hidden
+    let ghost = snap && this.layers.territory ? (cmpSnap ?? (this.layers.ghost ? previousSnap(snap) : null)) : null;
     const ghostOk = !ghost || !this.shapes || this.shapes.hydrate(ghost);
     // the dashed outline joins once its own chapter lands
     if (!ghostOk) ghost = null;

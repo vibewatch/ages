@@ -8,7 +8,7 @@ import { PLACE } from '../../shared/data/places.ts';
 import { journeyStory } from '../../shared/data/stories.ts';
 import { TRAIL } from '../../shared/data/trails.ts';
 import type { Episode, Era, HistEvent, Lesson, Place, Wiki, Year } from '../../shared/data/types.ts';
-import { phaseAt } from '../../shared/lib/chronicle.ts';
+import { compareYearOf, phaseAt } from '../../shared/lib/chronicle.ts';
 import { addYears, clampYear } from '../../shared/lib/timeline.ts';
 import { lang, onLang, setLang, t } from '../lib/i18n.ts';
 import { readLink, writeLink, type LinkState } from '../lib/link.ts';
@@ -236,8 +236,8 @@ export class App {
       },
     });
     this.wire();
-    if (link.compare != null) {
-      const cmpYear = clampYear(link.compare);
+    const cmpYear = compareYearOf(link.compare);
+    if (cmpYear != null) {
       this.atlas.setCompareYear(cmpYear);
       this.period.setCompare(cmpYear);
     }
@@ -252,7 +252,7 @@ export class App {
     const linked = subjects.length > 0 || link.year != null || link.compare != null;
     // a link that named nothing we know (#e=gone) or a year out of range: the address shows what is actually open
     const named = location.hash.length > 1 && /(^|[#&])(e|event|era|p|place|person|life|j|journey|lesson|trail|ep)=/.test(location.hash);
-    if ((named && !subjects.length) || (link.year != null && clampYear(link.year) !== link.year)) this.syncLink();
+    if ((named && !subjects.length) || (link.year != null && clampYear(link.year) !== link.year) || (link.compare != null && cmpYear !== link.compare)) this.syncLink();
     // the learning path is the starting point: it opens on arrival unless a link names a subject or the learner closed it
     if (!linked && load<boolean>('pathOpen', true, v => typeof v === 'boolean')) this.showPath(true, false);
     this.ready = true;
@@ -378,7 +378,7 @@ export class App {
     try {
       const l = readLink();
       if (l.lang && l.lang !== lang) setLang(l.lang, false);
-      const cmp = l.compare != null ? clampYear(l.compare) : null;
+      const cmp = compareYearOf(l.compare);
       if (cmp !== this.period.compareYear) this.setCompare(cmp, false);
       // a classroom playlist pasted into an open tab (only the hash changes, so the page does not reload)
       if (this.openShared(new URLSearchParams(location.hash.slice(1)))) return;
@@ -622,7 +622,7 @@ export class App {
   // ------------------------------------------------------------------------------------------------ compare & links
 
   private setCompare(cy: Year | null, saveLink = true): void {
-    const cmp = cy != null ? clampYear(cy) : null;
+    const cmp = compareYearOf(cy);
     this.atlas.setCompareYear(cmp);
     this.period.setCompare(cmp);
     if (this.card.open && this.card.era) this.card.render();
@@ -634,9 +634,11 @@ export class App {
     if (cmp == null) return;
     const oldYear = this.timeline.year;
     this.timeline.setPlaying(false);
-    this.atlas.setCompareYear(oldYear);
-    this.period.setCompare(oldYear);
+    // through setCompare, so an open era card re-marks its 对比中 phase; the address is written last, as saveYear
+    // leaves it alone while an event card is open (which would keep the old cmp)
+    this.setCompare(oldYear, false);
     this.timeline.set(cmp, true);
+    this.syncLink();
   }
 
   private linkExtras(l = lang): { trail?: string; trailStop?: number; compare?: number; lang: Lang } {

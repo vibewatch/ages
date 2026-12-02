@@ -2,7 +2,7 @@ import { EVENTS } from '../data/events.ts';
 import { ERAS } from '../data/eras.ts';
 import { SNAPSHOTS } from '../data/territories.ts';
 import type { Era, HistEvent, Snapshot, Year } from '../data/types.ts';
-import { eraAt } from './timeline.ts';
+import { clampYear, eraAt } from './timeline.ts';
 
 /** The chronicle (大事年表): every Chinese-history event in time order, textbook events first within a year. */
 export const CHRONICLE: HistEvent[] = EVENTS.filter(e => e.scope === 'china');
@@ -76,6 +76,14 @@ export function phaseAt(y: Year, list: Snapshot[] = SNAPSHOTS): Phase | null {
   const k = groupKey(snap);
   const group = list.filter(s => groupKey(s) === k);
   return { snap, group, index: group.indexOf(snap), from: snap.year, to: snapEnd(snap, list) };
+}
+
+/** The year a comparison can use (a link's `cmp`, a chosen phase): clamped to the timeline, never year 0, and null when no
+ * territorial phase covers it (before the Xia) — such a year would leave a comparison with nothing to show or clear. */
+export function compareYearOf(y: number | null | undefined): Year | null {
+  if (y == null || !Number.isFinite(y)) return null;
+  const c = clampYear(y);
+  return phaseAt(c) ? c : null;
 }
 
 /** The phase before `s` on the timeline (for the ghost outline of the previous borders). */

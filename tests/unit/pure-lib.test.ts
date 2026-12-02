@@ -6,7 +6,7 @@ import { dict, kindName, setLang, t, type Key } from '../../src/client/lib/i18n.
 import { importedEvents, personNamed, shortTitle } from '../../src/shared/data/corpus.ts';
 import { EVENTS } from '../../src/shared/data/events.ts';
 import type { HistEvent, Snapshot } from '../../src/shared/data/types.ts';
-import { snapEnd } from '../../src/shared/lib/chronicle.ts';
+import { compareYearOf, snapEnd } from '../../src/shared/lib/chronicle.ts';
 import { years } from '../../src/shared/lib/course.ts';
 import { rng } from '../../src/shared/lib/quiz.ts';
 import { parseYearQuery } from '../../src/shared/lib/search.ts';
@@ -290,6 +290,18 @@ describe('data helpers', () => {
     expect(has(curated(-1, 0))).toBe(false);
     expect(has(curated(2, 0))).toBe(true);
     expect(has(curated(0, 3))).toBe(true);
+  });
+
+  it('compareYearOf keeps a comparable year, folds year 0 to 1 CE and drops years no territorial phase covers', () => {
+    expect(compareYearOf(-221)).toBe(-221);
+    expect(compareYearOf(0)).toBe(1);
+    expect(compareYearOf(-2070)).toBe(-2070);
+    expect(compareYearOf(-5000)).toBeNull();
+    expect(compareYearOf(YEAR_MIN - 1)).toBeNull();
+    expect(compareYearOf(YEAR_MAX + 50)).toBe(YEAR_MAX);
+    expect(compareYearOf(null)).toBeNull();
+    expect(compareYearOf(undefined)).toBeNull();
+    expect(compareYearOf(Number.NaN)).toBeNull();
   });
 
   it('snapEnd stops at its own end, the year before the next phase, or the end of the timeline', () => {
