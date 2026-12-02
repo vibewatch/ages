@@ -699,7 +699,7 @@ const L: Record<string, E[]> = {
     ['lingwu', '灵州', 'Lingzhou', 907, 960, 'm'],
     ['tongwan', '夏州', 'Xiazhou', 907, 960, 'm', '定难军节度使李氏（党项）世袭于此。', 'Hereditary seat of the Tangut Li clan, governors of the Dingnan Army.'],
     ['dunhuang', '沙州', 'Shazhou', 907, 960, 'm', '归义军曹氏治下，与中原遣使往来。', 'Ruled by the Cao family of the Guiyi Army, who kept up embassies to the central plain.'],
-    ['zhangye', '甘州', 'Ganzhou', 907, 960, 'm', '甘州回鹘的牙帐所在。', 'Court of the Ganzhou Uighurs.'],
+    ['zhangye', '甘州', 'Ganzhou', 907, 960, 'm', '甘州回鹘的牙帐所在。', 'Court of the Ganzhou Uyghurs.'],
     ['yz', '扬州', 'Yangzhou', 907, 918, 'c', '杨行密所建吴国的都城。', 'Capital of the Wu kingdom founded by Yang Xingmi.'],
     ['yz', '江都府', 'Jiangdu Prefecture', 919, 937, 'c'],
     ['yz', '东都', 'Dongdu (Southern Tang Eastern Capital)', 937, 958, '', '南唐的东都，958年归后周。', 'Eastern capital of the Southern Tang; lost to the Later Zhou in 958.'],

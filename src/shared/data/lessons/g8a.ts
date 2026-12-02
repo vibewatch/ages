@@ -67,7 +67,7 @@ export const G8A: Lesson[] = [
       { ev: 'sino_french' },
       {
         ev: 'jiawu',
-        body: { zh: '1894年日本发动甲午中日战争。黄海海战中邓世昌指挥“致远”舰英勇作战，壮烈殉国。1895年北洋舰队在威海卫全军覆没，标志着洋务运动的失败。', en: 'Japan started the Sino-Japanese War in 1894. In the Yellow Sea battle Deng Shichang fought the cruiser Zhiyuan bravely and died for his country. The Beiyang Fleet was wiped out at Weihaiwei in 1895, marking the failure of self-strengthening.' },
+        body: { zh: '1894年日本发动甲午中日战争。黄海海战中邓世昌指挥“致远”舰英勇作战，壮烈殉国。1895年北洋舰队在威海卫全军覆没，标志着洋务运动的失败。', en: 'Japan started the Sino-Japanese War in 1894. In the Yellow Sea battle Deng Shichang, captain of the cruiser Zhiyuan, fought bravely and died for his country. The Beiyang Fleet was wiped out at Weihaiwei in 1895, marking the failure of self-strengthening.' },
       },
       {
         ev: 'maguan',

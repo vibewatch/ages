@@ -681,7 +681,7 @@ export const JOURNEYS: Content['journeys'] = [
       s(-119, ['元狩四年', 'Yuanshou 4'], ['乌孙', 'Wusun'], ['伊塞克湖东南（今吉尔吉斯斯坦）', 'southeast of Issyk-Kul, Kyrgyzstan'], [78.4, 42.2],
         ['再使乌孙', 'Second mission, to the Wusun'],
         ['河西走廊归汉后，张骞建议联合乌孙“断匈奴右臂”。他率领三百人、携带上万头牛羊和大量金帛出使乌孙，并分派副使前往大宛、康居、大月氏、大夏、安息、身毒等国。',
-          'With the Hexi Corridor now Han, he urged an alliance with the Wusun to “cut off the Xiongnu’s right arm”. He took three hundred men, great herds and much gold and silk, and sent deputies on to Dayuan, Bactria, Parthia and India.'],
+          'With the Hexi Corridor now Han, he urged an alliance with the Wusun to “cut off the Xiongnu’s right arm”. He took three hundred men, great herds and much gold and silk, and sent deputies on to Dayuan, Kangju, the Yuezhi, Bactria, Parthia and India.'],
         { via: [[100.45, 38.93], [94.66, 40.14], [86.57, 42.06]] }),
       s(-115, ['元鼎二年', 'Yuanding 2'], ['长安', 'Chang’an'], ['陕西西安', 'Xi’an, Shaanxi'], CHANGAN,
         ['使者往来不绝', 'The road stays open'],

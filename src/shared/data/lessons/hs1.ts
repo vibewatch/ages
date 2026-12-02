@@ -300,7 +300,7 @@ export const HS1: Lesson[] = [
       },
       {
         ev: 'taiping',
-        body: { zh: '太平天国颁布《天朝田亩制度》，后期洪仁玕提出具有资本主义色彩的《资政新篇》。运动沉重打击了清朝统治和外国侵略势力，但由于农民阶级的局限而失败。', en: 'The Taiping issued the Land System of the Heavenly Dynasty, and later Hong Rengan proposed A New Treatise on Aids to Administration, a reform plan with capitalist features. The movement shook Qing rule and the foreign aggressors but failed through the limits of the peasant class.' },
+        body: { zh: '太平天国颁布《天朝田亩制度》，后期洪仁玕提出具有资本主义色彩的《资政新篇》。运动沉重打击了清朝统治和外国侵略势力，但由于农民阶级的局限而失败。', en: 'The Taiping issued the Land System of the Heavenly Dynasty, and later Hong Rengan proposed A New Treatise on Government, a reform plan with capitalist features. The movement shook Qing rule and the foreign aggressors but failed through the limits of the peasant class.' },
       },
       { ev: 'yuanmingyuan' },
       {
@@ -536,7 +536,7 @@ export const HS1: Lesson[] = [
       },
       {
         q: { zh: '中国人民抗日战争胜利的历史意义是？', en: 'What was the historical significance of victory in the War of Resistance?' },
-        options: [{ zh: '结束了两千多年的君主专制制度', en: 'It ended two thousand years of autocratic monarchy' }, { zh: '推翻了国民党在大陆的统治', en: 'It overthrew Kuomintang rule on the mainland' }, { zh: '结束了半殖民地半封建社会', en: 'It ended semi-colonial, semi-feudal society' }, { zh: '反抗外敌入侵的第一次完全胜利', en: 'The first full victory over invaders in modern times' }],
+        options: [{ zh: '结束了两千多年的君主专制制度', en: 'It ended two thousand years of autocratic monarchy' }, { zh: '推翻了国民党在大陆的统治', en: 'It overthrew Kuomintang rule on the mainland' }, { zh: '结束了半殖民地半封建社会', en: 'It ended semi-colonial, semi-feudal society' }, { zh: '近代反抗外敌入侵的首次完全胜利', en: 'The first full victory over invaders in modern times' }],
         answer: 3, ev: 'victory1945',
         why: { zh: '抗战胜利洗雪了近代以来的民族耻辱；结束君主专制的是辛亥革命，推翻国民党统治、结束半殖民地半封建社会的是新民主主义革命的胜利（1949年）。', en: 'Victory wiped out a century of national humiliation; monarchy ended in 1911, and Kuomintang rule and the old society ended with the revolution’s victory in 1949.' },
       },

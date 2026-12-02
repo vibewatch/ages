@@ -5,7 +5,7 @@ export const G7B: Lesson[] = [
   {
     id: 'g7b-1', book: 'g7b', unit: 1, minutes: 12,
     title: { zh: '隋唐：繁荣与开放的时代', en: 'Sui and Tang: an age of prosperity and openness' },
-    blurb: { zh: '隋朝统一全国、开通大运河、创立科举制；唐朝出现贞观之治和开元盛世，与吐蕃友好往来，安史之乱后由盛转衰。', en: 'The Sui reunites China, digs the Grand Canal and creates the examinations; the Tang flourishes, befriends Tubo (Tibet) and declines after the An Lushan rebellion.' },
+    blurb: { zh: '隋朝统一全国、开通大运河、创立科举制；唐朝出现贞观之治和开元盛世，与吐蕃友好往来，安史之乱后由盛转衰。', en: 'The Sui reunites China, digs the Grand Canal and creates the examinations; the Tang flourishes, befriends the Tibetan Empire and declines after the An Lushan rebellion.' },
     steps: [
       {
         year: 581, at: [112, 33, 55],
@@ -59,7 +59,7 @@ export const G7B: Lesson[] = [
     keys: [
       { zh: '589年隋朝统一全国；隋炀帝开通大运河，以洛阳为中心，北达涿郡，南至余杭。', en: 'The Sui reunited China in 589; Emperor Yang’s Grand Canal ran from Zhuojun to Yuhang with Luoyang at its centre.' },
       { zh: '隋朝创立科举制，隋炀帝设进士科标志着科举制正式诞生；唐太宗时出现“贞观之治”，唐玄宗前期出现“开元盛世”。', en: 'The Sui created the imperial examinations, born with Emperor Yang’s jinshi degree; the Tang saw the Reign of Zhenguan under Taizong and the Kaiyuan golden age under Xuanzong.' },
-      { zh: '641年文成公主入藏，促进了唐蕃友好；755年爆发的安史之乱是唐朝由盛转衰的转折点。', en: 'Princess Wencheng’s marriage into Tibet in 641 furthered Tang–Tubo friendship; the An Lushan rebellion of 755 turned the Tang towards decline.' },
+      { zh: '641年文成公主入藏，促进了唐蕃友好；755年爆发的安史之乱是唐朝由盛转衰的转折点。', en: 'Princess Wencheng’s marriage into Tibet in 641 furthered Tang–Tibet friendship; the An Lushan rebellion of 755 turned the Tang towards decline.' },
     ],
   },
   {

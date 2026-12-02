@@ -20,7 +20,7 @@ export const EVENTS_MODERN: HistEvent[] = [
     t: ['太平天国运动', 'Taiping Heavenly Kingdom'],
     s: ['1851年洪秀全在广西金田起义，建号太平天国；1853年定都天京（南京），颁布《天朝田亩制度》。1864年天京陷落，运动失败。',
       'Hong Xiuquan rose at Jintian, Guangxi in 1851 and made Nanjing his Heavenly Capital in 1853. The movement was crushed in 1864.'],
-    p: [['1851年金田起义', 'Jintian uprising, 1851'], ['1853年定都天京', 'Heavenly Capital, 1853'], ['《天朝田亩制度》《资政新篇》', 'Land System of the Heavenly Dynasty; A New Treatise on Political Counsel'], ['农民阶级的局限性', 'limits of a peasant movement']],
+    p: [['1851年金田起义', 'Jintian uprising, 1851'], ['1853年定都天京', 'Heavenly Capital, 1853'], ['《天朝田亩制度》《资政新篇》', 'Land System of the Heavenly Dynasty; A New Treatise on Government'], ['农民阶级的局限性', 'limits of a peasant movement']],
     wiki: ['太平天国', 'Taiping Heavenly Kingdom'] }),
   ev({ id: 'yuanmingyuan', y: 1860, k: 'war', at: [116.3, 40.01], w: 1, m: 'palace', c: 'g8a.1 hs1.5',
     t: ['第二次鸦片战争与火烧圆明园', 'Second Opium War; the Old Summer Palace burned'],
