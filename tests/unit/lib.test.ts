@@ -5,7 +5,9 @@ import { EPISODES } from '../../src/shared/data/episodes/index.ts';
 import { EVENTS } from '../../src/shared/data/events.ts';
 import { JOURNEYS, PEOPLE } from '../../src/shared/data/corpus.ts';
 import { PLACES } from '../../src/shared/data/places.ts';
-import { distKm, gradeWhere, locatePoints, makeLocateQuiz, makeMistakeQuiz, makeQuiz, periodQuestion, rankOf } from '../../src/shared/lib/quiz.ts';
+import { distKm, gradeWhere, locatePoints, makeLocateQuiz, makeMistakeQuiz, makeQuiz, periodQuestion, rankOf, titleGivesYear } from '../../src/shared/lib/quiz.ts';
+import { recallQuestion, unitTest } from '../../src/shared/lib/course.ts';
+import { UNITS } from '../../src/shared/data/curriculum.ts';
 import { CHRONICLE, chapterAt, currentEntry, phaseAt, previousSnap, stepStop } from '../../src/shared/lib/chronicle.ts';
 import { SNAPSHOTS } from '../../src/shared/data/territories.ts';
 import { eventSources, snapshotSources } from '../../src/shared/data/sources.ts';
@@ -177,6 +179,19 @@ describe('quiz', () => {
         }
       }
     }
+  });
+  it('never asks "when" about an event whose title names its year (“The 1954 Constitution”)', () => {
+    const leaky = EVENTS.filter(titleGivesYear);
+    expect(leaky.map(e => e.id)).toContain('constitution54');
+    const ids = new Set(leaky.map(e => e.id));
+    const pool = EVENTS.filter(e => ids.has(e.id) || e.weight <= 2);
+    for (let seed = 1; seed <= 30; seed++) for (const q of makeQuiz(pool, { seed, n: 30, prefer: [...ids] })) {
+      if (q.type === 'when') expect(ids.has(q.event), q.event).toBe(false);
+    }
+    for (const q of makeMistakeQuiz(EVENTS, leaky.map(e => `when:${e.id}`), 1)) expect(q.type).toBe('where');
+    for (const e of leaky) expect(recallQuestion(e.id, 3)).toBeNull();
+    const whens = UNITS.flatMap(u => unitTest(u.book, u.unit, 5)).flatMap(q => (q.key?.startsWith('when:') ? [q.key.slice(5)] : []));
+    for (const id of whens) expect(ids.has(id), id).toBe(false);
   });
   it('grades distances', () => {
     expect(distKm([116.4, 39.9], [121.47, 31.23])).toBeGreaterThan(1000);

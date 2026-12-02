@@ -9,7 +9,7 @@ import { tr } from '../data/i18n.ts';
 import { PLACE } from '../data/places.ts';
 import { SNAPSHOTS } from '../data/territories.ts';
 import type { Book, Check, I18n, Lesson } from '../data/types.ts';
-import { periodQuestion, rng } from './quiz.ts';
+import { periodQuestion, rng, titleGivesYear } from './quiz.ts';
 import { formatYear } from './timeline.ts';
 
 export type Asked =
@@ -73,11 +73,12 @@ export function years(y: number, r: () => number): number[] {
 
 /**
  * A quick recall question in the middle of a lesson (not scored): "when did …?" about one of the events just taught,
- * picked with `seed`. Null when the event's year cannot make four distinct options (deep prehistory).
+ * picked with `seed`. Null when the event's year cannot make four distinct options (deep prehistory) or its title names
+ * the year.
  */
 export function recallQuestion(evId: string, seed: number): Asked | null {
   const e = EVENT.get(evId);
-  if (!e || e.year < -10_000) return null;
+  if (!e || e.year < -10_000 || titleGivesYear(e)) return null;
   const r = rng(seed);
   const opts = years(e.year, r);
   if (opts.length < 4) return null;
@@ -95,7 +96,7 @@ export function unitTest(book: Book, unit: number, seed = Date.now()): Asked[] {
   const u = UNITS.find(x => x.book === book && x.unit === unit);
   if (!u) return [];
   const out: Asked[] = unitLessons(book, unit).flatMap(l => l.checks.map((c, idx) => ask(c, r, `${l.id}:${idx}`)));
-  const core = EVENTS.filter(e => e.weight === 1 && e.year > -10_000 && e.curriculum.some(c => c.book === book && c.unit === unit));
+  const core = EVENTS.filter(e => e.weight === 1 && e.year > -10_000 && !titleGivesYear(e) && e.curriculum.some(c => c.book === book && c.unit === unit));
   for (const e of shuffle(core, r).slice(0, 3)) {
     const opts = years(e.year, r);
     if (opts.length < 4) continue;

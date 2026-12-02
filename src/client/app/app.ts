@@ -118,6 +118,9 @@ export class App {
     this.learn.onProgressChange = () => {
       this.chronicle.relabel();
       if (this.card.open) this.card.render();
+      // an import or reset replaced everything: the path under the dialog and the map's mastery marks follow
+      this.path.refresh();
+      this.progress.onMastery();
     };
   }
 

@@ -47,6 +47,13 @@ function distractors(y: number, r: () => number): number[] {
   return [...out];
 }
 
+/** The event's title carries its own year ("The 1954 Constitution", "1911 Revolution"): a "when" question would give
+ * the answer away. */
+export function titleGivesYear(e: HistEvent): boolean {
+  const re = new RegExp(`(^|\\D)${Math.abs(e.year)}(\\D|$)`);
+  return re.test(e.title.zh) || re.test(e.title.en);
+}
+
 const LANE_ERA_RE: Record<string, RegExp> = {
   liao: /契丹|辽|耶律|澶渊|燕云/,
   xixia: /西夏|党项|元昊|兴庆/,
@@ -80,9 +87,8 @@ export function makeQuiz(events: HistEvent[], opts: { n?: number; seed?: number;
   const picks = [...mixed.filter(e => prefer.has(e.id)), ...mixed.filter(e => !prefer.has(e.id))].slice(0, opts.n ?? 8);
   return picks.map((e, i): Question => {
     const kind = i % 3;
-    if (kind === 1) {
-      return { type: 'where', event: e.id, lon: e.lon, lat: e.lat, prompt: { zh: `在地图上找到「${e.title.zh}」的发生地`, en: `Find where “${e.title.en}” happened` } };
-    }
+    const where: Question = { type: 'where', event: e.id, lon: e.lon, lat: e.lat, prompt: { zh: `在地图上找到「${e.title.zh}」的发生地`, en: `Find where “${e.title.en}” happened` } };
+    if (kind === 1) return where;
     // every pair at least 4 years apart, so the order is never a tie
     const chosen = [e];
     if (kind === 2) for (const x of shuffle(pool, r)) {
@@ -97,6 +103,8 @@ export function makeQuiz(events: HistEvent[], opts: { n?: number; seed?: number;
       return { type: 'order', events: set.map(x => x.id), answer: sorted.map(x => x.id),
         prompt: { zh: '按时间先后排列这些事件', en: 'Put these events in time order' } };
     }
+    // a title that names its year would hand out the answer: asked where instead
+    if (titleGivesYear(e)) return where;
     return { type: 'when', event: e.id, answer: e.year, options: shuffle([e.year, ...distractors(e.year, r)], r),
       prompt: { zh: `「${e.title.zh}」发生在哪一年？`, en: `When did “${e.title.en}” happen?` } };
   });
@@ -198,6 +206,10 @@ export function makeMistakeQuiz(events: HistEvent[], mistakeIds: Iterable<string
     const id = raw.startsWith('when:') ? raw.slice(5) : raw.startsWith('choice:') ? raw.slice(7) : raw;
     const e = byId.get(id);
     if (!e) continue;
+    if (titleGivesYear(e)) {
+      out.push({ type: 'where', key: raw, event: e.id, lon: e.lon, lat: e.lat, prompt: { zh: `【错题复习】在地图上找到「${e.title.zh}」的发生地`, en: `[Review] Find where “${e.title.en}” happened` } });
+      continue;
+    }
     out.push({
       type: 'when',
       key: raw,
