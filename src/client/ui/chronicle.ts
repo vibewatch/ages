@@ -5,7 +5,7 @@ import { CHRONICLE, chapterAt, currentEntry } from '../../shared/lib/chronicle.t
 import { formatYear } from '../../shared/lib/timeline.ts';
 import { kindName, lang, t } from '../lib/i18n.ts';
 import { load, save, type Progress } from '../lib/storage.ts';
-import { h } from './dom.ts';
+import { arrowGroup, h } from './dom.ts';
 
 const KIND_ORDER: EventKind[] = ['prehistory', 'politics', 'war', 'reform', 'culture', 'science', 'economy', 'diplomacy', 'revolution'];
 type ChKindFilter = 'all' | 'story' | EventKind;
@@ -90,15 +90,15 @@ export class Chronicle {
     if (!H) return;
     const top = li.offsetTop - this.list.offsetTop - H * 0.35;
     const far = Math.abs(top - this.list.scrollTop) > H * 2;
-    this.list.scrollTo({ top, behavior: force || far ? 'auto' : 'smooth' });
+    this.list.scrollTo({ top, behavior: force || far || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
 
   private build(): void {
     const L = lang;
-    const filter = h('div', { class: 'seg ch-filter', role: 'radiogroup' }, ...([false, true] as const).map(core => h('button', {
+    const filter = arrowGroup(h('div', { class: 'seg ch-filter', role: 'radiogroup', 'aria-label': t('chScope') }, ...([false, true] as const).map(core => h('button', {
       type: 'button', role: 'radio', class: this.core === core ? 'on' : '', 'aria-checked': String(this.core === core), text: t(core ? 'chCore' : 'chAll'),
       onclick: () => { this.core = core; save('chCore', core); this.era = undefined; this.update(this.lastYear); },
-    })));
+    }))));
     this.head.replaceChildren(h('h3', { text: t('pEvents') }), h('small', { text: t('chCount', { n: this.events.length }) }), filter);
 
     const presentKinds = KIND_ORDER.filter(k => this.baseEvents.some(e => e.kind === k));

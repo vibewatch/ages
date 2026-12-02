@@ -89,7 +89,7 @@ export class ModalFocus {
   constructor(private readonly el: HTMLElement) {}
   opened(): void {
     if (!this.el.contains(document.activeElement)) this.opener = document.activeElement as HTMLElement | null;
-    this.el.querySelector<HTMLElement>('button, [href], input, [tabindex]:not([tabindex="-1"])')?.focus();
+    [...this.el.querySelectorAll<HTMLElement>('button, [href], input, [tabindex]:not([tabindex="-1"])')].find(x => x.tabIndex >= 0)?.focus();
   }
   closed(): void {
     if (this.el.contains(document.activeElement) || document.activeElement === document.body) this.opener?.focus({ preventScroll: true });
@@ -97,11 +97,52 @@ export class ModalFocus {
   }
   trap(e: KeyboardEvent): void {
     if (e.key !== 'Tab' || this.el.hidden) return;
-    const f = [...this.el.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')].filter(x => !x.hidden && x.offsetParent);
+    const f = [...this.el.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')].filter(x => !x.hidden && x.offsetParent && x.tabIndex >= 0);
     if (!f.length) return;
     const first = f[0], last = f[f.length - 1], at = document.activeElement;
     if (!this.el.contains(at)) { first.focus(); e.preventDefault(); }
     else if (e.shiftKey && at === first) { last.focus(); e.preventDefault(); }
     else if (!e.shiftKey && at === last) { first.focus(); e.preventDefault(); }
   }
+}
+
+/**
+ * Arrow keys / Home / End inside a radiogroup or tablist move to the next enabled radio (tab) and pick it, as the
+ * ARIA patterns expect; only the picked one is a Tab stop. Picking may rebuild the group, so focus follows the same
+ * position in the group's replacement (found by its class). `follow: false` only moves focus (for a choice that
+ * reloads the page), and Space / Enter picks.
+ */
+export function arrowGroup(group: HTMLElement, follow = true): HTMLElement {
+  const role = group.getAttribute('role') === 'tablist' ? 'tab' : 'radio';
+  const state = role === 'tab' ? 'aria-selected' : 'aria-checked';
+  const items = (g: ParentNode) => [...g.querySelectorAll<HTMLButtonElement>(`[role=${role}]`)];
+  const stops = () => {
+    const all = items(group);
+    const on = all.find(b => b.getAttribute(state) === 'true') ?? all.find(b => !b.disabled);
+    for (const b of all) b.tabIndex = b === on ? 0 : -1;
+  };
+  stops();
+  group.addEventListener('click', () => queueMicrotask(stops));
+  group.addEventListener('keydown', e => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const list = items(group).filter(b => !b.disabled);
+    const at = list.indexOf(e.target as HTMLButtonElement);
+    if (at < 0) return;
+    const k = e.key;
+    const i = k === 'ArrowRight' || k === 'ArrowDown' ? (at + 1) % list.length
+      : k === 'ArrowLeft' || k === 'ArrowUp' ? (at - 1 + list.length) % list.length
+      : k === 'Home' ? 0 : k === 'End' ? list.length - 1 : -1;
+    if (i < 0) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const target = list[i], pos = items(group).indexOf(target);
+    target.focus();
+    if (!follow) return;
+    target.click();
+    if (!target.isConnected) {
+      const sel = '.' + group.className.trim().split(/\s+/).join('.');
+      document.querySelectorAll<HTMLElement>(`${sel} [role=${role}]`)[pos]?.focus();
+    }
+  });
+  return group;
 }

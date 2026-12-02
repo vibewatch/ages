@@ -2,7 +2,7 @@ import { tr } from '../../shared/data/i18n.ts';
 import type { Trail, TrailStop } from '../../shared/data/trails.ts';
 import { formatYear } from '../../shared/lib/timeline.ts';
 import { lang, t } from '../lib/i18n.ts';
-import { fill, h, iconBtn } from './dom.ts';
+import { arrowGroup, fill, h, iconBtn } from './dom.ts';
 
 /**
  * Interactive Cross-Dynasty Thematic Trail stepper bar (`[data-testid="trail-bar"]`).
@@ -68,7 +68,7 @@ export class TrailBar {
     const closeBtn = iconBtn('close', t('trailExit'), () => this.close(true), 'tb-close');
     closeBtn.setAttribute('data-act', 'trail-close');
 
-    const dots = h('div', { class: 'tb-dots', role: 'tablist' }, ...trl.stops.map((s, i) =>
+    const dots = arrowGroup(h('div', { class: 'tb-dots', role: 'tablist', 'aria-label': tr(trl.title, L) }, ...trl.stops.map((s, i) =>
       h('button', {
         type: 'button',
         role: 'tab',
@@ -76,12 +76,13 @@ export class TrailBar {
         'aria-selected': String(i === this.idx),
         'data-stop': String(i),
         title: `${formatYear(s.year, L, { short: true })} · ${tr(s.title, L)}`,
+        'aria-label': `${i + 1}. ${formatYear(s.year, L, { short: true })} · ${tr(s.title, L)}`,
         onclick: () => {
           this.idx = i;
           this.render();
           this.onStop(trl, trl.stops[i], i);
         },
-      }, String(i + 1))));
+      }, String(i + 1)))));
 
     fill(this.el,
       h('div', { class: 'tb-head' },

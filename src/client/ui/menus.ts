@@ -8,7 +8,7 @@ import type { Episode } from '../../shared/data/types.ts';
 import { tr } from '../../shared/data/i18n.ts';
 import { kindName, lang, t, type Key } from '../lib/i18n.ts';
 import { load, save } from '../lib/storage.ts';
-import { ModalFocus, h, icon, iconBtn } from './dom.ts';
+import { ModalFocus, arrowGroup, h, icon, iconBtn } from './dom.ts';
 
 const sec = (n: number, title: string) => h('h3', {}, h('i', { text: String(n).padStart(2, '0') }), h('span', { text: title }));
 
@@ -28,10 +28,10 @@ export class SettingsMenu {
   }
   render(): void {
     this.el.setAttribute('aria-label', t('settings'));
-    const sw = h('div', { class: 'swatches', role: 'radiogroup', 'aria-label': t('mapStyle') }, ...SURFACES.map(s => h('button', {
+    const sw = arrowGroup(h('div', { class: 'swatches', role: 'radiogroup', 'aria-label': t('mapStyle') }, ...SURFACES.map(s => h('button', {
       type: 'button', role: 'radio', class: `sw sw-${s}` + (s === this.surface ? ' on' : ''), 'aria-checked': String(s === this.surface), 'data-surface': s,
       onclick: () => { this.surface = s; this.onSurface(s); this.render(); },
-    }, h('i'), h('span', { text: t(({ atlas: 'sAtlas', ink: 'sInk', paper: 'sPaper', plain: 'sPlain' } as const)[s]) }))));
+    }, h('i'), h('span', { text: t(({ atlas: 'sAtlas', ink: 'sInk', paper: 'sPaper', plain: 'sPlain' } as const)[s]) })))));
     const layers = h('div', { class: 'switches' }, ...(Object.keys(this.layers) as (keyof Layers)[]).map(k => {
       const c = h('input', { type: 'checkbox', 'data-layer': k });
       c.checked = this.layers[k];
@@ -39,10 +39,10 @@ export class SettingsMenu {
       return h('label', { class: 'switch-card' }, h('span', { text: t(k as Key) }), c, h('i', { class: 'sw-track' }));
     }));
     const q = this.quality;
-    const quality = q ? h('div', { class: 'seg quality', role: 'radiogroup', 'aria-label': t('quality') }, ...([[false, 'qHigh'], [true, 'qLow']] as const).map(([low, k]) => h('button', {
+    const quality = q ? arrowGroup(h('div', { class: 'seg quality', role: 'radiogroup', 'aria-label': t('quality') }, ...([[false, 'qHigh'], [true, 'qLow']] as const).map(([low, k]) => h('button', {
       type: 'button', role: 'radio', class: low === q.low ? 'on' : '', 'aria-checked': String(low === q.low), 'data-low': String(low), text: t(k),
       onclick: () => { if (low !== q.low) q.pick(low); },
-    }))) : null;
+    })), false)) : null;
     this.el.replaceChildren(
       sec(1, t('mapStyle')), sw,
       sec(2, t('layers')), layers,
@@ -70,10 +70,10 @@ export class HubMenu {
   }
   render(): void {
     this.el.setAttribute('aria-label', t('hub'));
-    const tabs = h('div', { class: 'tabs hub-tabs', role: 'tablist' }, ...(['themes', 'journeys', 'trails'] as HubTab[]).map(k => h('button', {
+    const tabs = arrowGroup(h('div', { class: 'tabs hub-tabs', role: 'tablist', 'aria-label': t('hub') }, ...(['themes', 'journeys', 'trails'] as HubTab[]).map(k => h('button', {
       type: 'button', role: 'tab', class: k === this.tab ? 'on' : '', 'aria-selected': String(k === this.tab), 'data-tab': k, text: k === 'themes' ? t('epThemes') : t(k),
       onclick: () => { this.tab = k; save('hubTab', k); this.render(); },
-    })));
+    }))));
     const body = this.tab === 'themes' ? this.themes() : this.tab === 'journeys'
         ? h('div', { class: 'hub-list journeys' }, ...JOURNEYS.map((j, i) => h('button', {
           type: 'button', class: 'jn', 'data-journey': j.id, style: `--c:${j.color}`,

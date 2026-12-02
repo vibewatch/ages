@@ -1420,8 +1420,12 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 .qz-verdict.ok { background: rgba(29, 145, 82, 0.12); color: var(--ok-ink); }
 .qz-verdict.no { background: var(--zhu-fill); color: var(--zhu-ink); }
 .card .why { margin: 10px 0 0; padding: 8px 10px; border-radius: var(--r-s); background: rgba(201, 154, 60, 0.13); font-size: var(--t-s); line-height: 1.55; color: var(--ink); }
-.card .why b { display: block; font-size: var(--t-2xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #9a7322; margin-bottom: 2px; }
+.card .why b { display: block; font-size: var(--t-2xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gold-ink); margin-bottom: 2px; }
 :root[data-map=ink] .card .why b { color: var(--gold); }
+/* the warm and blue small labels keep AA contrast on the dark panel */
+:root[data-map=ink] .badge.star, :root[data-map=ink] .src-prov.schematic { color: var(--gold-ink); }
+:root[data-map=ink] .src-prov.imported { color: var(--link); }
+:root[data-map=ink] .hits .ty-person { color: #d79a72; }
 
 /* the timeline's two modes: simple shows dynasties and the key events only; detailed adds every chronicle entry,
    the territorial phase ticks, rival-dynasty lanes and the area curve */
@@ -1903,7 +1907,7 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 
 /* an event card: the episodes that tell it */
 .card .card-eps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 0; }
-.card .card-eps b { font-size: var(--t-2xs); font-weight: 700; letter-spacing: .06em; color: var(--muted); }
+.card .card-eps b { font-size: var(--t-2xs); font-weight: 700; letter-spacing: .06em; color: var(--ink-3); }
 
 /* 课本: a chapter's episodes, read first */
 .pl-eps { display: flex; flex-direction: column; gap: 4px; }
@@ -1925,3 +1929,14 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 .th-ep { display: flex; gap: 8px; width: 100%; padding: 5px 8px; border: 0; background: none; color: var(--ink); text-align: left; font-size: var(--t-s); }
 .th-ep small { flex: none; width: 3.4em; font-size: var(--t-2xs); color: var(--ink-3); padding-top: 2px; }
 .th-ep:hover, .th-ep:focus-visible { background: var(--well); color: var(--zhu-ink); }
+
+/* touch phones: the small controls get a target a finger can hit (about 40px), their look unchanged */
+@media (max-width: 720px) and (pointer: coarse) {
+  .tl-ctl > .ib { width: 36px; height: 36px; }
+  .tl-ctl > .tl-play { width: 40px !important; height: 40px !important; }
+  .col-head .tools > .ib { width: 40px; height: 40px; }
+  .col-head .search, .col-head .search:focus-within { height: 40px; }
+  .col-tabs .tab { height: 40px; }
+  .view-head .ib, .quiz header .ib, .modal-box header .ib { width: 40px; height: 40px; }
+  .seg button, .tabs button, .ch-kind-chip { min-height: 36px; }
+}

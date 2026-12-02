@@ -13,7 +13,7 @@ import { formatYear } from '../../shared/lib/timeline.ts';
 import { lang, t } from '../lib/i18n.ts';
 import type { Progress } from '../lib/storage.ts';
 import type { Atlas } from '../scene/atlas.ts';
-import { fill, h, iconBtn } from './dom.ts';
+import { arrowGroup, fill, h, iconBtn } from './dom.ts';
 
 /** Quiz panel: "when" (multiple choice), "where" (click the map), "order" (tap in time order), 读图题 (read an unlabelled
  * map), ancient places and mistake review. */
@@ -87,11 +87,11 @@ export class Quiz {
     });
     const modeTitle = (m: Mode) => m === 'events' ? t('qmEvents') : m === 'maps' ? t('qmMaps') : m === 'locate' ? t('qmLocate') : t('qmMistakes');
     const modeDesc = (m: Mode) => m === 'events' ? t('qmEventsDesc') : m === 'maps' ? t('qmMapsDesc') : m === 'locate' ? t('qmLocateDesc') : mistakeCount ? t('qmMistakesDesc', { n: mistakeCount }) : t('noMistakes');
-    const modes = h('div', { class: 'qz-modes', role: 'radiogroup' }, ...MODES.map(m => h('button', {
+    const modes = arrowGroup(h('div', { class: 'qz-modes', role: 'radiogroup', 'aria-label': t('qmKind') }, ...MODES.map(m => h('button', {
       type: 'button', role: 'radio', class: 'qz-mode' + (this.mode === m ? ' on' : ''), 'data-mode': m, 'aria-checked': String(this.mode === m),
       disabled: m === 'mistakes' && mistakeCount === 0,
       onclick: () => { this.mode = m; this.setup(); },
-    }, h('b', { text: modeTitle(m) }), h('small', { text: modeDesc(m) }))));
+    }, h('b', { text: modeTitle(m) }), h('small', { text: modeDesc(m) })))));
     this.body.replaceChildren(
       this.head(this.progress.best ? t('best', { n: this.progress.best }) : ''),
       modes,

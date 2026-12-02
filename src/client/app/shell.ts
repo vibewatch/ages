@@ -146,7 +146,7 @@ export class Shell {
     }
     if (which === 'hub' || which === 'settings') {
       const menu = which === 'hub' ? hub.el : settings.el;
-      if (!menu.contains(document.activeElement)) menu.querySelector<HTMLElement>('button, input')?.focus({ preventScroll: true });
+      if (!menu.contains(document.activeElement)) [...menu.querySelectorAll<HTMLElement>('button, input')].find(x => x.tabIndex >= 0)?.focus({ preventScroll: true });
     } else if (inside && which === null) this.root.querySelector<HTMLElement>(was === 'hub' ? '.b-hub' : '.b-settings')?.focus({ preventScroll: true });
     // a page needs room: a peeking phone sheet opens
     if (which && this.col.dataset.sheet === 'peek') this.col.dataset.sheet = 'half';

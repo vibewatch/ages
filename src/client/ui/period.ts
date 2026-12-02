@@ -15,7 +15,7 @@ import { periodQuestion } from '../../shared/lib/quiz.ts';
 import { eraAt, formatYear } from '../../shared/lib/timeline.ts';
 import { lang, t, type Key } from '../lib/i18n.ts';
 import { load, save } from '../lib/storage.ts';
-import { fill, h, iconBtn } from './dom.ts';
+import { arrowGroup, fill, h, iconBtn } from './dom.ts';
 
 const ROLE_ORDER: Polity['role'][] = ['main', 'rival', 'occupied', 'protectorate', 'neighbor'];
 const WORK_COLOR: Record<string, string> = { wall: '#a8916a', canal: '#2f7fc4', road: '#8a5a2b', sea: '#1f5f8b' };
@@ -221,10 +221,10 @@ export class Period {
     const area = realmArea(s.id);
     const n = ph.group.length;
     const pad = (i: number) => String(i).padStart(2, '0');
-    const steps = n > 1 ? h('div', { class: 'pv-steps', role: 'tablist' }, ...ph.group.map((g, i) => h('button', {
+    const steps = n > 1 ? arrowGroup(h('div', { class: 'pv-steps', role: 'tablist', 'aria-label': t('details') }, ...ph.group.map((g, i) => h('button', {
       type: 'button', role: 'tab', class: g === s ? 'on' : '', 'aria-selected': String(g === s), title: tr(g.title, L),
       'aria-label': `${t('phase', { i: i + 1, n })} ${tr(g.title, L)}`, onclick: () => this.onYear(g.year),
-    }))) : null;
+    })))) : null;
     const fact = (k: string, v: Node | string | null) => (v ? h('div', {}, h('dt', { text: k }), typeof v === 'string' ? h('dd', { text: v }) : h('dd', {}, v)) : null);
     const src = snapshotSources(s);
     const worldList = worldForRange(ph.from, ph.to, 2);

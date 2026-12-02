@@ -4,7 +4,7 @@ import { LESSON, LESSONS, unitLessons } from '../../shared/data/lessons/index.ts
 import type { Book, Lesson } from '../../shared/data/types.ts';
 import { lang, t } from '../lib/i18n.ts';
 import { load, save, type Progress } from '../lib/storage.ts';
-import { ModalFocus, h, iconBtn } from './dom.ts';
+import { ModalFocus, arrowGroup, h, iconBtn } from './dom.ts';
 import { bookShort } from './lesson.ts';
 
 const PASS = 0.6;
@@ -126,12 +126,12 @@ export class Learn {
             },
           }) : null));
     }
-    const tabs = h('div', { class: 'tabs', role: 'tablist' }, ...(Object.keys(BOOKS) as Book[]).map(b => h('button', {
+    const tabs = arrowGroup(h('div', { class: 'tabs', role: 'tablist', 'aria-label': t('learnTitle') }, ...(Object.keys(BOOKS) as Book[]).map(b => h('button', {
       type: 'button', role: 'tab', class: b === this.book ? 'on' : '', 'aria-selected': String(b === this.book), 'data-book': b,
       text: bookShort(b),
       title: tr(BOOKS[b].name, L),
       onclick: () => { this.book = b; save('book', b); this.render(); },
-    })));
+    }))));
     const units = UNITS.filter(u => u.book === this.book).map(u => {
       const lessons = unitLessons(u.book, u.unit);
       if (!lessons.length) return null;
