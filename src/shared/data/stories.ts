@@ -1113,7 +1113,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     { do: 'fleet', model: 'warship', dur: 4, color: JP, count: 6, label: lbl('日本联合舰队', 'Japanese fleet'), pts: [[124.5, 37.6], [123.8, 38.3], [123.25, 38.85]] },
     { do: 'fx', lon: 123.05, lat: 38.95, fx: 'battle', dur: 3.5, par: true },
     { do: 'fx', lon: 122.95, lat: 38.9, fx: 'fire', dur: 3.5, par: true },
-    banner(123.0, 38.95, '黄海海战', 'Battle of the Yalu', '#a569bd', lbl('邓世昌与“致远”舰', 'Deng Shichang and the Zhiyuan')),
+    banner(123.0, 38.95, '黄海海战', 'Battle of the Yellow Sea', '#a569bd', lbl('邓世昌与“致远”舰', 'Deng Shichang and the Zhiyuan')),
     orbit(30, 3.5),
     cap('“致远”舰管带邓世昌壮烈殉国。', 'Captain Deng Shichang of the Zhiyuan dies heroically.'),
     year(1895), fly(122.12, 37.51, 14, 0.88), { do: 'fx', lon: 122.12, lat: 37.51, fx: 'smoke', dur: 3 },
