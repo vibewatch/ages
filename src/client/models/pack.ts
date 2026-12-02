@@ -7,7 +7,7 @@ import { PBR_ATTR, vertexPbrOf } from './pbr.ts';
  * MeshStandard/MeshBasic materials. Anything else throws, and callers fall back to building on the main thread.
  */
 export interface PackedAttr { name: string; array: Float32Array | Uint16Array | Uint32Array | Uint8Array | Int16Array | Int8Array; itemSize: number; normalized: boolean }
-export interface PackedGeo { id: string; attrs?: PackedAttr[]; index?: Uint16Array | Uint32Array; groups?: { start: number; count: number; materialIndex?: number }[]; dr?: [number, number]; ud?: Record<string, unknown> }
+export interface PackedGeo { id: string; attrs?: PackedAttr[]; index?: Uint16Array | Uint32Array; groups?: { start: number; count: number; materialIndex?: number }[]; dr?: [number, number]; ud?: Record<string, unknown>; u?: 1 }
 export interface PackedMat { type: 'MeshStandardMaterial' | 'MeshBasicMaterial'; p: Record<string, unknown> }
 export interface PackedNode {
   k: 0 | 1 | 2; // 0 Object3D, 1 Group, 2 Mesh
@@ -64,6 +64,8 @@ export function packModel(root: THREE.Object3D, sent?: Set<string>, copy = true)
       attrs.push({ name, array, itemSize: ba.itemSize, normalized: ba.normalized });
     }
     const pg: PackedGeo = { id: g.uuid, attrs };
+    // baked for this model alone: no later model refers back to it, so the main thread may forget it on eviction
+    if (g.userData.fresh) pg.u = 1;
     if (g.index) {
       const idx = g.index.array as Uint16Array | Uint32Array;
       pg.index = canMove && idx.byteOffset === 0 && idx.byteLength === idx.buffer.byteLength ? idx : idx.slice();
@@ -116,6 +118,17 @@ const IDENT = new THREE.Matrix4();
 /** Main-thread caches so identical materials / shared geometries are reused across every unpacked model. */
 const matCache = new Map<string, THREE.Material>();
 const geoCache = new Map<string, THREE.BufferGeometry>();
+/** Cache ids of the geometries baked for a single model (see `forgetGeometry`). */
+const ownIds = new WeakMap<THREE.BufferGeometry, string>();
+
+/**
+ * Drops a model's own baked geometry from the cache once its prototype is evicted, so the arrays can be collected.
+ * Shared geometries stay: a worker sends each only once and later models refer back to it by id.
+ */
+export function forgetGeometry(g: THREE.BufferGeometry): void {
+  const id = ownIds.get(g);
+  if (id !== undefined && geoCache.get(id) === g) geoCache.delete(id);
+}
 
 function unpackMat(pm: PackedMat): THREE.Material {
   const key = pm.type + JSON.stringify(pm.p);
@@ -147,6 +160,7 @@ function unpackGeo(pg: PackedGeo): THREE.BufferGeometry {
   g.computeBoundingBox();
   g.computeBoundingSphere();
   geoCache.set(pg.id, g);
+  if (pg.u) ownIds.set(g, pg.id);
   return g;
 }
 

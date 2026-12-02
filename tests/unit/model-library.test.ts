@@ -27,7 +27,7 @@ describe('model worker pool', () => {
     vi.resetModules();
     vi.stubGlobal('navigator', { hardwareConcurrency: 2 });
     vi.spyOn(console, 'warn').mockImplementation(() => {});
-    vi.doMock('../../src/client/models/pack.ts', () => ({ unpackModel: () => new THREE.Group() }));
+    vi.doMock('../../src/client/models/pack.ts', () => ({ unpackModel: () => new THREE.Group(), forgetGeometry: () => {} }));
     vi.doMock('../../src/client/models/kit.ts', () => ({
       whenModelReady: async () => {},
       buildFresh: () => new THREE.Group(),
@@ -124,6 +124,67 @@ describe('model worker pool', () => {
     TestWorker.instances[0].complete();
     TestWorker.instances[0].complete();
     await Promise.all([busy, replacement]);
+  });
+
+  it('does not cancel an untagged request that joined a queued era job', async () => {
+    vi.stubGlobal('Worker', TestWorker);
+    const library = await import('../../src/client/models/library.ts');
+    const busy = library.prototype({ kind: 'hut' });
+    const era = library.prototype({ kind: 'flag', color: '#c00' }, { priority: 85, tag: 'era:qin' }).catch(err => err);
+    const card = library.prototype({ kind: 'flag', color: '#c00' }, true);
+    library.cancelByTag('era:');
+    library.cancelByTag('prefetch:');
+    TestWorker.instances[0].complete();
+    TestWorker.instances[0].complete();
+    await expect(card).resolves.toBeInstanceOf(THREE.Group);
+    await busy;
+    expect(await era).toBeInstanceOf(THREE.Group);
+  });
+
+  it('keeps a job another era still wants and cancels it once nobody does', async () => {
+    vi.stubGlobal('Worker', TestWorker);
+    const library = await import('../../src/client/models/library.ts');
+    const busy = library.prototype({ kind: 'hut' });
+    const old = library.prototype({ kind: 'tree' }, { tag: 'era:qin' }).catch(err => err);
+    const prefetched = library.prototype({ kind: 'tree' }, { priority: 10, tag: 'prefetch:whan' }).catch(err => err);
+    library.cancelByTag('era:', 'era:whan');
+    expect(TestWorker.instances[0].messages).toHaveLength(1);
+    library.cancelByTag('prefetch:');
+    expect((await old as Error).message).toBe('cancelled');
+    expect((await prefetched as Error).message).toBe('cancelled');
+    TestWorker.instances[0].complete();
+    await busy;
+    expect(TestWorker.instances[0].messages).toHaveLength(0);
+  });
+
+  it('evicting a prototype disposes only what no cached prototype still uses', async () => {
+    const shared = new THREE.MeshStandardMaterial();
+    const box = new THREE.BoxGeometry();
+    const own: THREE.BufferGeometry[] = [];
+    vi.doMock('../../src/client/models/kit.ts', () => ({
+      whenModelReady: async () => {},
+      buildFresh: () => {
+        const g = new THREE.Group();
+        const geo = new THREE.BufferGeometry();
+        own.push(geo);
+        g.add(new THREE.Mesh(geo, shared), new THREE.Mesh(box, shared));
+        return g;
+      },
+    }));
+    const library = await import('../../src/client/models/library.ts');
+    const disposedMat = vi.fn(), disposedBox = vi.fn();
+    shared.addEventListener('dispose', disposedMat);
+    box.addEventListener('dispose', disposedBox);
+    const recipes = Array.from({ length: 100 }, (_, i) => ({ kind: 'hut', color: `#${(i + 16).toString(16)}0000` }));
+    for (const r of recipes) await library.prototype(r);
+    const disposedOwn = own.map(g => { const f = vi.fn(); g.addEventListener('dispose', f); return f; });
+    library.prunePrototypes(recipes.slice(0, 2));
+    expect(recipes.filter(r => library.ready(r))).toHaveLength(96);
+    expect(library.ready(recipes[0]) && library.ready(recipes[1])).toBe(true);
+    expect(disposedOwn.filter(f => f.mock.calls.length)).toHaveLength(4);
+    expect(disposedOwn[0]).not.toHaveBeenCalled();
+    expect(disposedMat).not.toHaveBeenCalled();
+    expect(disposedBox).not.toHaveBeenCalled();
   });
 });
 

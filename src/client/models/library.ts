@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import type { ModelRecipe } from '../../shared/data/types.ts';
 import { loadHeroesFor, parseHero } from './heroes/index.ts';
-import { unpackModel, type PackedModel } from './pack.ts';
+import { forgetGeometry, unpackModel, type PackedModel } from './pack.ts';
 
 /**
  * Main-thread model library: models are built in a small Web Worker pool and cached as prototypes; `instance()`
@@ -28,7 +28,12 @@ interface Job {
   key: string;
   recipe: ModelRecipe;
   priority: number;
-  tag: string;
+  /**
+   * Who is still waiting: one tag per tagged requester, '' for any untagged one. Cancelling drops matching tags and
+   * only cancels the job once nobody is left, so a card or battle request sharing a recipe with an era's queued
+   * scenery is not cancelled along with that era.
+   */
+  tags: Set<string>;
   resolve: (g: THREE.Group) => void;
   reject: (e: Error) => void;
 }
@@ -46,6 +51,43 @@ function normOpts(opts?: boolean | BuildOpts): { priority: number; tag: string }
 function touchProto(key: string, g: THREE.Group): void {
   protos.delete(key);
   protos.set(key, g);
+}
+
+/**
+ * How many cached prototypes use each geometry / material. Unpacked models share materials (one baked material
+ * serves nearly every model) and primitive geometries, so evicting a prototype may only dispose what no other
+ * prototype still uses.
+ */
+const holders = new Map<THREE.BufferGeometry | THREE.Material, number>();
+function resourcesOf(g: THREE.Object3D): Set<THREE.BufferGeometry | THREE.Material> {
+  const out = new Set<THREE.BufferGeometry | THREE.Material>();
+  g.traverse(o => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh) return;
+    if (m.geometry) out.add(m.geometry);
+    for (const x of Array.isArray(m.material) ? m.material : [m.material]) if (x) out.add(x);
+  });
+  return out;
+}
+function hold(g: THREE.Group): void {
+  for (const r of resourcesOf(g)) holders.set(r, (holders.get(r) ?? 0) + 1);
+}
+function release(g: THREE.Group): void {
+  for (const r of resourcesOf(g)) {
+    const n = (holders.get(r) ?? 1) - 1;
+    if (n > 0) { holders.set(r, n); continue; }
+    holders.delete(r);
+    r.dispose();
+    if ((r as THREE.BufferGeometry).isBufferGeometry) forgetGeometry(r as THREE.BufferGeometry);
+  }
+}
+function cacheProto(key: string, g: THREE.Group): void {
+  const old = protos.get(key);
+  if (old !== g) {
+    hold(g);
+    if (old) release(old);
+  }
+  touchProto(key, g);
 }
 
 function enqueue(job: Job): void {
@@ -104,7 +146,7 @@ function pump() {
   }
 }
 const viaWorker = (key: string, recipe: ModelRecipe, priority: number, tag: string) => new Promise<THREE.Group>((resolve, reject) => {
-  enqueue({ id: nextId++, key, recipe, priority, tag, resolve, reject });
+  enqueue({ id: nextId++, key, recipe, priority, tags: new Set([tag]), resolve, reject });
   pump();
 });
 const onMain = async (recipe: ModelRecipe) => { const k = await import('./kit.ts'); await k.whenModelReady(recipe); return k.buildFresh(recipe); };
@@ -120,13 +162,11 @@ export function prototype(recipe: ModelRecipe, opts: boolean | BuildOpts = false
   const { priority, tag } = normOpts(opts);
   const existingJob = queue.find(j => j.key === key);
   if (existingJob) {
+    existingJob.tags.add(tag);
     if (priority > existingJob.priority) {
       queue.splice(queue.indexOf(existingJob), 1);
       existingJob.priority = priority;
-      if (tag) existingJob.tag = tag;
       enqueue(existingJob);
-    } else if (tag) {
-      existingJob.tag = tag;
     }
   }
   let p = waits.get(key);
@@ -137,7 +177,7 @@ export function prototype(recipe: ModelRecipe, opts: boolean | BuildOpts = false
         if (!broken) console.warn('Model worker build failed; building on the main thread.', err);
         return onMain(recipe);
       })
-      .then(g => { touchProto(key, g); if (waits.get(key) === p) waits.delete(key); return g; })
+      .then(g => { cacheProto(key, g); if (waits.get(key) === p) waits.delete(key); return g; })
       .catch(err => { if (waits.get(key) === p) waits.delete(key); throw err; });
     waits.set(key, p);
   }
@@ -152,11 +192,14 @@ export async function instance(recipe: ModelRecipe, opts: boolean | BuildOpts = 
 
 /**
  * Cancels all unstarted worker jobs whose tag starts with `prefix` (except `keepTag` when provided) so the worker pool
- * immediately focuses on the newly active dynasty without dropping its own queued capital or upgraded jobs.
+ * immediately focuses on the newly active dynasty without dropping its own queued capital or upgraded jobs. A job some
+ * other requester (untagged, or under another tag) still waits for keeps running for that requester.
  */
 export function cancelByTag(prefix: string, keepTag?: string): void {
   for (let i = queue.length - 1; i >= 0; i--) {
-    if (queue[i].tag.startsWith(prefix) && queue[i].tag !== keepTag) {
+    const tags = queue[i].tags;
+    for (const t of tags) if (t && t.startsWith(prefix) && t !== keepTag) tags.delete(t);
+    if (!tags.size) {
       const [job] = queue.splice(i, 1);
       waits.delete(job.key);
       job.reject(new Error('cancelled'));
@@ -175,14 +218,7 @@ export function prunePrototypes(keep: Iterable<ModelRecipe> = []): void {
     if (protos.size <= MAX_PROTOS) break;
     if (protectedKeys.has(k)) continue;
     protos.delete(k);
-    g.traverse(o => {
-      const m = o as THREE.Mesh;
-      if (m.isMesh) {
-        m.geometry?.dispose();
-        if (Array.isArray(m.material)) m.material.forEach(x => x.dispose());
-        else m.material?.dispose();
-      }
-    });
+    release(g);
   }
 }
 
