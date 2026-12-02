@@ -11,6 +11,8 @@ import type { Book, I18n, Unit } from './types.ts';
  * 八下 2026 (first used spring 2026) drops the old six topic units and tells the PRC's history in time order in seven
  * units: 1–2 socialist revolution and construction, 3–5 reform and opening-up, 6–7 the new era. Material the old topic
  * units held (ethnic autonomy, Hong Kong and Macao, defence, diplomacy, science, daily life) sits in the unit of its years.
+ * A unit's `range` is the years it teaches; a book's ranges leave no gap, and a tagged event lies inside its unit's range
+ * unless tests/unit/curriculum.test.ts lists it as a deliberate exception (Humen 1839 opens 八上 unit 1).
  */
 export const BOOKS: Record<Book, { name: I18n; level: 'middle' | 'high' }> = {
   g7a: { name: { zh: '七年级上册', en: 'Grade 7, Vol. 1' }, level: 'middle' },
@@ -33,8 +35,8 @@ export const UNITS: Unit[] = [
   U('g8a', 1, '中国开始沦为半殖民地半封建社会', 'China begins to become semi-colonial and semi-feudal', [1840, 1864]),
   U('g8a', 2, '早期现代化的初步探索和民族危机加剧', 'First steps towards modernisation and a deepening national crisis', [1861, 1901]),
   U('g8a', 3, '资产阶级民主革命与中华民国的建立', 'The bourgeois democratic revolution and the Republic of China', [1894, 1916]),
-  U('g8a', 4, '新民主主义革命的兴起', 'The rise of the New Democratic Revolution', [1915, 1921]),
-  U('g8a', 5, '从国共合作到农村革命根据地的建立', 'From KMT–CPC cooperation to the rural revolutionary base areas', [1924, 1936]),
+  U('g8a', 4, '新民主主义革命的兴起', 'The rise of the New Democratic Revolution', [1915, 1922]),
+  U('g8a', 5, '从国共合作到农村革命根据地的建立', 'From KMT–CPC cooperation to the rural revolutionary base areas', [1923, 1936]),
   U('g8a', 6, '中华民族的抗日战争', 'The Chinese nation’s War of Resistance against Japanese Aggression', [1931, 1945]),
   U('g8a', 7, '人民解放战争', 'The War of Liberation', [1945, 1949]),
   U('g8b', 1, '中华人民共和国成立和社会主义制度建立', 'The founding of the People’s Republic and the establishment of the socialist system', [1949, 1956]),
@@ -53,7 +55,7 @@ export const UNITS: Unit[] = [
   U('hs1', 7, '中国共产党成立与新民主主义革命兴起', 'The founding of the CPC and the rise of the New Democratic Revolution', [1915, 1937]),
   U('hs1', 8, '中华民族的抗日战争和人民解放战争', 'The War of Resistance against Japan and the War of Liberation', [1931, 1949]),
   U('hs1', 9, '中华人民共和国成立和社会主义革命与建设', 'Founding of the PRC; socialist revolution and construction', [1949, 1976]),
-  U('hs1', 10, '改革开放与社会主义现代化建设新时期', 'Reform and opening-up and the new period of socialist modernisation', [1978, 2025]),
+  U('hs1', 10, '改革开放与社会主义现代化建设新时期', 'Reform and opening-up and the new period of socialist modernisation', [1976, 2025]),
 ];
 
 export const unitOf = (book: Book, unit: number): Unit | undefined => UNITS.find(u => u.book === book && u.unit === unit);

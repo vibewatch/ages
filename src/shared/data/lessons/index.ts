@@ -25,5 +25,10 @@ const ALL_LESSONS: Lesson[] = [...LESSONS, ...PATH_LESSONS];
 const RENAMED: Record<string, string> = { 'g8a-8': 'g8a-2b' };
 export const LESSON = new Map(ALL_LESSONS.map(l => [l.id, l]));
 for (const [from, to] of Object.entries(RENAMED)) LESSON.set(from, LESSON.get(to)!);
+/**
+ * A lesson by its own id only, not by a retired one: saved progress that names a step or a check by index (the lesson
+ * to resume, a missed question) belongs to the retired lesson and must not be read against its successor.
+ */
+export const liveLesson = (id: string): Lesson | undefined => { const l = LESSON.get(id); return l?.id === id ? l : undefined; };
 /** the lessons of a unit, in order */
 export const unitLessons = (book: Book, unit: number): Lesson[] => LESSONS.filter(l => l.book === book && l.unit === unit);

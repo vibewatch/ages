@@ -6,7 +6,7 @@ import { EVENT, EVENTS, hasStory } from '../../shared/data/events.ts';
 import { tr } from '../../shared/data/i18n.ts';
 import { JOURNEYS, PEOPLE, dynastyOfEra, eraIdOfDyn, journeysOf, personNamed, personWiki, type Journey, type Person } from '../../shared/data/corpus.ts';
 import { episodesOf, personEpisodes } from '../../shared/data/episodes/index.ts';
-import { LESSON } from '../../shared/data/lessons/index.ts';
+import { unitLessons } from '../../shared/data/lessons/index.ts';
 import { PLACE, isCapital, placeName } from '../../shared/data/places.ts';
 import { SNAPSHOTS } from '../../shared/data/territories.ts';
 import { trailsForEvent, trailsForPlace, type Trail } from '../../shared/data/trails.ts';
@@ -513,7 +513,7 @@ export class Card {
     const playBtn = hasStory(e) ? h('button', { type: 'button', class: 'btn primary', 'data-act': 'play', onclick: () => this.hooks.play(e) }, icon('play'), h('span', { text: t('playStory') })) : null;
     const units = e.curriculum.map(c => {
       const u = unitOf(c.book, c.unit);
-      const ls = LESSON.get(`${c.book}-${c.unit}`);
+      const ls = unitLessons(c.book, c.unit)[0];
       const label = [h('b', { text: tr(BOOKS[c.book].name, L) }), ' ', h('span', { text: u ? tr(u.title, L) : `#${c.unit}` })];
       return h('li', {}, ls && this.hooks.lesson
         ? h('button', { type: 'button', class: 'unit-link', 'data-act': 'open-lesson', 'data-lesson': ls.id, onclick: () => this.hooks.lesson?.(ls) }, ...label, h('i', { class: 'unit-go', 'aria-hidden': 'true', text: ' →' }))

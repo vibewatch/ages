@@ -3,7 +3,7 @@ import { ERAS } from '../../shared/data/eras.ts';
 import { EVENT } from '../../shared/data/events.ts';
 import { tr } from '../../shared/data/i18n.ts';
 import { EPISODES } from '../../shared/data/episodes/index.ts';
-import { LESSON } from '../../shared/data/lessons/index.ts';
+import { LESSON, liveLesson } from '../../shared/data/lessons/index.ts';
 import type { Episode, HistEvent, Lesson, Year } from '../../shared/data/types.ts';
 import { dueToday, level, score, summarize, type Level } from '../../shared/lib/mastery.ts';
 import { formatYear } from '../../shared/lib/timeline.ts';
@@ -147,7 +147,7 @@ export class PathView {
 
     // where to go next: carry on with the saved lesson, else start the next unfinished chapter
     const last = this.progress.lastLesson;
-    const saved = last ? LESSON.get(last.id) : undefined;
+    const saved = last ? liveLesson(last.id) : undefined;
     const up = this.nextUp();
     const upId = up?.lessons.find(id => !this.passed(id));
     const upLesson = upId ? LESSON.get(upId) : undefined;

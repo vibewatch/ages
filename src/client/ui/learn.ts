@@ -1,6 +1,6 @@
 import { BOOKS, UNITS } from '../../shared/data/curriculum.ts';
 import { tr } from '../../shared/data/i18n.ts';
-import { LESSON, LESSONS, unitLessons } from '../../shared/data/lessons/index.ts';
+import { LESSONS, liveLesson, unitLessons } from '../../shared/data/lessons/index.ts';
 import type { Book, Lesson } from '../../shared/data/types.ts';
 import { lang, t } from '../lib/i18n.ts';
 import { load, save, type Progress } from '../lib/storage.ts';
@@ -51,7 +51,7 @@ export class Learn {
     this.el.setAttribute('aria-label', t('learnTitle'));
     const [n, m] = this.done();
     const last = this.progress.lastLesson;
-    const saved = last ? LESSON.get(last.id) : undefined;
+    const saved = last ? liveLesson(last.id) : undefined;
     const mistakeCount = this.progress.mistakes.size;
     const resumeText = saved && last
       ? `▶ ${t(last.phase === 'check' ? 'lsResumeCheck' : 'lsResume', { t: tr(saved.title, L), s: last.step + 1 })}`

@@ -1,6 +1,6 @@
 import { formatArea, snapPolities } from '../data/areas.ts';
 import { ERAS } from '../data/eras.ts';
-import { LESSON, LESSONS } from '../data/lessons/index.ts';
+import { LESSONS, liveLesson } from '../data/lessons/index.ts';
 import { PLACE, mapName } from '../data/places.ts';
 import { POLITY } from '../data/polities.ts';
 import type { Book, HistEvent, I18n, Lang, Place, Snapshot, Year } from '../data/types.ts';
@@ -177,7 +177,7 @@ export function makeMistakeQuiz(events: HistEvent[], mistakeIds: Iterable<string
     if (raw.startsWith('choice:')) {
       const rest = raw.slice(7);
       const sep = rest.indexOf(':');
-      let check = sep > 0 ? LESSON.get(rest.slice(0, sep))?.checks[Number(rest.slice(sep + 1))] : undefined;
+      let check = sep > 0 ? liveLesson(rest.slice(0, sep))?.checks[Number(rest.slice(sep + 1))] : undefined;
       if (!check && sep < 0) {
         for (const l of LESSONS) {
           const found = l.checks.find(c => 'q' in c && c.ev === rest);
