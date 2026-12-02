@@ -4,6 +4,7 @@ import { EVENTS } from '../../shared/data/events.ts';
 import { tr } from '../../shared/data/i18n.ts';
 import { JOURNEYS, PEOPLE } from '../../shared/data/corpus.ts';
 import { LESSONS } from '../../shared/data/lessons/index.ts';
+import { unitOf } from '../../shared/data/curriculum.ts';
 import { LIFE } from '../../shared/data/life.ts';
 import { PLACES } from '../../shared/data/places.ts';
 import { TRAILS } from '../../shared/data/trails.ts';
@@ -13,6 +14,8 @@ import { lang, t } from '../lib/i18n.ts';
 import { h, icon } from './dom.ts';
 
 const LIFE_SEARCH = LIFE.filter(l => !l.person);
+/** lessons also found by their textbook unit's title */
+const LESSON_SEARCH = LESSONS.map(l => ({ ...l, unitTitle: unitOf(l.book, l.unit)?.title }));
 
 /** Bilingual search over years, events, eras, places, people, journeys, life items, lessons and episodes with keyboard navigation. */
 export class SearchBox {
@@ -51,7 +54,7 @@ export class SearchBox {
       people: PEOPLE,
       journeys: JOURNEYS,
       life: LIFE_SEARCH,
-      lessons: LESSONS,
+      lessons: LESSON_SEARCH,
       trails: TRAILS,
       episodes: EPISODES,
     }, 8) : [];

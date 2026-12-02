@@ -7,7 +7,7 @@ import { JOURNEYS, PEOPLE } from '../../src/shared/data/corpus.ts';
 import { PLACES } from '../../src/shared/data/places.ts';
 import { distKm, gradeWhere, locatePoints, makeLocateQuiz, makeMistakeQuiz, makeQuiz, periodQuestion, rankOf, titleGivesYear } from '../../src/shared/lib/quiz.ts';
 import { recallQuestion, unitTest } from '../../src/shared/lib/course.ts';
-import { UNITS } from '../../src/shared/data/curriculum.ts';
+import { UNITS, unitOf } from '../../src/shared/data/curriculum.ts';
 import { CHRONICLE, CORE_CHRONICLE, chapterAt, currentEntry, phaseAt, previousSnap, stepStop } from '../../src/shared/lib/chronicle.ts';
 import { SNAPSHOTS } from '../../src/shared/data/territories.ts';
 import { eventSources, snapshotSources } from '../../src/shared/data/sources.ts';
@@ -165,6 +165,33 @@ describe('search', () => {
       for (const q of ['1840', '前221', '221 BC', '221BC', '公元前221年']) expect(search(q, all, 8)[0].type, q).toBe('year');
       expect(top('前221', 2)).toEqual(['year:-221', 'event:qin_unify']);
       expect(top('1840', 2)).toEqual(['year:1840', 'event:opium_war']);
+    });
+
+    it('finds the new era and the re-homed late-Qing material first', () => {
+      const lessons = LESSONS.map(l => ({ ...l, unitTitle: unitOf(l.book, l.unit)?.title }));
+      const top2 = (q: string, n = 1) => search(q, { ...all, lessons }, 8).slice(0, n).map(h => `${h.type}:${h.id}`);
+      // party congresses by number, with or without 党的 / 中共, and in English
+      for (const q of ['十八大', '党的十八大', '中共十八大', '18th Congress', '18th Party Congress', 'the 18th Party', '18th National Congress']) expect(top2(q), q).toEqual(['event:cpc18']);
+      for (const q of ['十九大', '党的十九大', '19th Party Congress']) expect(top2(q), q).toEqual(['event:cpc19']);
+      for (const q of ['二十大', '党的二十大', '20th Congress']) expect(top2(q), q).toEqual(['event:cpc20']);
+      // the bridge: Chinese, the short form, English with hyphens or dashes, Macao or Macau
+      for (const q of ['港珠澳大桥', '港珠澳', 'Hong Kong-Zhuhai-Macao bridge', 'Hong Kong–Zhuhai–Macao Bridge', 'Hong Kong-Zhuhai-Macau Bridge', 'hong kong zhuhai macau', 'HZMB']) expect(top2(q), q).toEqual(['event:hzmb']);
+      // the space station, also as 天宫 / Tiangong (ahead of the Tiangong Kaiwu)
+      for (const q of ['空间站', '中国空间站', '天宫', 'space station', 'Tiangong']) expect(top2(q), q).toEqual(['event:css']);
+      for (const q of ['废科举', '废除科举', 'abolition of the imperial examination']) expect(top2(q), q).toEqual(['event:keju_end']);
+      expect(top2('京师大学堂')).toEqual(['event:jingshi_dxt']);
+      expect(top2('张謇', 2).sort()).toEqual(['event:zhang_jian', 'person:zhangjian']);
+      expect(top2('实业救国', 2)).toEqual(['lesson:g8a-2b', 'event:zhang_jian']);
+      expect(top2('改革开放')).toEqual(['episode:reform-opening']);
+      expect(top2('新时代')).toEqual(['lesson:g8b-6']);
+      // a term from the summary, British or American spelling
+      for (const q of ['中国式现代化', 'Chinese modernisation', 'Chinese modernization']) expect(top2(q), q).toEqual(['event:cpc20']);
+      for (const q of ['王安石变法', 'Wang Anshi']) expect(top2(q), q).toEqual(['event:wanganshi']);
+      // a textbook unit's title finds its lessons, whether they carry it or not (八下 unit 1 has two lessons with their own titles)
+      expect(top2('中华人民共和国成立和社会主义制度建立', 2).sort()).toEqual(['lesson:g8b-1', 'lesson:g8b-1b']);
+      expect(top2('早期现代化的初步探索和民族危机加剧', 2)).toEqual(['lesson:g8a-2', 'lesson:g8a-2b']);
+      for (const u of UNITS.filter(x => x.book === 'g8b')) expect(top2(u.title.zh)[0], u.title.zh).toMatch(new RegExp(`^lesson:g8b-${u.unit}`));
+      expect(top2('隋唐时期')).toEqual(['lesson:g7b-1']);
     });
 
     it('returns no duplicate hits', () => {

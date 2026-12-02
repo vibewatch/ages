@@ -25,6 +25,8 @@ interface EvIn {
   c: string;
   m?: ModelKind | (ModelRecipe & { kind: ModelKind });
   wiki?: Pair;
+  /** other names a learner may type, for search */
+  aka?: string[];
   who?: Pair[];
   story?: StoryStep[];
 }
@@ -53,6 +55,7 @@ export function ev(e: EvIn): HistEvent {
     // an empty title: Wikipedia has no article in that language
     wiki: e.wiki ? { zh: e.wiki[0] || undefined, en: e.wiki[1] || undefined } : undefined,
     people: e.who?.map(i18),
+    aliases: e.aka,
     story: e.story,
   };
 }

@@ -15,7 +15,8 @@ export type Hit =
 interface SearchPerson { id: string; name: I18n; title: I18n; aliases: string[] }
 interface SearchJourney { id: string; title: I18n; short: I18n }
 interface SearchLife { id: string; name: I18n; desc: I18n }
-interface SearchLesson { id: string; title: I18n; blurb: I18n; sub?: I18n }
+/** `unitTitle`: the title of the textbook unit the lesson teaches (中华人民共和国成立和社会主义制度建立), when it differs from the lesson's */
+interface SearchLesson { id: string; title: I18n; blurb: I18n; sub?: I18n; unitTitle?: I18n }
 interface SearchTrail { id: string; title: I18n; subtitle: I18n }
 interface SearchEpisode { id: string; title: I18n; question: I18n; span: [number, number]; terms?: { term: I18n }[] }
 
@@ -30,9 +31,12 @@ const TRAD = new Map<string, string>();
 for (let i = 0; i + 1 < TRAD_PAIRS.length; i += 2) if (TRAD_PAIRS[i] !== TRAD_PAIRS[i + 1]) TRAD.set(TRAD_PAIRS[i], TRAD_PAIRS[i + 1]);
 const TRAD_RE = new RegExp(`[${[...TRAD.keys()].join('')}]`, 'g');
 
-/** Lower case, no diacritics (Lü → lu), simplified characters, and no spaces, punctuation or symbols (Xi’an = Xian, 《史记》 = 史记). */
+/**
+ * Lower case, no diacritics (Lü → lu), simplified characters, American -ization (modernisation = modernization), and no
+ * spaces, punctuation or symbols (Xi’an = Xian, 《史记》 = 史记).
+ */
 export const norm = (s: string) =>
-  s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(TRAD_RE, c => TRAD.get(c) ?? c).replace(/[\s\p{P}\p{S}]/gu, '');
+  s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(TRAD_RE, c => TRAD.get(c) ?? c).replace(/isation/g, 'ization').replace(/[\s\p{P}\p{S}]/gu, '');
 
 /** Parses a year query such as "-221", "前221年", "公元前221", "221 BCE", "755", or "1405年". */
 export function parseYearQuery(raw: string): number | null {
@@ -63,7 +67,8 @@ export function parseYearQuery(raw: string): number | null {
 
 /**
  * Scores a text against a query: exact 4, prefix 3, word-prefix 2, substring 1. A query that starts at a word and runs
- * to the end ("Red Cliffs" in "Battle of Red Cliffs", 史记 in 司马迁与《史记》) is the head of the name, so counts as a prefix.
+ * to the end ("Red Cliffs" in "Battle of Red Cliffs", 史记 in 司马迁与《史记》) is the head of the name, so counts as a prefix;
+ * so does one right after a leading "The" ("18th Party" in "The 18th Party Congress").
  */
 function score(text: string, q: string): number {
   const t = norm(text);
@@ -74,7 +79,7 @@ function score(text: string, q: string): number {
   // does the query start at a word boundary? (norm drops exactly the separators, so offsets add up)
   let at = 0;
   for (const w of text.split(/[\s\p{P}\p{S}]+/u)) {
-    if (t.startsWith(q, at)) return at + q.length === t.length ? 3 : 2;
+    if (t.startsWith(q, at)) return at + q.length === t.length || (at === 3 && /^the\s/i.test(text)) ? 3 : 2;
     at += norm(w).length;
   }
   return 1;
@@ -125,8 +130,9 @@ export function search(
     });
   }
   for (const e of src.events) {
-    // curated textbook events rank above imported chronicle entries
-    let s = best(q, e.title.zh, e.title.en) * (e.source === 'chronicle' ? 2 : 3);
+    // the title, or another name a learner may type (党的十八大, 天宫空间站, HZMB); curated textbook events rank above
+    // imported chronicle entries
+    let s = best(q, e.title.zh, e.title.en, ...(e.aliases ?? [])) * (e.source === 'chronicle' ? 2 : 3);
     // a person named in the event: their own card (an exact name match) ranks above it
     s = Math.max(s, near(q, ...(e.people ?? []).flatMap(p => [p.zh, p.en])) * 2);
     if (!s) s = best(q, e.summary.zh, e.summary.en) > 0 ? 1 : 0;
@@ -179,7 +185,9 @@ export function search(
     if (s) hits.push({ type: 'life', id: l.id, label: l.name, score: s + 0.25 });
   }
   for (const ls of src.lessons ?? []) {
-    const s = best(q, ls.title.zh, ls.title.en) * 2.2 || (best(q, ls.blurb.zh, ls.blurb.en) > 0 ? 0.9 : 0);
+    // the textbook unit's title finds every lesson of the unit, just under a lesson of that name
+    const s = best(q, ls.title.zh, ls.title.en) * 2.2 || near(q, ls.unitTitle?.zh, ls.unitTitle?.en) * 2.2
+      || (best(q, ls.blurb.zh, ls.blurb.en) > 0 ? 0.9 : 0);
     if (s) hits.push({ type: 'lesson', id: ls.id, label: ls.title, sub: ls.sub, score: s + 0.2 });
   }
   for (const tr of src.trails ?? []) {

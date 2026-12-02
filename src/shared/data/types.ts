@@ -204,6 +204,8 @@ export interface HistEvent {
   site?: I18n;
   /** the full chronicle headline of an imported entry (its title is shortened) */
   headline?: I18n;
+  /** other names a learner may type (党的十八大, 天宫, HZMB), searched like the title */
+  aliases?: string[];
   /** a chronicle entry where the territorial map changes */
   mapChange?: boolean;
 }
