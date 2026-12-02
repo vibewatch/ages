@@ -72,7 +72,6 @@ export default defineConfig({
         manualChunks: id => {
           if (id.includes('/node_modules/three/')) return 'three';
           if (id.includes('/src/shared/data/lessons')) return 'atlas-lessons';
-          if (id.includes('/src/shared/data/jiangshan')) return 'atlas-chronicle';
           if (id.includes('/src/shared/data/')) return 'atlas-data';
           return undefined;
         },
