@@ -131,7 +131,7 @@ C('bell', ['礼乐编钟', 'Ritual bells'], [110.4, 33.4], { kind: 'bell' },
 C('jingtian', ['井田制', 'Well-field system'], [106.2, 34.8], hero(C1 + 'lf_jingtian', 'hut'),
   ['土地划成“井”字九块，八家各耕私田、共耕中间公田。', 'Land cut into nine squares like the character 井: eight families farmed their own and shared the middle field.'], { wiki: ['井田制', 'Well-field system'] });
 B('beacon', ['烽火台', 'Beacon tower'], [109.2, 35.6], { kind: 'beacon' },
-  ['骊山烽火传警；周幽王“烽火戏诸侯”导致西周灭亡。', 'Beacons on Mount Li sent alarms; King You\'s false alarms led to the fall of Western Zhou.'], { wiki: ['烽火戏诸侯', 'King You of Zhou'], tier: 2 });
+  ['骊山烽火传警；周幽王“烽火戏诸侯”导致西周灭亡。', 'Beacons on Mount Li sent alarms; King You\'s false alarms led to the fall of Western Zhou.'], { wiki: ['周幽王', 'King You of Zhou'], tier: 2 });
 F('bazhen', ['列鼎而食', 'Zhou ritual banquet'], [111.6, 35.9], hero(FD + 'lf_bazhen', 'ding'),
   ['周代贵族按等级列鼎而食，天子九鼎八簋，“八珍”有炮豚、淳熬等。', 'Zhou nobles ate by rank — nine ding and eight gui for the king; the Eight Delicacies included roast suckling pig.'], { wiki: ['列鼎', 'Ding (vessel)'] });
 
