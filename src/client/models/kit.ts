@@ -108,6 +108,37 @@ function hashEventStyle(s: string): number {
   return h >>> 0;
 }
 
+/**
+ * Footprints `[x0, z0, x1, z1]` (in the model's own frame) an event's marker post must stay out of: a ship's hull with
+ * its oars and sails (the bobbing group) and whatever the builder listed in `userData.keepOut` (a train's track).
+ */
+function keepOut(gp: THREE.Group): [number, number, number, number][] {
+  const out = ((gp.userData.keepOut as [number, number, number, number][] | undefined) ?? []).slice();
+  const hull = gp.getObjectByName('bob');
+  if (hull) {
+    gp.updateMatrixWorld(true);
+    const inv = gp.matrixWorld.clone().invert(), b = new THREE.Box3().setFromObject(hull).applyMatrix4(inv);
+    if (!b.isEmpty()) out.push([b.min.x, b.min.z, b.max.x, b.max.z]);
+  }
+  return out;
+}
+
+/**
+ * Where a w × d marker post goes: at (x, z) unless it would stand in a keep-out zone; then pushed straight out across the
+ * nearest edge of that zone, as long as it stays on the model's base (radius 0.42). Null when no clear spot is found.
+ */
+export function postSpot(x: number, z: number, w: number, d: number, zones: [number, number, number, number][], R = 0.42): [number, number] | null {
+  const m = 0.012, hw = w / 2 + m, hd = d / 2 + m;
+  const hit = (px: number, pz: number) => zones.find(([x0, z0, x1, z1]) => px + hw > x0 && px - hw < x1 && pz + hd > z0 && pz - hd < z1);
+  const fits = (px: number, pz: number) => Math.hypot(px, pz) + Math.max(w, d) / 2 <= R && !hit(px, pz);
+  const zone = hit(x, z);
+  if (!zone) return [x, z];
+  const [x0, z0, x1, z1] = zone;
+  const tries: [number, number][] = [[x1 + hw, z], [x0 - hw, z], [x, z1 + hd], [x, z0 - hd]];
+  tries.sort((a, b) => Math.hypot(a[0] - x, a[1] - z) - Math.hypot(b[0] - x, b[1] - z));
+  return tries.find(([px, pz]) => fits(px, pz)) ?? null;
+}
+
 function addEventAccent(gp: THREE.Group, recipe: ModelRecipe, rawStyle: string): void {
   // a chronicle event's style is `<style>__<event id>` (a 1884 or 1895 navy row borrows the 甲午 funnels)
   const key = rawStyle.split('__')[0];
@@ -150,13 +181,19 @@ function addEventAccent(gp: THREE.Group, recipe: ModelRecipe, rawStyle: string):
       box(hull, '#1f1d1b', 0, 0.4, z, 0.04, 0.022, 0.04);
     }
   }
+  // the event's own marker post: a small capped block somewhere on the rim, its spot, size and colours hashed from the
+  // style and year (so every event's model differs), kept clear of a ship's hull and a train's track
   const h = hashEventStyle(`${rawStyle}:${recipe.year ?? 0}:${recipe.kind}`);
   const ang = ((h & 0x3ff) / 1024) * Math.PI * 2;
   const rad = 0.22 + (((h >>> 10) & 0xff) / 255) * 0.12;
-  const x = Math.cos(ang) * rad, z = Math.sin(ang) * rad;
   const w = 0.024 + (((h >>> 18) & 0x3f) / 63) * 0.026;
-  const ht = 0.038 + (((h >>> 24) & 0x3f) / 63) * 0.055;
   const d = 0.014 + (((h >>> 6) & 0x1f) / 31) * 0.018;
+  const zones = keepOut(gp);
+  // a low post beside a ship (a mooring post), not a tower rising out of the water
+  const ht = (0.038 + (((h >>> 24) & 0x3f) / 63) * 0.055) * (gp.getObjectByName('bob') ? 0.6 : 1);
+  const spot = postSpot(Math.cos(ang) * rad, Math.sin(ang) * rad, w, d, zones);
+  if (!spot) return;
+  const [x, z] = spot;
   const palette = ['#8f3326', '#6e5838', '#4f6858', '#5c5449', '#9a6b32', '#3f5668', '#7a2e24', '#85765c'];
   const col = palette[h % palette.length];
   const capCol = palette[(h >>> 3) % palette.length];
@@ -374,6 +411,7 @@ export function buildFresh(recipe: ModelRecipe): THREE.Group {
         const baseStyle = head === 'nanxun' ? 'shenzhen' : KNOWN_RICH_STYLES.has(head) ? head : undefined;
         rich(inner, { ...recipe, style: baseStyle });
         if (rawStyle && !KNOWN_RICH_STYLES.has(rawStyle)) addEventAccent(inner, recipe, rawStyle);
+        delete inner.userData.keepOut;
       }
       if (mPlaceEra) addPlaceEraVignette(inner, mPlaceEra[1], mPlaceEra[2]);
       inner.scale.setScalar(KIT_SCALE * (typeof recipe.scale === 'number' ? recipe.scale : 1));

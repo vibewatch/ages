@@ -1086,24 +1086,32 @@ const pl_lhasa: Builder = root => {
   cone(gp, GOLD, 0.18, y0 + 0.108, 0.14, 0.016, 0.045, 8);
 };
 
-/** 台北: Grand Hotel Vermilion Palace on Yuanshan (台北圆山大饭店朱柱金瓦) & Taipei North Gate Cheng'en Gate (承恩门). */
-const pl_taipei: Builder = root => {
+/**
+ * 台北: Grand Hotel Vermilion Palace on Yuanshan (台北圆山大饭店朱柱金瓦) & Taipei North Gate Cheng'en Gate (承恩门).
+ * The hotel's palace building dates from 1973: a place card for an earlier year shows the gate (1884) alone.
+ */
+const pl_taipei: Builder = (root, r) => {
   const [gp, y0] = site(root, '#4e7644', 0.88);
   const RED = '#b0261e', GOLD = '#e0a828', BRICK = '#9e4434', TILE = '#3d4248', WHITE = '#f0ece2';
   // Iconic 14-Storey Classical Palace-Style Grand Hotel Taipei on Yuanshan Hill (剑潭山圆山大饭店红柱金瓦重檐庑殿)
-  tbox(gp, 0.44, 0.22, 0.4, 0.19, 0.038, '#cfd4c8', 0, y0, -0.12);
-  box(gp, RED, 0, y0 + 0.038, -0.12, 0.34, 0.11, 0.15);
-  for (let i = -4; i <= 4; i++) cyl(gp, RED, i * 0.038, y0 + 0.038, -0.042, 0.005, 0.11, 6);
-  for (const dy of [0.065, 0.095, 0.122]) box(gp, GOLD, 0, y0 + dy, -0.12, 0.35, 0.007, 0.16);
-  gable(gp, 0.38, 0.048, 0.18, GOLD, 0, y0 + 0.148, -0.12);
+  if (typeof r.year !== 'number' || r.year >= 1973) {
+    tbox(gp, 0.44, 0.22, 0.4, 0.19, 0.038, '#cfd4c8', 0, y0, -0.12);
+    box(gp, RED, 0, y0 + 0.038, -0.12, 0.34, 0.11, 0.15);
+    for (let i = -4; i <= 4; i++) cyl(gp, RED, i * 0.038, y0 + 0.038, -0.042, 0.005, 0.11, 6);
+    for (const dy of [0.065, 0.095, 0.122]) box(gp, GOLD, 0, y0 + dy, -0.12, 0.35, 0.007, 0.16);
+    gable(gp, 0.38, 0.048, 0.18, GOLD, 0, y0 + 0.148, -0.12);
+  }
   // Qing Taipei Prefectural City North Gate "Cheng'en Gate" (台北府城北门承恩门碉堡式城门楼) in Foreground
   tbox(gp, 0.24, 0.14, 0.21, 0.12, 0.055, BRICK, 0, y0, 0.18);
   box(gp, '#221a16', 0, y0, 0.18, 0.045, 0.038, 0.145);
   hall(gp, 0, y0 + 0.055, 0.18, 0.17, 0.095, 0.036, WHITE, RED, TILE, 0.032);
 };
 
-/** 深圳: Shenzhen Civic Center Roc-Wings Roof (深圳市民中心大鹏展翅屋顶), Pioneering Bull Statue (拓荒牛) & Ping An Finance Center. */
-const pl_shenzhen: Builder = root => {
+/**
+ * 深圳: Shenzhen Civic Center Roc-Wings Roof (深圳市民中心大鹏展翅屋顶), Pioneering Bull Statue (拓荒牛) & Ping An Finance Center
+ * (finished 2017, so left out of a place card for an earlier year).
+ */
+const pl_shenzhen: Builder = (root, r) => {
   const [gp, y0] = site(root, SITE.paving, 0.88);
   const RED = '#c42c22', BLUE = '#286494', GOLD = '#dca428', GLASS = '#68a8c8', BRZ = '#52402c';
   // Shenzhen Civic Center with Sweeping Red/Silver Roc-Wings Roof & Red Cylinder/Blue Cone Towers (市民中心大鹏展翅屋顶与红圆柱蓝方塔)
@@ -1115,8 +1123,10 @@ const pl_shenzhen: Builder = root => {
   }
   box(gp, GOLD, 0, y0 + 0.088, -0.02, 0.14, 0.016, 0.15);
   // Towering Tapered Ping An Finance Center Skyscraper (平安金融中心摩天塔) at North-East
-  tbox(gp, 0.095, 0.095, 0.052, 0.052, 0.25, GLASS, 0.22, y0, -0.18);
-  cone(gp, '#dce4ec', 0.22, y0 + 0.25, -0.18, 0.026, 0.045, 4, Math.PI / 4);
+  if (typeof r.year !== 'number' || r.year >= 2017) {
+    tbox(gp, 0.095, 0.095, 0.052, 0.052, 0.25, GLASS, 0.22, y0, -0.18);
+    cone(gp, '#dce4ec', 0.22, y0 + 0.25, -0.18, 0.026, 0.045, 4, Math.PI / 4);
+  }
   // Iconic Bronze "Pioneering Bull" Sculpture (深圳拓荒牛铜雕) in Foreground Plaza
   box(gp, '#b8b09e', -0.14, y0, 0.2, 0.14, 0.018, 0.075);
   ellip(gp, BRZ, -0.16, y0 + 0.042, 0.2, 0.048, 0.028, 0.024);

@@ -837,7 +837,7 @@ function track(p: THREE.Object3D, y: number, z: number, L: number, gauge: number
   return y + 0.033;
 }
 
-function steam(gp: THREE.Group, body: string): void {
+function steam(gp: THREE.Group, body: string, year: number): void {
   // Jing-Zhang railway (京张铁路, Zhan Tianyou, opened 1909) at the Guangou pass below Badaling: an unlined black 0-6-6-0
   // Mallet articulated locomotive (two groups of three drivers, big low-pressure front cylinders) with tender and two
   // Qing-era wooden clerestory coaches; Zhan Tianyou in Qing official dress beside a semaphore. Gauge 1435 mm = 0.06.
@@ -929,8 +929,10 @@ function steam(gp: THREE.Group, body: string): void {
   smoke(gp, 0.39, by + 0.09, zt, 0.04, '#e8e6e2', 7, 0.6);
   for (let i = 0; i < 4; i++) ellip(gp, '#f2f2f2', 0.39 - i * 0.04, by + 0.09 + i * 0.02 - i * i * 0.004, zt - i * 0.01, 0.025 + i * 0.008, 0.02 + i * 0.006, 0.025 + i * 0.008).material = mat('#f2f2f2', { transparent: 0.6 });
   for (const s of [-1, 1]) ellip(gp, '#ffffff', 0.43, rt + 0.03, zt + s * 0.075, 0.018, 0.01, 0.015).material = mat('#ffffff', { transparent: 0.55 });
-  // Zhan Tianyou (詹天佑) style engineer by the line and a semaphore signal
-  person(gp, 0.05, h0, 0.2, { h: 0.072, pose: 'point', top: '#2a2a3a', bottom: '#2a2a3a', dress: 'ankle', hat: '#1c1714', hatStyle: 'qing', hatBadge: '#b91c1c', ry: -0.4 });
+  // Zhan Tianyou (詹天佑) style engineer by the line (in Qing official dress only before 1912; later a railwayman in a
+  // peaked cap) and a semaphore signal
+  if (year < 1912) person(gp, 0.05, h0, 0.2, { h: 0.072, pose: 'point', top: '#2a2a3a', bottom: '#2a2a3a', dress: 'ankle', hat: '#1c1714', hatStyle: 'qing', hatBadge: '#b91c1c', ry: -0.4 });
+  else person(gp, 0.05, h0, 0.2, { h: 0.072, pose: 'point', top: '#2c3e50', bottom: '#2c3e50', hat: '#2c3e50', hatStyle: 'cap', ry: -0.4 });
   person(gp, -0.1, h0, 0.22, { h: 0.07, pose: 'wave', top: '#3a4a5a', bottom: '#2a2a2a', hat: '#2a2a2a', hatStyle: 'brim', ry: 0.2 });
   rod(gp, [0.3, h0, 0.2], [0.3, h0 + 0.2, 0.2], 0.004, '#3a3a3a', 5);
   box(gp, '#b91c1c', 0.32, h0 + 0.17, 0.2, 0.04, 0.012, 0.003, 0, 0, -0.5);
@@ -1014,7 +1016,16 @@ function crh(gp: THREE.Group): void {
   person(gp, 0.16, h0, 0.24, { h: 0.055, pose: 'stand', top: '#2563eb', bottom: '#1e293b', hat: '#facc15', hatStyle: 'helmet', ry: -0.4, detail: 'hi' });
 }
 
-const train: Builder = (gp, r) => (r.style === 'crh' ? crh(gp) : steam(gp, str(r.color, '#1f2124')));
+const train: Builder = (gp, r) => {
+  // the track (and the train on it) runs along x: an event's marker post keeps off it (see addEventAccent in kit.ts)
+  if (r.style === 'crh') {
+    gp.userData.keepOut = [[-0.46, -0.085, 0.46, 0.085]];
+    crh(gp);
+  } else {
+    gp.userData.keepOut = [[-0.44, -0.06, 0.44, 0.13]];
+    steam(gp, str(r.color, '#1f2124'), typeof r.year === 'number' ? r.year : 1909);
+  }
+};
 
 /** Wall paint for a pbox of height h (paint y is box-centred): rows of windows every `fl`, spaced `sp` along the wall. */
 const facade = (wall: string, h: number, o: { fl: number; sp: number; ww?: number; wh?: number; y0?: number; glass?: string; trim?: string; brick?: [number, number]; roof?: string; band?: string }): Paint => {
@@ -1546,9 +1557,40 @@ const glass = (c: string, fh = 0.012, mw = 0.016): Paint => (x, y, z, _nx, ny, n
   return shade(c, 1 + (hash3(Math.floor(y / fh), Math.floor(u / mw), 5) - 0.5) * 0.12);
 };
 
-const lujiazui = (gp: THREE.Group) => {
+/**
+ * What stood in Lujiazui in a year: 1 for a finished landmark, a fraction (0–0.9) for one still going up (its concrete
+ * core reaches that share of the final height, crane on top), 0 before work began; `city` scales the other towers.
+ * Oriental Pearl 1991–94, Jin Mao 1994–99, SWFC 2003–08 (piling in 1997 stopped by the Asian crisis), Shanghai Tower
+ * 2008–15. No year: today's skyline.
+ */
+export function lujiazuiStage(year?: number): { pearl: number; jinmao: number; swfc: number; tower: number; city: number } {
+  const y = year ?? Infinity;
+  const st = (start: number, done: number) => (y >= done ? 1 : y >= start ? Math.min(0.9, 0.15 + (0.75 * (y - start)) / (done - start)) : 0);
+  return { pearl: st(1991, 1994), jinmao: st(1994, 1999), swfc: st(2003, 2008), tower: st(2008, 2015), city: y < 1994 ? 0.35 : y < 2000 ? 0.65 : 1 };
+}
+
+/** A tower crane: lattice mast from `y0` up `mh`, jib turned `ry`, counter-jib and operator's cab. */
+function towerCrane(gp: THREE.Group, x: number, z: number, y0: number, mh: number, ry: number): void {
+  for (const s of [-1, 1]) for (const t of [-1, 1]) rod(gp, [x + s * 0.004, y0, z + t * 0.004], [x + s * 0.004, y0 + mh, z + t * 0.004], 0.0015, '#d8b02a', 3);
+  const jb = grp(gp, x, z, ry, y0 + mh);
+  box(jb, '#d8b02a', 0.05, 0, 0, 0.16, 0.006, 0.006);
+  box(jb, '#d8b02a', -0.05, 0, 0, 0.05, 0.006, 0.006);
+  box(jb, '#8a8a84', -0.065, -0.012, 0, 0.018, 0.012, 0.012);
+  box(jb, '#3e4248', -0.006, -0.012, 0.008, 0.012, 0.01, 0.01);
+  rod(jb, [0, 0, 0], [0, 0.03, 0], 0.0015, '#d8b02a', 3);
+}
+
+/** A tower still going up: bare concrete core with slab edges every few floors and a climbing crane on top. */
+function risingCore(gp: THREE.Group, x: number, z: number, y0: number, w: number, h: number, ry: number): void {
+  pbox(gp, x, y0, z, w, h, w, [3, Math.max(2, Math.round(h / 0.012)), 3], '#a8a49a', (_x, y) => ((y + h / 2) / 0.024) % 1 < 0.25 ? '#8a867c' : '#a8a49a');
+  towerCrane(gp, x + w * 0.3, z, y0, h + 0.06, ry);
+}
+
+const lujiazui = (gp: THREE.Group, year?: number) => {
   // Shanghai Lujiazui (陆家嘴) seen from the Bund across the Huangpu: Oriental Pearl (468 m, 1994), Jin Mao (421 m, 1999),
-  // SWFC "bottle opener" (492 m, 2008), Shanghai Tower (632 m, 2015, 120° twist). 1 m ≈ 0.0013, so people are omitted
+  // SWFC "bottle opener" (492 m, 2008), Shanghai Tower (632 m, 2015, 120° twist). 1 m ≈ 0.0013, so people are omitted.
+  // `year` (the event's) leaves out what was not yet built and shows what was rising (see lujiazuiStage)
+  const stage = lujiazuiStage(year);
   const h0 = ground(gp, 0.46, '#8a8f86', '#5a5e58');
   water(gp, clipR([[-0.46, 0.1], [-0.2, 0.14], [0.1, 0.13], [0.46, 0.08], [0.46, 0.3], [0.1, 0.33], [-0.2, 0.33], [-0.46, 0.3]], 0.455), h0, '#56707a');
   prism(gp, clipR([[-0.46, 0.06], [-0.2, 0.1], [0.1, 0.09], [0.46, 0.04], [0.46, 0.08], [0.1, 0.13], [-0.2, 0.14], [-0.46, 0.1]], 0.455), h0, 0.005, '#b8b2a6');
@@ -1567,78 +1609,111 @@ const lujiazui = (gp: THREE.Group) => {
   box(bg, '#e4e2dc', 0.024, 0.005, 0, 0.01, 0.007, 0.012);
   // ---- Oriental Pearl Tower (东方明珠): three columns, three raked legs, pink spheres
   const ox = -0.22, oz = -0.02, pink = '#a8607a';
-  for (let k = 0; k < 3; k++) {
-    const a = k * Math.PI * 2 / 3 + Math.PI / 2;
-    rod(gp, [ox + Math.cos(a) * 0.016, h0, oz + Math.sin(a) * 0.016], [ox + Math.cos(a) * 0.012, h0 + 0.38, oz + Math.sin(a) * 0.012], 0.0065, '#e4e0d6', 8);
-    rod(gp, [ox + Math.cos(a + Math.PI / 3) * 0.075, h0, oz + Math.sin(a + Math.PI / 3) * 0.075], [ox + Math.cos(a + Math.PI / 3) * 0.02, h0 + 0.09, oz + Math.sin(a + Math.PI / 3) * 0.02], 0.005, '#e4e0d6', 6);
-    ellip(gp, pink, ox + Math.cos(a) * 0.014, h0 + 0.24, oz + Math.sin(a) * 0.014, 0.011).material = mat(pink, { metal: 0.5, rough: 0.25 });
+  if (stage.pearl > 0 && stage.pearl < 1) {
+    // the three concrete columns climbing, braced by the raked legs
+    for (let k = 0; k < 3; k++) {
+      const a = k * Math.PI * 2 / 3 + Math.PI / 2;
+      rod(gp, [ox + Math.cos(a) * 0.016, h0, oz + Math.sin(a) * 0.016], [ox + Math.cos(a) * 0.014, h0 + 0.62 * stage.pearl, oz + Math.sin(a) * 0.014], 0.0065, '#b4b0a6', 8);
+      rod(gp, [ox + Math.cos(a + Math.PI / 3) * 0.075, h0, oz + Math.sin(a + Math.PI / 3) * 0.075], [ox + Math.cos(a + Math.PI / 3) * 0.02, h0 + 0.09, oz + Math.sin(a + Math.PI / 3) * 0.02], 0.005, '#b4b0a6', 6);
+    }
+    towerCrane(gp, ox + 0.03, oz, h0, 0.62 * stage.pearl + 0.06, 2.2);
   }
-  for (const [y, r2] of [[0.117, 0.034], [0.34, 0.03], [0.46, 0.011]] as const) {
-    ellip(gp, pink, ox, h0 + y, oz, r2).material = mat(pink, { metal: 0.5, rough: 0.25 });
-    cyl(gp, '#cfd3d6', ox, h0 + y - 0.004, oz, r2 * 1.03, 0.008, 16);
+  if (stage.pearl === 1) {
+    for (let k = 0; k < 3; k++) {
+      const a = k * Math.PI * 2 / 3 + Math.PI / 2;
+      rod(gp, [ox + Math.cos(a) * 0.016, h0, oz + Math.sin(a) * 0.016], [ox + Math.cos(a) * 0.012, h0 + 0.38, oz + Math.sin(a) * 0.012], 0.0065, '#e4e0d6', 8);
+      rod(gp, [ox + Math.cos(a + Math.PI / 3) * 0.075, h0, oz + Math.sin(a + Math.PI / 3) * 0.075], [ox + Math.cos(a + Math.PI / 3) * 0.02, h0 + 0.09, oz + Math.sin(a + Math.PI / 3) * 0.02], 0.005, '#e4e0d6', 6);
+      ellip(gp, pink, ox + Math.cos(a) * 0.014, h0 + 0.24, oz + Math.sin(a) * 0.014, 0.011).material = mat(pink, { metal: 0.5, rough: 0.25 });
+    }
+    for (const [y, r2] of [[0.117, 0.034], [0.34, 0.03], [0.46, 0.011]] as const) {
+      ellip(gp, pink, ox, h0 + y, oz, r2).material = mat(pink, { metal: 0.5, rough: 0.25 });
+      cyl(gp, '#cfd3d6', ox, h0 + y - 0.004, oz, r2 * 1.03, 0.008, 16);
+    }
+    rod(gp, [ox, h0 + 0.36, oz], [ox, h0 + 0.46, oz], 0.007, '#e4e0d6', 8);
+    rod(gp, [ox, h0 + 0.47, oz], [ox, h0 + 0.62, oz], 0.0035, '#d8d4ca', 6);
   }
-  rod(gp, [ox, h0 + 0.36, oz], [ox, h0 + 0.46, oz], 0.007, '#e4e0d6', 8);
-  rod(gp, [ox, h0 + 0.47, oz], [ox, h0 + 0.62, oz], 0.0035, '#d8d4ca', 6);
   // ---- Jin Mao Tower (金茂): stepped pagoda-like setbacks and a spire
   const jx = 0.0, jz = -0.16, jm = '#6f7a78';
-  let jy = h0, jw = 0.06;
-  for (let i = 0; i < 13; i++) {
-    const th = i < 4 ? 0.07 : 0.045 - i * 0.002;
-    const oct: [number, number][] = [];
-    for (let k = 0; k < 8; k++) { const a = (k + 0.5) * Math.PI / 4; oct.push([jx + Math.cos(a) * jw / 2 / Math.cos(Math.PI / 8), jz + Math.sin(a) * jw / 2 / Math.cos(Math.PI / 8)]); }
-    pbox(gp, jx, jy, jz, jw, th, jw, [4, Math.round(th / 0.008), 4], jm, glass(jm, 0.008, 0.008));
-    prism(gp, oct.map(([x, z]) => [jx + (x - jx) * 1.12, jz + (z - jz) * 1.12] as [number, number]), jy + th - 0.003, 0.004, '#b8b4aa');
-    jy += th; jw *= i < 4 ? 0.95 : 0.9;
+  if (stage.jinmao > 0 && stage.jinmao < 1) risingCore(gp, jx, jz, h0, 0.05, 0.66 * stage.jinmao, 2.6);
+  if (stage.jinmao === 1) {
+    let jy = h0, jw = 0.06;
+    for (let i = 0; i < 13; i++) {
+      const th = i < 4 ? 0.07 : 0.045 - i * 0.002;
+      const oct: [number, number][] = [];
+      for (let k = 0; k < 8; k++) { const a = (k + 0.5) * Math.PI / 4; oct.push([jx + Math.cos(a) * jw / 2 / Math.cos(Math.PI / 8), jz + Math.sin(a) * jw / 2 / Math.cos(Math.PI / 8)]); }
+      pbox(gp, jx, jy, jz, jw, th, jw, [4, Math.round(th / 0.008), 4], jm, glass(jm, 0.008, 0.008));
+      prism(gp, oct.map(([x, z]) => [jx + (x - jx) * 1.12, jz + (z - jz) * 1.12] as [number, number]), jy + th - 0.003, 0.004, '#b8b4aa');
+      jy += th; jw *= i < 4 ? 0.95 : 0.9;
+    }
+    lathe(gp, [[jw * 0.6, 0], [jw * 0.35, 0.02], [0.002, 0.05], [0, 0.055]], '#9aa0a6', jx, jy, jz, 8);
   }
-  lathe(gp, [[jw * 0.6, 0], [jw * 0.35, 0.02], [0.002, 0.05], [0, 0.055]], '#9aa0a6', jx, jy, jz, 8);
   // ---- Shanghai World Financial Center (环球金融中心): square base tapering to a blade with the trapezoid opening
   const sx = 0.13, sz = -0.13, SH = 0.64;
-  const swfc: V3[][] = [];
-  for (let i = 0; i <= 10; i++) {
-    const t = (i / 10) * 0.86, ex = 0.04 * (1 - 0.08 * t), ez = 0.04 * (1 - 0.9 * t), c = 0.01 * (1 - t);
-    swfc.push([[ex, ez - c], [ex - c, ez], [-ex + c, ez], [-ex, ez - c], [-ex, -ez + c], [-ex + c, -ez], [ex - c, -ez], [ex, -ez + c]].map(([x, z]) => {
-      const a = Math.PI / 4 - 0.4, ca = Math.cos(a), sa = Math.sin(a);
-      return [sx + x * ca - z * sa, h0 + t * SH, sz + x * sa + z * ca] as V3;
-    }));
-  }
-  skin(gp, swfc, '#8fa6b5', { caps: true, paint: () => '#9fb4c2', metal: 0.4, rough: 0.2 });
-  {
-    const a = Math.PI / 4 - 0.4, top = grp(gp, sx, sz, -a, h0 + 0.86 * SH), ex = 0.04 * (1 - 0.08 * 0.86), oh = SH * 0.14;
-    for (const s of [-1, 1]) box(top, '#9fb5c4', s * (ex - 0.01), 0, 0, 0.02, oh, 0.0062);
-    box(top, '#9fb5c4', 0, oh - 0.012, 0, ex * 2 - 0.004, 0.012, 0.0062);
+  if (stage.swfc > 0 && stage.swfc < 1) risingCore(gp, sx, sz, h0, 0.06, SH * stage.swfc, 2.9);
+  if (stage.swfc === 1) {
+    const swfc: V3[][] = [];
+    for (let i = 0; i <= 10; i++) {
+      const t = (i / 10) * 0.86, ex = 0.04 * (1 - 0.08 * t), ez = 0.04 * (1 - 0.9 * t), c = 0.01 * (1 - t);
+      swfc.push([[ex, ez - c], [ex - c, ez], [-ex + c, ez], [-ex, ez - c], [-ex, -ez + c], [-ex + c, -ez], [ex - c, -ez], [ex, -ez + c]].map(([x, z]) => {
+        const a = Math.PI / 4 - 0.4, ca = Math.cos(a), sa = Math.sin(a);
+        return [sx + x * ca - z * sa, h0 + t * SH, sz + x * sa + z * ca] as V3;
+      }));
+    }
+    skin(gp, swfc, '#8fa6b5', { caps: true, paint: () => '#9fb4c2', metal: 0.4, rough: 0.2 });
+    {
+      const a = Math.PI / 4 - 0.4, top = grp(gp, sx, sz, -a, h0 + 0.86 * SH), ex = 0.04 * (1 - 0.08 * 0.86), oh = SH * 0.14;
+      for (const s of [-1, 1]) box(top, '#9fb5c4', s * (ex - 0.01), 0, 0, 0.02, oh, 0.0062);
+      box(top, '#9fb5c4', 0, oh - 0.012, 0, ex * 2 - 0.004, 0.012, 0.0062);
+    }
   }
   // ---- Shanghai Tower (上海中心): rounded triangle twisting 120° as it tapers, notch up one side
   const tx = 0.05, tz = -0.03, TH = 0.82;
-  const tw: V3[][] = [];
-  for (let i = 0; i <= 36; i++) {
-    const t = i / 36, rot = t * Math.PI * 2 / 3, R0 = 0.052 * (1 - 0.42 * t), ring: V3[] = [];
-    for (let k = 0; k < 30; k++) {
-      const ph = (k / 30) * Math.PI * 2;
-      const dn = ((ph - rot - Math.PI / 3 + Math.PI * 4) % (Math.PI * 2)) - Math.PI;
-      const r2 = R0 * (1 + 0.11 * Math.cos(3 * (ph - rot))) * (1 - 0.26 * Math.exp(-(dn * dn) * 40));
-      ring.push([tx + Math.cos(ph) * r2, h0 + t * TH, tz + Math.sin(ph) * r2]);
+  if (stage.tower > 0 && stage.tower < 1) risingCore(gp, tx, tz, h0, 0.06, TH * stage.tower, 2.4);
+  if (stage.tower === 1) {
+    const tw: V3[][] = [];
+    for (let i = 0; i <= 36; i++) {
+      const t = i / 36, rot = t * Math.PI * 2 / 3, R0 = 0.052 * (1 - 0.42 * t), ring: V3[] = [];
+      for (let k = 0; k < 30; k++) {
+        const ph = (k / 30) * Math.PI * 2;
+        const dn = ((ph - rot - Math.PI / 3 + Math.PI * 4) % (Math.PI * 2)) - Math.PI;
+        const r2 = R0 * (1 + 0.11 * Math.cos(3 * (ph - rot))) * (1 - 0.26 * Math.exp(-(dn * dn) * 40));
+        ring.push([tx + Math.cos(ph) * r2, h0 + t * TH, tz + Math.sin(ph) * r2]);
+      }
+      tw.push(ring);
     }
-    tw.push(ring);
+    // nine vertical zones, each topped by a darker mechanical/refuge floor (4 rings per zone keep the bands clean)
+    skin(gp, tw, '#9db3c0', { caps: true, metal: 0.45, rough: 0.2, paint: (_x, y) => (((y - h0) / TH) * 9) % 1 > 0.75 ? '#8197a4' : '#b0c4cf' });
   }
-  // nine vertical zones, each topped by a darker mechanical/refuge floor (4 rings per zone keep the bands clean)
-  skin(gp, tw, '#9db3c0', { caps: true, metal: 0.45, rough: 0.2, paint: (_x, y) => (((y - h0) / TH) * 9) % 1 > 0.75 ? '#8197a4' : '#b0c4cf' });
-  // ---- the rest of the glass city
+  // ---- the rest of the city: lower in the 1990s, with a few tower cranes among them
   const towers: [number, number, number, number, number, string][] = [
     [-0.36, -0.2, 0.06, 0.26, 0.05, '#6f8a9a'], [-0.3, -0.33, 0.05, 0.34, 0.05, '#8a9aa6'], [-0.12, -0.3, 0.06, 0.4, 0.05, '#5f7a8a'],
     [-0.07, -0.05, 0.05, 0.22, 0.05, '#9aa6ad'], [0.25, -0.26, 0.05, 0.36, 0.05, '#7d8f9e'], [0.32, -0.08, 0.06, 0.28, 0.06, '#5c7486'],
     [0.21, 0.0, 0.05, 0.18, 0.04, '#a3b1b8'], [-0.36, 0.0, 0.06, 0.15, 0.05, '#b8b0a2'], [0.38, -0.25, 0.05, 0.22, 0.05, '#8a9aa6'],
     [-0.2, -0.22, 0.05, 0.3, 0.05, '#7f97a6'], [0.08, -0.32, 0.06, 0.3, 0.05, '#6c8292'], [-0.27, 0.06, 0.05, 0.1, 0.04, '#c9c2b2'],
   ];
-  for (const [x, z, w, h, d, c] of towers) {
-    pbox(gp, x, h0, z, w, h, d, [4, Math.round(h / 0.012), 4], c, glass(c), 0.15, { metal: 0.35, rough: 0.25 });
+  for (const [x, z, w, h1, d, c] of towers) {
+    const h = h1 * stage.city;
+    pbox(gp, x, h0, z, w, h, d, [4, Math.max(2, Math.round(h / 0.012)), 4], c, glass(c), 0.15, { metal: 0.35, rough: 0.25 });
     box(gp, '#5a5e64', x, h0 + h, z, w * 0.6, 0.008, d * 0.6);
   }
+  if (stage.city < 1) for (const [x, z, ry] of [[-0.16, -0.36, 0.5], [0.3, -0.36, 2.4]] as const) towerCrane(gp, x, z, h0, 0.22, ry);
 };
 
-const shenzhen = (gp: THREE.Group) => {
+/**
+ * What stood on Shennan Road in a year: 国贸大厦 (built 1982–85; a fraction while rising, as in lujiazuiStage), the
+ * height of the other blocks (low before 1985) and the 1992 Deng Xiaoping billboard. No year: as in 1992.
+ */
+export function shenzhenStage(year?: number): { guomao: number; city: number; billboard: boolean } {
+  const y = year ?? 1992;
+  return { guomao: y >= 1985 ? 1 : y >= 1982 ? 0.15 + (0.75 * (y - 1982)) / 3 : 0, city: y < 1985 ? 0.45 : 1, billboard: y >= 1992 };
+}
+
+const shenzhen = (gp: THREE.Group, year?: number) => {
   // Shenzhen in 1992 (邓小平南巡): 国贸大厦 (1985, 160 m, 53 floors, "三天一层") with its revolving restaurant and
   // helipad, 1980s white-tiled ribbon-window towers, tower cranes, 深南大道 and the 红岭路 Deng Xiaoping billboard
-  // ("坚持党的基本路线一百年不动摇", 1992). 1 m ≈ 0.0028 → people omitted
+  // ("坚持党的基本路线一百年不动摇", 1992). 1 m ≈ 0.0028 → people omitted. `year` (the event's) leaves out what was
+  // not yet built (see shenzhenStage): the 1980 zone is low blocks and cranes
+  const stage = shenzhenStage(year);
   const h0 = ground(gp, 0.46, '#8e8c80', '#5e5c54');
   // Shennan Avenue with a planted median and kerb trees
   prism(gp, clipR([[-0.46, 0.17], [0.46, 0.17], [0.46, 0.3], [-0.46, 0.3]], 0.455), h0, 0.002, '#4e4e4c');
@@ -1649,24 +1724,27 @@ const shenzhen = (gp: THREE.Group) => {
   for (const [x, z, l, c] of [[-0.2, 0.205, 0.03, '#d8d0b8'], [0.08, 0.21, 0.014, '#3a3e48'], [0.25, 0.262, 0.03, '#c8382e'], [-0.05, 0.265, 0.022, '#4a6a4a']] as const) box(gp, c, x, h0 + 0.002, z, l, 0.009, 0.009);
   // 国贸大厦: square tower, white vertical piers and dark tinted glass, chamfered corners
   const gx = 0.03, gz = -0.06, GW = 0.1, GH = 0.42;
-  box(gp, '#46525c', gx, h0, gz, GW, GH, GW);
-  for (let k = 0; k < 7; k++) {
-    const u = -GW / 2 + 0.008 + k * (GW - 0.016) / 6;
-    for (const s of [-1, 1]) { box(gp, '#e2ded2', gx + u, h0, gz + s * (GW / 2 + 0.001), 0.0045, GH, 0.004); box(gp, '#e2ded2', gx + s * (GW / 2 + 0.001), h0, gz + u, 0.004, GH, 0.0045); }
+  if (stage.guomao > 0 && stage.guomao < 1) risingCore(gp, gx, gz, h0, 0.08, GH * stage.guomao, 0.9);
+  if (stage.guomao === 1) {
+    box(gp, '#46525c', gx, h0, gz, GW, GH, GW);
+    for (let k = 0; k < 7; k++) {
+      const u = -GW / 2 + 0.008 + k * (GW - 0.016) / 6;
+      for (const s of [-1, 1]) { box(gp, '#e2ded2', gx + u, h0, gz + s * (GW / 2 + 0.001), 0.0045, GH, 0.004); box(gp, '#e2ded2', gx + s * (GW / 2 + 0.001), h0, gz + u, 0.004, GH, 0.0045); }
+    }
+    for (const yy of [0.12, 0.27]) box(gp, '#d6d2c6', gx, h0 + yy, gz, GW + 0.006, 0.006, GW + 0.006);
+    for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) box(gp, '#d6d2c6', gx + sx * GW / 2, h0, gz + sz * GW / 2, 0.016, GH, 0.016, Math.PI / 4);
+    // podium, revolving restaurant drum (49F) and helipad
+    box(gp, '#3e4850', gx, h0, gz + 0.02, 0.196, 0.016, 0.166);
+    box(gp, '#cfc9bb', gx, h0 + 0.016, gz + 0.02, 0.2, 0.019, 0.17);
+    cyl(gp, '#cfcac0', gx, h0 + GH, gz, 0.05, 0.006, 24);
+    cyl(gp, '#3e4a52', gx, h0 + GH + 0.006, gz, 0.054, 0.016, 28);
+    cyl(gp, '#d8d4ca', gx, h0 + GH + 0.022, gz, 0.056, 0.004, 28);
+    cyl(gp, '#9a9a94', gx, h0 + GH + 0.026, gz, 0.042, 0.012, 20);
+    cyl(gp, '#5a5c5a', gx, h0 + GH + 0.038, gz, 0.046, 0.003, 24);
+    for (const s of [-1, 1]) box(gp, '#e8c64a', gx + s * 0.008, h0 + GH + 0.041, gz, 0.004, 0.0006, 0.024);
+    box(gp, '#e8c64a', gx, h0 + GH + 0.041, gz, 0.016, 0.0006, 0.004);
+    rod(gp, [gx + 0.03, h0 + GH + 0.04, gz - 0.02], [gx + 0.03, h0 + GH + 0.08, gz - 0.02], 0.0025, '#b8b8b2', 4);
   }
-  for (const yy of [0.12, 0.27]) box(gp, '#d6d2c6', gx, h0 + yy, gz, GW + 0.006, 0.006, GW + 0.006);
-  for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) box(gp, '#d6d2c6', gx + sx * GW / 2, h0, gz + sz * GW / 2, 0.016, GH, 0.016, Math.PI / 4);
-  // podium, revolving restaurant drum (49F) and helipad
-  box(gp, '#3e4850', gx, h0, gz + 0.02, 0.196, 0.016, 0.166);
-  box(gp, '#cfc9bb', gx, h0 + 0.016, gz + 0.02, 0.2, 0.019, 0.17);
-  cyl(gp, '#cfcac0', gx, h0 + GH, gz, 0.05, 0.006, 24);
-  cyl(gp, '#3e4a52', gx, h0 + GH + 0.006, gz, 0.054, 0.016, 28);
-  cyl(gp, '#d8d4ca', gx, h0 + GH + 0.022, gz, 0.056, 0.004, 28);
-  cyl(gp, '#9a9a94', gx, h0 + GH + 0.026, gz, 0.042, 0.012, 20);
-  cyl(gp, '#5a5c5a', gx, h0 + GH + 0.038, gz, 0.046, 0.003, 24);
-  for (const s of [-1, 1]) box(gp, '#e8c64a', gx + s * 0.008, h0 + GH + 0.041, gz, 0.004, 0.0006, 0.024);
-  box(gp, '#e8c64a', gx, h0 + GH + 0.041, gz, 0.016, 0.0006, 0.004);
-  rod(gp, [gx + 0.03, h0 + GH + 0.04, gz - 0.02], [gx + 0.03, h0 + GH + 0.08, gz - 0.02], 0.0025, '#b8b8b2', 4);
   // 1980s towers: white mosaic tile, ribbon windows, blue glass on a few
   // floors aligned to the cell grid (2 cells per storey) so per-face paint gives clean ribbon windows
   const ribbon = (c: string, g: string, h: number, n: number): Paint => (_x, y, _z, _nx, ny) => ny > 0.5 ? '#8e8c84' : (((y + h / 2) / (h / n)) % 1) < 0.5 ? g : c;
@@ -1675,24 +1753,17 @@ const shenzhen = (gp: THREE.Group) => {
     [0.33, -0.02, 0.07, 0.14, 0.09, '#d4cbb6', '#4e5a62'], [-0.33, 0.02, 0.09, 0.1, 0.07, '#cfc6b2', '#4e5a62'], [0.16, -0.33, 0.07, 0.2, 0.06, '#e0dccf', '#4a5864'],
     [-0.14, -0.08, 0.07, 0.16, 0.07, '#d8d2c4', '#3a5068'], [0.2, 0.05, 0.08, 0.08, 0.06, '#cfc6b2', '#4e5a62'],
   ];
-  for (const [x, z, w, h, d, c, g] of blk) {
-    const n = Math.round(h / 0.0085);
+  for (const [x, z, w, h1, d, c, g] of blk) {
+    const h = h1 * stage.city, n = Math.max(2, Math.round(h / 0.0085));
     pbox(gp, x, h0, z, w, h, d, [3, n * 2, 3], c, ribbon(c, g, h, n), 0.12);
     box(gp, '#a8a49a', x + w * 0.2, h0 + h, z, w * 0.3, 0.012, d * 0.4);
   }
   // a tower under construction with two climbing cranes
   const cx = -0.03, cz = -0.3;
   pbox(gp, cx, h0, cz, 0.07, 0.17, 0.07, [3, 40, 3], '#9a968c', ribbon('#a8a498', '#5a5650', 0.17, 20));
-  for (const [mx, mz, mh, ry] of [[cx + 0.045, cz, 0.3, 0.6], [-0.22, -0.36, 0.26, -0.4]] as const) {
-    for (const s of [-1, 1]) for (const t of [-1, 1]) rod(gp, [mx + s * 0.004, h0, mz + t * 0.004], [mx + s * 0.004, h0 + mh, mz + t * 0.004], 0.0015, '#d8b02a', 3);
-    const jb = grp(gp, mx, mz, ry, h0 + mh);
-    box(jb, '#d8b02a', 0.05, 0, 0, 0.16, 0.006, 0.006);
-    box(jb, '#d8b02a', -0.05, 0, 0, 0.05, 0.006, 0.006);
-    box(jb, '#8a8a84', -0.065, -0.012, 0, 0.018, 0.012, 0.012);
-    box(jb, '#3e4248', -0.006, -0.012, 0.008, 0.012, 0.01, 0.01);
-    rod(jb, [0, 0, 0], [0, 0.03, 0], 0.0015, '#d8b02a', 3);
-  }
-  // Deng Xiaoping billboard on Hongling Road (left, facing the avenue)
+  for (const [mx, mz, mh, ry] of [[cx + 0.045, cz, 0.3, 0.6], [-0.22, -0.36, 0.26, -0.4]] as const) towerCrane(gp, mx, mz, h0, mh, ry);
+  // Deng Xiaoping billboard on Hongling Road (left, facing the avenue), from 1992
+  if (!stage.billboard) return;
   const bb = grp(gp, -0.28, 0.12, 0.25, h0);
   for (const s of [-1, 1]) box(bb, '#6a6e72', s * 0.05, 0, 0, 0.008, 0.035, 0.008);
   pbox(bb, 0, 0.035, 0, 0.15, 0.055, 0.008, [40, 16, 1], '#9ab8cc', (x, y, _z, _nx, _ny, nz) => {
@@ -1708,7 +1779,11 @@ const shenzhen = (gp: THREE.Group) => {
   });
 };
 
-const skyline: Builder = (gp, r) => (r.style === 'shenzhen' ? shenzhen(gp) : lujiazui(gp));
+const skyline: Builder = (gp, r) => {
+  const year = typeof r.year === 'number' ? r.year : undefined;
+  if (r.style === 'shenzhen') shenzhen(gp, year);
+  else lujiazui(gp, year);
+};
 
 const dam: Builder = gp => {
   // Three Gorges Dam (三峡大坝, 2006), seen from downstream: 2309 m straight concrete gravity dam, 181 m high (height

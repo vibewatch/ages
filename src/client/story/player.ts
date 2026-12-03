@@ -105,9 +105,12 @@ export class StoryPlayer {
         return fx.route({ ...st, label: st.label ? tr(st.label, L) : undefined, dur: st.dur });
       case 'build':
         return fx.build({ ...st, dur: st.dur });
-      case 'spawn':
-        await fx.spawn({ lon: st.lon, lat: st.lat, model: st.model, scale: st.scale, label: st.label ? tr(st.label, L) : undefined });
+      case 'spawn': {
+        // a model without a year of its own is built for the story's year (a Shang palace, the Pudong of 1992)
+        const model = st.model.year === undefined ? { ...st.model, year: fx.year } : st.model;
+        await fx.spawn({ lon: st.lon, lat: st.lat, model, scale: st.scale, label: st.label ? tr(st.label, L) : undefined });
         return fx.wait(0.5);
+      }
       case 'fx':
         return fx.fx({ ...st, dur: st.dur });
       case 'army':

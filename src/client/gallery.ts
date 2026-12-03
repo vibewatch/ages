@@ -8,7 +8,7 @@ import type { ModelRecipe } from '../shared/data/types.ts';
 import { TRAVELLER } from '../shared/data/stories.ts';
 
 // Dev-only model gallery: /gallery.html?k=army,rider,troop:horse@yuan,person:general@1600 (default: every kind). Not part of
-// the production build. `troop:<spear|archer|horse|chariot|gun>@<era>` shows instanced troops, `person:<role>@<year>[+prop][+female]` a costumed person,
+// the production build. `<kind>[:<style>][@<year>]` builds an event model for its year (skyline@2010); `troop:<spear|archer|horse|chariot|gun>@<era>` shows instanced troops, `person:<role>@<year>[+prop][+female]` a costumed person,
 // `traveller:<journey>@<year>` a journey's traveller (e.g. traveller:xuanzang@630).
 const q = new URLSearchParams(location.search);
 const journey = (k: string): ModelRecipe => { const [id, y] = k.slice(10).split('@'), t = TRAVELLER[id]; return { kind: 'traveller', year: Number(y ?? 1000), ...(typeof t === 'object' && !('army' in t) ? t : {}), label: k }; };
@@ -18,7 +18,12 @@ const person = (k: string): ModelRecipe => {
   const prop = flags.find(f => f !== 'female');
   return { kind: 'person', role, ...(y ? { year: Number(y) } : {}), ...(prop ? { prop } : {}), ...(flags.includes('female') ? { female: true } : {}) };
 };
-const list: ModelRecipe[] = (q.get('k')?.split(',') ?? Object.keys(BUILDERS)).map(k => (k.startsWith('traveller:') ? journey(k) : k.includes('/') ? (() => { const [hero, style] = k.split(':'); return { kind: 'palace', hero, ...(style ? { style } : {}), label: k }; })() : k.startsWith('person:') ? person(k) : k.includes(':') && !k.startsWith('troop:') ? (() => { const [kind, style] = k.split(':'); return { kind, style, label: k }; })() : { kind: k }));
+/** `<kind>[:<style>][@<year>]` (an event model in its year, e.g. skyline@2010, train:crh@2008) */
+const plain = (k: string): ModelRecipe => {
+  const [head, y] = k.split('@'), [kind, style] = head.split(':');
+  return { kind, ...(style ? { style } : {}), ...(y ? { year: Number(y) } : {}), label: k };
+};
+const list: ModelRecipe[] = (q.get('k')?.split(',') ?? Object.keys(BUILDERS)).map(k => (k.startsWith('traveller:') ? journey(k) : k.includes('/') ? (() => { const [hero, style] = k.split(':'); return { kind: 'palace', hero, ...(style ? { style } : {}), label: k }; })() : k.startsWith('person:') ? person(k) : k.startsWith('troop:') ? { kind: k } : plain(k)));
 const canvas = document.getElementById('c') as HTMLCanvasElement;
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1);

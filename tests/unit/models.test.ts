@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { MODEL_KINDS } from '../../src/shared/data/event-kit.ts';
-import { BUILDERS, buildFresh } from '../../src/client/models/kit.ts';
+import { BUILDERS, buildFresh, postSpot } from '../../src/client/models/kit.ts';
+import { lujiazuiStage, shenzhenStage } from '../../src/client/models/rich2.ts';
 import { packModel, unpackModel } from '../../src/client/models/pack.ts';
 import { loadPack, PACK_IDS, parseHero } from '../../src/client/models/heroes/index.ts';
 import { LIFE } from '../../src/shared/data/life.ts';
@@ -272,4 +273,71 @@ describe('period-dressed figures', () => {
       expect(trisByEra.size, `${id} distinct geometry across 6 eras`).toBe(sampleYears.length);
     }
   }, 60_000);
+});
+
+describe('year-aware event models', () => {
+  it('builds Lujiazui and Shenzhen as they stood in the event year (no Shanghai Tower at the 2010 Expo)', () => {
+    const at = (y?: number) => lujiazuiStage(y);
+    // 1990 (Pudong opened): no landmark yet, a low city
+    expect(at(1990)).toMatchObject({ pearl: 0, jinmao: 0, swfc: 0, tower: 0 });
+    expect(at(1990).city).toBeLessThan(0.5);
+    // 1992 (Southern Tour): the Oriental Pearl rising
+    expect(at(1992).pearl).toBeGreaterThan(0);
+    expect(at(1992).pearl).toBeLessThan(1);
+    expect(at(1994).pearl).toBe(1);
+    expect(at(1997)).toMatchObject({ pearl: 1, swfc: 0, tower: 0 });
+    expect(at(1997).jinmao).toBeLessThan(1);
+    expect(at(1999).jinmao).toBe(1);
+    expect(at(2005).swfc).toBeGreaterThan(0);
+    expect(at(2005).swfc).toBeLessThan(1);
+    // 2010 (Expo): three finished, the Shanghai Tower only a core
+    expect(at(2010)).toMatchObject({ pearl: 1, jinmao: 1, swfc: 1, city: 1 });
+    expect(at(2010).tower).toBeGreaterThan(0);
+    expect(at(2010).tower).toBeLessThan(0.5);
+    expect(at(2015).tower).toBe(1);
+    expect(at()).toEqual({ pearl: 1, jinmao: 1, swfc: 1, tower: 1, city: 1 });
+    // the builder follows the year
+    const tris = (y?: number) => stats(buildFresh({ kind: 'skyline', ...(y ? { year: y } : {}) })).tris;
+    expect(tris(2010)).toBeLessThan(tris());
+    expect(tris(1990)).toBeLessThan(tris(2010));
+    expect(tris(2015)).toBe(tris());
+    // Shenzhen: no 国贸大厦 or Deng billboard at the 1980 founding of the zone; both by the 1992 Southern Tour
+    expect(shenzhenStage(1980)).toEqual({ guomao: 0, city: 0.45, billboard: false });
+    expect(shenzhenStage(1983).guomao).toBeGreaterThan(0);
+    expect(shenzhenStage(1983).guomao).toBeLessThan(1);
+    expect(shenzhenStage(1990)).toEqual({ guomao: 1, city: 1, billboard: false });
+    expect(shenzhenStage(1992)).toEqual({ guomao: 1, city: 1, billboard: true });
+    const sz = (y: number) => stats(buildFresh({ kind: 'skyline', style: 'shenzhen', year: y })).tris;
+    expect(sz(1980)).toBeLessThan(sz(1992));
+  });
+
+  it('gives the curated and story Lujiazui models their own year', () => {
+    expect(EVENTS.find(e => e.id === 'pudong')?.model?.year).toBe(1990);
+    const spawn = STORIES.nanxun.find(s => s.do === 'spawn' && s.model.kind === 'skyline');
+    expect(spawn?.do === 'spawn' ? spawn.model.year : undefined).toBe(1992);
+  });
+
+  it('dresses the steam train’s engineer for the year (Qing official dress only before 1912)', () => {
+    expect(stats(buildFresh({ kind: 'train', year: 1881 })).tris).not.toBe(stats(buildFresh({ kind: 'train', year: 1952 })).tris);
+  });
+
+  it('keeps an event’s marker post out of a ship’s hull or a train’s track', () => {
+    const hull: [number, number, number, number] = [-0.12, -0.4, 0.12, 0.4];
+    // clear spots stay where they are
+    expect(postSpot(0.3, 0, 0.03, 0.02, [hull])).toEqual([0.3, 0]);
+    expect(postSpot(0, 0.3, 0.03, 0.02, [])).toEqual([0, 0.3]);
+    // every hashed spot on the rim ends up beside the hull (or is dropped), never on it, and stays on the base
+    let moved = 0;
+    for (let i = 0; i < 64; i++) {
+      const a = (i / 64) * Math.PI * 2, r = 0.22 + (i % 5) * 0.03, w = 0.03, d = 0.02;
+      const s = postSpot(Math.cos(a) * r, Math.sin(a) * r, w, d, [hull]);
+      if (!s) continue;
+      const [x, z] = s;
+      if (x !== Math.cos(a) * r) moved++;
+      const inside = x + w / 2 > hull[0] && x - w / 2 < hull[2] && z + d / 2 > hull[1] && z - d / 2 < hull[3];
+      expect(inside, `angle ${i}`).toBe(false);
+      expect(Math.hypot(x, z)).toBeLessThanOrEqual(0.42);
+    }
+    expect(moved).toBeGreaterThan(0);
+  });
 });

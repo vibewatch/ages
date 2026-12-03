@@ -1481,7 +1481,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     year(1953), title('第一个五年计划', 'The First Five-Year Plan', '1953—1957年 · 社会主义工业化起步 · 一桥飞架南北', '1953–1957 · Anshan Steel, Changchun Auto & the Wuhan Yangtze Bridge'),
     fly(118.0, 36.5, 42, 0.84),
     cap('1953年起我国开始执行第一个五年计划，集中主要力量发展重工业，奠定社会主义工业化初步基础。', 'From 1953 China launches its First Five-Year Plan, prioritising heavy industry and modern transport.'),
-    { do: 'spawn', lon: 125.32, lat: 43.88, model: { kind: 'train', style: 'story_faw_jiefang' }, label: lbl('长春第一汽车制造厂', 'Changchun First Auto Works') },
+    { do: 'spawn', lon: 125.32, lat: 43.88, model: { kind: 'factory', style: 'faw' }, label: lbl('长春第一汽车制造厂', 'Changchun First Auto Works') },
     { do: 'spawn', lon: 114.3, lat: 30.55, model: { kind: 'bridge', style: 'story_wuhan_bridge' }, label: lbl('武汉长江大桥', 'Wuhan Yangtze River Bridge') },
     ...([
       [122.99, 41.11, '鞍山钢铁公司', 'Anshan Iron & Steel'],
@@ -1530,7 +1530,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     { do: 'route', model: { kind: 'boat' }, dur: 0.8, color: '#de2910', keep: true, trail: true, sea: true, pts: [[113.91, 22.48], [113.57, 22.27]] },
     { do: 'route', model: { kind: 'train', style: 'crh' }, dur: 2.6, color: '#de2910', keep: true, trail: true,
       pts: [[113.57, 22.27], [113.26, 23.13], [117.0, 27.0], [121.47, 31.23]] },
-    { do: 'spawn', lon: 121.5, lat: 31.24, model: { kind: 'skyline', style: 'story_pudong' }, label: lbl('上海浦东陆家嘴', 'Pudong Lujiazui, Shanghai') },
+    { do: 'spawn', lon: 121.5, lat: 31.24, model: { kind: 'skyline', style: 'story_pudong', year: 1992 }, label: lbl('上海浦东陆家嘴', 'Pudong Lujiazui, Shanghai') },
     { do: 'fx', lon: 121.5, lat: 31.24, fx: 'glow', color: '#f1c40f', dur: 3 },
     banner(121.5, 31.24, '社会主义市场经济体制', 'Socialist Market Economy', '#de2910', lbl('1992年中共十四大确立目标', '14th Party Congress sets the goal')),
     orbit(42, 4.5, true),
@@ -1622,7 +1622,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     year(2013), title('“一带一路”倡议', 'The Belt and Road Initiative', '2013年 · 丝绸之路经济带 · 21世纪海上丝绸之路', '2013 · the Silk Road Economic Belt & the 21st-century Maritime Silk Road'),
     fly(92, 30, 120, 0.8),
     cap('2013年，中国提出共建“丝绸之路经济带”和“21世纪海上丝绸之路”的倡议。', 'In 2013 China proposes building a Silk Road Economic Belt and a 21st-century Maritime Silk Road.'),
-    { do: 'route', model: { kind: 'train' }, dur: 7, color: '#b9770e', keep: true, label: lbl('丝绸之路经济带', 'Silk Road Economic Belt'),
+    { do: 'route', model: { kind: 'train', style: 'crh' }, dur: 7, color: '#b9770e', keep: true, label: lbl('丝绸之路经济带', 'Silk Road Economic Belt'),
       pts: [[108.94, 34.27], [103.83, 36.06], [98.5, 39.7], [94.66, 40.14], [87.6, 43.8], [80.4, 44.2], [76.9, 43.25], [69.3, 41.3], [63.5, 39.7], [58.4, 37.95], [51.4, 35.7]] },
     // the maritime road: ships sail it without a line (no line is drawn across the sea)
     { do: 'fleet', model: 'boat', count: 3, dur: 7, color: '#1f5f8b', keep: true, label: lbl('21世纪海上丝绸之路', 'Maritime Silk Road'),
