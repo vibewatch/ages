@@ -9,6 +9,7 @@ import { tr } from '../data/i18n.ts';
 import { PLACE } from '../data/places.ts';
 import { SNAPSHOTS } from '../data/territories.ts';
 import type { Book, Check, HistEvent, I18n, Lesson } from '../data/types.ts';
+import { choiceKey } from './checkid.ts';
 import { both, outOfOrder, periodQuestion, PREHISTORY, rng, shuffle, titleGivesYear } from './quiz.ts';
 import { formatYear, YEAR_MAX } from './timeline.ts';
 
@@ -24,10 +25,11 @@ const WHERE_TOL = 400;
 const UNIT_WHEN = 3;
 const UNIT_PERIOD = 2;
 
-/** The question a written check asks (order items are shuffled with `r`). */
-export function ask(c: Check, r: () => number = Math.random, keyPrefix?: string): Asked {
+/** The question a written check asks (order items are shuffled with `r`); a choice check of lesson `lessonId` is keyed
+ * by its question's hash, so a missed one stays the same question when the lesson's checks change. */
+export function ask(c: Check, r: () => number = Math.random, lessonId?: string): Asked {
   if ('q' in c) {
-    const key = keyPrefix ? `choice:${keyPrefix}` : c.ev ? `choice:${c.ev}` : undefined;
+    const key = lessonId ? choiceKey(lessonId, c) : c.ev ? `choice:${c.ev}` : undefined;
     return { kind: 'choice', key, prompt: c.q, options: c.options, answer: c.answer, why: c.why, ev: c.ev };
   }
   if ('order' in c) {
@@ -53,7 +55,7 @@ export function ask(c: Check, r: () => number = Math.random, keyPrefix?: string)
 /** A lesson's 随堂检测, in the order written. */
 export const lessonQuestions = (lesson: Lesson, seed = Date.now()): Asked[] => {
   const r = rng(seed);
-  return lesson.checks.map((c, idx) => ask(c, r, `${lesson.id}:${idx}`));
+  return lesson.checks.map(c => ask(c, r, lesson.id));
 };
 
 /** Four year options around `y`, the same side of the BCE/CE line and not past the end of the timeline. */
@@ -96,7 +98,7 @@ export function unitTest(book: Book, unit: number, seed = Date.now()): Asked[] {
   const r = rng(seed);
   const u = UNITS.find(x => x.book === book && x.unit === unit);
   if (!u) return [];
-  const out: Asked[] = unitLessons(book, unit).flatMap(l => l.checks.map((c, idx) => ask(c, r, `${l.id}:${idx}`)));
+  const out: Asked[] = unitLessons(book, unit).flatMap(l => l.checks.map(c => ask(c, r, l.id)));
   const core = EVENTS.filter(e => e.weight === 1 && e.year > PREHISTORY && !titleGivesYear(e) && e.curriculum.some(c => c.book === book && c.unit === unit));
   for (const e of shuffle(core, r).slice(0, UNIT_WHEN)) {
     const q = whenChoice(e, r, `when:${e.id}`);

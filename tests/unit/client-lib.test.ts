@@ -6,6 +6,8 @@ import { Progress, load, save } from '../../src/client/lib/storage.ts';
 import { articleUrl, parseExtract, thumbOf } from '../../src/client/lib/wikipedia.ts';
 import { hashSubject, linkSubjects, linkYear } from '../../src/client/app/router.ts';
 import { decodePlaylist } from '../../src/shared/lib/playlist.ts';
+import { checksSig } from '../../src/shared/lib/checkid.ts';
+import { LESSON } from '../../src/shared/data/lessons/index.ts';
 import { bakeStaticMeshes } from '../../src/client/models/pp-kit.ts';
 import { packModel, unpackModel } from '../../src/client/models/pack.ts';
 import { animate, rig } from '../../src/client/scene/animate.ts';
@@ -177,15 +179,15 @@ describe('storage fallback', () => {
     p.toggleLearned('qin_unify');
     p.watch('chibi');
     p.addMistake('zhenguan');
-    p.saveLessonStep('g7a-09-qin', 'steps', 2);
+    p.saveLessonStep('g7a-3', 'steps', 2);
     p.score('g7a-01-early-humans', 4, 5);
     p.quiz(80);
 
     const exported = p.exportData();
     const parsed = JSON.parse(exported);
-    expect(parsed.version).toBe(1);
+    expect(parsed.version).toBe(2);
     expect(parsed.mistakes).toEqual(['zhenguan']);
-    expect(parsed.lastLesson).toEqual({ id: 'g7a-09-qin', phase: 'steps', step: 2 });
+    expect(parsed.lastLesson).toEqual({ id: 'g7a-3', phase: 'steps', step: 2 });
 
     p.resolveMistake('zhenguan');
     expect(p.mistakes.has('zhenguan')).toBe(false);
@@ -206,12 +208,13 @@ describe('storage fallback', () => {
     expect(p.learned.has('qin_unify')).toBe(true);
     expect(p.watched.has('chibi')).toBe(true);
     expect(p.mistakes.has('zhenguan')).toBe(true);
-    expect(p.lastLesson).toEqual({ id: 'g7a-09-qin', phase: 'steps', step: 2 });
+    expect(p.lastLesson).toEqual({ id: 'g7a-3', phase: 'steps', step: 2 });
     expect(p.scores['g7a-01-early-humans']).toEqual([4, 5]);
     expect(p.best).toBe(80);
 
     // Check-phase lesson state (got + seed) and skill-typed mistakes round-trip cleanly
-    p.saveLessonStep('g7a-3', 'check', 1, [true, null, null, null], 777);
+    const sig = checksSig(LESSON.get('g7a-3')!);
+    p.saveLessonStep('g7a-3', 'check', 1, [true, null, null, null], 777, sig);
     p.addMistake('qin_unify');
     p.addMistake('where:qin_unify');
     p.resolveMistake('when:qin_unify');
@@ -220,7 +223,7 @@ describe('storage fallback', () => {
     const snap = p.exportData();
     p.reset();
     expect(p.importData(snap)).toBe(true);
-    expect(p.lastLesson).toEqual({ id: 'g7a-3', phase: 'check', step: 1, got: [true, null, null, null], seed: 777 });
+    expect(p.lastLesson).toEqual({ id: 'g7a-3', phase: 'check', step: 1, got: [true, null, null, null], seed: 777, sig });
     expect(p.mistakes.has('where:qin_unify')).toBe(true);
   });
 });
@@ -425,7 +428,9 @@ describe('hostile input', () => {
     expect(({} as Record<string, unknown>).polluted).toBeUndefined();
     expect(Object.getPrototypeOf(p.scores)).toBe(Object.prototype);
     expect(Object.keys(p.scores).sort()).toEqual(['__proto__', 'constructor']);
-    expect(Object.keys(p.spaced)).toEqual(['__proto__']);
+    // (spaced and mistake keys that name no question are dropped as stale)
+    expect(Object.keys(p.spaced)).toEqual([]);
+    expect(p.mistakes.size).toBe(0);
     expect(Object.keys(p.days)).toEqual(['__proto__']);
     expect(p.chapterPassed('x')).toBe(false);
     // the backup round-trips through storage as plain data

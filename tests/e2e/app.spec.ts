@@ -1656,7 +1656,7 @@ test.describe('Ages atlas', () => {
     await expect(backup).toBeVisible();
     const jsonTa = backup.locator('[data-testid=progress-json]');
     const savedObj = JSON.parse(await jsonTa.inputValue());
-    expect(savedObj.version).toBe(1);
+    expect(savedObj.version).toBe(2);
     savedObj.mistakes = ['when:qin_unify', 'choice:g7a-3:0'];
     const savedJson = JSON.stringify(savedObj);
 

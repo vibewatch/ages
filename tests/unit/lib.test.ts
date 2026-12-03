@@ -15,7 +15,8 @@ import { snapPolities } from '../../src/shared/data/areas.ts';
 import { makeMapQuiz, mapQuestionFromKey } from '../../src/shared/lib/mapread.ts';
 import { eventSources, snapshotSources } from '../../src/shared/data/sources.ts';
 import { LIFE } from '../../src/shared/data/life.ts';
-import { LESSONS } from '../../src/shared/data/lessons/index.ts';
+import { LESSON, LESSONS } from '../../src/shared/data/lessons/index.ts';
+import { choiceKey } from '../../src/shared/lib/checkid.ts';
 import { EVENT } from '../../src/shared/data/events.ts';
 import { PLACE } from '../../src/shared/data/places.ts';
 import { TRAIL, TRAILS, trailsForEvent, trailsForPlace } from '../../src/shared/data/trails.ts';
@@ -491,14 +492,18 @@ describe('mistake review quiz', () => {
     const ids = new Set(q.map(x => 'event' in x ? x.event : ''));
     expect(ids).toEqual(new Set(['qin_unify', 'chibi', 'zhenguan']));
 
-    const typed = makeMistakeQuiz(EVENTS, ['when:qin_unify', 'where:chibi', 'order:qin_unify,chibi,zhenguan', 'choice:g7a-1:0'], 42);
+    const key = choiceKey('g7a-1', LESSON.get('g7a-1')!.checks[0]);
+    const typed = makeMistakeQuiz(EVENTS, ['when:qin_unify', 'where:chibi', 'order:qin_unify,chibi,zhenguan', key], 42);
     expect(typed.map(x => x.type).sort()).toEqual(['choice', 'order', 'when', 'where']);
     const whereQ = typed.find(x => x.type === 'where')!;
     expect(whereQ.key).toBe('where:chibi');
     const orderQ = typed.find(x => x.type === 'order')!;
     expect(orderQ.key).toBe('order:qin_unify,chibi,zhenguan');
     const choiceQ = typed.find(x => x.type === 'choice')!;
-    expect(choiceQ.key).toBe('choice:g7a-1:0');
+    expect(choiceQ.key).toBe(key);
+    expect(choiceQ.type === 'choice' && choiceQ.prompt.zh).toContain((LESSON.get('g7a-1')!.checks[0] as { q: { zh: string } }).q.zh);
+    // a key naming a check by index (before 2026-12) is never read: the index may now point at another question
+    expect(makeMistakeQuiz(EVENTS, ['choice:g7a-1:0'], 42)).toEqual([]);
   });
 });
 

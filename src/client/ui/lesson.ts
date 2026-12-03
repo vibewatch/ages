@@ -4,6 +4,7 @@ import { EVENT, hasStory } from '../../shared/data/events.ts';
 import { tr } from '../../shared/data/i18n.ts';
 import { LESSON } from '../../shared/data/lessons/index.ts';
 import type { Book, HistEvent, Lesson, LessonStep, Year } from '../../shared/data/types.ts';
+import { checksSig } from '../../shared/lib/checkid.ts';
 import { lessonQuestions, nextLesson, recallQuestion, unitTest, type Asked } from '../../shared/lib/course.ts';
 import { distKm } from '../../shared/lib/quiz.ts';
 import { formatYear } from '../../shared/lib/timeline.ts';
@@ -82,6 +83,7 @@ export class LessonView {
     this.lesson = l;
     this.test = null;
     const saved = resume && this.progress.lastLesson?.id === l.id ? this.progress.lastLesson : null;
+    // (a resume point saved against other checks was set back to the check's start on load: shared/lib/saved.ts)
     if (saved && saved.phase === 'check' && l.checks.length > 0) {
       this.check(saved.seed);
       this.i = Math.min(saved.step, Math.max(0, this.qs.length - 1));
@@ -203,7 +205,7 @@ export class LessonView {
       h('i', { class: 'ls-prog', style: `--p:${at / Math.max(total, 1)}` }));
     if (this.lesson) {
       if (this.phase === 'steps') this.progress.saveLessonStep(this.lesson.id, 'steps', this.i);
-      else if (this.phase === 'check') this.progress.saveLessonStep(this.lesson.id, 'check', this.i, this.got, this.checkSeed);
+      else if (this.phase === 'check') this.progress.saveLessonStep(this.lesson.id, 'check', this.i, this.got, this.checkSeed, checksSig(this.lesson));
       else this.progress.clearLessonStep(this.lesson.id);
     }
     if (this.phase === 'steps' && this.recall) this.renderRecall();
@@ -285,7 +287,7 @@ export class LessonView {
   private answered(ok: boolean): void {
     this.got[this.i] = ok;
     if (this.lesson && this.phase === 'check') {
-      this.progress.saveLessonStep(this.lesson.id, 'check', Math.min(this.i + 1, Math.max(0, this.qs.length - 1)), this.got, this.checkSeed);
+      this.progress.saveLessonStep(this.lesson.id, 'check', Math.min(this.i + 1, Math.max(0, this.qs.length - 1)), this.got, this.checkSeed, checksSig(this.lesson));
     }
     this.renderNav();
     // the verdict comes into view, as an episode's (on a phone it lands below the sheet's fold otherwise)

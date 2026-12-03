@@ -1,4 +1,5 @@
 import { answered, isMasteryRec, seen, type MasteryRec } from '../../shared/lib/mastery.ts';
+import { cleanKeyed, cleanLastLesson, cleanMistakes, cleanScores, SAVE_VERSION, type SavedLesson } from '../../shared/lib/saved.ts';
 
 /** Small localStorage wrapper (silently in-memory when storage is unavailable, e.g. private mode). */
 const mem = new Map<string, string>();
@@ -28,16 +29,13 @@ export function load<T>(k: string, d: T, ok?: (v: unknown) => boolean): T {
 
 const strings = (v: string[]): string[] => v.filter(x => typeof x === 'string');
 
-export interface LastLesson {
-  id: string;
-  phase: 'steps' | 'check';
-  step: number;
-  got?: (boolean | null)[];
-  seed?: number;
-}
+/** The lesson to resume: its phase and step; in the check phase the answers so far, the seed of its order questions and
+ * the signature of the checks they were given against (shared/lib/saved.ts). */
+export type LastLesson = SavedLesson;
 
 export interface ProgressBackup {
-  version: 1;
+  /** 2 since checks are keyed by their question (shared/lib/saved.ts); a version-1 backup is migrated on import */
+  version: 1 | 2;
   exportedAt: string;
   watched: string[];
   learned: string[];
@@ -77,7 +75,8 @@ const isValidLastLesson = (v: unknown): v is LastLesson | null =>
     && ((v as LastLesson).phase === 'steps' || (v as LastLesson).phase === 'check')
     && typeof (v as LastLesson).step === 'number' && Number.isInteger((v as LastLesson).step) && (v as LastLesson).step >= 0
     && ((v as LastLesson).got === undefined || (Array.isArray((v as LastLesson).got) && (v as LastLesson).got!.every(x => x === null || typeof x === 'boolean')))
-    && ((v as LastLesson).seed === undefined || (typeof (v as LastLesson).seed === 'number' && Number.isFinite((v as LastLesson).seed))));
+    && ((v as LastLesson).seed === undefined || (typeof (v as LastLesson).seed === 'number' && Number.isFinite((v as LastLesson).seed)))
+    && ((v as LastLesson).sig === undefined || typeof (v as LastLesson).sig === 'string'));
 
 /** Saves a value; false when the device's storage refused it (kept in memory for this visit only). */
 export function save(k: string, v: unknown): boolean {
@@ -178,10 +177,12 @@ export class Progress {
   get scheduled(): number { return Object.values(this.spaced).filter(s => s.due != null).length; }
   /** A learning-path chapter's check, as [right, asked]; passed at 60 %. */
   chapterPassed(id: string): boolean { const b = this.scores[`chapter:${id}`]; return !!b && b[0] / b[1] >= 0.6; }
-  saveLessonStep(id: string, phase: 'steps' | 'check', step: number, got?: (boolean | null)[], seed?: number): void {
+  /** `sig`: the signature of the lesson's checks, in the check phase (the answers are kept against those checks only) */
+  saveLessonStep(id: string, phase: 'steps' | 'check', step: number, got?: (boolean | null)[], seed?: number, sig?: string): void {
     const next: LastLesson = { id, phase, step: Math.max(0, Math.floor(step)) };
     if (got && got.length) next.got = got.map(x => (typeof x === 'boolean' ? x : null));
     if (seed != null && Number.isFinite(seed)) next.seed = seed;
+    if (sig) next.sig = sig;
     this.lastLesson = next;
     save('lastLesson', this.lastLesson);
   }
@@ -199,10 +200,28 @@ export class Progress {
     if (!b || right / n >= b[0] / b[1]) { this.scores[id] = [right, n]; save('lessons', this.scores); }
   }
 
+  constructor() { this.clean(load<number>('saveVer', 1, v => Number.isInteger(v))); }
+
+  /**
+   * Checks saved progress against the lessons as they are now (shared/lib/saved.ts): version-1 check keys migrated,
+   * mistakes that can no longer be asked dropped (they would count and never come up), the resume point clamped or its
+   * answers dropped when the checks changed. Stores what changed.
+   */
+  private clean(version: number): void {
+    const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+    const mistakes = cleanMistakes(this.mistakes), spaced = cleanKeyed(this.spaced);
+    const scores = cleanScores(this.scores, version), last = cleanLastLesson(this.lastLesson, version);
+    if (!same(mistakes, [...this.mistakes])) { this.mistakes = new Set(mistakes); save('mistakes', mistakes); }
+    if (!same(spaced, this.spaced)) { this.spaced = spaced; save('spaced', spaced); }
+    if (!same(scores, this.scores)) { this.scores = scores; save('lessons', scores); }
+    if (!same(last, this.lastLesson)) { this.lastLesson = last; save('lastLesson', last); }
+    if (version < SAVE_VERSION) save('saveVer', SAVE_VERSION);
+  }
+
   /** Exports all local learning progress as a versioned JSON backup string. */
   exportData(): string {
     const payload: ProgressBackup = {
-      version: 1,
+      version: 2,
       exportedAt: new Date().toISOString(),
       watched: [...this.watched],
       learned: [...this.learned],
@@ -235,7 +254,7 @@ export class Progress {
     } catch {
       return false;
     }
-    if (b.version !== 1) return false;
+    if (b.version !== 1 && b.version !== 2) return false;
     if (!Array.isArray(b.watched) || !b.watched.every(x => typeof x === 'string')) return false;
     if (!Array.isArray(b.learned) || !b.learned.every(x => typeof x === 'string')) return false;
     if (typeof b.quizBest !== 'number' || !Number.isFinite(b.quizBest) || b.quizBest < 0) return false;
@@ -247,11 +266,12 @@ export class Progress {
     if (b.days !== undefined && !isMap(b.days)) return false;
 
     const before = this.snapshot();
+    // checked against the lessons as they are now, like saved progress on load (a version-1 backup is migrated)
     const wrote = this.apply({
-      watched: new Set(b.watched), learned: new Set(b.learned), mistakes: new Set(b.mistakes ?? []), best: b.quizBest,
-      scores: entries(b.lessons, isScore), lastLesson: b.lastLesson ?? null,
+      watched: new Set(b.watched), learned: new Set(b.learned), mistakes: new Set(cleanMistakes(b.mistakes ?? [])), best: b.quizBest,
+      scores: cleanScores(entries(b.lessons, isScore), b.version), lastLesson: cleanLastLesson(b.lastLesson ?? null, b.version),
       // an older backup without a part (spaced, mastery, days) restores it empty, like the rest it replaces
-      spaced: entries(b.spaced, isSpaced), mastery: entries(b.mastery, isMasteryRec), days: entries(b.days, isDay),
+      spaced: cleanKeyed(entries(b.spaced, isSpaced)), mastery: entries(b.mastery, isMasteryRec), days: entries(b.days, isDay),
     });
     // some keys stored and others refused (storage full): put the earlier progress back rather than keep half of each
     // (when storage refuses everything — blocked, private mode — the import holds for this visit, as all progress does)

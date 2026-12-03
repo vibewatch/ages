@@ -1,11 +1,12 @@
 import { formatArea, snapPolities } from '../data/areas.ts';
 import { ERAS } from '../data/eras.ts';
-import { LESSONS, liveLesson } from '../data/lessons/index.ts';
+import { LESSONS } from '../data/lessons/index.ts';
 import { PLACE, mapName } from '../data/places.ts';
 import { POLITY } from '../data/polities.ts';
 import type { Book, HistEvent, I18n, Lang, Place, Snapshot, Year } from '../data/types.ts';
 import { SNAPSHOTS } from '../data/territories.ts';
 import { CHAPTERS, CHRONICLE, phaseAt, type Phase } from './chronicle.ts';
+import { checkByKey } from './checkid.ts';
 import { alike, mapQuestionFromKey, type MapQuestion } from './mapread.ts';
 import { eraAt, formatYear } from './timeline.ts';
 
@@ -176,18 +177,20 @@ export function makeMistakeQuiz(events: HistEvent[], mistakeIds: Iterable<string
 
     if (raw.startsWith('choice:')) {
       const rest = raw.slice(7);
-      const sep = rest.indexOf(':');
-      let check = sep > 0 ? liveLesson(rest.slice(0, sep))?.checks[Number(rest.slice(sep + 1))] : undefined;
-      if (!check && sep < 0) {
+      // a lesson's check, by its question's hash; a key naming a check by index (`<lesson>:<n>`, before 2026-12) is
+      // migrated on load and never read here: the index may now point at another question
+      let check = checkByKey(raw);
+      if (!check && !/[#:]/.test(rest)) {
         for (const l of LESSONS) {
           const found = l.checks.find(c => 'q' in c && c.ev === rest);
-          if (found) { check = found; break; }
+          if (found && 'q' in found) { check = found; break; }
         }
       }
-      if (check && 'q' in check) {
+      if (check) {
         out.push({ type: 'choice', key: raw, event: check.ev, prompt: prompt(true, check.q.zh, check.q.en), options: check.options, answer: check.answer, why: check.why });
         continue;
       }
+      if (/[#:]/.test(rest)) continue;
     }
 
     const id = raw.startsWith('when:') ? raw.slice(5) : raw.startsWith('choice:') ? raw.slice(7) : raw;
