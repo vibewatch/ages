@@ -199,7 +199,12 @@ export class EpisodeView {
 
   private paintMark(): void {
     const id = this.current;
-    for (const r of this.body.querySelectorAll<HTMLElement>('.ep-ref, .ep-ev')) r.classList.toggle('cur', !!id && r.dataset.ev === id);
+    for (const r of this.body.querySelectorAll<HTMLElement>('.ep-ref, .ep-ev')) {
+      const on = !!id && r.dataset.ev === id;
+      r.classList.toggle('cur', on);
+      // (said, not only shown: a marked link opens its card on the next press, another one marks itself first)
+      if (on) r.setAttribute('aria-current', 'true'); else r.removeAttribute('aria-current');
+    }
   }
 
   // ------------------------------------------------------------------------------------------------ rendering

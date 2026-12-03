@@ -137,9 +137,9 @@ export class ClassroomView {
         ? h('ol', { class: 'cr-list', 'data-testid': 'classroom-list' }, ...items.map((x, i) => h('li', {},
           h('i', { text: String(i + 1) }),
           h('span', {}, h('b', { text: itemTitle(x) }), h('small', { text: itemSub(x) })),
-          iconBtn('up', t('pUp'), () => this.set(move(items, i, -1)), 'cr-up'),
-          iconBtn('down', t('pDown'), () => this.set(move(items, i, 1)), 'cr-down'),
-          iconBtn('close', t('pRemove'), () => this.set(items.filter((_, k) => k !== i)), 'cr-rm'))))
+          iconBtn('up', t('pUp'), () => { this.set(move(items, i, -1)); this.refocus(Math.max(0, i - 1), 'cr-up'); }, 'cr-up'),
+          iconBtn('down', t('pDown'), () => { this.set(move(items, i, 1)); this.refocus(Math.min(items.length - 1, i + 1), 'cr-down'); }, 'cr-down'),
+          iconBtn('close', t('pRemove'), () => { this.set(items.filter((_, k) => k !== i)); this.refocus(Math.min(i, items.length - 2), 'cr-rm'); }, 'cr-rm'))))
         : h('p', { class: 'cr-empty', text: t('pEmpty') }),
       h('div', { class: 'rp-acts' },
         h('button', { type: 'button', class: 'btn primary', 'data-act': 'present', disabled: !items.length, onclick: () => { this.toggle(false); this.onPresent(this.list); } },
@@ -148,6 +148,13 @@ export class ClassroomView {
         items.length ? h('button', { type: 'button', class: 'btn ghost', 'data-act': 'present-clear', text: t('pClear'), onclick: () => this.set([], '') }) : null),
       msg,
       h('p', { class: 'rp-note', text: t('pKeys') }));
+  }
+
+  /** The list was rebuilt under the button pressed: focus follows the item (moved up or down) to the same button, or
+   * goes to the next one's remove button (the title, once the list is empty). */
+  private refocus(i: number, cls: string): void {
+    const row = this.box.querySelectorAll('.cr-list > li')[i];
+    (row?.querySelector<HTMLElement>(`.${cls}`) ?? this.box.querySelector<HTMLElement>('.cr-title'))?.focus({ preventScroll: true });
   }
 
   private async copy(msg: HTMLElement): Promise<void> {

@@ -10,7 +10,7 @@ import { formatYear } from '../../shared/lib/timeline.ts';
 import { lang, t } from '../lib/i18n.ts';
 import type { Progress } from '../lib/storage.ts';
 import type { Atlas } from '../scene/atlas.ts';
-import { fill, h, iconBtn } from './dom.ts';
+import { fill, h, iconBtn, passOn } from './dom.ts';
 
 interface LessonHooks {
   /** moves the timeline and the map to a year */
@@ -179,6 +179,9 @@ export class LessonView {
 
   private render(move = true): void {
     const L = lang;
+    // the control pressed (Next, an option) is about to be replaced: keyboard focus is carried over below
+    const focused = document.activeElement as HTMLElement | null;
+    const had = focused && this.el.contains(focused) ? focused.dataset.act ?? '' : null;
     const book = this.lesson?.book ?? this.test!.book, unit = this.lesson?.unit ?? this.test!.unit;
     // on the learning path a lesson is "Chapter 5 · lesson 2"; the textbook course keeps its book and unit
     const ch = this.lesson ? chapterOfLesson(this.lesson.id) : undefined;
@@ -206,7 +209,18 @@ export class LessonView {
     this.body.scrollTop = 0;
     // an answered recall: its verdict in view (the scroll above would leave it below a phone's fold)
     if (this.phase === 'steps' && this.recall?.picked != null) this.body.querySelector('.ls-res')?.scrollIntoView({ block: 'nearest' });
+    if (had !== null && !this.el.contains(document.activeElement)) this.refocus(had);
     this.hooks.moved?.();
+  }
+
+  /** Focus after a re-render took the focused control away: the same control again (Next on the next step), else the
+   * question's first option or its map pick (Next waits for an answer; the body, a live region, reads the question), else the head. */
+  private refocus(act: string): void {
+    const same = act ? this.nav.querySelector<HTMLButtonElement>(`[data-act="${act}"]:not(:disabled)`) : null;
+    const to = same ?? this.body.querySelector<HTMLElement>('.ls-opt:not(:disabled), [data-act=pick-keys]') ?? this.nav.querySelector<HTMLElement>('.btn.primary:not(:disabled)');
+    if (to) { to.focus({ preventScroll: true }); return; }
+    const head = this.head.querySelector<HTMLElement>('h2');
+    if (head) { head.tabIndex = -1; head.focus({ preventScroll: true }); }
   }
 
   /** The quick recall: one question on what was just read, answered or skipped; the map stays as it was. */
@@ -321,6 +335,7 @@ export class LessonView {
           b.disabled = true;
           list.append(h('li', { text: tr(e.title, L) }));
           ok.disabled = picked.length !== q.items.length;
+          passOn(b, btns, ok);
         } }, h('span', { text: tr(e.title, L) }));
         return b;
       });
@@ -335,6 +350,7 @@ export class LessonView {
       ok.addEventListener('click', () => {
         ok.dataset.done = '1';
         ok.disabled = undo.disabled = true;
+        // (focus moves on to Next in answered())
         const right = picked.every((id, k) => id === q.answer[k]);
         const mKey = q.key ?? `order:${q.answer.join(',')}`;
         this.progress.answer(mKey, right, right ? q.answer : q.answer.filter((id, k) => picked[k] !== id)); // a miss counts only for the events out of place
@@ -344,7 +360,8 @@ export class LessonView {
       });
       nodes.push(h('p', { class: 'ls-hint', text: t('lsOrderHint') }), h('div', { class: 'ls-opts' }, ...btns), list, h('div', { class: 'ls-acts' }, undo, ok));
     } else {
-      nodes.push(h('p', { class: 'ls-hint', text: t('lsPick') }));
+      nodes.push(h('p', { class: 'ls-hint', text: t('lsPick') }),
+        h('button', { type: 'button', class: 'btn ghost', 'data-act': 'pick-keys', text: t('pickKeys'), onclick: () => this.atlas.focusPick() }));
       if (move) void this.atlas.home();
       // a place to find (not an event) has the map's names hidden: its own label would be the answer
       this.atlas.setPickMode((lon, lat) => {

@@ -13,7 +13,7 @@ import { formatYear } from '../../shared/lib/timeline.ts';
 import { lang, t } from '../lib/i18n.ts';
 import type { Progress } from '../lib/storage.ts';
 import type { Atlas } from '../scene/atlas.ts';
-import { arrowGroup, fill, h, iconBtn } from './dom.ts';
+import { arrowGroup, fill, h, iconBtn, passOn } from './dom.ts';
 
 /** Quiz panel: "when" (multiple choice), "where" (click the map), "order" (tap in time order), 读图题 (read an unlabelled
  * map), ancient places and mistake review. */
@@ -195,7 +195,18 @@ export class Quiz {
     return true;
   }
 
+  /** The body was rebuilt under keyboard focus (Next, Start, Again pressed): focus goes to its text (the question, the
+   * score), which a screen reader then reads, rather than falling to the page. */
+  private refocus(had: boolean): void {
+    if (!had || this.body.contains(document.activeElement)) return;
+    const to = this.body.querySelector<HTMLElement>('.qz-q, .qz-done') ?? this.body.querySelector<HTMLElement>('h2');
+    if (!to) return;
+    to.tabIndex = -1;
+    to.focus({ preventScroll: true });
+  }
+
   private ask(): void {
+    const had = this.body.contains(document.activeElement);
     this.phase = 'ask';
     this.answered = false;
     this.atlas.setPickMode(null);
@@ -303,7 +314,7 @@ export class Quiz {
       };
       this.atlas.setPickMode((lon, lat) => { if (!this.answered && !this.waiting) { pts.push([lon, lat]); update(); } }, true);
       update();
-      nodes.push(hint, bar);
+      nodes.push(hint, this.pickKeys(), bar);
     } else if (q.type === 'map') {
       // 读图题: the map without its names; answering brings them back on the same map
       this.mapOn = true;
@@ -334,7 +345,7 @@ export class Quiz {
     } else if (q.type === 'where') {
       const e = EVENT.get(q.event);
       const mKey = q.key ?? `where:${q.event}`;
-      nodes.push(h('p', { class: 'qz-hint', text: t('clickMap') }));
+      nodes.push(h('p', { class: 'qz-hint', text: t('clickMap') }), this.pickKeys());
       this.atlas.home();
       this.atlas.setPickMode((lon, lat) => {
         const km = this.guess(lon, lat, q);
@@ -347,6 +358,7 @@ export class Quiz {
     } else if (q.type === 'locate') {
       nodes.push(h('p', { class: 'qz-hint', text: t('clickMap') }));
       if (q.hint) nodes.push(h('p', { class: 'qz-clue', text: tr(q.hint, L) }));
+      nodes.push(this.pickKeys());
       this.onYear(q.year);
       this.atlas.home();
       this.atlas.setPickMode((lon, lat) => {
@@ -371,6 +383,7 @@ export class Quiz {
           b.disabled = true;
           list.append(h('li', { text: tr(e.title, L) }));
           check.disabled = picked.length !== q.events.length;
+          passOn(b, btns, check);
         } });
         return b;
       });
@@ -394,6 +407,12 @@ export class Quiz {
     }
     nodes.push(fb, whyBox, h('div', { class: 'qz-row end' }, openBtn, next));
     this.body.replaceChildren(...nodes);
+    this.refocus(had);
+  }
+
+  /** The keyboard's way to a "click the map" answer: focus to the map's crosshair (arrows move it, Enter picks). */
+  private pickKeys(): HTMLElement {
+    return h('button', { type: 'button', class: 'btn ghost qz-keys', 'data-act': 'pick-keys', text: t('pickKeys'), onclick: () => this.atlas.focusPick() });
   }
 
   /** A click on the map answers a where / locate question: picking stops, a blue flag marks the guess; its distance in km. */
@@ -426,6 +445,13 @@ export class Quiz {
   }
 
   private finish(): void {
+    const had = this.body.contains(document.activeElement);
+    this.showScore();
+    this.refocus(had);
+  }
+
+  /** The round's end: the score, a chapter check's verdict, and what next. */
+  private showScore(): void {
     this.phase = 'done';
     this.atlas.setPickMode(null);
     this.clearMap();

@@ -141,6 +141,8 @@ const S = {
   lsTestDesc: { zh: '本单元的检测题、年代与时期', en: 'This unit’s checks, dates and periods' },
   lsBest: { zh: '最好 {s}/{n}', en: 'best {s}/{n}' },
   lsPick: { zh: '在地图上点击作答', en: 'Click the map to answer' },
+  pickKeys: { zh: '用键盘在地图上选点', en: 'Pick on the map by keyboard' },
+  pickCursor: { zh: '地图选点：方向键移动（Shift 移得更远），+ / − 缩放，Enter 在此作答', en: 'Map pointer: arrow keys move it (Shift: further), + / − zoom, Enter answers here' },
   lsKm: { zh: '相距约 {n} 公里', en: 'about {n} km away' },
   lsOrderHint: { zh: '依次点击，从最早到最晚', en: 'Tap from earliest to latest' },
   lsCheck: { zh: '确定', en: 'Check' },

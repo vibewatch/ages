@@ -80,16 +80,36 @@ export function fill(el: Element, ...kids: Child[]): void {
   el.replaceChildren(...(kids.filter(Boolean) as (Node | string)[]));
 }
 
+/** The first item still open after `from`, wrapping round (-1: none left). */
+export function nextOpen(open: boolean[], from: number): number {
+  for (let k = 1; k <= open.length; k++) {
+    const i = (from + k) % open.length;
+    if (open[i]) return i;
+  }
+  return -1;
+}
+
+/**
+ * An ordering question's item was just picked and disabled, which would drop keyboard focus to the page: focus moves on
+ * to the next item still to pick, or to the check button once all are placed.
+ */
+export function passOn(picked: HTMLButtonElement, items: HTMLButtonElement[], check: HTMLButtonElement): void {
+  if (document.activeElement !== picked && document.activeElement !== document.body) return;
+  const i = nextOpen(items.map(b => !b.disabled), items.indexOf(picked));
+  (i >= 0 ? items[i] : check).focus({ preventScroll: true });
+}
+
 /**
  * Focus for a modal dialog: opening moves focus to its first control (remembering the opener), Tab cycles inside it,
  * closing hands focus back to the opener.
  */
 export class ModalFocus {
   private opener: HTMLElement | null = null;
-  constructor(private readonly el: HTMLElement) {}
+  private readonly el: HTMLElement;
+  constructor(el: HTMLElement) { this.el = el; }
   opened(): void {
     if (!this.el.contains(document.activeElement)) this.opener = document.activeElement as HTMLElement | null;
-    [...this.el.querySelectorAll<HTMLElement>('button, [href], input, [tabindex]:not([tabindex="-1"])')].find(x => x.tabIndex >= 0)?.focus();
+    [...this.el.querySelectorAll<HTMLElement>('button, [href], input, [tabindex]:not([tabindex="-1"])')].find(x => x.tabIndex >= 0 && !x.matches(':disabled'))?.focus();
   }
   closed(): void {
     if (this.el.contains(document.activeElement) || document.activeElement === document.body) this.opener?.focus({ preventScroll: true });
@@ -97,7 +117,8 @@ export class ModalFocus {
   }
   trap(e: KeyboardEvent): void {
     if (e.key !== 'Tab' || this.el.hidden) return;
-    const f = [...this.el.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')].filter(x => !x.hidden && x.offsetParent && x.tabIndex >= 0);
+    // (a disabled control is no Tab stop: counted as the last one, Tab from the one before it would leave the dialog)
+    const f = [...this.el.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')].filter(x => !x.hidden && x.offsetParent && x.tabIndex >= 0 && !x.matches(':disabled'));
     if (!f.length) return;
     const first = f[0], last = f[f.length - 1], at = document.activeElement;
     if (!this.el.contains(at)) { first.focus(); e.preventDefault(); }

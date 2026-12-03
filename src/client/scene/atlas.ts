@@ -28,6 +28,7 @@ import { ShapeStore } from './shapes.ts';
 import { TerritoryPainter, regionAnchor, texture, type PaintOpts } from './territory.ts';
 import { TerritoryDetail } from './territory-detail.ts';
 import { morphTexture } from './morph.ts';
+import { PickCursor } from './pickcursor.ts';
 import { View, type CamPose } from './view.ts';
 
 interface MapTarget {
@@ -155,6 +156,8 @@ export class Atlas {
   private selHalo!: Halo;
   private beam!: Beam;
   private tip!: HTMLElement;
+  /** the keyboard's crosshair while the map takes a pick */
+  private cursor: PickCursor | null = null;
   private overCanvas = false;
   /** where the mouse last really moved: a name sliding under a resting pointer fires pointerenter without it moving */
   private static ptr = { x: NaN, y: NaN };
@@ -246,6 +249,11 @@ export class Atlas {
     this.tip.hidden = true;
     this.tip.innerHTML = '<span class="ic"></span><b></b><small></small>';
     this.host.append(this.tip);
+    this.cursor = new PickCursor(() => this.view.free, (x, y) => {
+      const r = canvas.getBoundingClientRect(), ll = this.view.pick(r.left + x, r.top + y);
+      if (ll && this.pickHandler) this.pickHandler(ll[0], ll[1]);
+    }, k => void this.view.zoomBy(k));
+    this.host.append(this.cursor.el);
     this.view.onFrame((dt, t) => this.frame(dt, t));
     // the visitor takes the camera: a framing still waiting for its map is dropped
     this.view.controls.addEventListener('start', () => { this.flyPending = null; });
@@ -1425,6 +1433,7 @@ export class Atlas {
     this.lang = l;
     this.layoutDirty = true;
     this.view.canvas.setAttribute('aria-label', ui('mapAlt'));
+    this.cursor?.relabel();
     for (const [id, target] of this.pins) {
       const e = EVENT.get(id);
       if (e) target.label.el.setAttribute('aria-label', tr(e.title, l));
@@ -1514,6 +1523,14 @@ export class Atlas {
     this.labels.setGroupVisible('places', this.layers.places && !(fn && blind));
     this.labels.setGroupVisible('admin', this.layers.admin && !(fn && blind));
     this.host.classList.toggle('picking', !!fn);
+    if (this.cursor) this.cursor.on = !!fn;
+  }
+
+  /** Puts keyboard focus on the map's crosshair, back in the middle, while the map takes a pick (false otherwise). */
+  focusPick(): boolean {
+    if (!this.pickHandler || !this.cursor) return false;
+    this.cursor.focus();
+    return true;
   }
 
   home(): Promise<void> {

@@ -149,10 +149,17 @@ export class Card {
 
   /** Marks the W button unfolded or not, and widens the card while reading. */
   setReading(w: Wiki | null): void {
+    const at = document.activeElement as HTMLElement | null;
+    const main = this.el.querySelector<HTMLElement>('.card-main');
+    const reader = this.el.querySelector<HTMLElement>('.reader');
     this.reading = w;
     this.el.classList.toggle('reading', !!w);
     const b = this.el.querySelector<HTMLElement>('.card-main [data-act=wiki]');
     if (b && this.wiki) this.paintWiki(b, this.wiki.w);
+    // in the column the article takes the card's place: keyboard focus goes with it (into the reader as it unfolds,
+    // back to the W button as it folds), rather than falling to the page with the control that was hidden
+    if (w && at && main?.contains(at) && !at.getClientRects().length) reader?.querySelector<HTMLElement>('.rd-fold')?.focus({ preventScroll: true });
+    else if (!w && b && (!at || at === document.body || reader?.contains(at)) && b.getClientRects().length) b.focus({ preventScroll: true });
   }
 
   get open(): boolean { return !this.el.hidden; }

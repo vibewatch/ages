@@ -277,6 +277,9 @@ export class App {
 
   /** Presentation mode: the map for a projector, one playlist item at a time. */
   present(p: Playlist): void {
+    // (what had focus — the classroom dialog's opener — gets it back when the presentation ends, if it is still on show)
+    const at = document.activeElement;
+    this.presentFrom = at instanceof HTMLElement && at !== document.body && !this.presenter.el.contains(at) ? at : this.presentFrom;
     this.timeline.setPlaying(false);
     this.stopStory();
     this.closeCard();
@@ -308,7 +311,16 @@ export class App {
     this.atlas.select(null, false);
     this.root.classList.remove('present-on');
     this.link({ year: this.timeline.year });
+    // the presenter's controls are gone: focus returns to where the presentation was started from, or (closed with
+    // everything else as it began) to the 编年 tab of the column that is back on show
+    const at = document.activeElement, from = this.presentFrom;
+    this.presentFrom = null;
+    if (at && at !== document.body && !this.presenter.el.contains(at)) return;
+    const back = from?.isConnected && from.getClientRects().length ? from : this.root.querySelector<HTMLElement>('.col-tabs .b-annals');
+    back?.focus({ preventScroll: true });
   }
+  /** what had focus when the presentation began */
+  private presentFrom: HTMLElement | null = null;
 
   // ------------------------------------------------------------------------------------------------ navigation
 
@@ -526,7 +538,8 @@ export class App {
     this.period.onDetails = () => this.shell.pop(this.period.view.hidden ? 'details' : null);
     this.period.onLearn = c => this.openChapter(c);
     this.period.onEvent = e => { this.shell.pop(null); this.openEvent(e); };
-    this.search.onPick = x => { const s = hitSubject(x); if (s) this.navigate(s, 'pick'); };
+    // (the box lets go of focus as it picks: closing what it opened hands focus back to the box, not to the page)
+    this.search.onPick = x => { const s = hitSubject(x); if (s) { this.shell.panel.openedFrom(this.search.input); this.navigate(s, 'pick'); } };
 
     this.caption.onPause = () => this.player.toggle();
     this.caption.onSkip = () => this.player.skip();

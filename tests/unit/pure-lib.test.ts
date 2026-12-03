@@ -2,6 +2,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { readLink, writeLink, shareUrl, type LinkState } from '../../src/client/lib/link.ts';
 import { Progress, load, save } from '../../src/client/lib/storage.ts';
 import { wikiLink } from '../../src/client/lib/wikipedia.ts';
+import { cursorHome, stepCursor } from '../../src/client/scene/pickcursor.ts';
+import { nextOpen } from '../../src/client/ui/dom.ts';
 import { dict, kindName, setLang, t, type Key } from '../../src/client/lib/i18n.ts';
 import { importedEvents, personNamed, shortTitle } from '../../src/shared/data/corpus.ts';
 import { EVENTS } from '../../src/shared/data/events.ts';
@@ -364,5 +366,34 @@ describe('data helpers', () => {
     expect(wikiLink({ zh: '赤壁之战' }, 'en')).toContain('zh.wikipedia.org');
     expect(wikiLink({ en: 'Battle of Red Cliffs' }, 'zh')).toContain('en.wikipedia.org');
     expect(wikiLink({}, 'en')).toMatch(/^https:\/\/en\.wikipedia\.org\/$/);
+  });
+});
+
+describe('keyboard answers on the map and in ordering questions', () => {
+  const box = { w: 800, h: 600 };
+
+  it('starts the map pointer in the middle of the free map and moves it by arrows, further with Shift', () => {
+    const at = cursorHome(box);
+    expect(at).toEqual({ x: 400, y: 300 });
+    expect(stepCursor(at, 'ArrowRight', false, box)).toEqual({ x: 412, y: 300 });
+    expect(stepCursor(at, 'ArrowUp', true, box)).toEqual({ x: 400, y: 240 });
+    expect(stepCursor(at, 'Enter', false, box)).toBeNull();
+    expect(stepCursor(at, 'a', false, box)).toBeNull();
+  });
+
+  it('keeps the map pointer inside the free part of the map (never under the column)', () => {
+    expect(stepCursor({ x: 795, y: 5 }, 'ArrowRight', true, box)).toEqual({ x: 790, y: 10 });
+    expect(stepCursor({ x: 12, y: 590 }, 'ArrowDown', true, box)).toEqual({ x: 12, y: 590 });
+    expect(stepCursor({ x: 12, y: 300 }, 'ArrowLeft', true, box)).toEqual({ x: 10, y: 300 });
+    // a tiny free area: the pointer stays at its inner edge rather than going negative
+    expect(stepCursor({ x: 10, y: 10 }, 'ArrowRight', false, { w: 8, h: 8 })).toEqual({ x: 10, y: 10 });
+  });
+
+  it('passes focus to the next item still to place, wrapping, and to none once all are placed', () => {
+    expect(nextOpen([false, true, true], 0)).toBe(1);
+    expect(nextOpen([true, false, false], 2)).toBe(0);
+    expect(nextOpen([false, false, true, false], 3)).toBe(2);
+    expect(nextOpen([false, false, false], 1)).toBe(-1);
+    expect(nextOpen([], 0)).toBe(-1);
   });
 });

@@ -17,6 +17,8 @@ export class Panel {
   private shownTop: HTMLElement | null = null;
   /** what had focus outside the panel when the stack opened, to hand it back once the stack is empty */
   private opener: HTMLElement | null = null;
+  /** what had focus in a view when another came on top of it, to hand it back when that one closes */
+  private left = new WeakMap<HTMLElement, HTMLElement>();
   onChange: () => void = () => {};
 
   constructor(views: PanelView[]) {
@@ -45,6 +47,12 @@ export class Panel {
   /** Whether `el` is in the stack (shown, on top or beneath). */
   has(el: HTMLElement): boolean { return this.order.includes(el); }
 
+  /** Names the control that is opening the stack when it cannot keep focus meanwhile (the search box lets go as it
+   * picks): closing the stack hands focus back to it. No effect while the stack is open. */
+  openedFrom(el: HTMLElement): void {
+    if (!this.order.length) this.opener = el;
+  }
+
   /** Closes the view on top; false when the stack is empty. */
   pop(): boolean {
     const top = this.top;
@@ -63,9 +71,10 @@ export class Panel {
 
   /**
    * Keyboard focus follows the stack: a view coming on top takes it (its heading), so the next Tab stays in what was
-   * just opened; closing the top view hands it to the view beneath, or back to the button that opened the stack once it
-   * is empty. Focus in a field outside the panel stays put, and so does focus in a stepper that drives the panel
-   * (`data-steps-panel`: a keyboard user arrowing through a trail's stops keeps their place while the card follows).
+   * just opened; closing the top view hands it to the view beneath (to the control that opened the closed one, when
+   * it is still there), or back to the button that opened the stack once it is empty. Focus in a field outside the
+   * panel stays put, and so does focus in a stepper that drives the panel (`data-steps-panel`: a keyboard user arrowing
+   * through a trail's stops keeps their place while the card follows).
    */
   private follow(): void {
     const top = this.top;
@@ -76,6 +85,8 @@ export class Panel {
     const field = !!at && !this.el.contains(at) && at.matches('input, select, textarea');
     const keep = field || (!!at && !!at.closest('[data-steps-panel]'));
     if (!was && top && !field && at && at !== document.body && !this.el.contains(at)) this.opener = at;
+    // covered: the view beneath remembers its control that opened the new one (an episode's link, a lesson's 详情)
+    if (was && top && was !== top && this.order.includes(was) && at && was.contains(at)) this.left.set(was, at);
     if (!top) {
       // the stack is empty: the opener is forgotten either way, and gets focus back unless focus moved on to a field
       // — except while a stepper that drives the panel is on show (a trail's bar): the card closed was its stop, so focus
@@ -90,6 +101,10 @@ export class Panel {
       return;
     }
     if (keep) return;
+    // back on top: focus returns to the control it had when covered, while that is still on show
+    const back = this.left.get(top);
+    this.left.delete(top);
+    if (back?.isConnected && top.contains(back) && back.getClientRects().length) { back.focus({ preventScroll: true }); return; }
     const head = top.querySelector<HTMLElement>('h1, h2, h3');
     if (head) { head.tabIndex = -1; head.focus({ preventScroll: true }); }
     else top.querySelector<HTMLElement>('button, [href], input, select, [tabindex]:not([tabindex="-1"])')?.focus({ preventScroll: true });

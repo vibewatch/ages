@@ -127,6 +127,11 @@ export class View {
     return this.flyTo({ ...p, dist: Math.min(this.controls.maxDistance, Math.max(this.controls.minDistance, p.dist * k)) }, 0.45);
   }
 
+  /** The part of the canvas (CSS px from its top-left corner) the UI panels leave free (setInset). */
+  get free(): { w: number; h: number } {
+    return { w: Math.max(1, this.cssW - 2 * Math.max(0, this.inset.tx)), h: Math.max(1, this.cssH - 2 * Math.max(0, this.inset.ty)) };
+  }
+
   /** Keeps the scene centred in the screen area not covered by `left` / `right` / `bottom` px of UI panels. */
   setInset(left: number, right: number, bottom: number): void {
     const tx = (Math.max(0, right) - Math.max(0, left)) / 2;
