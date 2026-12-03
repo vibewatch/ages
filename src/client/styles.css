@@ -1542,7 +1542,7 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 /* presenting: the map for a projector — no side panel or toolbar, one big caption */
 #app.present-on .app-col { display: none; }
 #app.present-on .hud-bl { visibility: hidden; }
-.present { position: absolute; z-index: 12; left: max(24px, env(safe-area-inset-left)); bottom: max(24px, env(safe-area-inset-bottom)); width: min(620px, 46vw); padding: 20px 24px 18px; background: var(--panel); -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18); display: flex; flex-direction: column; gap: 8px; }
+.present { position: absolute; z-index: 12; left: max(24px, env(safe-area-inset-left)); bottom: max(24px, env(safe-area-inset-bottom)); width: var(--pr-w); padding: 20px 24px 18px; background: var(--panel); -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18); display: flex; flex-direction: column; gap: 8px; }
 .present[hidden] { display: none; }
 .pr-top { display: flex; justify-content: space-between; gap: 12px; font-size: var(--t-s); color: var(--ink-3); }
 .pr-n { font-variant-numeric: tabular-nums; font-weight: 600; }
@@ -1569,13 +1569,13 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 /* (an episode's reading is set in its own sizes: the same steps up) */
 #app.present-on.present-card .view-head h2.ep-title { font-size: var(--t-2xl); }
 #app.present-on.present-card :is(.ep-q, .ep-p, .ep-src blockquote, .ep-ans p) { font-size: var(--t-m); }
-@media (min-width: 721px) { #app.present-on.present-card .app-col { width: min(680px, calc(100vw - min(620px, 46vw) - 72px)); } }
+@media (min-width: 721px) { #app.present-on.present-card .app-col { width: min(680px, calc(100vw - var(--pr-w) - 72px)); } }
 .pr-bar { display: block; height: 3px; background: var(--well-2); }
 .pr-bar b { display: block; height: 100%; background: var(--zhu); transition: width .3s var(--ease-out); }
 /* a story played while presenting: its caption sits beside the presenter box (not under it), large enough to read
    from the back of a classroom */
 @media (min-width: 721px) {
-  #app.present-on .hud-bot { left: calc(min(620px, 46vw) + 48px); }
+  #app.present-on .hud-bot { left: calc(var(--pr-w) + 48px); }
   #app.present-on .caption { width: min(980px, 100%); }
   #app.present-on .cap-t { font-size: clamp(16px, 1.3vw, 24px); line-height: 1.6; }
   #app.present-on .caption .ib { width: 40px; height: 40px; }
@@ -1596,7 +1596,7 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
  * docs/design/annals.md: the map and one column. Head (brand · search · settings · 中/EN), the "now" (era, year, reign,
  * realm area, play), tabs (编年 · 课本 · 专题 · 本期) and the body: the annals stream with its dynasty ruler, under the pages
  * (本期, 专题, settings) and the stack of views (path ▸ lesson ▸ quiz ▸ card). On phones a bottom sheet. */
-:root { --cw: 400px; --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "Songti TC", serif; }
+:root { --cw: 400px; --pr-w: min(620px, 46vw); --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "Songti TC", serif; }
 @media (max-width: 1180px) { :root { --cw: 360px; } }
 /* a 1080p projector or large monitor: a wider column and one step up the type scale, so text reads at a distance */
 @media (min-width: 1800px) and (min-height: 1000px) {
@@ -1927,6 +1927,67 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
   .hud-bot .caption { flex-wrap: nowrap; }
   .caption .cap-t { flex-basis: auto; }
   .caption .cap-ctl { width: auto; }
+}
+
+/* a 1080p projector or large monitor (the step above): a lesson, a quiz round or an episode is read by a class from
+   the back of the room. The column widens while one is open (the camera keeps the event centred in the map left free:
+   updateInset measures the column), and the open view takes its own type scale, about a third up and growing with the
+   screen (the head, search and tabs keep theirs). Not while presenting: the presenter's card has its own scale
+   (present-card, below). The presenter box grows with the screen, its text with it. Below 1800 × 1000 nothing changes. */
+@media (min-width: 1800px) and (min-height: 1000px) {
+  :root { --pr-w: min(38vw, 980px); }
+  #app:is(.lesson-on, .quiz-on, .episode-on) { --cw: clamp(460px, 32vw, 800px); }
+  #app:not(.present-card) .app-col .view:is(.lesson, .quiz, .episode) {
+    --t-2xs: clamp(14px, .73vw, 17px); --t-xs: clamp(16px, .83vw, 20px); --t-s: clamp(19px, 1vw, 24px); --t-m: clamp(21px, 1.1vw, 26px);
+    --t-l: clamp(25px, 1.3vw, 31px); --t-xl: clamp(28px, 1.46vw, 35px); --t-2xl: clamp(38px, 2vw, 48px);
+  }
+  #app:not(.present-card) .view:is(.lesson, .quiz, .episode) .view-head .ib, #app:not(.present-card) .quiz header .ib { width: 36px; height: 36px; }
+  #app:not(.present-card) :is(.ls-nav, .ls-acts, .qz-row, .qz-draw) .btn { height: 44px; padding: 0 18px; }
+  /* a lesson: its steps, recall and 随堂检测 */
+  .ls-body { padding-top: 16px; }
+  .ls-h { margin-bottom: 12px; }
+  .ls-opts { gap: 6px; }
+  .ls-opt { gap: 12px; padding: 12px 14px; }
+  .ls-res { padding: 12px 14px; }
+  .ls-nav { padding: 12px 18px 14px; }
+  .ls-dots { gap: 6px; }
+  .ls-dots i { width: 11px; height: 11px; }
+  .ls-score b { font-size: 46px; }
+  /* a quiz round */
+  .qz-opts { gap: 9px; }
+  .opt { padding: 13px 15px; }
+  .qz-why { font-size: var(--t-s); }
+  /* an episode (set in its own sizes: each a step up) */
+  #app:not(.present-card) .view-head h2.ep-title { font-size: clamp(32px, 1.67vw, 40px); }
+  #app:not(.present-card) .ep-q { font-size: clamp(20px, 1.05vw, 25px); }
+  #app:not(.present-card) .ep-p { font-size: clamp(20px, 1.05vw, 25px); }
+  #app:not(.present-card) .ep-src blockquote { font-size: clamp(20px, 1.05vw, 25px); }
+  #app:not(.present-card) .ep-ans p { font-size: clamp(19px, 1vw, 24px); }
+  :root:lang(en) #app:not(.present-card) .ep-p { font-size: clamp(19px, 1vw, 24px); }
+  .episode .ep-ev { grid-template-columns: 28px 64px minmax(0, 1fr); }
+  .episode .ep-ev time { font-size: 15px; }
+  .episode .ep-n { font-size: 13px; }
+  .episode .ep-link span { font-size: 18px; }
+  .episode .ep-nav .btn span { font-size: 18px; }
+  .episode .ep-map { padding: 7px 8px; }
+
+  /* presenting: the box is wider (it was capped at 620px), its text grows with the screen */
+  .present { padding: 28px 32px 24px; gap: 12px; }
+  .pr-top { font-size: clamp(17px, 1vw, 24px); }
+  .pr-y { font-size: clamp(22px, 1.3vw, 34px); }
+  .pr-t { font-size: clamp(44px, 2.9vw, 76px); }
+  .pr-sum { font-size: clamp(23px, 1.45vw, 37px); }
+  .pr-maps { gap: 8px; }
+  .pr-maps .btn, .pr-ctl .btn { height: 46px; padding: 0 18px; font-size: clamp(17px, 0.95vw, 24px); }
+  .pr-ctl .ib { width: 50px; height: 50px; }
+  .pr-ctl .ib .ic, .pr-ctl .pr-play .ic { width: 22px; height: 22px; }
+  .pr-bar { height: 4px; }
+  /* the card over the presentation (I / W): the same step up as the presenter (its summary to the presenter's) */
+  #app.present-on.present-card .app-col {
+    --t-2xs: clamp(17px, .9vw, 21px); --t-xs: clamp(19px, 1vw, 24px); --t-s: clamp(23px, 1.2vw, 29px); --t-m: clamp(25px, 1.3vw, 31px);
+    --t-l: clamp(27px, 1.4vw, 34px); --t-xl: clamp(32px, 1.67vw, 40px); --t-2xl: clamp(42px, 2.2vw, 53px);
+    width: min(max(760px, 32vw), calc(100vw - var(--pr-w) - 72px));
+  }
 }
 
 /* an event card: the episodes that tell it */
