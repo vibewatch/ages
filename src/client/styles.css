@@ -229,7 +229,7 @@ h2, h3 { font-weight: 700; }
   border-color: #22c3e6; box-shadow: 0 0 0 2px rgba(34, 195, 230, 0.4);
 }
 .pin[aria-pressed=true] .b, .place[aria-pressed=true] .b {
-  border-color: var(--zhu-ink); box-shadow: 0 0 0 2px rgba(200, 55, 45, 0.4);
+  border-color: var(--focus); /* a ring, not text: the brand red on light styles (as before r183), the lighter red on ink */ box-shadow: 0 0 0 2px rgba(200, 55, 45, 0.4);
 }
 /* light map styles: ivory badges with a kind-coloured glyph */
 :root:not([data-map=ink]) .pin .b, :root:not([data-map=ink]) .place .b {
