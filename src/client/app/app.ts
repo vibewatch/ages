@@ -1002,6 +1002,8 @@ export class App {
   private showCaption(): void {
     this.caption.show(true);
     this.root.classList.add('story-on');
+    // a phone's sheet pulled up full would hide the map the story plays on and push its caption off the top of the screen
+    if (this.shell.col.dataset.sheet === 'full') this.shell.col.dataset.sheet = 'half';
     this.caption.pauseBtn.focus({ preventScroll: true });
   }
 

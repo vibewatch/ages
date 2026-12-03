@@ -27,6 +27,10 @@ interface EpisodeHooks {
 }
 
 const SPAN = (s: [Year, Year]) => s[0] === s[1] ? formatYear(s[0], lang) : `${formatYear(s[0], lang)} – ${formatYear(s[1], lang)}`;
+/** the span in the episode's head: where it must wrap, it wraps after the dash, never inside a year (2024 | 年) */
+const spanNodes = (s: [Year, Year]): (HTMLElement | string)[] => s[0] === s[1]
+  ? [h('span', { class: 'nw', text: formatYear(s[0], lang) })]
+  : [h('span', { class: 'nw', text: `${formatYear(s[0], lang)} –` }), ' ', h('span', { class: 'nw', text: formatYear(s[1], lang) })];
 
 /** a reader scrolling past several paragraphs does not flick the borders at each: the map's year waits this long (ms) */
 const YEAR_DELAY = 260;
@@ -272,7 +276,7 @@ export class EpisodeView {
     fill(this.head,
       h('div', { class: 'ep-top' },
         h('small', { class: 'ep-k', style: era ? inkVars(era.color) : '', text: t('epKicker', { era: era ? tr(era.name, L) : '', k }) }),
-        h('span', { class: 'ep-span', text: SPAN(ep.span) }),
+        h('span', { class: 'ep-span' }, ...spanNodes(ep.span)),
         this.showBtn(ep),
         langBtn('hd-lang'),
         iconBtn('close', t('close'), () => this.stop(), 'ep-x')),

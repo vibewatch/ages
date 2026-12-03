@@ -1562,6 +1562,8 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
    the screen, to be read from the back of the room; the column's own head, "now" and tabs stay hidden (Esc goes back to the presentation) */
 #app.present-on.present-card .app-col { display: flex; --t-2xs: 15px; --t-xs: 17px; --t-s: 19px; --t-m: 21px; --t-l: 23px; --t-xl: 27px; --t-2xl: 36px; }
 #app.present-on.present-card :is(.col-grip, .col-head, .col-now, .col-tabs) { display: none; }
+/* (nor the annals under the panel: they would flash up on the projector while the card or article fades in) */
+#app.present-on.present-card .col-body > :not(.panel) { visibility: hidden; }
 #app.present-on.present-card .app-col .panel { border-radius: var(--r); }
 #app.present-on.present-card .card h2 { font-size: var(--t-2xl); }
 #app.present-on.present-card :is(.eyebrow, .type-chip, .cat-idx, .cat-idx small, .badge, .stats dt) { font-size: var(--t-xs); }
@@ -1789,6 +1791,7 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 .ep-top { display: flex; align-items: center; gap: 8px; }
 .ep-k { font-size: var(--t-xs); font-weight: 700; letter-spacing: .06em; color: var(--c-tx, var(--zhu-ink)); }
 .ep-span { flex: 1; font-size: var(--t-xs); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.ep-span .nw { white-space: nowrap; }
 .ep-head .ep-x { width: 28px; height: 28px; margin-right: -6px; }
 .ep-head .ep-show { width: 28px; height: 28px; }
 .ep-head .ep-show.on { color: var(--zhu-ink); }
