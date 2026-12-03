@@ -129,6 +129,15 @@ export function passOn(picked: HTMLButtonElement, items: HTMLButtonElement[], ch
 }
 
 /**
+ * Moves keyboard focus to a heading or text (not itself a control) after a re-render took the focused control away:
+ * it is made focusable by script only, and a screen reader then reads it.
+ */
+export function focusText(el: HTMLElement): void {
+  el.tabIndex = -1;
+  el.focus({ preventScroll: true });
+}
+
+/**
  * Focus for a modal dialog: opening moves focus to its first control (remembering the opener), Tab cycles inside it,
  * closing hands focus back to the opener.
  */

@@ -233,7 +233,7 @@ export class App {
         else if (!epTop && this.epTop) this.episode.hold();
         this.epTop = epTop;
         this.refocus();
-        setTimeout(() => this.armBack(), 0);
+        this.armBackSoon();
       },
     });
     this.wire();
@@ -612,7 +612,7 @@ export class App {
     });
     window.addEventListener('popstate', e => this.onPop(e));
     // after any click or key has opened something, arm Back for it
-    for (const ev of ['click', 'keyup'] as const) window.addEventListener(ev, () => setTimeout(() => this.armBack(), 0), true);
+    for (const ev of ['click', 'keyup'] as const) window.addEventListener(ev, () => this.armBackSoon(), true);
   }
 
   // ------------------------------------------------------------------------------------------------ cinematic titles
@@ -890,10 +890,7 @@ export class App {
   async playStory(e: HistEvent): Promise<void> {
     this.stopTimelineAndQuiz();
     this.reader.close();
-    this.caption.show(true);
-    this.root.classList.add('story-on');
-    // the card's Play button fades out; keep keyboard focus on the visible story controls
-    this.caption.pauseBtn.focus({ preventScroll: true });
+    this.showCaption();
     const done = await this.player.play(e);
     if (done) {
       this.progress.watch(e.id);
@@ -910,9 +907,7 @@ export class App {
     this.closeCard();
     this.learn.toggle(false);
     this.reader.close();
-    this.caption.show(true);
-    this.root.classList.add('story-on');
-    this.caption.pauseBtn.focus({ preventScroll: true });
+    this.showCaption();
     this.link({ journey: j.id });
     const done = await this.player.playSteps(journeyStory(j));
     // finished or stopped (not replaced by another story or a card): the address returns to the year
@@ -937,6 +932,13 @@ export class App {
       if (back && this.timeline.year !== e.year) { this.timeline.set(e.year, true, false); this.atlas.setYear(e.year); }
       this.atlas.select(e, false);
     }
+  }
+
+  /** Shows the story controls, with keyboard focus on them (the card's Play button fades out). */
+  private showCaption(): void {
+    this.caption.show(true);
+    this.root.classList.add('story-on');
+    this.caption.pauseBtn.focus({ preventScroll: true });
   }
 
   /** Folds the story controls away; focus on them moves to the card's Play button. */
@@ -1037,6 +1039,8 @@ export class App {
     history.pushState({ agesBack: n }, '', location.href);
     this.backArmed = n;
   }
+  /** armBack once the current event has run its course (what it opens is open by then) */
+  private armBackSoon(): void { setTimeout(() => this.armBack(), 0); }
   private onPop(e: PopStateEvent): void {
     // only a step back from our entry onto the page's own entry under it is ours to handle
     if (!this.backArmed || (e.state as { agesBase?: number } | null)?.agesBase !== this.backArmed) return;
@@ -1047,7 +1051,7 @@ export class App {
     if (!this.canGoBack) { this.syncLink(); history.back(); return; }
     this.back();
     this.syncLink();
-    setTimeout(() => this.armBack(), 0);
+    this.armBackSoon();
   }
 
   private key(e: KeyboardEvent): void {

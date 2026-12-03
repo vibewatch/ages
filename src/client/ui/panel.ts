@@ -1,4 +1,4 @@
-import { h } from './dom.ts';
+import { focusText, h } from './dom.ts';
 
 /** A view of the side panel and how to close it. */
 interface PanelView { el: HTMLElement; close: () => void }
@@ -106,7 +106,7 @@ export class Panel {
     this.left.delete(top);
     if (back?.isConnected && top.contains(back) && back.getClientRects().length) { back.focus({ preventScroll: true }); return; }
     const head = top.querySelector<HTMLElement>('h1, h2, h3');
-    if (head) { head.tabIndex = -1; head.focus({ preventScroll: true }); }
+    if (head) focusText(head);
     else top.querySelector<HTMLElement>('button, [href], input, select, [tabindex]:not([tabindex="-1"])')?.focus({ preventScroll: true });
   }
 }

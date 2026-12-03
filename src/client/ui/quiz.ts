@@ -13,7 +13,7 @@ import { formatYear } from '../../shared/lib/timeline.ts';
 import { lang, t } from '../lib/i18n.ts';
 import type { Progress } from '../lib/storage.ts';
 import type { Atlas } from '../scene/atlas.ts';
-import { arrowGroup, fill, h, iconBtn, langBtn, passOn } from './dom.ts';
+import { arrowGroup, fill, focusText, h, iconBtn, langBtn, passOn } from './dom.ts';
 
 /** Quiz panel: "when" (multiple choice), "where" (click the map), "order" (tap in time order), 读图题 (read an unlabelled
  * map), ancient places and mistake review. */
@@ -200,9 +200,7 @@ export class Quiz {
   private refocus(had: boolean): void {
     if (!had || this.body.contains(document.activeElement)) return;
     const to = this.body.querySelector<HTMLElement>('.qz-q, .qz-done') ?? this.body.querySelector<HTMLElement>('h2');
-    if (!to) return;
-    to.tabIndex = -1;
-    to.focus({ preventScroll: true });
+    if (to) focusText(to);
   }
 
   private ask(): void {

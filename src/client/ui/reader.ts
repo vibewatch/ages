@@ -1,7 +1,7 @@
 import type { Lang, Wiki } from '../../shared/data/types.ts';
 import { lang, t } from '../lib/i18n.ts';
 import { fetchArticle, wikiLink, type WikiArticle } from '../lib/wikipedia.ts';
-import { h, icon, iconBtn } from './dom.ts';
+import { focusText, h, icon, iconBtn } from './dom.ts';
 
 /**
  * Background reading: the Wikipedia article for the card's subject, in Chinese or English (switchable independently of
@@ -75,8 +75,7 @@ export class Reader {
 
   /** The button pressed is about to be replaced: focus waits on the article body instead of falling to the page. */
   private keepFocus(): void {
-    this.body.tabIndex = -1;
-    this.body.focus({ preventScroll: true });
+    focusText(this.body);
   }
 
   private async load(): Promise<void> {

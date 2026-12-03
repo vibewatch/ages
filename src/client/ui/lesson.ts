@@ -10,7 +10,7 @@ import { formatYear } from '../../shared/lib/timeline.ts';
 import { lang, t } from '../lib/i18n.ts';
 import type { Progress } from '../lib/storage.ts';
 import type { Atlas } from '../scene/atlas.ts';
-import { fill, h, iconBtn, langBtn, passOn } from './dom.ts';
+import { fill, focusText, h, iconBtn, langBtn, passOn } from './dom.ts';
 
 interface LessonHooks {
   /** moves the timeline and the map to a year */
@@ -224,7 +224,7 @@ export class LessonView {
     const to = same ?? this.body.querySelector<HTMLElement>('.ls-opt:not(:disabled), [data-act=pick-keys]') ?? this.nav.querySelector<HTMLElement>('.btn.primary:not(:disabled)');
     if (to) { to.focus({ preventScroll: true }); return; }
     const head = this.head.querySelector<HTMLElement>('h2');
-    if (head) { head.tabIndex = -1; head.focus({ preventScroll: true }); }
+    if (head) focusText(head);
   }
 
   /** The quick recall: one question on what was just read, answered or skipped; the map stays as it was. */

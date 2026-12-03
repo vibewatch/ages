@@ -248,6 +248,8 @@ export class Fx {
 
   /** Bumped whenever the story layer is cleared, so multi-step effects stop after an awaited step unwinds. */
   private epoch = 0;
+  /** A story effect that read `ep` before an awaited step was cleared meanwhile (effects on other layers carry on). */
+  private cleared(layer: Layer, ep: number): boolean { return layer === 'story' && ep !== this.epoch; }
 
   count(layer: Layer): number { return this.items.filter(x => x.layer === layer).length; }
 
@@ -521,7 +523,7 @@ export class Fx {
     const ep = this.epoch;
     await this.tween(o.dur, x => { k = easeOut(x) * 0.15 + x * 0.85; line.reveal(k); });
     // the story was cleared meanwhile: nothing of this route is left to finish
-    if (layer === 'story' && ep !== this.epoch) return;
+    if (this.cleared(layer, ep)) return;
     k = 1;
     line.reveal(1);
     if (!o.keep && layer === 'story') {
@@ -708,7 +710,7 @@ export class Fx {
     const ep = this.epoch;
     await this.tween(o.dur, x => { k = 0.7 * x + 0.3 * x * x * (3 - 2 * x); line.reveal(k); });
     // cleared meanwhile: leave the next story's camera follow and clock alone
-    if (layer === 'story' && ep !== this.epoch) return;
+    if (this.cleared(layer, ep)) return;
     k = 1; moving = false;
     line.reveal(1);
     dust.stop = true;
@@ -913,7 +915,7 @@ export class Fx {
     };
     const ep = this.epoch;
     const gone = () => {
-      if (this.items.includes(it) && (layer !== 'story' || ep === this.epoch)) return false;
+      if (this.items.includes(it) && !this.cleared(layer, ep)) return false;
       for (const sd of sides) if (sd.label) { this.labels.remove(sd.label); sd.label = undefined; }
       return true;
     };
@@ -1049,7 +1051,7 @@ export class Fx {
     if (o.follow) this.followWith(() => tmp);
     const ep = this.epoch;
     await this.tween(o.dur, x => { k = x; line.reveal(x); });
-    if (layer === 'story' && ep !== this.epoch) return;
+    if (this.cleared(layer, ep)) return;
     sailing = false;
     if (o.follow) this.followWith(null);
     if (layer === 'story' && !o.keep) this.tween(HOLD).then(() => { for (const sh of ships) if (sh) sh.wake.stop = true; return this.tween(FADE, x => line.fade(x)); }).then(() => this.remove(it));
@@ -1066,7 +1068,7 @@ export class Fx {
     const it = this.add({ layer, obj: g, own: [] });
     it.label = this.labels.add({ el, pos: this.geo.pos(o.lon, o.lat, 0.35), prio: 96, group: 'story', anchor: 'above', pinned: true });
     const dur = o.dur ?? 4, ep = this.epoch;
-    this.tween(dur).then(() => { if (ep === this.epoch || layer !== 'story') { el.classList.add('out'); return this.tween(0.6); } return undefined; }).then(() => this.remove(it));
+    this.tween(dur).then(() => { if (!this.cleared(layer, ep)) { el.classList.add('out'); return this.tween(0.6); } return undefined; }).then(() => this.remove(it));
     await this.wait(0.8);
   }
 
