@@ -1,6 +1,6 @@
 import type { Episode } from '../types.ts';
 
-/** 民国 1912–1949 (八上 units 3–8, 纲要上 units 6–8). */
+/** 民国 1912–1949 (八上 units 2–7, 纲要上 units 6–8). */
 export const ROC: Episode[] = [
   // ------------------------------------------------------------------ beiyang
   {

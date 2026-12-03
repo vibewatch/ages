@@ -114,9 +114,27 @@ describe('textbook tags', () => {
         const e = s.ev ? EVENT.get(s.ev) : undefined;
         expect((c.book === l.book && c.unit === l.unit) || (!!e && has(e, c.book, c.unit)), w).toBe(true);
         expect(s.src.en, w).toMatch(new RegExp(`unit ${c.unit}\\b`, 'i'));
+        // the English names the same book: Grade 7/8 vol. 1/2 for 初中, Outline (纲要) for 高中
+        const en = c.book === 'hs1' ? /Outline/i : new RegExp(`Grade ${c.book[1]} vol\\. ${c.book[2] === 'a' ? 1 : 2}, unit ${c.unit}\\b`);
+        expect(s.src.en, w).toMatch(en);
       }
     }
     expect(n).toBeGreaterThan(50);
+  });
+
+  it('a step’s source names a textbook only in a form the check above reads', () => {
+    // a citation like 第X课, 七下 or 纲要 alone, or an English "Grade 8 … unit 8" without its Chinese, would slip past the
+    // unit check: every mention of a textbook must parse as one of the CITED forms, in both languages
+    const book = /统编|纲要|[七八]年级|[七八][上下]册|第[一二三四五六七八九十\d]+[课单]/;
+    for (const l of [...LESSONS, ...PATH_LESSONS]) for (const [i, s] of l.steps.entries()) {
+      if (!s.src) continue;
+      const w = `${l.id} step ${i + 1}: ${s.src.zh}`;
+      const cited = CITED.reduce((k, [re]) => k + [...s.src!.zh.matchAll(re)].length, 0);
+      const named = s.src.zh.split(/\s*·\s*/).filter(part => book.test(part)).length;
+      expect(named, w).toBe(cited);
+      const enUnits = s.src.en.match(/\b(Grade \d|unit \d+|lesson \d+|PEP)/gi) ?? [];
+      expect(enUnits.length > 0, `${w} (en: ${s.src.en})`).toBe(cited > 0);
+    }
   });
 
   it('chapters and old links reach live lessons; the course runs in unit order', () => {

@@ -89,9 +89,9 @@ export const CHAPTERS: Chapter[] = [
     en: 'New ideas spread through the New Culture and May Fourth movements and the Communist Party is founded; China wins a fourteen-year war against Japan, and the People’s Republic is founded in 1949.',
   }, ['roc'], ['may4', 'cpc_found', 'long_march', 'july7', 'victory1945', 'founding'], ['g8a-4', 'g8a-5', 'g8a-6', 'g8a-7']),
   C(10, 'new-china', '新中国', 'The People’s Republic', [1949, 2025], {
-    zh: '新中国巩固政权、建设工业与国防；1978年起改革开放，经济飞速发展，香港、澳门相继回归。',
-    en: 'The new state secures itself and builds industry and defence; from 1978 reform and opening-up bring rapid growth, and Hong Kong and Macao return.',
-  }, ['prc'], ['founding', 'five_year', 'liangdan', 'third_plenum', 'shenzhen', 'hk_return'], ['g8b-1', 'g8b-1b', 'g8b-2', 'g8b-3', 'g8b-4', 'g8b-5', 'g8b-6', 'g8b-7']),
+    zh: '新中国巩固政权、建设工业与国防；1978年起改革开放，经济飞速发展，香港、澳门相继回归；中共十八大以来，中国特色社会主义进入新时代。',
+    en: 'The new state secures itself and builds industry and defence; from 1978 reform and opening-up bring rapid growth, and Hong Kong and Macao return; since the 18th Party Congress of 2012, socialism with Chinese characteristics has entered a new era.',
+  }, ['prc'], ['founding', 'five_year', 'liangdan', 'third_plenum', 'shenzhen', 'hk_return', 'cpc19'], ['g8b-1', 'g8b-1b', 'g8b-2', 'g8b-3', 'g8b-4', 'g8b-5', 'g8b-6', 'g8b-7']),
 ];
 
 export const CHAPTER = new Map(CHAPTERS.map(c => [c.id, c]));
@@ -169,4 +169,5 @@ export const WHY: Record<string, I18n> = {
   third_plenum: W('改革开放的起点，工作重心转向经济建设。', 'The start of reform and opening-up: the focus turned to building the economy.'),
   shenzhen: W('经济特区成为对外开放的窗口。', 'Special economic zones became China’s windows to the world.'),
   hk_return: W('香港回归，“一国两制”成为现实。', 'Hong Kong returned, and “one country, two systems” became reality.'),
+  cpc19: W('宣布中国特色社会主义进入新时代，规划到本世纪中叶分两步建成社会主义现代化强国。', 'Declared a new era for socialism with Chinese characteristics, and set two stages to a great modern socialist country by the middle of the century.'),
 };
