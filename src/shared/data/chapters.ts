@@ -77,20 +77,20 @@ export const CHAPTERS: Chapter[] = [
     en: 'Song shares the land with Liao, Western Xia and Jin; the economy’s centre moves south and printing, the compass and gunpowder spread; then the Mongols rise and Yuan reunites China.',
   }, ['wudai', 'bsong', 'nsong', 'liao', 'xixia', 'jin', 'yuan'], ['song_found', 'chanyuan', 'bisheng', 'jingkang', 'south_shift', 'yuan_found'], ['g7b-2']),
   C(7, 'ming-qing', '明清：疆域奠定', 'Ming and Qing: the shape of China', [1368, 1840], {
-    zh: '明朝加强皇权，郑和远航；清朝统一台湾、平定西北，奠定了今天中国版图的基础，后期却闭关自守。',
-    en: 'Ming strengthens the emperor’s power and sends Zheng He to sea; Qing unites Taiwan and the north-west, setting the outline of today’s China, but later closes itself off.',
+    zh: '明朝加强皇权，郑和远航；清朝统一台湾、平定西北，奠定了今天中国版图的基础，却日益闭关锁国。',
+    en: 'Ming strengthens the emperor’s power and sends Zheng He to sea; Qing unites Taiwan and the north-west, setting the outline of today’s China, but increasingly closes itself off.',
   }, ['ming', 'qing'], ['ming_found', 'zhenghe', 'forbidden_city', 'zheng_chenggong', 'yaksa', 'canton'], ['g7b-3']),
   C(8, 'late-qing', '近代：危机与变革', 'Crisis and reform (1840–1912)', [1840, 1912], {
     zh: '鸦片战争后列强入侵，中国逐步沦为半殖民地半封建社会；洋务、维新到辛亥革命，人们不断探索救国之路。',
-    en: 'After the Opium War, foreign powers push in and China becomes semi-colonial; from self-strengthening and reform to the 1911 Revolution, people search for a way to save the nation.',
+    en: 'After the Opium War, foreign powers push in and China gradually becomes a semi-colonial, semi-feudal society; from self-strengthening and reform to the 1911 Revolution, people search for a way to save the nation.',
   }, ['qing'], ['opium_war', 'taiping', 'yangwu', 'jiawu', 'wuxu', 'wuchang'], ['g8a-1', 'g8a-2', 'g8a-2b', 'g8a-3']),
   C(9, 'revolution', '革命与抗战', 'Revolution and war (1912–1949)', [1912, 1949], {
     zh: '新文化运动与五四运动唤醒新思想，中国共产党诞生；中华民族坚持十四年抗战取得胜利，1949年新中国成立。',
     en: 'New ideas spread through the New Culture and May Fourth movements and the Communist Party is founded; China wins a fourteen-year war against Japan, and the People’s Republic is founded in 1949.',
   }, ['roc'], ['may4', 'cpc_found', 'long_march', 'july7', 'victory1945', 'founding'], ['g8a-4', 'g8a-5', 'g8a-6', 'g8a-7']),
   C(10, 'new-china', '新中国', 'The People’s Republic', [1949, 2025], {
-    zh: '新中国巩固政权、建设工业与国防；1978年起改革开放，经济飞速发展，香港、澳门相继回归；中共十八大以来，中国特色社会主义进入新时代。',
-    en: 'The new state secures itself and builds industry and defence; from 1978 reform and opening-up bring rapid growth, and Hong Kong and Macao return; since the 18th Party Congress of 2012, socialism with Chinese characteristics has entered a new era.',
+    zh: '新中国巩固政权、建立社会主义制度，建设工业与国防；1978年起改革开放，经济飞速发展，香港、澳门相继回归；中共十八大以来，中国特色社会主义进入新时代。',
+    en: 'The new state secures itself, establishes the socialist system and builds industry and defence; from 1978 reform and opening-up bring rapid growth, and Hong Kong and Macao return; since the 18th Party Congress of 2012, socialism with Chinese characteristics has entered a new era.',
   }, ['prc'], ['founding', 'five_year', 'liangdan', 'third_plenum', 'shenzhen', 'hk_return', 'cpc19'], ['g8b-1', 'g8b-1b', 'g8b-2', 'g8b-3', 'g8b-4', 'g8b-5', 'g8b-6', 'g8b-7']),
 ];
 
