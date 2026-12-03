@@ -32,18 +32,20 @@
   --zhu: #c8372d;
   --zhu-hi: #db4a3f;
   --zhu-fill: rgba(200, 55, 45, 0.09);
+  /* the keyboard focus ring (3:1 against the panel and the wells it sits on: WCAG 1.4.11) */
+  --focus: var(--zhu);
   --link: #2459c9;
   --ok: #1d9152;
   /* text in the accent colours, dark enough to read on the panels (WCAG AA) */
   --ok-ink: #146c3c;
-  --zhu-ink: #c8372d;
-  --gold-ink: #85601e;
+  --zhu-ink: #ac2f27;
+  --gold-ink: #825e1d;
   --gold: #c99a3c;
   --ease-out: cubic-bezier(.2, .8, .2, 1);
   --lw: 304px;
   --scrim: rgba(246, 241, 231, 0.34);
-  --k-prehistory: #8a6f52; --k-politics: #c08a1e; --k-war: #c8372d; --k-reform: #2f8a57; --k-culture: #2f6fb0;
-  --k-science: #1c8c7c; --k-economy: #c06a24; --k-diplomacy: #7b55a8; --k-revolution: #d23f2f;
+  --k-prehistory: #8a6f52; --k-politics: #9a6e18; --k-war: #c8372d; --k-reform: #2d8454; --k-culture: #2f6fb0;
+  --k-science: #1a8475; --k-economy: #b16221; --k-diplomacy: #7b55a8; --k-revolution: #d23f2f;
   font-family: var(--font-ui);
   color: var(--ink);
   -webkit-tap-highlight-color: transparent;
@@ -55,13 +57,14 @@
   --well-2: rgba(255, 255, 255, 0.11);
   --ink: #ece6da;
   --ink-2: #b5ad9f;
-  --ink-3: #958e81;
+  --ink-3: #a0998e;
   --ok-ink: #4cc183;
-  --zhu-ink: #ee6a5e;
+  --zhu-ink: #ef7368;
   --gold-ink: #d9ad55;
   --rule: rgba(255, 240, 210, 0.09);
   --rule-2: rgba(255, 240, 210, 0.17);
   --zhu-fill: rgba(219, 74, 63, 0.16);
+  --focus: var(--zhu-ink);
   --link: #7fa8f0;
   --scrim: rgba(10, 11, 13, 0.34);
   color-scheme: dark;
@@ -72,7 +75,7 @@
   --well-2: rgba(30, 58, 95, 0.11);
   --ink: #1e293b;
   --ink-2: #475569;
-  --ink-3: #64748b;
+  --ink-3: #58667a;
   --scrim: rgba(230, 238, 246, 0.38);
 }
 :root[data-map=ink] * { scrollbar-color: rgba(255, 240, 210, 0.2) transparent; }
@@ -193,12 +196,19 @@ h2, h3 { font-weight: 700; }
 .polity.r-neighbor { opacity: 0.6; font-weight: 600; }
 :lang(en) .polity { letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; }
 :lang(en) .polity.s-xl { letter-spacing: 0.2em; }
-:root:not([data-map=ink]) .polity { color: color-mix(in srgb, var(--c) 70%, #2a2219); }
+/* (--c-lbl, set by atlas.ts, is that colour deepened just enough to reach AA against the halo: lib/contrast.ts polityInk;
+   so the names are drawn solid, and a neighbour ranks below by weight and size, not by fading) */
+:root:not([data-map=ink]) .polity { color: var(--c-lbl, color-mix(in srgb, var(--c) 70%, #2a2219)); opacity: 1; }
 /* names over relief or a neighbour's light fill: a soft paper halo keeps them legible without a plate */
 :root:not([data-map=ink]) .polity, :root:not([data-map=ink]) .place, :root:not([data-map=ink]) .river {
   text-shadow: 0 0 2px rgba(250, 247, 238, 0.95), 0 0 6px rgba(250, 247, 238, 0.7);
 }
-:root:not([data-map=ink]) .polity.r-neighbor { opacity: 0.8; }
+/* (and on the dark style a dark halo: over sunlit relief or a bright fill the light names would otherwise wash out;
+   a neighbour is still fainter than the main polity, but not below AA against its halo) */
+:root[data-map=ink] .polity, :root[data-map=ink] .place, :root[data-map=ink] .river {
+  text-shadow: 0 0 2px rgba(10, 11, 13, 0.9), 0 0 6px rgba(10, 11, 13, 0.6);
+}
+:root[data-map=ink] .polity.r-neighbor { opacity: 0.75; }
 
 
 /* One compact marker for all content: a quiet circular glyph, without stems or a second location dot. */
@@ -383,8 +393,9 @@ b.w { font-family: 'Linux Libertine', 'Times New Roman', serif; font-weight: 700
 .search:focus-within::before { background: var(--panel-solid); }
 .search .ic { width: 16px; height: 16px; fill: var(--ink-3); flex: none; }
 .search .q { flex: 1; min-width: 0; border: 0; background: none; outline: none; font: inherit; font-size: var(--t-s); color: var(--ink); }
-.search:has(.q:focus-visible) { outline: 2px solid var(--zhu); outline-offset: 2px; }
-.search .q::placeholder { color: var(--ink-3); }
+.search:has(.q:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* placeholders in the quiet text colour (the browser default grey falls short of AA on the plain and dark panels) */
+::placeholder { color: var(--ink-3); opacity: 1; }
 .search .q::-webkit-search-cancel-button { display: none; }
 .hits { position: absolute; top: calc(100% + 8px); right: 0; width: min(340px, calc(100vw - 16px)); margin: 0; padding: 6px; list-style: none; max-height: 60vh; overflow: auto; z-index: 12; }
 .hits li { display: flex; gap: 9px; align-items: center; padding: 8px 10px; font-size: var(--t-s); cursor: pointer; }
@@ -484,7 +495,7 @@ b.w { font-family: 'Linux Libertine', 'Times New Roman', serif; font-weight: 700
 .switch-card input:checked ~ .sw-track { background: var(--zhu); }
 .switch-card input:checked ~ .sw-track::after { transform: translateX(12px); }
 .switch-card:has(input:checked) { color: var(--ink); }
-.switch-card:has(input:focus-visible) { outline: 2px solid var(--zhu); }
+.switch-card:has(input:focus-visible) { outline: 2px solid var(--focus); }
 
 .hub-list { display: flex; flex-direction: column; gap: 6px; }
 .hub-list.journeys { display: grid; gap: 0; }
@@ -1213,7 +1224,7 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 
 /* the search field and its result rows are rounded like every other control */
 .search::before, .hits li { border-radius: var(--r-s); }
-:focus-visible { outline: 2px solid var(--zhu); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 .map-key:not(.open) { align-self: flex-start; width: max-content; padding: 4px 10px; }
 
@@ -1397,7 +1408,7 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 .ls-acts .ls-watch { gap: 6px; background: var(--zhu-fill, color-mix(in srgb, var(--zhu) 12%, transparent)); color: var(--zhu-ink); font-weight: 600; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--zhu) 40%, transparent); }
 .ls-acts .ls-watch i { font-style: normal; font-size: 9px; }
 .ls-acts .ls-watch:hover { background: var(--zhu); color: #fff; }
-.rc-k { color: var(--ok, #2f8f5b); }
+.rc-k { color: var(--ok-ink); }
 
 /* card: where the event sits in the chapter or lesson being learned */
 .cat-idx.track { color: var(--zhu-ink); font-weight: 600; }
@@ -1633,8 +1644,10 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 /* the annals: dynasty ruler, chapter numbers, the stream and its "now" line */
 .annals { position: absolute; inset: 0; --line-n: 30; user-select: none; -webkit-user-select: none; }
 .an-ruler { position: absolute; left: 0; top: 0; bottom: 0; width: 22px; background: var(--well); cursor: ns-resize; touch-action: none; outline-offset: -2px; border-radius: 0 0 0 var(--r); overflow: hidden; }
-.an-seg { position: absolute; left: 0; right: 0; background: var(--c); opacity: .8; pointer-events: none; }
-.an-seg span { display: block; writing-mode: vertical-rl; margin: 6px auto 0; font: 700 11px/1 var(--serif); color: #fff; letter-spacing: .12em; text-shadow: 0 0 3px rgba(0, 0, 0, .3); }
+.an-seg { position: absolute; left: 0; right: 0; background: color-mix(in srgb, var(--c) 80%, transparent); pointer-events: none; }
+.an-seg span { display: block; writing-mode: vertical-rl; margin: 6px auto 0; font: 700 11px/1 var(--serif); color: var(--c-on, #fff); letter-spacing: .12em; }
+/* (--c-on, set by annals.ts, is white where white reads on the band, else the band colour darkened: lib/contrast.ts) */
+:root[data-map=ink] .an-seg span { color: var(--c-on-d, #fff); }
 :root:lang(zh-CN) .an-seg span { font-size: 12px; }
 .an-thumb { position: absolute; left: 0; right: 0; background: rgba(255, 255, 255, .3); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .9); pointer-events: none; }
 .an-ruler-now { position: absolute; left: 0; right: 0; height: 2px; margin-top: -1px; background: var(--zhu); pointer-events: none; }
@@ -1759,7 +1772,7 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 .ep-maps { display: flex; gap: 4px; margin-top: 8px; }
 .ep-map { flex: 1; min-width: 0; padding: 5px 6px; border: 0; background: var(--well); font: inherit; font-size: var(--t-xs); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
 .ep-map:hover { color: var(--ink); background: var(--well-2); }
-.ep-map.on { color: #fff; background: var(--ink); font-weight: 600; }
+.ep-map.on { color: var(--panel-solid); background: var(--ink); font-weight: 600; }
 
 .ep-body { padding: 4px 14px 20px; scroll-padding-top: 30%; }
 .ep-part { margin-top: 10px; }

@@ -17,6 +17,7 @@ import { eraAt, formatYear, personYears } from '../../shared/lib/timeline.ts';
 import { kindName, lang, t } from '../lib/i18n.ts';
 import type { Progress } from '../lib/storage.ts';
 import { shareLink } from '../lib/link.ts';
+import { fillUnderWhite } from '../lib/contrast.ts';
 import { fill, h, icon, iconBtn } from './dom.ts';
 import { Preview } from './preview.ts';
 import { capitalModel, personModel, placeModel } from '../../shared/data/heroes.ts';
@@ -239,7 +240,7 @@ export class Card {
   private setHero(model: ModelRecipe | null, tag: string, color: string, idx: [number, number] | string | null, prev?: () => void, next?: () => void): void {
     void this.preview.show(model);
     fill(this.heroTag,
-      h('span', { class: 'type-chip', style: `--k:${color}`, text: tag }),
+      h('span', { class: 'type-chip', style: `--k:${color.startsWith('#') ? fillUnderWhite(color) : color}`, text: tag }),
       typeof idx === 'string' ? h('span', { class: 'cat-idx track', 'data-testid': 'card-track', text: idx })
         : idx ? h('span', { class: 'cat-idx' }, String(idx[0]), h('small', { text: ` / ${idx[1]}` })) : null);
     fill(this.nav,

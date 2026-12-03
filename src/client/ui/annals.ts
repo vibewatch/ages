@@ -6,7 +6,7 @@ import { EVENTS } from '../../shared/data/events.ts';
 import { tr } from '../../shared/data/i18n.ts';
 import type { Episode, Era, HistEvent, Year } from '../../shared/data/types.ts';
 import { clampYear, eraAt, formatYear, rulerAt, YEAR_MAX } from '../../shared/lib/timeline.ts';
-import { inkVars, readableOn, PANEL_DARK, PANEL_LIGHT } from '../lib/contrast.ts';
+import { inkVars, onFillVars, readableOn, PANEL_DARK, PANEL_LIGHT } from '../lib/contrast.ts';
 import { kindName, lang, t } from '../lib/i18n.ts';
 import { load, save } from '../lib/storage.ts';
 import { h, iconBtn, setIcon } from './dom.ts';
@@ -25,6 +25,8 @@ const LINE_NUDGE = 4;
 /** the "now" line's height (% of the stream) when `--line-n` is unset */
 /** the chapter discs' size (px; .an-chaps .tl-ch in styles.css) */
 const CHAP_DISC = 18;
+/** the dynasty bands' opacity over the ruler (.an-seg in styles.css): their names are set in a colour that reads on it */
+const SEG_ALPHA = 0.8;
 const LINE_N_DEFAULT = 30;
 const SPEEDS = [0.5, 1, 2];
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
@@ -233,7 +235,7 @@ export class Annals {
     const H = this.stream.scrollHeight || 1, rh = this.ruler.clientHeight;
     this.segs.replaceChildren(...this.sections.map(s => {
       const top = s.el.offsetTop / H, hgt = s.el.offsetHeight / H, name = tr(s.era.short, lang);
-      const seg = h('i', { class: 'an-seg', style: `top:${(top * 100).toFixed(3)}%;height:${(hgt * 100).toFixed(3)}%;--c:${s.era.color}`, title: tr(s.era.name, lang) },
+      const seg = h('i', { class: 'an-seg', style: `top:${(top * 100).toFixed(3)}%;height:${(hgt * 100).toFixed(3)}%;--c:${s.era.color};${onFillVars(s.era.color, SEG_ALPHA)}`, title: tr(s.era.name, lang) },
         h('span', { text: name }));
       // a segment too short for its name shows the colour only
       if (hgt * rh < name.length * (lang === 'zh' ? 13 : 7) + 8) seg.firstElementChild!.remove();

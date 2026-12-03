@@ -15,6 +15,7 @@ import { previousSnap } from '../../shared/lib/chronicle.ts';
 import type { AdminUnit, Era, HistEvent, LonLat, ModelRecipe, Place, Region, Snapshot, Year } from '../../shared/data/types.ts';
 import { eraAt, formatYear } from '../../shared/lib/timeline.ts';
 import { kindName, t as ui } from '../lib/i18n.ts';
+import { polityInk } from '../lib/contrast.ts';
 import { cancelByTag, prefetchEraModels, prunePrototypes, warmHeroes } from '../models/library.ts';
 import { glyph } from '../ui/icons.ts';
 import { Fx, type SpawnState } from './fx.ts';
@@ -1090,7 +1091,9 @@ export class Atlas {
       const el = document.createElement('div');
       const size = a.area > 250 ? 'xl' : a.area > 60 ? 'l' : a.area > 12 ? 'm' : 's';
       el.className = `polity r-${role} s-${size}`;
-      el.style.setProperty('--c', r.color ?? pol.color);
+      const color = r.color ?? pol.color;
+      el.style.setProperty('--c', color);
+      el.style.setProperty('--c-lbl', polityInk(color));
       el.dataset.polity = pol.id;
       el.textContent = tr(r.name ?? pol.name, this.lang);
       this.polityLabels.push(this.labels.add({

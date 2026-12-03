@@ -47,3 +47,43 @@ export function readableOn(color: string, bgs: readonly string[], min = AA): str
 export function inkVars(color: string): string {
   return `--c-tx:${readableOn(color, PANEL_LIGHT)};--c-tx-d:${readableOn(color, [PANEL_DARK])}`;
 }
+
+/** `color` laid at `alpha` over `under` (both hex), as hex */
+export function over(color: string, under: string, alpha: number): string {
+  const a = rgb(color), b = rgb(under);
+  return toHex(a.map((v, i) => v * alpha + b[i] * (1 - alpha)));
+}
+
+/** A fill in `color`, darkened just enough for white text on it to reach AA (a chip in a dynasty's or a place's colour). */
+export function fillUnderWhite(color: string): string {
+  return readableOn(color, ['#ffffff']);
+}
+
+/**
+ * Text on a fill of `color` laid at `alpha` over each of `under`: white where it reads on all of them, else the
+ * colour itself darkened until it does (a light band — 明's yellow, 清's lavender — gets dark text in its own hue).
+ */
+export function textOnFill(color: string, under: readonly string[], alpha = 1, min = AA): string {
+  const bgs = under.map(u => over(color, u, alpha));
+  return bgs.every(b => contrast('#ffffff', b) >= min) ? '#ffffff' : readableOn(color, bgs, min);
+}
+
+/** Inline custom properties for text on a fill of `color` at `alpha`: `--c-on` on the light panels, `--c-on-d` on the dark one. */
+export function onFillVars(color: string, alpha = 1): string {
+  return `--c-on:${textOnFill(color, UNDER_LIGHT, alpha, AA + 0.1)};--c-on-d:${textOnFill(color, UNDER_DARK, alpha, AA + 0.1)}`;
+}
+/** what a translucent band lies on: the panels, bare or under their faint well (--well in styles.css); the panels are
+ *  themselves a little translucent over the map, hence the small margin above AA */
+const UNDER_LIGHT = [...PANEL_LIGHT, over('#3c3223', PANEL_LIGHT[0], 0.06), over('#1e3a5f', PANEL_LIGHT[1], 0.06)];
+const UNDER_DARK = [PANEL_DARK, over('#ffffff', PANEL_DARK, 0.06)];
+
+/** The paper halo behind names on the light map styles (.polity, .place, .river text-shadow in styles.css). */
+export const MAP_HALO = '#faf7ee';
+
+/**
+ * A polity's name on the light map styles: its colour deepened towards warm black (70%), and further, just enough
+ * to read against the halo — a neighbour's pale fill colour would otherwise give a name too faint to read.
+ */
+export function polityInk(color: string): string {
+  return readableOn(over(color, '#2a2219', 0.7), [MAP_HALO]);
+}
