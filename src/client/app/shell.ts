@@ -126,7 +126,8 @@ export class Shell {
     const inset = () => { insetQ ||= requestAnimationFrame(() => { insetQ = 0; this.updateInset(); }); };
     new MutationObserver(inset).observe(this.root, { attributes: true, attributeFilter: ['class'] });
     const ro = new ResizeObserver(inset);
-    for (const el of [this.root, this.col]) ro.observe(el);
+    // (the story caption too: on a small screen its band is part of what covers the map)
+    for (const el of [this.root, this.col, caption.el]) ro.observe(el);
   }
 
   /** Whether a page (本期, 专题, settings) is open over the stream. */
@@ -210,8 +211,27 @@ export class Shell {
     const bottom = phone && shown ? Math.max(0, box.bottom - r.top) : 0;
     this.root.style.setProperty('--col-r', `${Math.round(right)}px`);
     this.root.style.setProperty('--col-b', `${Math.round(bottom)}px`);
-    if (this.root.classList.contains('story-on') && !phone) return atlas.view.setInset(0, right, 0);
-    atlas.view.setInset(0, right, Math.min(box.height * MAX_BOTTOM_INSET, bottom));
+    const story = this.root.classList.contains('story-on');
+    if (!story) this.capHold.px = 0;
+    // a phone, upright or sideways (a short screen): while a story or journey plays its caption band covers the bottom
+    // of what little map shows, so the camera centres the followed ship or traveller and each shot above the band.
+    // A desktop keeps its framing (the band there is a small share of the map).
+    const cover = story && (phone || matchMedia('(max-height: 560px)').matches) ? this.captionCover(box) : 0;
+    if (story && !phone) return atlas.view.setInset(0, right, cover);
+    atlas.view.setInset(0, right, Math.min(box.height * MAX_BOTTOM_INSET, Math.max(bottom, cover)));
+  }
+
+  /** How much of the screen's foot the story caption covers (px from the foot to the band's top, the sheet and gap
+   * under it included). The band's height is held at the tallest it has stood this story, so a shorter caption after a
+   * longer one does not set the camera bobbing with each line; the sheet under it is measured live. */
+  private capHold = { w: 0, h: 0, px: 0 };
+  private captionCover(box: DOMRect): number {
+    const el = this.p.caption.el, c = el.getBoundingClientRect();
+    // (the screen turned: measure afresh)
+    if (this.capHold.w !== box.width || this.capHold.h !== box.height) this.capHold = { w: box.width, h: box.height, px: 0 };
+    if (el.hidden || c.height <= 0) return 0;
+    this.capHold.px = Math.max(this.capHold.px, c.height);
+    return Math.max(0, box.bottom - c.bottom) + this.capHold.px;
   }
 
   relabel(): void {

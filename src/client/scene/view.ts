@@ -208,6 +208,11 @@ export class View {
     const W = g.width / 2 - EDGE_FADE * g.kx, D = g.depth / 2 - EDGE_FADE;
     const hadOffset = Math.abs(this.inset.x) >= 0.5 || Math.abs(this.inset.y) >= 0.5;
     if (hadOffset) cam.clearViewOffset();
+    // a bottom inset (a phone's sheet, a story caption over a short screen) hides the frame's foot: with the scene moved
+    // up by it, what shows lies within ±ky of the unshifted frame's height, so only that band need stay on the stage —
+    // else a subject in the south (the Strait of Malacca under a phone's sheet) could never come to the middle of the
+    // map that shows. (A desktop has no bottom inset: ky is 1.)
+    const ky = 1 - (2 * Math.max(0, this.inset.y)) / Math.max(1, (this.canvas.parentElement ?? this.canvas).clientHeight);
     const sph = this.tmpSph.setFromVector3(this.tmpVec.subVectors(cam.position, t));
     const rotated = Math.abs(sph.theta) > 1e-4;
     if (rotated) {
@@ -219,7 +224,7 @@ export class View {
       let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
       const dist = cam.position.distanceTo(t);
       for (const [nx, ny] of this.ndc) {
-        this.raycaster.setFromCamera(this.ndcVec.set(nx, ny), cam);
+        this.raycaster.setFromCamera(this.ndcVec.set(nx, ny * ky), cam);
         const r = this.raycaster.ray;
         if (r.direction.y > -1e-3) continue;
         const k = -r.origin.y / r.direction.y;
