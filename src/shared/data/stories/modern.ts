@@ -350,12 +350,12 @@ export const MODERN_STORIES: Record<string, StoryStep[]> = {
   pingxingguan: [
     year(1937), title('平型关大捷', 'Victory at Pingxingguan', '1937年9月25日 · 全民族抗战以来中国军队首个大捷', '25 September 1937 · The 115th Division shatters the myth of Japanese invincibility'),
     fly(113.9, 39.3, 12, 0.9),
-    cap('1937年9月，日军板垣师团进犯山西平型关；八路军第115师在林彪率领下于平型关东北乔沟设伏。', 'September 1937: Lin Biao’s 115th Division of the Eighth Route Army lays an ambush along the Qiaogou ravine at Pingxing Pass.'),
+    cap('1937年9月，日军板垣师团进犯山西平型关；八路军第一一五师在林彪率领下于平型关东北乔沟设伏。', 'September 1937: Lin Biao’s 115th Division of the Eighth Route Army lays an ambush along the Qiaogou ravine at Pingxing Pass.'),
     { do: 'spawn', lon: 113.96, lat: 39.3, model: { kind: 'gate', hero: 'places-sites/pl_pingxingguan', style: 'story_pingxingguan' }, label: lbl('平型关乔沟伏击阵地', 'Pingxing Pass Ravine') },
     { do: 'army', pts: [[114.4, 39.5], [114.15, 39.38], [113.96, 39.3]], color: JP, dur: 3, count: 24, unit: 'mixed', label: lbl('日军板垣师团第21旅团', 'Itagaki’s 5th Division, 21st Brigade') },
-    { do: 'clash', lon: 113.96, lat: 39.3, a: RED, b: JP, winner: 'a', angle: 310, dur: 5.5, count: 30, labels: [lbl('八路军第115师', '8th Route Army 115th Div'), lbl('日军车队', 'Japanese Column')], units: ['foot', 'mixed'], formations: ['wings', 'line'] },
+    { do: 'clash', lon: 113.96, lat: 39.3, a: RED, b: JP, winner: 'a', angle: 310, dur: 5.5, count: 30, labels: [lbl('八路军第一一五师', '8th Route Army 115th Div'), lbl('日军车队', 'Japanese Column')], units: ['foot', 'mixed'], formations: ['wings', 'line'] },
     banner(113.96, 39.3, '平型关大捷', 'Victory at Pingxingguan', RED, lbl('歼敌1000余人 · 打破日军“不可战胜”神话', 'over 1,000 enemy troops eliminated')),
-    cap('八路军第115师居高临下猛攻，歼灭日军1000余人，取得全民族抗战爆发以来中国军队的第一个重大胜利。', 'Striking from the heights above the ravine, the 115th Division eliminates over 1,000 Japanese troops in China’s first major victory of the war.', 4.2),
+    cap('八路军第一一五师居高临下猛攻，歼灭日军1000余人，取得全民族抗战爆发以来中国军队的第一个重大胜利。', 'Striking from the heights above the ravine, the 115th Division eliminates over 1,000 Japanese troops in China’s first major victory of the war.', 4.2),
   ],
 
   taierzhuang: [

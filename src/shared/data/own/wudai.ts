@@ -253,7 +253,7 @@ export const WUDAI: OwnEra = {
     { id: 'o_wudai_3', from: 926, to: 933, at: 930, title: { zh: '后唐取蜀，契丹灭渤海（930年 · 前蜀亡于925年，渤海亡于926年）', en: 'Later Tang takes Shu, the Khitan end Balhae (930; Former Shu fell in 925, Balhae in 926)' } },
     { id: 'o_wudai_4', from: 934, to: 936, at: 935, title: { zh: '孟知祥建后蜀（935年 · 后蜀934年建国；燕云仍属中原）', en: 'Meng Zhixiang founds Later Shu (935; Later Shu founded in 934; Yan–Yun still with the plains)' } },
     { id: 'o_wudai_5', from: 937, to: 944, at: 940, title: { zh: '后晋割燕云，李昪建南唐（940年 · 燕云936年割让，南唐937年建立）', en: 'Later Jin cedes Yan–Yun, Li Bian founds Southern Tang (940; Yan–Yun ceded in 936, Southern Tang founded in 937)' } },
-    { id: 'o_wudai_6', from: 945, to: 950, at: 948, title: { zh: '南唐、吴越分闽，刘知远建后汉（948年 · 闽亡于945–946年，后汉947年建立）', en: 'Southern Tang and Wuyue share out Min; Liu Zhiyuan founds Later Han (948; Min divided in 945–946, Later Han founded in 947)' } },
+    { id: 'o_wudai_6', from: 945, to: 950, at: 948, title: { zh: '南唐、吴越分闽，刘知远建后汉（948年 · 闽亡于945—946年，后汉947年建立）', en: 'Southern Tang and Wuyue share out Min; Liu Zhiyuan founds Later Han (948; Min divided in 945–946, Later Han founded in 947)' } },
     { id: 'o_wudai_7', from: 951, to: 954, at: 953, title: { zh: '郭威建后周，北汉据太原（953年 · 二国皆立于951年；楚亡，湖南归武平）', en: 'Guo Wei founds Later Zhou, Northern Han holds Taiyuan (953; both founded in 951; Chu gone, Hunan under Wuping)' } },
     { id: 'o_wudai_8', from: 955, to: 958, at: 958, title: { zh: '周世宗取秦凤、淮南（958年 · 南唐划江为界）', en: 'Shizong of Zhou takes Qin–Feng and the Huainan (958; Southern Tang behind the Yangtze)' } },
     { id: 'o_wudai_9', from: 959, to: 960, at: 959, title: { zh: '世宗北伐（959年 · 复瀛、莫、易三州）', en: 'Shizong marches north (959; Ying, Mo and Yi prefectures retaken)' } },

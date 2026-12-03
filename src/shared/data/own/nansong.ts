@@ -233,7 +233,7 @@ export const NANSONG: OwnEra = {
     { id: 'o_nansong_7', from: 1215, to: 1226, at: 1220, title: { zh: '蒙古取中都，金南迁汴京（约1220年 · 1214年南迁，1215年中都陷落）', en: 'The Mongols take Zhongdu; Jin moves to Bianjing (c. 1220; Jin moved in 1214, Zhongdu fell in 1215)' } },
     { id: 'o_nansong_8', from: 1227, to: 1233, at: 1230, title: { zh: '西夏亡，金守河南、关中（约1230年 · 西夏亡于1227年）', en: 'Xia falls; Jin holds Henan and the Guanzhong (c. 1230; Xia fell in 1227)' } },
     { id: 'o_nansong_9', from: 1234, to: 1252, at: 1240, title: { zh: '宋蒙灭金，宋蒙对峙（约1240年 · 金亡于1234年）', en: 'Song and the Mongols end Jin and face each other (c. 1240; Jin fell in 1234)' } },
-    { id: 'o_nansong_10', from: 1253, to: 1268, at: 1260, title: { zh: '蒙古灭大理，蒙哥攻蜀（约1260年 · 1253–1254年灭大理，1258–1259年攻蜀）', en: 'The Mongols conquer Dali; Möngke invades Sichuan (c. 1260; Dali conquered 1253–1254, Sichuan invaded 1258–1259)' } },
+    { id: 'o_nansong_10', from: 1253, to: 1268, at: 1260, title: { zh: '蒙古灭大理，蒙哥攻蜀（约1260年 · 1253—1254年灭大理，1258—1259年攻蜀）', en: 'The Mongols conquer Dali; Möngke invades Sichuan (c. 1260; Dali conquered 1253–1254, Sichuan invaded 1258–1259)' } },
     { id: 'o_nansong_11', from: 1269, to: 1275, at: 1273, title: { zh: '元军围襄樊，襄阳失守（1273年）', en: 'Yuan besieges Xiangyang and Fancheng; Xiangyang falls (1273)' } },
     { id: 'o_nansong_12', from: 1276, to: 1277, at: 1276, title: { zh: '元军入临安，宋室退保闽广（1276年）', en: 'Yuan enters Lin’an; the Song court flees to Fujian and Guangdong (1276)' } },
     { id: 'o_nansong_13', from: 1278, to: 1279, at: 1278, title: { zh: '崖山与钓鱼城：南宋最后的据点（1278年）', en: 'Yashan and Diaoyu fortress: the last Song strongholds (1278)' } },

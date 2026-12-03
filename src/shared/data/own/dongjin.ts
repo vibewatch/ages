@@ -233,7 +233,7 @@ export const DONGJIN: OwnEra = {
     { id: 'o_dongjin_4', from: 338, to: 346, at: 340, title: { zh: '前燕称王，代国再兴（340年 · 337年慕容皝称燕王，338年后赵灭段部）', en: 'Former Yan a kingdom, Dai revived (340; Murong Huang king of Yan from 337; Later Zhao ended the Duan in 338)' } },
     { id: 'o_dongjin_5', from: 347, to: 351, at: 349, title: { zh: '桓温灭成汉之后（349年 · 成汉亡于347年，东晋复有巴蜀）', en: 'After Huan Wen ends Cheng Han (349; Cheng Han fell in 347; Jin holds Ba and Shu again)' } },
     { id: 'o_dongjin_6', from: 352, to: 363, at: 358, title: { zh: '前燕、前秦东西并立（358年 · 桓温356年收复洛阳）', en: 'Former Yan in the east, Former Qin in the west (358; Huan Wen retook Luoyang in 356)' } },
-    { id: 'o_dongjin_7', from: 364, to: 369, at: 367, title: { zh: '前燕极盛（367年 · 364–365年取许昌、洛阳）', en: 'Former Yan at its height (367; Xuchang and Luoyang taken in 364–365)' } },
+    { id: 'o_dongjin_7', from: 364, to: 369, at: 367, title: { zh: '前燕极盛（367年 · 364—365年取许昌、洛阳）', en: 'Former Yan at its height (367; Xuchang and Luoyang taken in 364–365)' } },
     { id: 'o_dongjin_8', from: 370, to: 375, at: 374, title: { zh: '前秦灭前燕，取梁、益（374年 · 370年灭燕，373年取梁、益）', en: 'Former Qin ends Former Yan and takes Liang and Yi (374; Yan ended in 370, Liang and Yi taken in 373)' } },
     { id: 'o_dongjin_9', from: 376, to: 383, at: 380, title: { zh: '前秦统一北方（380年 · 376年灭前凉、代国；淝水之战前）', en: 'Former Qin unites the north (380; Former Liang and Dai ended in 376; before the battle of the Fei River)' } },
     { id: 'o_dongjin_10', from: 384, to: 389, at: 387, title: { zh: '淝水战后北方重裂（387年 · 后燕、后秦、西燕、北魏、后凉、西秦）', en: 'The north breaks up after the Fei River (387; Later Yan, Later Qin, Western Yan, Northern Wei, Later Liang, Western Qin)' } },

@@ -537,7 +537,7 @@ export const DYNASTIES: Content['dynasties'] = [
   },
   {
     id: 'roc', name: { zh: '中华民国', en: 'Republic of China' }, short: { zh: '民国', en: 'ROC' }, start: 1912, end: 1949, color: '#4f6d8f',
-    seat: { zh: '南京（1912–1928年北京为北洋政府驻地，抗战时重庆为陪都）', en: 'Nanjing (Beijing under the Beiyang government 1912–1928; Chongqing in wartime)' },
+    seat: { zh: '南京（1912—1928年北京为北洋政府驻地，抗战时重庆为陪都）', en: 'Nanjing (Beijing under the Beiyang government 1912–1928; Chongqing in wartime)' },
     summary: {
       zh: '辛亥革命推翻帝制，中华民国成立，但很快陷入袁世凯称帝和军阀混战。五四运动之后，中国共产党成立，国共合作北伐，1928年国民政府形式上统一全国。日本全面侵华后全民族抗战，1945年取得胜利，随后国共内战爆发。',
       en: 'The 1911 Revolution ended the empire and founded the Republic, which soon fell into Yuan Shikai\'s attempt at monarchy and the wars of the warlords. After the May Fourth Movement the Communist Party was founded, the Nationalists and Communists marched north together, and in 1928 the Nationalist government nominally united the country. Japan\'s full-scale invasion brought the War of Resistance, won in 1945, and then civil war.',

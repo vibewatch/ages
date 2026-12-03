@@ -672,9 +672,9 @@ export const MING: OwnEra = {
   holds,
   phases: [
     { id: 'o_ming_1', from: 1368, to: 1369, at: 1368, title: { zh: '明朝建立，徐达北伐克大都（1368年）', en: 'The Ming founded; Xu Da marches north and takes Dadu (1368)' } },
-    { id: 'o_ming_2', from: 1370, to: 1371, at: 1370, title: { zh: '明定山西、陕西，李文忠克应昌（1370年 · 山西、陕西1368–1369年平定）', en: 'Ming takes Shanxi and Shaanxi; Li Wenzhong takes Yingchang (1370; Shanxi and Shaanxi taken in 1368–1369)' } },
+    { id: 'o_ming_2', from: 1370, to: 1371, at: 1370, title: { zh: '明定山西、陕西，李文忠克应昌（1370年 · 山西、陕西1368—1369年平定）', en: 'Ming takes Shanxi and Shaanxi; Li Wenzhong takes Yingchang (1370; Shanxi and Shaanxi taken in 1368–1369)' } },
     { id: 'o_ming_3', from: 1372, to: 1381, at: 1375, title: { zh: '平夏收蜀，置辽东都司与乌思藏、朵甘卫（约1375年 · 1371年平夏）', en: 'Xia ended and Sichuan taken; Liaodong and the Tibetan commands set up (c. 1375; Xia ended in 1371)' } },
-    { id: 'o_ming_4', from: 1382, to: 1387, at: 1385, title: { zh: '傅友德平云南（约1385年 · 1381–1382年平定）', en: 'Fu Youde conquers Yunnan (c. 1385; conquered 1381–1382)' } },
+    { id: 'o_ming_4', from: 1382, to: 1387, at: 1385, title: { zh: '傅友德平云南（约1385年 · 1381—1382年平定）', en: 'Fu Youde conquers Yunnan (c. 1385; conquered 1381–1382)' } },
     { id: 'o_ming_5', from: 1388, to: 1406, at: 1395, title: { zh: '捕鱼儿海之后：洪武疆域，北元分为鞑靼、瓦剌（约1395年）', en: 'After Buyur Lake: the Hongwu realm; the Northern Yuan splits into Tatars and Oirats (c. 1395)' } },
     { id: 'o_ming_6', from: 1407, to: 1427, at: 1410, title: { zh: '永乐：设交趾布政司、奴儿干都司与哈密卫（约1410年）', en: 'Yongle: Jiaozhi province, the Nurgan command and the Hami guard (c. 1410)' } },
     { id: 'o_ming_7', from: 1428, to: 1448, at: 1440, title: { zh: '罢交趾，开平内迁，三征麓川，瓦剌兴起（约1440年）', en: 'Jiaozhi given up, Kaiping withdrawn, war on Luchuan, the Oirats rise (c. 1440)' } },

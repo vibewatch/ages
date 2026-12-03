@@ -301,7 +301,7 @@ export const ZHANGUO: OwnEra = {
   holds,
   phases: [
     { id: 'o_zhanguo_1', from: -403, to: -341, at: -350, title: { zh: '战国初期（约前350年 · 三家分晋，七雄并立）', en: 'Early Warring States (c. 350 BCE; Jin partitioned, seven powers)' } },
-    { id: 'o_zhanguo_2', from: -340, to: -317, at: -320, title: { zh: '秦收河西之后（约前320年 · 前330–前328年魏献河西、上郡）', en: 'Qin after taking the Hexi (c. 320 BCE; Wei ceded the Hexi and Shang in 330–328 BCE)' } },
+    { id: 'o_zhanguo_2', from: -340, to: -317, at: -320, title: { zh: '秦收河西之后（约前320年 · 前330—前328年魏献河西、上郡）', en: 'Qin after taking the Hexi (c. 320 BCE; Wei ceded the Hexi and Shang in 330–328 BCE)' } },
     { id: 'o_zhanguo_3', from: -316, to: -301, at: -305, title: { zh: '秦并巴蜀、取汉中之后（约前305年 · 前316年灭蜀，前312年取汉中）', en: 'Qin after taking Ba, Shu and Hanzhong (c. 305 BCE; Shu conquered in 316 BCE, Hanzhong in 312 BCE)' } },
     { id: 'o_zhanguo_4', from: -300, to: -287, at: -290, title: { zh: '赵灭中山，燕、赵北拓（约前290年 · 中山亡于前296年）', en: 'Zhao ends Zhongshan; Yan and Zhao push north (c. 290 BCE; Zhongshan fell in 296 BCE)' } },
     { id: 'o_zhanguo_5', from: -286, to: -280, at: -283, title: { zh: '乐毅破齐之后（前283年 · 前286年齐灭宋，前284年五国伐齐）', en: 'After Yue Yi breaks Qi (283 BCE; Qi ended Song in 286 BCE, the five states attacked Qi in 284 BCE)' } },

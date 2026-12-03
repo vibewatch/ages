@@ -303,7 +303,7 @@ export const EVENTS_EARLY: HistEvent[] = [
     t: ['三国鼎立', 'The Three Kingdoms'],
     s: ['220年曹丕称帝，国号魏，都洛阳；221年刘备称帝，国号汉（蜀），都成都；229年孙权称帝，国号吴，都建业。',
       'Cao Pi proclaimed Wei at Luoyang (220), Liu Bei proclaimed Han (Shu) at Chengdu (221), Sun Quan proclaimed Wu at Jianye (229).'],
-    p: [['魏220—洛阳', 'Wei 220, Luoyang'], ['蜀221—成都', 'Shu 221, Chengdu'], ['吴229—建业', 'Wu 229, Jianye'], ['诸葛亮治蜀、吴开发江南、曹魏屯田', 'Zhuge Liang in Shu, Wu develops Jiangnan, Wei military farms']],
+    p: [['魏 · 220年 · 洛阳', 'Wei 220, Luoyang'], ['蜀 · 221年 · 成都', 'Shu 221, Chengdu'], ['吴 · 229年 · 建业', 'Wu 229, Jianye'], ['诸葛亮治蜀、吴开发江南、曹魏屯田', 'Zhuge Liang in Shu, Wu develops Jiangnan, Wei military farms']],
     wiki: ['三国', 'Three Kingdoms'] }),
   ev({ id: 'zhugeliang_beifa', y: 228, end: 234, k: 'war', at: 'chengdu', w: 2, m: 'army', c: 'g7a.4 hs1.2', who: [['诸葛亮', 'Zhuge Liang'], ['司马懿', 'Sima Yi']],
     t: ['诸葛亮治蜀与北伐', 'Zhuge Liang governs Shu and marches north'],

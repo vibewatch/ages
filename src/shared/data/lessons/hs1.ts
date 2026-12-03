@@ -355,7 +355,7 @@ export const HS1: Lesson[] = [
     steps: [
       {
         year: 1901, at: [116, 34, 55],
-        title: { zh: '二十世纪初的中国', en: 'China at the turn of the century' },
+        title: { zh: '20世纪初的中国', en: 'China at the turn of the century' },
         body: { zh: '《辛丑条约》后清政府推行“新政”，1905年废除科举，1906年宣布“预备仿行立宪”，1911年却成立“皇族内阁”。民族资本主义有所发展，资产阶级革命派登上历史舞台。', en: 'After the Boxer Protocol the Qing launched the New Policies, ended the examinations in 1905 and promised a constitution in 1906, yet in 1911 formed a cabinet of princes. Chinese-owned industry grew and a bourgeois revolutionary movement took the stage.' },
       },
       { ev: 'keju_end' },

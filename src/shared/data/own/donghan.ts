@@ -498,7 +498,7 @@ export const DONGHAN: OwnEra = {
     { id: 'o_donghan_5', from: 50, to: 72, at: 60, title: { zh: '南匈奴入居美稷，北边复置（60年 · 南匈奴50年入居）', en: 'Southern Xiongnu settle at Meiji; the northern commanderies restored (60 CE; the Southern Xiongnu settled there in 50)' } },
     { id: 'o_donghan_6', from: 73, to: 76, at: 74, title: { zh: '窦固取伊吾，复置西域都护（74年 · 窦固73年取伊吾）', en: 'Dou Gu takes Yiwu; the Western Regions protectorate restored (74 CE; Yiwu taken in 73)' } },
     { id: 'o_donghan_7', from: 77, to: 90, at: 88, title: { zh: '班超独留西域，经营南道（88年）', en: 'Ban Chao holds on in the Western Regions’ southern route (88 CE)' } },
-    { id: 'o_donghan_8', from: 91, to: 106, at: 100, title: { zh: '北匈奴西遁，班超任都护（100年 · 89–91年破北匈奴，班超91年任都护）', en: 'Northern Xiongnu driven west; Ban Chao Protector-General (100 CE; Northern Xiongnu beaten 89–91; Ban Chao Protector-General from 91)' } },
+    { id: 'o_donghan_8', from: 91, to: 106, at: 100, title: { zh: '北匈奴西遁，班超任都护（100年 · 89—91年破北匈奴，班超91年任都护）', en: 'Northern Xiongnu driven west; Ban Chao Protector-General (100 CE; Northern Xiongnu beaten 89–91; Ban Chao Protector-General from 91)' } },
     { id: 'o_donghan_9', from: 107, to: 122, at: 112, title: { zh: '罢西域都护，羌乱，边郡内徙（112年 · 都护107年罢，羌乱107年起）', en: 'Protectorate withdrawn; Qiang revolt; frontier commanderies moved inward (112 CE; protectorate withdrawn and Qiang revolt from 107)' } },
     { id: 'o_donghan_10', from: 123, to: 139, at: 132, title: { zh: '班勇屯柳中，边郡复归旧土（132年 · 班勇123年屯柳中）', en: 'Ban Yong at Liuzhong; the frontier commanderies return (132 CE; Ban Yong at Liuzhong from 123)' } },
     { id: 'o_donghan_11', from: 140, to: 183, at: 170, title: { zh: '檀石槐鲜卑称雄，北边收缩（170年）', en: 'Tanshihuai’s Xianbei dominate the steppe; the north shrinks (170 CE)' } },

@@ -136,7 +136,7 @@ const CURATED: Place[] = [
       'Standing on the Grand Canal at the northern gateway to Xuzhou, Taierzhuang was the scene of the spring 1938 battle where Chinese forces under Li Zongren won the largest front-line victory of the early War of Resistance.'] }),
   pl('pingxingguan', 113.93, 39.33, '平型关', 'Pingxingguan', { kind: 'pass', tier: 3, since: 1400, modern: ['大同·灵丘', 'Lingqiu, Shanxi'],
     lore: ['内长城隘口 · 全民族抗战首胜', 'Inner Great Wall Pass · First Major Victory of the War',
-      '地处晋东北恒山与太行山交界，为明内长城要隘。1937年9月25日林彪率八路军第115师在此设伏，歼灭日军精锐千余人，打破了日军“不可战胜”的神话。',
+      '地处晋东北恒山与太行山交界，为明内长城要隘。1937年9月25日林彪率八路军第一一五师在此设伏，歼灭日军精锐千余人，打破了日军“不可战胜”的神话。',
       'A steep defile along the Inner Great Wall in northeastern Shanxi where the Eighth Route Army’s 115th Division ambushed Japanese forces on 25 September 1937, winning the first major Chinese victory of the war.'] }),
   pl('humen', 113.67, 22.82, '虎门', 'Humen', { kind: 'site', tier: 3, since: 1800, modern: ['东莞·虎门', 'Dongguan, Guangdong'],
     lore: ['珠江咽喉 · 林则徐销烟之地', 'Pearl River Throat · Site of the Opium Destruction',

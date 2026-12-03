@@ -226,7 +226,7 @@ export const MIDDLE_STORIES: Record<string, StoryStep[]> = {
   genghis: [
     year(1206), title('蒙古崛起', 'Rise of the Mongols', '1206—1279年', '1206–1279'), fly(108, 45, 50, 0.85),
     { do: 'spawn', lon: 109.0, lat: 48.0, model: { kind: 'yurt' }, label: lbl('斡难河源', 'Onon River') },
-    banner(109.0, 48.0, '成吉思汗', 'Genghis Khan', '#1e8449', lbl('1206年 统一蒙古', '1206 · the Mongols united')),
+    banner(109.0, 48.0, '成吉思汗', 'Genghis Khan', '#1e8449', lbl('1206年 · 统一蒙古', '1206 · the Mongols united')),
     cap('1206年，铁木真统一蒙古各部，号成吉思汗。', '1206: Temüjin unites the Mongols as Genghis Khan.'),
     { do: 'army', pts: [[109.0, 48.0], [107.5, 44.5], [106.6, 41.5], [106.3, 38.7]], color: '#1e8449', dur: 4, count: 50, unit: 'horse', label: lbl('蒙古铁骑', 'Mongol horse'), follow: true },
     { do: 'clash', lon: 106.23, lat: 38.49, a: '#1e8449', b: '#a04000', winner: 'a', siege: true, angle: 90, dur: 4, count: 22, units: ['horse', 'mixed'] },

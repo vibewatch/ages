@@ -690,7 +690,7 @@ export const BEISONG: OwnEra = {
     { id: 'o_beisong_10', from: 1072, to: 1098, at: 1085, title: { zh: '王韶开熙河，宋取兰州、米脂（约1085年 · 1072年开熙河，1081年取兰州、米脂）', en: 'Wang Shao opens Xihe; Song takes Lanzhou and Mizhi (c. 1085; Xihe opened from 1072, Lanzhou and Mizhi taken in 1081)' } },
     { id: 'o_beisong_11', from: 1099, to: 1114, at: 1110, title: { zh: '宋取天都、会州与青唐（约1110年 · 1099年取天都、会州，1104年复取青唐）', en: 'Song takes Tiandu, Huizhou and Qingtang (c. 1110; Tiandu and Huizhou taken in 1099, Qingtang for good in 1104)' } },
     { id: 'o_beisong_12', from: 1115, to: 1121, at: 1118, title: { zh: '阿骨打建金，取黄龙府与辽东（约1118年 · 1115年建国、取黄龙府，1116年取辽东）', en: 'Aguda founds Jin and takes Huanglong and Liaodong (c. 1118; Jin founded and Huanglong taken in 1115, Liaodong in 1116)' } },
-    { id: 'o_beisong_13', from: 1122, to: 1124, at: 1123, title: { zh: '金取辽五京，宋赎燕京（1123年 · 五京1120–1122年陷落）', en: 'Jin takes the five Liao capitals; Song buys back Yanjing (1123; the five capitals fell in 1120–1122)' } },
+    { id: 'o_beisong_13', from: 1122, to: 1124, at: 1123, title: { zh: '金取辽五京，宋赎燕京（1123年 · 五京1120—1122年陷落）', en: 'Jin takes the five Liao capitals; Song buys back Yanjing (1123; the five capitals fell in 1120–1122)' } },
     { id: 'o_beisong_14', from: 1125, to: 1127, at: 1126, title: { zh: '辽亡，金军南下（1126年 · 辽亡于1125年；太原、真定失守）', en: 'Liao falls and Jin marches south (1126; Liao fell in 1125; Taiyuan and Zhending lost)' } },
   ],
   sources: {
