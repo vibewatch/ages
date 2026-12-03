@@ -861,7 +861,8 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 .opt:hover:not(:disabled) { background: var(--well-2); }
 .opt:disabled { opacity: 0.45; }
 .opt.ok, .qz-order li.ok { background: rgba(29, 145, 82, 0.14); color: var(--ok-ink); opacity: 1; }
-.opt.no, .qz-order li.no { background: var(--zhu-fill); color: var(--zhu-ink); opacity: 1; }
+/* (as strong as the green of .ok: the faint --zhu-fill over the grey well read as plain grey) */
+.opt.no, .qz-order li.no { background: color-mix(in srgb, var(--zhu) 16%, transparent); color: var(--zhu-ink); opacity: 1; }
 .qz-order { margin: 8px 18px; padding-left: 22px; font-size: var(--t-s); }
 .qz-order li { padding: 4px 6px; border-radius: var(--r-s); margin-bottom: 3px; }
 .qz-row { display: flex; gap: 8px; align-items: center; justify-content: space-between; padding: 12px 18px 0; font-size: var(--t-s); flex-wrap: wrap; }
@@ -1517,6 +1518,14 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 .pr-ctl .pr-exit { margin-left: auto; }
 .pr-bar { display: block; height: 3px; background: var(--well-2); }
 .pr-bar b { display: block; height: 100%; background: var(--zhu); transition: width .3s var(--ease-out); }
+/* a story played while presenting: its caption sits beside the presenter box (not under it), large enough to read
+   from the back of a classroom */
+@media (min-width: 721px) {
+  #app.present-on .hud-bot { left: calc(min(620px, 46vw) + 48px); }
+  #app.present-on .caption { width: min(980px, 100%); }
+  #app.present-on .cap-t { font-size: clamp(16px, 1.3vw, 24px); line-height: 1.6; }
+  #app.present-on .caption .ib { width: 40px; height: 40px; }
+}
 @media (max-width: 720px) {
   .present { left: 8px; right: 8px; bottom: max(24px, calc(env(safe-area-inset-bottom) + 8px)); width: auto; padding: 14px 16px 12px; }
   .pr-sum { font-size: var(--t-m); max-height: 7.5em; overflow: auto; }
@@ -1535,6 +1544,10 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
  * (本期, 专题, settings) and the stack of views (path ▸ lesson ▸ quiz ▸ card). On phones a bottom sheet. */
 :root { --cw: 400px; --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "Songti TC", serif; }
 @media (max-width: 1180px) { :root { --cw: 360px; } }
+/* a 1080p projector or large monitor: a wider column and one step up the type scale, so text reads at a distance */
+@media (min-width: 1800px) and (min-height: 1000px) {
+  :root { --cw: 460px; --t-2xs: 12px; --t-xs: 13px; --t-s: 15px; --t-m: 16px; --t-l: 18px; --t-xl: 22px; --t-2xl: 30px; }
+}
 
 .brand { display: flex; align-items: center; gap: 7px; font-size: var(--t-xs); color: var(--ink-2); white-space: nowrap; }
 .brand b { font-size: var(--t-s); font-weight: 800; letter-spacing: .02em; color: var(--ink); }
@@ -1857,4 +1870,16 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
   .col-tabs .tab { height: 40px; }
   .view-head .ib, .quiz header .ib, .modal-box header .ib { width: 40px; height: 40px; }
   .seg button, .tabs button, .ch-kind-chip { min-height: 36px; }
+  /* the card's actions (play, Wikipedia, learned), the story controls, the episode's map chips */
+  .card .acts .btn { height: 40px; }
+  .caption .ib { width: 40px; height: 40px; }
+  .ep-map, .c-backup-btn, .ls-acts .btn, .qz-row select { min-height: 36px; }
+  /* the story caption: the text takes the full width, its controls a row under it (not a narrow column beside them) */
+  .caption { flex-wrap: wrap; row-gap: 0; }
+  .cap-t { flex-basis: 100%; }
+  .cap-ctl { width: 100%; }
+}
+/* a touch screen has no keyboard to pick a map point with: the "pick by keyboard" button would only confuse */
+@media (hover: none) and (pointer: coarse) {
+  [data-act=pick-keys] { display: none; }
 }

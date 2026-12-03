@@ -47,6 +47,8 @@ export class LessonView {
   private nav: HTMLElement;
   private lesson: Lesson | null = null;
   private test: { book: Book; unit: number } | null = null;
+  /** started from the textbook course (历史课堂): headed by book and unit, and goes on in textbook order */
+  private fromCourse = false;
   private phase: 'steps' | 'check' | 'done' = 'steps';
   private i = 0;
   private checkSeed = 0;
@@ -70,8 +72,9 @@ export class LessonView {
     return this.open && this.id ? { id: this.id, phase: this.phase, step: this.recall ? this.recall.after : this.i } : null;
   }
 
-  start(l: Lesson, resume = false): void {
+  start(l: Lesson, resume = false, fromCourse = false): void {
     this.clearMap();
+    this.fromCourse = fromCourse;
     const prevGot = resume && Array.isArray(this.got) ? [...this.got] : [];
     const prevLesson = this.test ? null : this.lesson?.id ?? null;
     this.recall = null;
@@ -184,7 +187,7 @@ export class LessonView {
     const had = focused && this.el.contains(focused) ? focused.dataset.act ?? '' : null;
     const book = this.lesson?.book ?? this.test!.book, unit = this.lesson?.unit ?? this.test!.unit;
     // on the learning path a lesson is "Chapter 5 · lesson 2"; the textbook course keeps its book and unit
-    const ch = this.lesson ? chapterOfLesson(this.lesson.id) : undefined;
+    const ch = this.lesson && !this.fromCourse ? chapterOfLesson(this.lesson.id) : undefined;
     const kicker = ch ? t('lsKicker', { n: ch.n, k: ch.lessons.indexOf(this.lesson!.id) + 1 })
       : `${bookShort(book)} · ${t('lsUnit', { n: unit })}${this.test ? ` · ${t('lsTest')}` : ''}`;
     const title = this.lesson ? tr(this.lesson.title, L) : tr(unitOf(book, unit)!.title, L);
@@ -400,8 +403,9 @@ export class LessonView {
       if (this.got[k]) return [];
       return q.kind === 'order' ? q.answer : q.ev ? [q.ev] : [];
     }))].map(x => EVENT.get(x)!).filter(Boolean);
-    // on the learning path the next lesson is the chapter's next one, and after its last the chapter check
-    const ch = this.lesson ? chapterOfLesson(this.lesson.id) : undefined;
+    // on the learning path the next lesson is the chapter's next one, and after its last the chapter check; from the
+    // textbook course it is the next one in the books
+    const ch = this.lesson && !this.fromCourse ? chapterOfLesson(this.lesson.id) : undefined;
     const pathNext = ch ? ch.lessons[ch.lessons.indexOf(this.lesson!.id) + 1] : undefined;
     const next = ch ? (pathNext ? LESSON.get(pathNext) : undefined) : this.lesson ? nextLesson(this.lesson.id) : undefined;
     const toCheck = ch && !pathNext && this.hooks.check ? ch : null;
@@ -412,9 +416,9 @@ export class LessonView {
         type: 'button', class: 'chip', text: tr(e.title, L), onclick: () => this.hooks.open(e),
       })))) : null);
     fill(this.nav,
-      h('button', { type: 'button', class: 'btn', 'data-act': 'again', text: this.lesson ? t('lsAgain') : t('again'), onclick: () => (this.lesson ? this.start(this.lesson) : this.startTest(this.test!.book, this.test!.unit)) }),
+      h('button', { type: 'button', class: 'btn', 'data-act': 'again', text: this.lesson ? t('lsAgain') : t('again'), onclick: () => (this.lesson ? this.start(this.lesson, false, this.fromCourse) : this.startTest(this.test!.book, this.test!.unit)) }),
       next
-        ? h('button', { type: 'button', class: 'btn primary', 'data-act': 'next-lesson', text: `${t('lsNextLesson')} →`, title: tr(next.title, L), onclick: () => this.start(next) })
+        ? h('button', { type: 'button', class: 'btn primary', 'data-act': 'next-lesson', text: `${t('lsNextLesson')} →`, title: tr(next.title, L), onclick: () => this.start(next, false, this.fromCourse) })
         : toCheck
           ? h('button', { type: 'button', class: 'btn primary', 'data-act': 'chapter-check', text: `${t('chCheck')} →`, title: t('lsChapterDone'), onclick: () => { this.stop(); this.hooks.check!(toCheck); } })
           : h('button', { type: 'button', class: 'btn primary', 'data-act': 'back', text: ch ? t('chBackPath') : t('lsBack'), onclick: () => this.stop() }));

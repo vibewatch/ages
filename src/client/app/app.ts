@@ -547,7 +547,7 @@ export class App {
     this.caption.onSpeed = v => (this.player.speed = v);
     this.caption.onVoice = on => { this.player.narrate = on; if (!on) hush(); };
 
-    this.learn.onLesson = (l, resume) => this.startLesson(l, resume);
+    this.learn.onLesson = (l, resume) => this.startLesson(l, resume, true);
     this.learn.onReviewMistakes = () => {
       this.timeline.setPlaying(false);
       this.stopStory();
@@ -774,9 +774,9 @@ export class App {
   }
 
   /** Leaves the course picker for the lesson scene. */
-  startLesson(l: Lesson, resume = false): void {
+  startLesson(l: Lesson, resume = false, fromCourse = false): void {
     this.leaveForLesson();
-    this.lesson.start(l, resume);
+    this.lesson.start(l, resume, fromCourse);
   }
 
   private leaveForLesson(): void {

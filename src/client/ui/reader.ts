@@ -116,7 +116,8 @@ export class Reader {
     const secs = a.sections.filter(s => s.level === 2 || s.paras.length);
     this.titleEl.textContent = a.title;
     const body = h('article', { lang: L },
-      a.image ? h('figure', {}, h('img', { src: a.image.src, alt: a.title, loading: 'lazy', width: a.image.width, height: a.image.height })) : null,
+      // a picture that cannot load (Wikimedia blocked or offline) goes rather than show a broken-image box
+      a.image ? h('figure', {}, h('img', { src: a.image.src, alt: a.title, loading: 'lazy', width: a.image.width, height: a.image.height, onerror: (e: Event) => (e.target as HTMLElement).closest('figure')?.remove() })) : null,
       h('h2', { text: a.title }),
       h('div', { class: 'rd-meta' }, a.description ? h('span', { text: a.description }) : null, h('span', { text: `${a.minutes} ${t('minutes')}` })),
       ...lead.map(p => h('p', { text: p })),
