@@ -89,7 +89,7 @@ F('rice', ['稻作农业', 'Rice farming'], [116.0, 28.6], hero(FD + 'lf_rice', 
   ['长江流域是世界稻作农业的起源地之一，上山、河姆渡均有稻谷遗存。', 'The Yangtze valley is one of the cradles of rice farming; Shangshan and Hemudu kept ancient rice grains.'], { wiki: ['稻作', 'History of rice cultivation'] });
 C('liangzhu', ['良渚玉琮', 'Liangzhu jade'], [119.99, 30.39], { kind: 'jade' },
   ['良渚文化以玉琮、玉璧为礼器，刻神人兽面纹，并建有巨大古城与水坝。', 'Liangzhu culture made jade cong and bi with mask motifs, and built a walled city with dams.'], { wiki: ['良渚文化', 'Liangzhu culture'] });
-P('黄帝', [113.7, 34.4], { en: 'Yellow Emperor', role: 'ruler', year: -2600, tier: 2,
+P('黄帝', [113.7, 34.4], { en: 'Yellow Emperor', role: 'ruler', year: -3000, tier: 2,
   desc: ['传说中的华夏人文始祖，与炎帝并称“炎黄”。', 'Legendary ancestor of the Chinese, honoured with the Yan Emperor as “Yan-Huang”.'] });
 
 // ---------------------------------------------------------------------------------------------- Xia Shang Zhou

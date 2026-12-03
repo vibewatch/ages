@@ -173,8 +173,8 @@ export const PREHISTORY_ZHOU: Episode[] = [
       },
       {
         text: {
-          zh: '陕西西安的[[banpo|半坡]]遗址距今约六千多年，居民种植粟，使用磨制石器。北方冬季寒冷，他们住半地穴式房屋，一半在地下，保暖又挡风。村落四周挖有壕沟，村外有公共墓地。他们制作的彩陶上画着鱼纹、人面鱼纹，十分精美。',
-          en: 'At [[banpo|Banpo]] near Xi’an, some six thousand years old, villagers grew millet with ground stone tools. Against the cold northern winter they lived in half-sunken houses, warm and sheltered from the wind. A ditch ringed the village and a shared cemetery lay outside it. Their painted pottery bears fine fish and human-faced fish designs.',
+          zh: '陕西西安的[[banpo|半坡]]遗址距今约6000年，居民种植粟，使用磨制石器。北方冬季寒冷，他们住半地穴式房屋，一半在地下，保暖又挡风。村落四周挖有壕沟，村外有公共墓地。他们制作的彩陶上画着鱼纹、人面鱼纹，十分精美。',
+          en: 'At [[banpo|Banpo]] near Xi’an, about 6,000 years old, villagers grew millet with ground stone tools. Against the cold northern winter they lived in half-sunken houses, warm and sheltered from the wind. A ditch ringed the village and a shared cemetery lay outside it. Their painted pottery bears fine fish and human-faced fish designs.',
         },
       },
       {

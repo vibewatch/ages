@@ -17,9 +17,9 @@ export const EARLY_STORIES: Record<string, StoryStep[]> = {
   ],
 
   huangdi: [
-    year(-2600), title('炎黄联盟', 'Alliance of Yan and Huang', '阪泉之战 · 涿鹿之战', 'Banquan & Zhuolu · birth of the Huaxia'),
+    year(-3000), title('炎黄联盟', 'Alliance of Yan and Huang', '阪泉之战 · 涿鹿之战', 'Banquan & Zhuolu · birth of the Huaxia'),
     fly(115.2, 39.8, 22, 0.86),
-    cap('五六千年前，黄河流域的黄帝部落与炎帝部落在阪泉交战后结成联盟。', 'In the Yellow River basin, the Huangdi and Yandi tribes clash at Banquan and forge an alliance.'),
+    cap('五六千年前，黄河流域的黄帝部落与炎帝部落在阪泉交战后结成联盟。', 'Five to six thousand years ago, in the Yellow River basin, the Huangdi and Yandi tribes clash at Banquan and forge an alliance.'),
     { do: 'army', pts: [[113.8, 38.5], [114.6, 39.4], [115.2, 40.1]], color: '#d4ac0d', dur: 3, count: 24, unit: 'foot', label: lbl('黄帝部落', 'Huangdi'), par: true },
     { do: 'army', pts: [[112.5, 36.8], [113.8, 38.4], [115.1, 40.0]], color: '#c0392b', dur: 3, count: 22, unit: 'foot', label: lbl('炎帝部落', 'Yandi') },
     { do: 'fx', lon: 115.2, lat: 40.1, fx: 'glow', color: '#f1c40f', dur: 2.2 },
