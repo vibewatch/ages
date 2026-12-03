@@ -453,7 +453,8 @@ b.w { font-family: 'Linux Libertine', 'Times New Roman', serif; font-weight: 700
 .menu h3 { display: flex; align-items: baseline; gap: 8px; font-size: var(--t-xs); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); margin: 2px 2px 8px; }
 .menu h3 i { font-style: normal; font-weight: 700; color: var(--zhu-ink); font-variant-numeric: tabular-nums; }
 .menu h3 + * { margin-bottom: 16px; }
-.menu .quality { display: flex; margin: 8px 0 4px; }
+.menu .q-label { margin: 12px 2px 0; font-size: var(--t-xs); font-weight: 600; color: var(--ink-2); }
+.menu .quality { display: flex; margin: 6px 0 4px; }
 .menu .q-note { margin: 0 0 14px; font-size: var(--t-xs); line-height: 1.5; color: var(--ink-2); }
 .menu .quality button { flex: 1; padding: 6px 10px; font-size: var(--t-s); }
 .menu-foot { display: flex; margin: 4px -6px -6px; padding-top: 6px; }

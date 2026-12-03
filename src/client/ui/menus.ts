@@ -24,8 +24,8 @@ export class SettingsMenu {
   onHelp: () => void = () => {};
   /** sound & display controls (music, fullscreen) */
   extra: HTMLElement | null = null;
-  /** rendering quality (low = 省电: coarser terrain, DPR 1, no antialiasing); applied by reloading */
-  quality: { low: boolean; pick: (low: boolean) => void } | null = null;
+  /** rendering quality (low = 省电: coarser terrain, DPR 1, no antialiasing); `auto` when picked for this device; applied by reloading */
+  quality: { low: boolean; auto: boolean; pick: (low: boolean) => void } | null = null;
   constructor(private layers: Layers, public surface: Surface) {
     this.el = h('div', { class: 'pop menu settings', hidden: true, role: 'dialog', 'aria-label': t('settings') });
     this.render();
@@ -50,7 +50,7 @@ export class SettingsMenu {
     this.el.replaceChildren(
       sec(1, t('mapStyle')), sw,
       sec(2, t('layers')), layers,
-      ...(this.extra ? [sec(3, t('display')), this.extra, ...(quality ? [quality, h('p', { class: 'q-note', text: t(q!.low ? 'qLowNote' : 'qHighNote') })] : [])] : []),
+      ...(this.extra ? [sec(3, t('display')), this.extra, ...(quality ? [h('p', { class: 'q-label', text: t('quality') }), quality, h('p', { class: 'q-note', text: [t(q!.low ? 'qLowNote' : 'qHighNote'), q!.auto ? t('qAuto') : '', t('qReload')].filter(Boolean).join(lang === 'zh' ? '' : ' ') })] : [])] : []),
       h('footer', { class: 'menu-foot' }, h('button', { type: 'button', class: 'b-help2', onclick: () => this.onHelp() }, icon('help'), h('span', { text: t('helpTitle') }))));
   }
   toggle(on = this.el.hidden): void { this.el.hidden = !on; }

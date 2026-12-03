@@ -33,6 +33,8 @@ interface ShellParts {
   /** dialogs appended to the root (course picker, help) */
   dialogs: HTMLElement[];
   lowfx: boolean;
+  /** the quality was chosen automatically for this device */
+  qualityAuto: boolean;
 }
 
 interface ShellActions {
@@ -79,6 +81,7 @@ export class Shell {
     settings.extra = h('div', { class: 'set-extra' }, music.el, fullBtn);
     settings.quality = {
       low: p.lowfx,
+      auto: p.qualityAuto,
       pick: low => {
         save('quality', low ? 'low' : 'high');
         const u = new URL(location.href);

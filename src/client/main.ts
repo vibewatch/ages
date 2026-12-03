@@ -24,8 +24,11 @@ const gpu = webgl();
 // ?lowfx forces low cost; otherwise the saved Settings choice, else low only on very weak devices: two cores or fewer,
 // or no graphics hardware at all (a software renderer — what Chrome falls back to when the GPU is blocklisted — spends
 // tens of seconds compiling the full-quality shaders and draws a few frames a second)
-const lowfx = params.has('lowfx') || (load<'low' | 'high' | null>('quality', null, v => v === 'low' || v === 'high')
+const savedQuality = load<'low' | 'high' | null>('quality', null, v => v === 'low' || v === 'high');
+const lowfx = params.has('lowfx') || (savedQuality
   ?? ((navigator.hardwareConcurrency ?? 4) <= 2 || /swiftshader|llvmpipe|softpipe|software|basic render/i.test(gpu ?? '') ? 'low' : 'high')) === 'low';
+/** the quality was picked for this device (nothing saved in Settings, no ?lowfx): Settings says so */
+const qualityAuto = !params.has('lowfx') && savedQuality === null;
 
 /** Replaces the boot screen with a message (and a reload button when retrying can help). */
 function fatal(msg: string, retry: boolean): void {
@@ -129,7 +132,7 @@ if (gpu === null) {
   fatal(t('webgl'), false);
 } else {
   try {
-    const app = new App(root, document.getElementById('stage')!, lowfx);
+    const app = new App(root, document.getElementById('stage')!, lowfx, qualityAuto);
     (window as unknown as { __atlas: unknown }).__atlas = app;
     app.start().catch(err => {
       console.error(err);

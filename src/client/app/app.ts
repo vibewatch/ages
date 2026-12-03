@@ -87,7 +87,7 @@ export class App {
   /** layer switches saved from an earlier visit */
   private savedLayers: Partial<Layers> = {};
 
-  constructor(private root: HTMLElement, stage: HTMLElement, private lowfx: boolean) {
+  constructor(private root: HTMLElement, stage: HTMLElement, private lowfx: boolean, private qualityAuto = false) {
     this.atlas = new Atlas(stage, lowfx);
     this.card = new Card({
       play: e => this.playStory(e),
@@ -215,7 +215,7 @@ export class App {
     this.classroom.onPresent = p => this.present(p);
     this.shell = new Shell(this.root, {
       atlas: this.atlas, timeline: this.timeline, period: this.period, hub: this.hub, settings: this.settings, search: this.search,
-      trail: this.trail, caption: this.caption, music: this.music, lowfx: this.lowfx, dialogs: [this.learn.el, this.help.el, this.report.el, this.classroom.el, this.presenter.el, this.pro.el],
+      trail: this.trail, caption: this.caption, music: this.music, lowfx: this.lowfx, qualityAuto: this.qualityAuto, dialogs: [this.learn.el, this.help.el, this.report.el, this.classroom.el, this.presenter.el, this.pro.el],
       // the stack's root is the learning path
       views: [
         { el: this.path.el, close: () => this.showPath(false) },
