@@ -9,10 +9,11 @@ on:
 permissions:
   contents: read
 
-# Pull requests cancel their superseded runs; every push to main runs to the end, because Pages deploys only a commit
-# whose CI finished green.
+# Pull requests cancel their superseded runs. On main a running CI is never cancelled (Pages deploys only a commit whose
+# CI finished green); while one runs, only the newest push waits — GitHub replaces an older pending run with a newer one,
+# so the queue never grows and the latest commit is always the next one tested.
 concurrency:
-  group: ci-${{ github.ref }}-${{ github.event_name == 'pull_request' && 'pr' || github.sha }}
+  group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
