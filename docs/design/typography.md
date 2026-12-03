@@ -80,5 +80,6 @@ in the "now", key entries 16 px, episode titles 23 px). Weight carries rank insi
 |---|---|---|
 | `--ink` | `#2d2a25` / `#ece6da` | primary text — warm charcoal, never pure black |
 | `--ink-2` | `#5b564e` / `#b5ad9f` | secondary text |
-| `--ink-3` | `#8e877c` / `#7f786d` | tertiary: labels, units, dates |
-| `--zhu` | `#c8372d` | the one accent: selection, the current entry, dates of the current phase |
+| `--ink-3` | `#6b655b` / `#a0998e` (plain `#58667a`) | tertiary: labels, units, dates |
+| `--zhu` | `#c8372d` | the one accent as a fill: primary buttons, the logo, map marks, the focus ring |
+| `--zhu-ink` | `#ac2f27` / `#ef7368` | the same accent as text: selection, the current entry, dates of the current phase |
