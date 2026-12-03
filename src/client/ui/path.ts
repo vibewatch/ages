@@ -7,6 +7,7 @@ import { LESSON, liveLesson } from '../../shared/data/lessons/index.ts';
 import { BOOKS } from '../../shared/data/curriculum.ts';
 import type { Book, Episode, HistEvent, Lesson, Year } from '../../shared/data/types.ts';
 import { dueToday, level, score, summarize, type Level } from '../../shared/lib/mastery.ts';
+import { reviewRound } from '../../shared/lib/quiz.ts';
 import { formatYear } from '../../shared/lib/timeline.ts';
 import { inkVars } from '../lib/contrast.ts';
 import { lang, t } from '../lib/i18n.ts';
@@ -180,10 +181,11 @@ export class PathView {
     const due = this.due();
     const mis = this.progress.mistakes;
     const fresh = due.filter(id => !mis.has(id) && !mis.has(`when:${id}`) && !mis.has(`where:${id}`));
-    const nRev = mis.size + fresh.length, nLater = this.progress.scheduled;
+    // as many as the review will ask (it asks at most 8 missed questions when events are due)
+    const nRev = reviewRound([...mis], fresh).length, nLater = this.progress.scheduled;
     const review = nRev
       ? h('button', { type: 'button', class: 'path-review', 'data-act': 'path-review', 'data-n': String(nRev), onclick: () => this.hooks.review(fresh) },
-        icon('back'), h('span', {}, h('b', { text: t('reviewToday', { n: Math.min(nRev, 12) }) }), h('small', { text: nLater && !fresh.length ? t('reviewLater', { n: nLater }) : t('reviewTodaySub') })), icon('chevron'))
+        icon('back'), h('span', {}, h('b', { text: t('reviewToday', { n: nRev }) }), h('small', { text: nLater && !fresh.length ? t('reviewLater', { n: nLater }) : t('reviewTodaySub') })), icon('chevron'))
       : null;
     // what I know: mastery over every event to know, and the map of it
     const ms = summarize(ALL_KEYS, this.progress.mastery);

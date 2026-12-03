@@ -144,6 +144,10 @@ export function makeQuiz(events: HistEvent[], opts: QuizOpts = {}): Question[] {
   });
 }
 
+/** Today's review as asked: the missed questions (at most 8 when events are due, so those get asked too), then the
+ * due events, at most 12 in all. The path's count of today's review is the length of this round, not of the queues. */
+export const reviewRound = <T>(missed: readonly T[], due: readonly T[]): T[] => [...missed.slice(0, due.length ? 8 : 12), ...due].slice(0, 12);
+
 /** Builds a targeted mistake-review quiz from missed question keys (`when:`, `where:`, `order:`, `choice:` or legacy event IDs) without inflating normal quiz/lesson scores. */
 export function makeMistakeQuiz(events: HistEvent[], mistakeIds: Iterable<string>, seed = Date.now()): Question[] {
   const r = rng(seed);

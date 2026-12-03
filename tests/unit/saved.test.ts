@@ -1,10 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Progress } from '../../src/client/lib/storage.ts';
-import { LESSON, LESSONS, PATH_LESSONS } from '../../src/shared/data/lessons/index.ts';
+import { LESSON, LESSONS, PATH_LESSONS, liveLesson } from '../../src/shared/data/lessons/index.ts';
 import type { Check } from '../../src/shared/data/types.ts';
-import { checkByKey, checkId, checksSig, choiceKey, hash, rawCheckId, sameChecks, wording } from '../../src/shared/lib/checkid.ts';
+import { checkByKey, checkId, checksSig, choiceKey, hash, homeKey, rawCheckId, sameChecks, wording } from '../../src/shared/lib/checkid.ts';
+import { V1_CHECKS } from '../../src/shared/lib/v1checks.ts';
+import { makeMapQuiz } from '../../src/shared/lib/mapread.ts';
+import { SNAPSHOTS } from '../../src/shared/data/territories.ts';
 import { lessonQuestions } from '../../src/shared/lib/course.ts';
-import { makeMistakeQuiz } from '../../src/shared/lib/quiz.ts';
+import { makeMistakeQuiz, reviewRound } from '../../src/shared/lib/quiz.ts';
 import { EVENTS } from '../../src/shared/data/events.ts';
 import { cleanKeyed, cleanLastLesson, cleanMistakes, liveMistake, migrateMistakeKey } from '../../src/shared/lib/saved.ts';
 
@@ -27,6 +30,8 @@ const g7a1 = LESSON.get('g7a-1')!;
 const qIdx = g7a1.checks.findIndex(c => 'q' in c);
 const otherIdx = g7a1.checks.findIndex(c => !('q' in c));
 const g7a3 = LESSON.get('g7a-3')!;
+/** the choice check of lesson `l` whose question contains `words` */
+const zh = (l: string, words: string): Check => LESSON.get(l)!.checks.find(c => 'q' in c && c.q.zh.includes(words))!;
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -58,8 +63,10 @@ describe('saved progress against changed lessons', () => {
     expect(migrateMistakeKey(`choice:g7a-1:${qIdx}`)).toBe(choiceKey('g7a-1', g7a1.checks[qIdx]));
     expect(migrateMistakeKey(`choice:g7a-1:${otherIdx}`)).toBeNull(); // an order/where check was never a choice
     expect(migrateMistakeKey('choice:g7a-1:99')).toBeNull();
-    expect(migrateMistakeKey('choice:g8a-8:0')).toBeNull(); // retired: its successor's index 0 is another question
-    expect(migrateMistakeKey('choice:g8b-2:0')).toBeNull(); // id reused by the 2026 八下 edition
+    // retired g8a-8 and reused g8b-2: the question the index named then, under the lesson that asks it now (round 186)
+    expect(migrateMistakeKey('choice:g8a-8:0')).toBe(choiceKey('g8a-2b', zh('g8a-2b', '张謇创办大生纱厂')));
+    expect(migrateMistakeKey('choice:g8b-2:0')).toBe(choiceKey('g8b-1b', zh('g8b-1b', '三大改造基本完成')));
+    expect(migrateMistakeKey('choice:g8b-2:1')).toBeNull(); // named two questions over time: cannot be told apart
     expect(migrateMistakeKey('when:qin_unify')).toBe('when:qin_unify');
     expect(cleanMistakes(['when:qin_unify', 'when:no-such-event', 'where:no-such-place', 'order:x,y', 'choice:g7a-1#zzzzzz', 'qin_unify', 'when:qin_unify']))
       .toEqual(['when:qin_unify', 'qin_unify']);
@@ -67,7 +74,7 @@ describe('saved progress against changed lessons', () => {
 
   it('cleans a version-1 device on load: mistakes, their schedule, scores and the resume point', () => {
     const migrated = choiceKey('g7a-1', g7a1.checks[qIdx]);
-    const stale = ['choice:g8b-2:0', 'choice:g8a-8:1', 'choice:g7a-1:99', 'when:no-such-event'];
+    const stale = ['choice:g8b-2:1', 'choice:g8b-6:0', 'choice:g7a-1:99', 'when:no-such-event'];
     const store = device({
       mistakes: [`choice:g7a-1:${qIdx}`, 'when:qin_unify', ...stale],
       spaced: { [`choice:g7a-1:${qIdx}`]: { box: 0, due: null }, 'choice:g8b-4:2': { box: 1, due: 5 }, 'when:qin_unify': { box: 0, due: null } },
@@ -119,8 +126,10 @@ describe('saved progress against changed lessons', () => {
       lastLesson: { id: 'g8b-1', phase: 'check', step: 2, got: [true, true, null] },
     }))).toBe(true);
     expect(p.scores).toEqual({ 'g7a-1': [3, 5] });
-    expect([...p.mistakes]).toEqual([choiceKey('g7a-1', g7a1.checks[qIdx])]);
-    expect(p.spaced).toEqual({});
+    // g8b-1's index 0 named the same question in every version-1 build, and it is still asked there
+    const k0 = choiceKey('g8b-1', LESSON.get('g8b-1')!.checks[0]);
+    expect([...p.mistakes]).toEqual([k0, choiceKey('g7a-1', g7a1.checks[qIdx])]);
+    expect(p.spaced).toEqual({ [k0]: { box: 1, due: 5 } });
     expect(p.lastLesson).toBeNull();
   });
 });
@@ -160,15 +169,74 @@ describe('saved progress: edges of the version-2 migration (round 158)', () => {
       .toEqual({ id: 'g7a-3', phase: 'check', step: 1, got: [true, null], seed: 3, sig: checksSig(g7a3) });
   });
 
-  it('every index key of every lesson still taught migrates to the question at that index', () => {
-    const reused = /^g8b-[1-6]$/;
-    for (const l of [...LESSONS, ...PATH_LESSONS]) {
-      l.checks.forEach((c, i) => {
-        const k = migrateMistakeKey(`choice:${l.id}:${i}`);
-        if (reused.test(l.id) || !('q' in c)) expect(k, `${l.id}:${i}`).toBeNull();
-        else { expect(k, `${l.id}:${i}`).toBe(choiceKey(l.id, c)); expect(checkByKey(k!)).toBe(c); expect(liveMistake(k!)).toBe(true); }
+  it('every index key migrates to the question it named when it was written (v1checks.ts), never another', () => {
+    const all = [...LESSONS, ...PATH_LESSONS];
+    for (const [lesson, row] of Object.entries(V1_CHECKS)) {
+      row.split(' ').forEach((id, i) => {
+        const k = migrateMistakeKey(`choice:${lesson}:${i}`);
+        if (id === '-') { expect(k, `${lesson}:${i}`).toBeNull(); return; }
+        const c = checkByKey(k ?? '');
+        // every question a version-1 build asked is still asked today; its key is that of a lesson asking it now
+        expect(c && checkId(c), `${lesson}:${i}`).toBe(id);
+        const home = k!.slice(7).split('#')[0];
+        expect(liveLesson(home)?.checks.some(x => checkId(x) === id), `${lesson}:${i} → ${home}`).toBe(true);
+        if (liveLesson(lesson)?.checks.some(x => checkId(x) === id)) expect(home).toBe(lesson);
+        expect(liveMistake(k!)).toBe(true);
       });
     }
+    // past the end of what any version-1 build had, or a lesson that had none: dropped
+    expect(migrateMistakeKey('choice:g7a-1:3')).toBeNull();
+    expect(migrateMistakeKey('choice:no-such-lesson:0')).toBeNull();
+    expect(migrateMistakeKey('choice:__proto__:0')).toBeNull();
+    expect(migrateMistakeKey('choice:constructor:1')).toBeNull();
+    // lessons whose checks have not moved since: the index still names the question at that index
+    for (const l of all.filter(x => !/^g8b-[1-6]$/.test(x.id))) {
+      l.checks.forEach((c, i) => {
+        if (!('q' in c) || V1_CHECKS[l.id]?.split(' ')[i] !== checkId(c)) return;
+        expect(migrateMistakeKey(`choice:${l.id}:${i}`)).toBe(choiceKey(l.id, c));
+      });
+    }
+  });
+
+  it('a mistake keyed under a lesson that no longer asks its question moves to the lesson that does', () => {
+    const c = zh('g8a-3', '第一条铁路干线');
+    expect(homeKey('g8a-8', c)).toBe(choiceKey('g8a-3', c));
+    expect(homeKey('g8a-3', c)).toBe(choiceKey('g8a-3', c));
+    expect(migrateMistakeKey(choiceKey('g8a-8', c))).toBe(choiceKey('g8a-3', c));
+    // one question in two lessons: each keeps its own
+    const both = zh('hs1-10', '农村经济体制改革');
+    expect(homeKey('g8b-3', both)).toBe(choiceKey('g8b-3', both));
+    expect(homeKey('hs1-10', both)).toBe(choiceKey('hs1-10', both));
+    // answering it where it is asked now clears the migrated mistake
+    device({ mistakes: ['choice:g8a-8:1'] });
+    const p = new Progress();
+    expect([...p.mistakes]).toEqual([choiceKey('g8a-3', c)]);
+    const asked = lessonQuestions(LESSON.get('g8a-3')!, 1).find(q => q.kind === 'choice' && q.prompt.zh === (c as { q: { zh: string } }).q.zh)!;
+    p.answer(asked.key!, true);
+    expect(p.mistakes.size).toBe(0);
+  });
+
+  it('a map-reading mistake whose map is gone is not counted, so the count is what the review offers', () => {
+    expect(liveMistake('map:period:nope')).toBe(false);
+    const snap = SNAPSHOTS[0].id;
+    expect(liveMistake(`map:period:${snap}`)).toBe(true);
+    device({ mistakes: ['map:period:nope', `map:period:${snap}`, 'when:qin_unify'], saveVer: 2 });
+    const p = new Progress();
+    expect(p.mistakes.size).toBe(2);
+    expect(makeMistakeQuiz(EVENTS, p.mistakes, 1).length).toBe(p.mistakes.size);
+    // every key a round of 读图题 writes is kept
+    for (let seed = 1; seed <= 40; seed++) for (const q of makeMapQuiz({ n: 9, seed })) expect(liveMistake(q.key), q.key).toBe(true);
+  });
+
+  it('today’s review asks at most 8 missed questions when events are due, 12 in all; the path counts that round', () => {
+    const n = (m: number, d: number) => reviewRound(Array(m).fill('m'), Array(d).fill('d')).length;
+    expect(n(10, 1)).toBe(9);
+    expect(n(10, 0)).toBe(10);
+    expect(n(15, 0)).toBe(12);
+    expect(n(3, 2)).toBe(5);
+    expect(n(0, 20)).toBe(12);
+    expect(n(20, 20)).toBe(12);
+    expect(reviewRound(['a', 'b'], ['x'])).toEqual(['a', 'b', 'x']);
   });
 
   it('loading twice changes nothing the second time, and index keys an older open tab writes back are migrated again', () => {
@@ -232,7 +300,7 @@ describe('saved progress: edges of the version-2 migration (round 158)', () => {
   });
 
   it('a migration cut short (a write refused) is not marked done, and finishes on the next visit', () => {
-    const data = { mistakes: [`choice:g7a-1:${qIdx}`, 'choice:g8b-1:0'], lessons: { 'g8b-1': [5, 5], 'g7a-1': [1, 2] } };
+    const data = { mistakes: [`choice:g7a-1:${qIdx}`, 'choice:g8b-2:1'], lessons: { 'g8b-1': [5, 5], 'g7a-1': [1, 2] } };
     const store = device(data, new Set(['lessons']));
     new Progress();
     expect(store.has('ages:saveVer')).toBe(false);
@@ -254,7 +322,7 @@ describe('saved progress: edges of the version-2 migration (round 158)', () => {
     p.answer(choiceKey('g7a-1', q0), false, [q0.ev], 1000);
     p.answer('when:qin_unify', false, ['qin_unify'], 2000);
     p.answer('when:qin_unify', true, ['qin_unify'], 3000);
-    p.answer('map:period:nope', false, [], 4000);
+    p.answer(`map:period:${SNAPSHOTS[0].id}`, false, [], 4000);
     p.see('chibi', 5000);
     p.saveLessonStep('g7a-3', 'check', 2, [true, false, null], 42, checksSig(g7a3));
     const strip = (s: string) => { const o = JSON.parse(s); delete o.exportedAt; return o; };

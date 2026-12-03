@@ -66,3 +66,16 @@ export function checkByKey(key: string): Extract<Check, { q: unknown }> | undefi
   const isIt = (c: Check): c is Extract<Check, { q: unknown }> => 'q' in c && (checkId(c) === m[2] || rawCheckId(c) === m[2]);
   return LESSON.get(m[1])?.checks.find(isIt) ?? ALL.flatMap(l => l.checks).find(isIt);
 }
+
+/**
+ * The key a lesson asks check `c` under now: `choice:<lessonId>#…` while that lesson (by its own id, not a retired one)
+ * still asks it, otherwise under the first lesson that does — so a mistake saved against a retired or reshuffled lesson
+ * is the same mistake the student meets, answers and clears there, not a second copy.
+ */
+export function homeKey(lessonId: string, c: Check): string {
+  const id = checkId(c), asks = (l: Lesson) => l.checks.some(x => 'q' in x && checkId(x) === id);
+  const own = LESSON.get(lessonId);
+  if (own?.id === lessonId && asks(own)) return choiceKey(lessonId, c);
+  const home = ALL.find(asks);
+  return choiceKey(home ? home.id : lessonId, c);
+}

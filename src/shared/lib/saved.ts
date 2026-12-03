@@ -1,7 +1,9 @@
 import { EVENT } from '../data/events.ts';
 import { LESSONS, liveLesson } from '../data/lessons/index.ts';
 import { PLACE } from '../data/places.ts';
-import { checkByKey, checkId, checksSig, choiceKey, sameChecks } from './checkid.ts';
+import { checkByKey, checksSig, homeKey, sameChecks } from './checkid.ts';
+import { mapQuestionFromKey } from './mapread.ts';
+import { V1_CHECKS } from './v1checks.ts';
 
 /**
  * Saved learning progress checked against the lessons as they are now. Lessons change under saved progress: a lesson
@@ -20,24 +22,28 @@ const reusedScore = (k: string): boolean => REUSED.has(k) || REUSED.has(k.replac
 
 /**
  * A saved mistake key as it should be now, or null when it no longer names a question. A version-1 key naming a lesson
- * check by index (`choice:<lesson>:<n>`) becomes the hash key of the check at that index, unless the lesson was retired
- * or its id reused (the index named a check of the old lesson). A hash key the first version-2 builds wrote (the
- * question as written, before its id read only its wording) becomes the key the question has now. Running it again
- * changes nothing.
+ * check by index (`choice:<lesson>:<n>`) becomes the hash key of the question that index named when it was written
+ * (v1checks.ts) — also for a lesson since retired (g8a-8) or reused (g8b-1…6), when that question is still asked; an
+ * index that named different questions over time is dropped. A hash key the first version-2 builds wrote (the question
+ * as written, before its id read only its wording) becomes the key the question has now. Either is keyed under the
+ * lesson that asks the question now (`homeKey`). Running it again changes nothing.
  */
 export function migrateMistakeKey(key: string): string | null {
   const h = /^choice:([^#]+)#([0-9a-z]+)$/.exec(key);
   if (h) {
     const c = checkByKey(key);
-    return c && checkId(c) !== h[2] ? choiceKey(h[1], c) : key;
+    return c ? homeKey(h[1], c) : key;
   }
   const m = /^choice:([^:#]+):(\d+)$/.exec(key);
-  if (!m || REUSED.has(m[1])) return m ? null : key;
-  const c = liveLesson(m[1])?.checks[Number(m[2])];
-  return c && 'q' in c ? choiceKey(m[1], c) : null;
+  if (!m) return key;
+  // what the index meant when it was written (v1checks.ts), not what the lesson holds at that index now
+  const id = Object.hasOwn(V1_CHECKS, m[1]) ? V1_CHECKS[m[1]].split(' ')[Number(m[2])] : undefined;
+  const c = id && id !== '-' ? checkByKey(`choice:${m[1]}#${id}`) : undefined;
+  return c ? homeKey(m[1], c) : null;
 }
 
-/** Whether a mistake key can still make a review question (map-reading keys are left to the review itself). */
+/** Whether a mistake key can still make a review question (a map-reading key: its map and the realm it asks about are
+ * still drawn), so the mistakes count shown is what the review offers. */
 export function liveMistake(key: string): boolean {
   if (key.startsWith('choice:')) {
     const rest = key.slice(7);
@@ -48,7 +54,7 @@ export function liveMistake(key: string): boolean {
   if (key.startsWith('when:')) return EVENT.has(key.slice(5));
   if (key.startsWith('where:')) return EVENT.has(key.slice(6)) || PLACE.has(key.slice(6));
   if (key.startsWith('order:')) return key.slice(6).split(',').some(id => EVENT.has(id.trim()));
-  if (key.startsWith('map:')) return true;
+  if (key.startsWith('map:')) return !!mapQuestionFromKey(key);
   return EVENT.has(key);
 }
 

@@ -8,7 +8,7 @@ import { snapshotAt } from '../../shared/data/territories.ts';
 import { gradeDraw, overlap } from '../../shared/lib/draw.ts';
 import { PLACE, PLACES } from '../../shared/data/places.ts';
 import { makeMapQuiz } from '../../shared/lib/mapread.ts';
-import { distKm, gradeWhere, locatePoints, makeLocateQuiz, makeMistakeQuiz, makeQuiz, rankOf, type Question } from '../../shared/lib/quiz.ts';
+import { distKm, gradeWhere, locatePoints, makeLocateQuiz, makeMistakeQuiz, makeQuiz, rankOf, reviewRound, type Question } from '../../shared/lib/quiz.ts';
 import { formatYear } from '../../shared/lib/timeline.ts';
 import { lang, t } from '../lib/i18n.ts';
 import type { Progress } from '../lib/storage.ts';
@@ -174,7 +174,7 @@ export class Quiz {
     const lost = queued.filter(k => !built.has(k));
     if (lost.length) this.progress.dropMistakes(lost);
     const due = makeMistakeQuiz(EVENTS, this.extra.map((id, k) => `${k % 2 ? 'where' : 'when'}:${id}`), seed + 1);
-    return [...missed.slice(0, due.length ? 8 : 12), ...due].slice(0, 12);
+    return reviewRound(missed, due);
   }
 
   /** Starts a round; false when it was refused (读图题 over a gated build's free limit). */
