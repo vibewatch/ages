@@ -364,7 +364,7 @@ export const SETTLEMENTS_EARLY: Content['settlements'] = [
     ['changan', 196, 220, '长安', 'Chang’an'],
     ['xu', 196, 220, '许', 'Xu', 'c', '曹操迎汉献帝于此，挟天子以令诸侯。', 'Cao Cao installed Emperor Xian here and ruled in his name.'],
     ['ye', 25, 203, '邺', 'Ye', '', '冀州重镇，袁绍父子的根据地。', 'The chief city of Ji province and base of Yuan Shao and his sons.'],
-    ['ye', 204, 220, '邺', 'Ye', '', '曹操攻取后营建为魏国都城，筑铜雀台。', 'Taken by Cao Cao, who made it the seat of his Wei fief and built the Bronze Bird Terrace.'],
+    ['ye', 204, 220, '邺', 'Ye', '', '曹操攻取后营建为魏国都城，筑铜雀台。', 'Taken by Cao Cao, who made it the seat of his Wei fief and built the Bronze Sparrow Terrace.'],
     ['qiao', 25, 220, '谯', 'Qiao', 'm', '曹操故里。', 'Cao Cao’s home town.'],
     ['chenliu', 25, 220, '陈留', 'Chenliu', 'm', '陈留郡治所，曹操在此起兵讨董卓。', 'Seat of Chenliu commandery, where Cao Cao raised troops against Dong Zhuo.'],
     ['guandu', 25, 220, '官渡', 'Guandu', 'm', '200年曹操以少胜多击败袁绍。', 'Where Cao Cao beat the larger army of Yuan Shao in 200.'],

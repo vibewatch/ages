@@ -86,7 +86,7 @@ B('hemudu', ['河姆渡干栏', 'Hemudu stilt houses'], [121.35, 30.0], { kind: 
 F('pottery', ['彩陶与粟', 'Painted pottery and millet'], [111.77, 34.77], hero(FD + 'lf_pottery', 'ding'),
   ['黄河流域种粟，烧制绘有鱼纹、几何纹的红色彩陶。', 'Along the Yellow River people grew millet and fired red pottery painted with fish and geometric patterns.'], { wiki: ['仰韶文化', 'Yangshao culture'] });
 F('rice', ['稻作农业', 'Rice farming'], [116.0, 28.6], hero(FD + 'lf_rice', 'hut'),
-  ['长江流域是世界稻作农业的起源地之一，上山、河姆渡均有稻谷遗存。', 'The Yangtze valley is one of the cradles of rice farming; Shangshan and Hemudu kept ancient rice grains.'], { wiki: ['稻作', 'Domestication of rice'] });
+  ['长江流域是世界稻作农业的起源地之一，上山、河姆渡均有稻谷遗存。', 'The Yangtze valley is one of the cradles of rice farming; Shangshan and Hemudu kept ancient rice grains.'], { wiki: ['稻作', 'History of rice cultivation'] });
 C('liangzhu', ['良渚玉琮', 'Liangzhu jade'], [119.99, 30.39], { kind: 'jade' },
   ['良渚文化以玉琮、玉璧为礼器，刻神人兽面纹，并建有巨大古城与水坝。', 'Liangzhu culture made jade cong and bi with mask motifs, and built a walled city with dams.'], { wiki: ['良渚文化', 'Liangzhu culture'] });
 P('黄帝', [113.7, 34.4], { en: 'Yellow Emperor', role: 'ruler', year: -2600, tier: 2,
@@ -187,7 +187,7 @@ era('whan');
 B('taishan-whan', ['泰山', 'Mount Tai'], [117.1, 36.25], hero('china/cn_taishan', 'temple', { style: 'whan' }),
   ['汉武帝八次东巡泰山，封禅告成功，泰山成为“五岳独尊”。', 'Emperor Wu came to Mount Tai eight times to report his achievements to Heaven, making it the foremost of the Five Peaks.'], { wiki: ['封禅', 'Feng Shan'] });
 P('张骞', [103.8, 36.06], { prop: 'staff', desc: ['两次出使西域，“凿空”丝绸之路。', 'Envoy who twice crossed to the Western Regions, opening the Silk Road.'] });
-P('霍去病', [108.5, 37.6], { prop: 'spear', desc: ['西汉名将，漠北之战封狼居胥，“匈奴未灭，何以家为”。', 'Young Western Han cavalry commander who routed the Xiongnu and performed the Feng rite at Mount Langjuxu.'] });
+P('霍去病', [108.5, 37.6], { prop: 'spear', desc: ['西汉名将，漠北之战封狼居胥，“匈奴未灭，无以家为也”。', 'Young Western Han cavalry commander who routed the Xiongnu and performed the Feng rite at Mount Langjuxu.'] });
 P('司马迁', [110.4, 35.47], { prop: 'brush', desc: ['著《史记》，中国第一部纪传体通史。', 'Author of the Records of the Grand Historian, China\'s first general history told through biographies.'] });
 B('que', ['汉阙', 'Han que towers'], [107.6, 33.6], hero(A1 + 'lf_que', 'gate'),
   ['宫殿、陵墓前成对的阙楼，是汉代建筑的标志。', 'Paired gate towers before Han palaces and tombs — the signature of Han architecture.'], { wiki: ['阙', 'Que (tower)'] });
@@ -351,13 +351,13 @@ B('tieta', ['开封铁塔', 'Iron Pagoda'], [113.4, 35.4], hero(A2 + 'lf_tieta',
 C('washe', ['瓦舍勾栏', 'Pleasure quarters'], [115.6, 34.0], hero(C2 + 'lf_washe', 'temple'),
   ['东京汴梁的瓦舍里说书、杂剧、傀儡戏昼夜不绝。', 'In Kaifeng\'s pleasure quarters storytellers, plays and puppets ran day and night.'], { wiki: ['瓦舍', 'Chinese variety art'] });
 F('dongpo', ['东坡肉', 'Dongpo pork'], [120.15, 30.25], hero(FD + 'lf_dongpo', 'ding'),
-  ['苏轼在杭州治理西湖时创制的红烧肉。', 'Braised pork belly said to come from Su Shi\'s time in Hangzhou.'], { wiki: ['东坡肉', 'Dongpo pork'] });
+  ['相传苏轼在杭州治理西湖时创制的红烧肉。', 'Braised pork belly said to come from Su Shi\'s time in Hangzhou.'], { wiki: ['东坡肉', 'Dongpo pork'] });
 C('jiaozi-note', ['交子', 'Jiaozi paper money'], [104.07, 30.67], hero(C1 + 'lf_coins', 'scroll', { style: 'jiaozi' }),
   ['北宋成都发行的交子是世界上最早的纸币。', 'Jiaozi notes issued in Chengdu were the world\'s first paper money.'], { wiki: ['交子', 'Jiaozi (currency)'] });
 C('diancha', ['点茶斗茶', 'Whisked tea'], [118.3, 27.0], hero(FD + 'lf_tea', 'ding', { style: 'song' }),
   ['宋人用建盏点茶，比拼茶汤白沫，宋徽宗亦精于此道。', 'Song people whisked powdered tea in black Jian bowls and competed over the white froth.'], { wiki: ['点茶', 'Dian cha'], tier: 2 });
 C('midautumn', ['中秋赏月', 'Mid-Autumn'], [116.6, 33.0], hero('festivals/fs_midautumn', 'monument'),
-  ['宋代中秋成为正式节日，赏月、吃月饼。', 'Mid-Autumn became a full festival in the Song: moon-viewing and mooncakes.'], { wiki: ['中秋节', 'Mid-Autumn Festival'], tier: 2 });
+  ['宋代中秋成为正式节日，人们登楼赏月；以月饼相赠、取团圆之意，到明代才见于记载。', 'Mid-Autumn became a full festival in the Song, a night for moon-viewing; giving mooncakes as a sign of reunion is first recorded in the Ming.'], { wiki: ['中秋节', 'Mid-Autumn Festival'], tier: 2 });
 P('包拯', [117.27, 31.86], { tier: 2 });
 P('司马光', [111.22, 35.14], { prop: 'book', tier: 2,
   desc: ['北宋名臣、史学家，历时十九年主编编年体通史巨著《资治通鉴》二百九十四卷。', 'Northern Song statesman and historian who spent 19 years compiling the 294-scroll chronological history Zizhi Tongjian.'] });
