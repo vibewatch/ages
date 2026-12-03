@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { I18n } from '../../src/shared/data/types.ts';
 import { decodeRing, encodeRing } from '../../src/shared/lib/rings.ts';
 import { ERAS } from '../../src/shared/data/eras.ts';
 import { EPISODES } from '../../src/shared/data/episodes/index.ts';
@@ -10,6 +11,8 @@ import { recallQuestion, unitTest } from '../../src/shared/lib/course.ts';
 import { UNITS, unitOf } from '../../src/shared/data/curriculum.ts';
 import { CHRONICLE, CORE_CHRONICLE, chapterAt, currentEntry, phaseAt, previousSnap, stepStop } from '../../src/shared/lib/chronicle.ts';
 import { SNAPSHOTS } from '../../src/shared/data/territories.ts';
+import { snapPolities } from '../../src/shared/data/areas.ts';
+import { makeMapQuiz, mapQuestionFromKey } from '../../src/shared/lib/mapread.ts';
 import { eventSources, snapshotSources } from '../../src/shared/data/sources.ts';
 import { LIFE } from '../../src/shared/data/life.ts';
 import { LESSONS } from '../../src/shared/data/lessons/index.ts';
@@ -397,6 +400,51 @@ describe('period check (随堂检测)', () => {
         expect(e, s.id).toBeTruthy();
       }
     }
+  });
+});
+
+type Generated = { options: I18n[]; answer: number };
+/**
+ * A generated multiple-choice question must not give its answer away: over all its inputs, the answer is strictly the
+ * longest (or the shortest) option not much more often than chance (a quarter with four options), it is rarely the only
+ * option of its form (brackets, digits, a cut-off headline), and no two options read the same in either language.
+ */
+function noGiveaway(name: string, qs: Generated[]): void {
+  expect(qs.length, name).toBeGreaterThan(20);
+  const share = (p: (q: Generated) => boolean) => qs.filter(p).length / qs.length;
+  const others = (q: Generated) => q.options.filter((_, j) => j !== q.answer);
+  const form = (s: I18n) => [/[(（]/, /\d/, /…/].map(re => re.test(s.zh + s.en)).join();
+  for (const l of ['zh', 'en'] as const) {
+    const len = (q: Generated) => q.options[q.answer][l].length;
+    expect(share(q => others(q).every(o => o[l].length < len(q))), `${name} ${l}: answer strictly the longest`).toBeLessThanOrEqual(0.3);
+    expect(share(q => others(q).every(o => o[l].length > len(q))), `${name} ${l}: answer strictly the shortest`).toBeLessThanOrEqual(0.35);
+  }
+  expect(share(q => others(q).every(o => form(o) !== form(q.options[q.answer]))), `${name}: answer alone in its form`).toBeLessThanOrEqual(0.15);
+  for (const q of qs) for (const l of ['zh', 'en'] as const) expect(new Set(q.options.map(o => o[l])).size, `${name} ${q.options[q.answer].zh}`).toBe(q.options.length);
+}
+
+describe('generated questions do not give the answer away', () => {
+  it('period checks (随堂检测, unit tests): capital, event and polity questions', () => {
+    const qs = SNAPSHOTS.map(s => periodQuestion(s)).filter((q): q is NonNullable<typeof q> => !!q);
+    noGiveaway('period check', qs);
+    noGiveaway('period check: events', qs.filter(q => q.prompt.zh.startsWith('下列哪件事')));
+    noGiveaway('period check: polities', qs.filter(q => q.prompt.zh.startsWith('下列哪个政权')));
+  });
+
+  it('map reading (读图): period and polity on every map, changes from many rounds', () => {
+    const period = SNAPSHOTS.map(s => mapQuestionFromKey(`map:period:${s.id}`, 3)).filter(q => !!q);
+    noGiveaway('map period', period);
+    const polity = SNAPSHOTS.flatMap(s => snapPolities(s.id).map(([id]) => mapQuestionFromKey(`map:polity:${s.id}:${id}`, 3))).filter(q => !!q);
+    noGiveaway('map polity', polity);
+    const change = new Map(Array.from({ length: 120 }, (_, i) => makeMapQuiz({ seed: i + 1 })).flat().filter(q => q.kind === 'change').map(q => [q.key, q]));
+    noGiveaway('map change', [...change.values()]);
+  });
+
+  it('"when" questions (quiz, mistake review, lesson recall) on every event', () => {
+    const shown = (ys: number[]) => ys.map(y => ({ zh: formatYear(y, 'zh'), en: formatYear(y, 'en') }));
+    const quiz = makeMistakeQuiz(EVENTS, EVENTS.map(e => `when:${e.id}`), 7).flatMap(q => (q.type === 'when' ? [{ options: shown(q.options), answer: q.options.indexOf(q.answer) }] : []));
+    noGiveaway('quiz when', quiz);
+    noGiveaway('recall when', EVENTS.map(e => recallQuestion(e.id, 7)).flatMap(q => (q?.kind === 'choice' ? [q] : [])));
   });
 });
 

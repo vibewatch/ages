@@ -96,7 +96,7 @@ export const G8A: Lesson[] = [
       },
       {
         q: { zh: '标志着洋务运动失败的是？', en: 'What marked the failure of the Self-Strengthening Movement?' },
-        options: [{ zh: '黄海海战', en: 'The Battle of the Yellow Sea' }, { zh: '北洋舰队全军覆没', en: 'The destruction of the Beiyang Fleet' }, { zh: '《马关条约》签订', en: 'The Treaty of Shimonoseki' }, { zh: '戊戌政变', en: 'The coup of 1898' }],
+        options: [{ zh: '黄海海战', en: 'The Battle of the Yellow Sea' }, { zh: '北洋舰队全军覆没', en: 'The destruction of the Beiyang Fleet' }, { zh: '《马关条约》签订', en: 'The Treaty of Shimonoseki' }, { zh: '戊戌政变', en: 'The coup that ended the 1898 reform' }],
         answer: 1, ev: 'jiawu',
         why: { zh: '北洋舰队是洋务运动的重要成果，1895年它在威海卫全军覆没，标志着洋务运动的失败。', en: 'The Beiyang Fleet was the showpiece of self-strengthening; its destruction at Weihaiwei in 1895 marked the movement’s failure.' },
       },
@@ -206,13 +206,13 @@ export const G8A: Lesson[] = [
     checks: [
       {
         q: { zh: '中国第一个全国性的资产阶级革命政党是？', en: 'Which was China’s first nationwide bourgeois revolutionary party?' },
-        options: [{ zh: '兴中会', en: 'The Revive China Society' }, { zh: '光复会', en: 'The Restoration Society' }, { zh: '中国同盟会', en: 'The Tongmenghui' }, { zh: '强学会', en: 'The Society for the Study of Self-Strengthening' }],
+        options: [{ zh: '兴中会', en: 'The Revive China Society' }, { zh: '中华革命党', en: 'The Chinese Revolutionary Party' }, { zh: '中国同盟会', en: 'The Tongmenghui' }, { zh: '强学会', en: 'The Society for the Study of Self-Strengthening' }],
         answer: 2, ev: 'tongmenghui',
-        why: { zh: '1905年在东京成立的中国同盟会是第一个全国性的资产阶级革命政党；兴中会是孙中山建立的第一个革命团体。', en: 'The Tongmenghui, founded in Tokyo in 1905, was the first nationwide party; the Revive China Society was Sun’s first, smaller group.' },
+        why: { zh: '1905年在东京成立的中国同盟会是第一个全国性的资产阶级革命政党；兴中会是孙中山建立的第一个革命团体，中华革命党1914年才成立。', en: 'The Tongmenghui, founded in Tokyo in 1905, was the first nationwide party; the Revive China Society was Sun’s first, smaller group, and the Chinese Revolutionary Party came only in 1914.' },
       },
       {
         q: { zh: '辛亥革命最大的历史功绩是？', en: 'What was the 1911 Revolution’s greatest achievement?' },
-        options: [{ zh: '结束了两千多年的君主专制制度', en: 'Ending over two thousand years of autocratic monarchy' }, { zh: '彻底完成了反帝反封建的任务', en: 'Completing the fight against imperialism and feudalism' }, { zh: '建立了工农民主政权', en: 'Setting up a workers’ and peasants’ government' }, { zh: '使中国实现了完全独立', en: 'Making China fully independent' }],
+        options: [{ zh: '结束了两千多年的君主专制制度', en: 'Ending over two thousand years of autocratic monarchy' }, { zh: '彻底完成了反帝反封建的任务', en: 'Completing the fight against imperialism and feudalism' }, { zh: '建立了工农民主政权', en: 'Setting up a workers’ and peasants’ government' }, { zh: '使中国实现了民族独立和人民解放', en: 'Winning national independence and the people’s liberation' }],
         answer: 0, ev: 'wuchang',
         why: { zh: '辛亥革命推翻了清朝统治，结束了统治中国两千多年的君主专制制度，使民主共和观念深入人心；但没有改变中国半殖民地半封建社会的性质。', en: 'It ended the Qing and two thousand years of autocratic monarchy and spread the idea of a republic, but China remained semi-colonial and semi-feudal.' },
       },
@@ -441,7 +441,7 @@ export const G8A: Lesson[] = [
       },
       {
         q: { zh: '标志着延续22年的国民党反动统治覆灭的是？', en: 'What marked the end of 22 years of reactionary Kuomintang rule?' },
-        options: [{ zh: '辽沈战役结束', en: 'The end of the Liaoshen campaign' }, { zh: '北平和平解放', en: 'The peaceful liberation of Beiping' }, { zh: '七届二中全会召开', en: 'The Second Plenum at Xibaipo' }, { zh: '人民解放军占领南京', en: 'The PLA’s capture of Nanjing' }],
+        options: [{ zh: '辽沈战役结束，东北全境解放', en: 'The end of the Liaoshen campaign, freeing the whole north-east' }, { zh: '北平和平解放', en: 'The peaceful liberation of Beiping' }, { zh: '七届二中全会召开', en: 'The Second Plenum at Xibaipo' }, { zh: '人民解放军占领南京', en: 'The PLA’s capture of Nanjing' }],
         answer: 3, ev: 'dujiang',
         why: { zh: '1949年4月渡江战役中人民解放军占领国民政府首都南京，宣告了国民党反动统治的覆灭。', en: 'Taking Nanjing, the Nationalist capital, in the Yangtze crossing of April 1949 ended reactionary Kuomintang rule.' },
       },

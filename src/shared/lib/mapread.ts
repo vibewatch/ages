@@ -70,10 +70,42 @@ function onMap(x: MapSnap): { p: Polity; k: number }[] {
     .sort((a, b) => b.k - a.k);
 }
 
+/** Brackets, digits or a cut-off (…) in an option: a form that would set the right one apart from options without it. */
+const form = (s: I18n) => `${/[(（]/.test(s.zh + s.en)}${/\d/.test(s.zh + s.en)}${/…/.test(s.zh + s.en)}`;
+const near = (a: string, b: string, min: number) => Math.abs(a.length - b.length) <= Math.max(min, Math.ceil(a.length * 0.3));
+/** How far a wrong option is from looking like `right`: 0 when it is about as long in both languages and of the same form. */
+const unlike = (right: I18n, w: I18n): number =>
+  (near(right.zh, w.zh, 1) ? 0 : 1) + (near(right.en, w.en, 3) ? 0 : 1) + (form(w) === form(right) ? 0 : 1);
+/**
+ * `n` wrong options for `right`, no two worded the same in either language, so that neither length nor form gives the
+ * answer away: the ones that look like it come first (about as long in both languages, the same form, plus any `cost`
+ * of the caller's, e.g. how tempting a statement is), order kept within a level (shuffle or rank `wrong` before); and
+ * the answer's place by length is drawn with `r` — how many options are shorter than it is 0 to `n` with equal chance,
+ * so it is the longest about as often as any other.
+ */
+export function alike<T>(right: I18n, wrong: T[], r: () => number, text: (t: T) => I18n = t => t as I18n, cost: (t: T) => number = () => 0, n = 3): T[] {
+  const seen = new Set([right.zh, `en:${right.en}`]);
+  const distinct = wrong.filter(t => { const w = text(t); return !seen.has(w.zh) && !seen.has(`en:${w.en}`) && !!seen.add(w.zh).add(`en:${w.en}`); });
+  const ranked = distinct.map((t, i) => ({ t, i, d: unlike(right, text(t)) + cost(t) })).sort((a, b) => a.d - b.d || a.i - b.i).map(x => x.t);
+  const size = (w: I18n) => w.zh.length / Math.max(1, right.zh.length) + w.en.length / Math.max(1, right.en.length) - 2;
+  let shorter = Math.floor(r() * (n + 1)), longer = n - shorter;
+  const out: T[] = [];
+  for (const t of ranked) {
+    const s = size(text(t));
+    const short = s < 0 || (s === 0 && shorter > 0);
+    if (short ? shorter > 0 : longer > 0) {
+      out.push(t);
+      if (short) shorter--; else longer--;
+    }
+    if (out.length === n) return out;
+  }
+  // too few on one side: the most alike left over
+  return [...out, ...ranked.filter(t => !out.includes(t))].slice(0, n);
+}
+
 /** Four options with `right` among them, no two with the same name. */
 function options(right: I18n, wrong: I18n[], r: () => number): { options: I18n[]; answer: number } | null {
-  const seen = new Set([right.zh, `en:${right.en}`]);
-  const picks = shuffle(wrong, r).filter(w => !seen.has(w.zh) && !seen.has(`en:${w.en}`) && !!seen.add(w.zh).add(`en:${w.en}`)).slice(0, 3);
+  const picks = alike(right, shuffle(wrong, r), r);
   if (picks.length < 3) return null;
   const opts = shuffle([right, ...picks], r);
   return { options: opts, answer: opts.indexOf(right) };
@@ -103,10 +135,9 @@ function polityQuestion(x: MapSnap, r: () => number, polity?: string): MapQuesti
   if (!target) return null;
   const same = here.filter(o => o.p.id !== target.p.id).map(o => o.p.name);
   const nearby = SNAPS.filter(s => s !== x && Math.abs(s.mid - x.mid) <= 300).flatMap(s => onMap(s).map(o => o.p.name));
-  // same-map names first: telling neighbours apart is the skill
-  const wrong = [...shuffle(same, r).slice(0, 2), ...shuffle(nearby, r)];
-  const seen = new Set([target.p.name.zh, `en:${target.p.name.en}`]);
-  const picks = wrong.filter(w => !seen.has(w.zh) && !seen.has(`en:${w.en}`) && !!seen.add(w.zh).add(`en:${w.en}`)).slice(0, 3);
+  // same-map names first (telling neighbours apart is the skill), among those alike in length and form
+  const mates = new Set(same.map(w => w.zh));
+  const picks = alike(target.p.name, [...shuffle(same, r), ...shuffle(nearby, r)], r, undefined, w => (mates.has(w.zh) ? 0 : 1));
   if (picks.length < 3) return null;
   const opts = shuffle([target.p.name, ...picks], r);
   return {
@@ -182,14 +213,15 @@ function changes(a: MapSnap, b: MapSnap): { real: Change[]; fake: (Change & { ti
 function changeText(x: Change): I18n {
   const n = x.p.name;
   return x.c === 'appear' ? both(l => (l === 'zh' ? `${n.zh}出现在地图上` : `${n.en} appears on the map`))
-    : x.c === 'vanish' ? both(l => (l === 'zh' ? `${n.zh}从地图上消失` : `${n.en} is gone from the map`))
-    : x.c === 'grow' ? both(l => (l === 'zh' ? `${n.zh}的疆域明显扩大` : `${n.en} grows markedly`))
+    : x.c === 'vanish' ? both(l => (l === 'zh' ? `${n.zh}从地图上消失` : `${n.en} drops off the map`))
+    : x.c === 'grow' ? both(l => (l === 'zh' ? `${n.zh}的疆域明显扩大` : `${n.en} expands markedly`))
     : both(l => (l === 'zh' ? `${n.zh}的疆域明显缩小` : `${n.en} shrinks markedly`));
 }
 
 /**
  * From map A to the next map B, what changed? The right answer is the largest real change (so a missed question comes
- * back the same); the wrong ones are statements the two maps clearly contradict, about other polities where possible.
+ * back the same); the wrong ones are statements the two maps clearly contradict, about other polities where there are
+ * two or more (else half about the answer's own).
  */
 function changeQuestion(a: MapSnap, b: MapSnap, r: () => number): MapQuestion | null {
   const { real, fake } = changes(a, b);
@@ -199,11 +231,18 @@ function changeQuestion(a: MapSnap, b: MapSnap, r: () => number): MapQuestion | 
   const plain = right.p.name.zh.replace(/[\s·・()（）\d年起]/g, '');
   const pairs = Array.from({ length: Math.max(1, plain.length - 1) }, (_, i) => plain.slice(i, i + 2));
   const like = (p: Polity) => pairs.some(x => p.name.zh.includes(x));
-  const pool = shuffle(fake.filter(f => f.p.id !== right.p.id && !like(f.p)), r).sort((x, y) => x.tier - y.tier);
+  const byTier = (list: typeof fake) => shuffle(list, r).sort((x, y) => x.tier - y.tier);
+  const pool = byTier(fake.filter(f => f.p.id !== right.p.id && !like(f.p)));
   const used = new Set<string>();
-  // one statement per polity first, the most tempting first
+  // one statement per polity first, the most tempting first, and among those the ones worded about as long as the answer
   const each = pool.filter(f => !used.has(f.p.id) && !!used.add(f.p.id));
-  const picks = [...each, ...pool.filter(f => !each.includes(f))].slice(0, 3);
+  const rt = changeText(right), tempting = (f: (typeof fake)[number]) => f.tier / 2;
+  // one other polity or none: as many statements about the answer's polity as about the other, so that the answer is not
+  // the one option about a different polity (安西都护府 among three about 唐)
+  const own = byTier(fake.filter(f => f.p.id === right.p.id));
+  const first = alike(rt, each, r, changeText, tempting, each.length > 1 ? 3 : 0);
+  const other = [...first, ...alike(rt, pool.filter(f => !first.includes(f)), r, changeText, tempting, each.length > 1 ? 3 - first.length : 2 * each.length)];
+  const picks = [...other, ...alike(rt, own, r, changeText, tempting, 3 - other.length)];
   if (picks.length < 3) return null;
   const opts = shuffle([right, ...picks], r).map(changeText);
   const o = { options: opts, answer: opts.findIndex(x => x.zh === changeText(right).zh) };

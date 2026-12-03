@@ -206,9 +206,9 @@ export const G8B: Lesson[] = [
       },
       {
         q: { zh: '我国农村经济体制改革的主要内容是？', en: 'What was the core of rural economic reform in China?' },
-        options: [{ zh: '实行家庭联产承包责任制', en: 'The household responsibility system' }, { zh: '建立人民公社', en: 'Setting up people’s communes' }, { zh: '增强国有企业活力', en: 'Invigorating state enterprises' }, { zh: '设立经济特区', en: 'Creating special economic zones' }],
+        options: [{ zh: '实行家庭联产承包责任制', en: 'The household responsibility system' }, { zh: '建立人民公社', en: 'Setting up people’s communes' }, { zh: '扩大国有企业经营自主权', en: 'Giving state enterprises more say over their business' }, { zh: '设立经济特区', en: 'Creating special economic zones' }],
         answer: 0, ev: 'xiaogang',
-        why: { zh: '1978年安徽凤阳小岗村率先实行“包产到户”，家庭联产承包责任制调动了农民的生产积极性；增强企业活力是城市改革的中心环节。', en: 'Xiaogang village in Anhui led the way in 1978; the household responsibility system fired peasants’ enthusiasm. Invigorating enterprises was the core of urban reform.' },
+        why: { zh: '1978年安徽凤阳小岗村率先实行“包产到户”，家庭联产承包责任制调动了农民的生产积极性；扩大企业自主权、增强企业活力是城市改革的中心环节。', en: 'Xiaogang village in Anhui led the way in 1978; the household responsibility system fired peasants’ enthusiasm. Giving enterprises more say and invigorating them was the core of urban reform.' },
       },
       { where: 'xiaogang' },
     ],
@@ -323,7 +323,7 @@ export const G8B: Lesson[] = [
       },
       {
         q: { zh: '2013年我国提出共建“一带一路”，其中“一带”“一路”指的是？', en: 'In 2013 China proposed the Belt and Road. What are the “belt” and the “road”?' },
-        options: [{ zh: '长江经济带和京津冀协同发展', en: 'The Yangtze River Economic Belt and Beijing–Tianjin–Hebei integration' }, { zh: '西部大开发和振兴东北', en: 'Developing the west and reviving the north-east' }, { zh: '丝绸之路经济带和21世纪海上丝绸之路', en: 'The Silk Road Economic Belt and the 21st-Century Maritime Silk Road' }, { zh: '粤港澳大湾区和海南自由贸易港', en: 'The Greater Bay Area and the Hainan free trade port' }],
+        options: [{ zh: '长江经济带和京津冀协同发展', en: 'The Yangtze River Economic Belt and Beijing–Tianjin–Hebei integration' }, { zh: '西部大开发和振兴东北地区等老工业基地', en: 'Developing the west and reviving the old industrial bases of the north-east' }, { zh: '丝绸之路经济带和21世纪海上丝绸之路', en: 'The Silk Road Economic Belt and the 21st-Century Maritime Silk Road' }, { zh: '粤港澳大湾区和海南自由贸易港', en: 'The Greater Bay Area and the Hainan free trade port' }],
         answer: 2, ev: 'belt_road',
         why: { zh: '“一带一路”是丝绸之路经济带和21世纪海上丝绸之路的简称，借用古代丝绸之路的历史符号，同沿线国家共商共建共享。', en: 'The Belt and Road is short for the Silk Road Economic Belt and the 21st-Century Maritime Silk Road. It borrows the name of the ancient Silk Road, and its projects are planned, built and shared with partner countries.' },
       },
@@ -354,7 +354,7 @@ export const G8B: Lesson[] = [
     checks: [
       {
         q: { zh: '2021年我国宣告实现的第一个百年奋斗目标是？', en: 'Which first centenary goal did China declare achieved in 2021?' },
-        options: [{ zh: '基本实现社会主义现代化', en: 'Basic socialist modernisation' }, { zh: '全面建成小康社会', en: 'A moderately prosperous society in all respects' }, { zh: '建成社会主义现代化强国', en: 'A great modern socialist country' }, { zh: '初步建立社会主义基本制度', en: 'The basic socialist system set up' }],
+        options: [{ zh: '基本实现社会主义现代化', en: 'Basic socialist modernisation' }, { zh: '全面建成小康社会', en: 'A moderately prosperous society in all respects' }, { zh: '把我国建成社会主义现代化强国', en: 'Building China into a great modern socialist country' }, { zh: '初步建立社会主义基本制度', en: 'The basic socialist system set up' }],
         answer: 1, ev: 'ep-poverty',
         why: { zh: '第一个百年奋斗目标是在中国共产党成立一百年时全面建成小康社会；第二个百年奋斗目标是在新中国成立一百年时建成社会主义现代化强国。', en: 'The first goal, for the Party’s centenary, was a moderately prosperous society in all respects; the second, for the centenary of the People’s Republic, is a great modern socialist country.' },
       },
