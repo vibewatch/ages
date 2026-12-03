@@ -79,3 +79,20 @@ Rules (enforced by `tests/unit/course.test.ts` where they can be):
   longest in at most 20 % of lesson checks per language, never 1.5× longer than every wrong option in both);
   `why` explains the answer in one or two sentences. `order` uses 3–5 events with different years.
 - **Take-aways**: 2–4 `keys`, the sentences a student should be able to write in an exam.
+
+## Rewording a check
+
+A student's saved mistake on a written check is keyed by a hash of the check's Chinese question (`checkId` in
+`src/shared/lib/checkid.ts`; punctuation, spacing and full-width forms are ignored, a changed word is not). Load and import
+(`shared/lib/saved.ts`) drop a mistake whose id no longer finds a question, so rewording a question would silently lose
+every student's mistake for it. `tests/unit/check-ids.json` registers every current check (lesson, `id`, the first
+version-2 builds' `raw` id, the question), and `tests/unit/check-ids.test.ts` guards it:
+
+- **A registered id is gone** (the question was reworded, or a punctuation edit changed its `raw` id): the test prints
+  the lines to add to `RENAMED_CHECKS` in `checkid.ts`, old id → new id (it guesses the new id when the lesson has
+  exactly one new question). `checkByKey` reads an old id as its successor (chains are followed), so load and import
+  rewrite the saved mistake to the new key and the review asks the new wording. Never remove an alias.
+- **A question was truly retired**: delete its entry from `check-ids.json` by hand (regenerating keeps it, so a
+  question is never dropped without a decision).
+- **A check is new or moved to another lesson**: run `npm run checks:registry` (the test with `UPDATE_CHECK_IDS=1`)
+  and commit the file.

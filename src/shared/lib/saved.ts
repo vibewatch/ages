@@ -25,8 +25,9 @@ const reusedScore = (k: string): boolean => REUSED.has(k) || REUSED.has(k.replac
  * check by index (`choice:<lesson>:<n>`) becomes the hash key of the question that index named when it was written
  * (v1checks.ts) — also for a lesson since retired (g8a-8) or reused (g8b-1…6), when that question is still asked; an
  * index that named different questions over time is dropped. A hash key the first version-2 builds wrote (the question
- * as written, before its id read only its wording) becomes the key the question has now. Either is keyed under the
- * lesson that asks the question now (`homeKey`). Running it again changes nothing.
+ * as written, before its id read only its wording) becomes the key the question has now, as does the old id of a
+ * reworded question (`RENAMED_CHECKS`, checkid.ts). Each is keyed under the lesson that asks the question now
+ * (`homeKey`). Running it again changes nothing.
  */
 export function migrateMistakeKey(key: string): string | null {
   const h = /^choice:([^#]+)#([0-9a-z]+)$/.exec(key);

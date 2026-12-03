@@ -16,6 +16,7 @@
     "data:terrain": "node scripts/fetch-terrain.ts",
     "data:basemap": "node scripts/build-basemap.ts",
     "data:areas": "node scripts/compute-areas.ts",
+    "checks:registry": "UPDATE_CHECK_IDS=1 vitest run tests/unit/check-ids.test.ts",
     "data:territories": "node scripts/build-territories.ts && node scripts/compute-areas.ts"
   },
   "engines": {

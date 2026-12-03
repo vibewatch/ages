@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Progress } from '../../src/client/lib/storage.ts';
 import { LESSON, LESSONS, PATH_LESSONS, liveLesson } from '../../src/shared/data/lessons/index.ts';
 import type { Check } from '../../src/shared/data/types.ts';
-import { checkByKey, checkId, checksSig, choiceKey, hash, homeKey, rawCheckId, sameChecks, wording } from '../../src/shared/lib/checkid.ts';
+import { checkByKey, checkId, checksSig, choiceKey, hash, homeKey, rawCheckId, RENAMED_CHECKS, renamedCheck, sameChecks, wording } from '../../src/shared/lib/checkid.ts';
 import { V1_CHECKS } from '../../src/shared/lib/v1checks.ts';
 import { makeMapQuiz } from '../../src/shared/lib/mapread.ts';
 import { SNAPSHOTS } from '../../src/shared/data/territories.ts';
@@ -176,7 +176,10 @@ describe('saved progress: edges of the version-2 migration (round 158)', () => {
         const k = migrateMistakeKey(`choice:${lesson}:${i}`);
         if (id === '-') { expect(k, `${lesson}:${i}`).toBeNull(); return; }
         const c = checkByKey(k ?? '');
-        // every question a version-1 build asked is still asked today; its key is that of a lesson asking it now
+        // every question a version-1 build asked is still asked today (or was reworded: RENAMED_CHECKS); its key is that
+        // of a lesson asking it now
+        const asked = all.some(l => l.checks.some(x => 'q' in x && checkId(x) === id));
+        id = asked ? id : renamedCheck(id) ?? id;
         expect(c && checkId(c), `${lesson}:${i}`).toBe(id);
         const home = k!.slice(7).split('#')[0];
         expect(liveLesson(home)?.checks.some(x => checkId(x) === id), `${lesson}:${i} → ${home}`).toBe(true);
@@ -335,5 +338,40 @@ describe('saved progress: edges of the version-2 migration (round 158)', () => {
     expect(q.importData(first)).toBe(true);
     expect(strip(q.exportData())).toEqual(strip(first));
     expect(strip(new Progress().exportData())).toEqual(strip(first));
+  });
+
+  it('a mistake saved under a reworded question’s old id survives load and import as the new question (RENAMED_CHECKS)', () => {
+    // two rewordings: zzold0 → zzold1 → the question as it reads now
+    const old = 'choice:g7a-1#zzold0', mid = 'choice:g8a-8#zzold1', now = choiceKey('g7a-1', q0);
+    expect(migrateMistakeKey(old)).toBe(old);
+    expect(liveMistake(old)).toBe(false);
+    expect(cleanMistakes([old])).toEqual([]); // without an alias the mistake is lost
+    RENAMED_CHECKS.zzold0 = 'zzold1'; RENAMED_CHECKS.zzold1 = checkId(q0);
+    try {
+      expect(renamedCheck('zzold0')).toBe(checkId(q0));
+      expect(renamedCheck(checkId(q0))).toBeUndefined();
+      expect(checkByKey(old)).toBe(q0);
+      expect(migrateMistakeKey(old)).toBe(now);
+      expect(migrateMistakeKey(mid)).toBe(now); // under a retired lesson: keyed under the lesson asking it now
+      expect(cleanMistakes([old, mid, now])).toEqual([now]);
+      expect(cleanKeyed({ [old]: { box: 1, due: 7 } })).toEqual({ [now]: { box: 1, due: 7 } });
+
+      const store = device({ mistakes: [old, 'when:qin_unify'], spaced: { [old]: { box: 2, due: 9 } }, saveVer: 2 });
+      const p = new Progress();
+      expect([...p.mistakes]).toEqual([now, 'when:qin_unify']);
+      expect(p.spaced).toEqual({ [now]: { box: 2, due: 9 } });
+      expect(read(store, 'mistakes')).toEqual([now, 'when:qin_unify']);
+      // the review asks the question as it reads now
+      const q = makeMistakeQuiz(EVENTS, p.mistakes, 1).find(x => 'key' in x && x.key === now)!;
+      expect(q.type === 'choice' && q.prompt.zh).toContain(q0.q.zh);
+
+      device({ saveVer: 2 });
+      const r = new Progress();
+      expect(r.importData(JSON.stringify({ version: 2, watched: [], learned: [], quizBest: 0, lessons: {}, mistakes: [mid], spaced: { [mid]: { box: 0, due: null } } }))).toBe(true);
+      expect([...r.mistakes]).toEqual([now]);
+      expect(r.spaced).toEqual({ [now]: { box: 0, due: null } });
+    } finally {
+      delete RENAMED_CHECKS.zzold0; delete RENAMED_CHECKS.zzold1;
+    }
   });
 });

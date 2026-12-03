@@ -56,15 +56,38 @@ export const sameChecks = (l: Lesson, sig: string | undefined): boolean =>
 const ALL = [...LESSONS, ...PATH_LESSONS];
 
 /**
+ * Reworded questions: the id a question had (`checkId`, or `rawCheckId` of the first version-2 builds) → the id of the
+ * question that replaced it. A changed word gives a question another id, and a mistake saved under the old one would be
+ * dropped on load; an entry here makes `checkByKey` read the old id as the new question, so load and import
+ * (shared/lib/saved.ts) rewrite the mistake to it. Chains are followed (a → b, then b reworded again: b → c). Never remove
+ * an entry. tests/unit/check-ids.test.ts asks for one whenever a registered question's id disappears
+ * (docs/design/course.md, "Rewording a check").
+ */
+export const RENAMED_CHECKS: Record<string, string> = {
+};
+
+/** The id a reworded question's old id now reads as, following `RENAMED_CHECKS`; undefined when it was not renamed. */
+export function renamedCheck(id: string): string | undefined {
+  let to: string | undefined;
+  for (let n = id, i = 0; i < 32 && Object.hasOwn(RENAMED_CHECKS, n); i++) n = to = RENAMED_CHECKS[n];
+  return to;
+}
+
+/**
  * The choice check a `choice:<lesson>#<hash>` key names: looked for in its lesson (a retired id reads its successor —
  * the hash makes sure it is the same question), then in every lesson (the question moved); by its id or by the id the
- * first version-2 builds gave it. Undefined when no lesson asks it any more.
+ * first version-2 builds gave it, else by the id a reworded question's old id was renamed to (`RENAMED_CHECKS`).
+ * Undefined when no lesson asks it any more.
  */
 export function checkByKey(key: string): Extract<Check, { q: unknown }> | undefined {
   const m = /^choice:([^#]+)#([0-9a-z]+)$/.exec(key);
   if (!m) return undefined;
-  const isIt = (c: Check): c is Extract<Check, { q: unknown }> => 'q' in c && (checkId(c) === m[2] || rawCheckId(c) === m[2]);
-  return LESSON.get(m[1])?.checks.find(isIt) ?? ALL.flatMap(l => l.checks).find(isIt);
+  const find = (id: string) => {
+    const isIt = (c: Check): c is Extract<Check, { q: unknown }> => 'q' in c && (checkId(c) === id || rawCheckId(c) === id);
+    return LESSON.get(m[1])?.checks.find(isIt) ?? ALL.flatMap(l => l.checks).find(isIt);
+  };
+  const to = renamedCheck(m[2]);
+  return find(m[2]) ?? (to === undefined ? undefined : find(to));
 }
 
 /**
