@@ -32,6 +32,12 @@ export class Learn {
   }
 
   get open(): boolean { return !this.el.hidden; }
+  /** Opens the course at a book's units, its tab focused. */
+  openBook(b: Book): void {
+    this.book = b; save('book', b);
+    if (this.open) this.render(); else this.toggle(true);
+    this.box.querySelector<HTMLElement>(`.tabs [data-book="${b}"]`)?.focus();
+  }
   readonly focus: ModalFocus;
   toggle(on = this.el.hidden): void {
     if (on === !this.el.hidden) return;

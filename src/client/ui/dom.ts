@@ -1,4 +1,6 @@
 /** Tiny DOM helpers. Text is always set via textContent (content and Wikipedia text are never parsed as HTML). */
+import { lang, setLang, t } from '../lib/i18n.ts';
+
 type Child = Node | string | null | undefined | false;
 type Attrs = Record<string, string | number | boolean | ((e: Event) => void) | undefined>;
 
@@ -69,6 +71,33 @@ export function iconBtn(name: IconName, label: string, onclick: (e: Event) => vo
   const b = h('button', { type: 'button', class: `ib ${cls}`, 'aria-label': label, title: label, 'data-ib': name, onclick });
   b.append(icon(name));
   return b;
+}
+
+/** The language the 中/EN button switches to (its own text is in that language). */
+const otherLang = (): string => (lang === 'zh' ? 'en' : 'zh-CN');
+
+/**
+ * The 中/EN switch: the column's own (b-lang), and on phones a copy in a lesson's, episode's or quiz's head, where the
+ * column's tools step aside. All of them call setLang; relabelLang() brings every one up to date.
+ */
+export function langBtn(cls: string): HTMLButtonElement {
+  // its name is in the language it switches to, so a screen reader reads it with that voice
+  const b = h('button', {
+    type: 'button', class: `ib lang ${cls}`, title: t('langTitle'), 'aria-label': t('langTitle'), text: t('lang'), lang: otherLang(),
+    onclick: () => {
+      setLang(lang === 'zh' ? 'en' : 'zh');
+      // a head re-drawn in the new language replaced this button: focus stays on the switch
+      if (!b.isConnected) [...document.querySelectorAll<HTMLElement>(`.ib.lang.${cls}`)].find(x => x.offsetParent)?.focus();
+    },
+  });
+  return b;
+}
+
+/** Relabels every language switch under `root` after the language changed. */
+export function relabelLang(root: ParentNode): void {
+  for (const b of root.querySelectorAll<HTMLElement>('.ib.lang')) {
+    b.textContent = t('lang'); b.lang = otherLang(); b.title = t('langTitle'); b.setAttribute('aria-label', t('langTitle'));
+  }
 }
 
 export function setIcon(b: HTMLElement, name: IconName): void {

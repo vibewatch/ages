@@ -13,7 +13,7 @@ import { formatYear } from '../../shared/lib/timeline.ts';
 import { lang, t } from '../lib/i18n.ts';
 import type { Progress } from '../lib/storage.ts';
 import type { Atlas } from '../scene/atlas.ts';
-import { arrowGroup, fill, h, iconBtn, passOn } from './dom.ts';
+import { arrowGroup, fill, h, iconBtn, langBtn, passOn } from './dom.ts';
 
 /** Quiz panel: "when" (multiple choice), "where" (click the map), "order" (tap in time order), 读图题 (read an unlabelled
  * map), ancient places and mistake review. */
@@ -60,7 +60,7 @@ export class Quiz {
 
   private head(extra: string): HTMLElement {
     const title = this.chapter ? t('chCheckTitle', { n: this.chapter.n, t: tr(this.chapter.title, lang) }) : t('quizTitle');
-    return h('header', {}, h('h2', { text: title }), h('span', { class: 'qz-n', text: extra }), iconBtn('close', t('close'), () => this.toggle(false)));
+    return h('header', {}, h('h2', { text: title }), h('span', { class: 'qz-n', text: extra }), langBtn('hd-lang'), iconBtn('close', t('close'), () => this.toggle(false)));
   }
 
   private setup(): void {

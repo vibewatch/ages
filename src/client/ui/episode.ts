@@ -5,7 +5,7 @@ import { tr } from '../../shared/data/i18n.ts';
 import type { Episode, EpisodeBeat, HistEvent, Year } from '../../shared/data/types.ts';
 import { formatYear } from '../../shared/lib/timeline.ts';
 import { lang, t, type Key } from '../lib/i18n.ts';
-import { fill, h, iconBtn } from './dom.ts';
+import { fill, h, iconBtn, langBtn } from './dom.ts';
 import { bookShort } from './lesson.ts';
 
 interface EpisodeHooks {
@@ -256,6 +256,7 @@ export class EpisodeView {
       h('div', { class: 'ep-top' },
         h('small', { class: 'ep-k', style: era ? `--c:${era.color}` : '', text: t('epKicker', { era: era ? tr(era.name, L) : '', k }) }),
         h('span', { class: 'ep-span', text: SPAN(ep.span) }),
+        langBtn('hd-lang'),
         iconBtn('close', t('close'), () => this.stop(), 'ep-x')),
       h('h2', { class: 'ep-title', tabindex: -1, text: tr(ep.title, L) }),
       ep.maps.length > 1 ? h('div', { class: 'ep-maps', role: 'group', 'aria-label': t('epMap') }, ...ep.maps.map((m, i) => h('button', {

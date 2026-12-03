@@ -1,9 +1,9 @@
-import { lang, setLang, t } from '../lib/i18n.ts';
+import { lang, t } from '../lib/i18n.ts';
 import { save } from '../lib/storage.ts';
 import type { Atlas } from '../scene/atlas.ts';
 import type { Annals } from '../ui/annals.ts';
 import type { Caption } from '../ui/caption.ts';
-import { h, iconBtn } from '../ui/dom.ts';
+import { h, iconBtn, langBtn, relabelLang } from '../ui/dom.ts';
 import type { HubMenu, SettingsMenu } from '../ui/menus.ts';
 import type { Music } from '../ui/music.ts';
 import { Panel } from '../ui/panel.ts';
@@ -17,8 +17,6 @@ type Popover = 'details' | 'hub' | 'settings';
 const TAP_SLOP = 8;
 /** On phones the camera keeps its subject above at most this share of the screen's height, however tall the sheet. */
 const MAX_BOTTOM_INSET = 0.7;
-/** The language the 中/EN button switches to (its own text is in that language). */
-const otherLang = () => (lang === 'zh' ? 'en' : 'zh-CN');
 
 interface ShellParts {
   atlas: Atlas;
@@ -74,11 +72,7 @@ export class Shell {
     period.btn.classList.add('lbl', 'tab');
     if (!period.btn.querySelector('.lbl-t')) period.btn.append(h('span', { class: 'lbl-t' }));
     const setBtn = iconBtn('sliders', t('settings'), () => this.pop(settings.el.hidden ? 'settings' : null), 'b-settings');
-    const langBtn = h('button', {
-      // its name is in the language it switches to, so a screen reader reads it with that voice
-      type: 'button', class: 'ib lang b-lang', title: t('langTitle'), 'aria-label': t('langTitle'), text: t('lang'), lang: otherLang(),
-      onclick: () => setLang(lang === 'zh' ? 'en' : 'zh'),
-    });
+    const langSw = langBtn('b-lang');
     const fullBtn = iconBtn('full', t('fullscreen'), () => { if (document.fullscreenElement) void document.exitFullscreen(); else void document.documentElement.requestFullscreen?.().catch(() => {}); }, 'b-full');
     fullBtn.hidden = !document.fullscreenEnabled;
     document.addEventListener('fullscreenchange', () => fullBtn.classList.toggle('on', !!document.fullscreenElement));
@@ -95,7 +89,7 @@ export class Shell {
     settings.render();
 
     this.brand = h('div', { class: 'brand', role: 'heading', 'aria-level': 1 }, h('span', { class: 'logo', 'aria-hidden': 'true' }), h('b', { text: 'Ages' }), h('span', { class: 'brand-k' }));
-    this.tools = h('div', { class: 'tools' }, search.el, setBtn, langBtn);
+    this.tools = h('div', { class: 'tools' }, search.el, setBtn, langSw);
     this.pops = [period.view, hub.el, settings.el];
     for (const x of this.pops) x.classList.add('page');
     this.panel = new Panel(p.views);
@@ -224,9 +218,9 @@ export class Shell {
     set('.b-hub', 'hub'); set('.b-path', 'pathTitle'); set('.b-settings', 'settings'); set('.b-annals', 'annalsBtn');
     const word = (cls: string, k: Parameters<typeof t>[0]) => { const el = this.root.querySelector<HTMLElement>(`${cls} .lbl-t`); if (el) el.textContent = t(k); };
     word('.b-annals', 'annalsBtn'); word('.b-path', 'textbookBtn'); word('.b-details', 'periodBtn'); word('.b-hub', 'themesBtn');
-    set('.b-full', 'fullscreen'); set('.b-lang', 'langTitle');
-    const lb = this.root.querySelector<HTMLElement>('.b-lang');
-    if (lb) { lb.textContent = t('lang'); lb.lang = otherLang(); }
+    set('.b-full', 'fullscreen');
+    // the column's switch and a phone's copy in a lesson, episode or quiz head
+    relabelLang(this.root);
     document.title = lang === 'zh' ? '长河 · 3D 中国历史地图' : 'Ages · 3D Atlas of Chinese History';
   }
 }

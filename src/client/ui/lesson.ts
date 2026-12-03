@@ -10,7 +10,7 @@ import { formatYear } from '../../shared/lib/timeline.ts';
 import { lang, t } from '../lib/i18n.ts';
 import type { Progress } from '../lib/storage.ts';
 import type { Atlas } from '../scene/atlas.ts';
-import { fill, h, iconBtn, passOn } from './dom.ts';
+import { fill, h, iconBtn, langBtn, passOn } from './dom.ts';
 
 interface LessonHooks {
   /** moves the timeline and the map to a year */
@@ -198,6 +198,7 @@ export class LessonView {
     fill(this.head,
       h('div', { class: 'ls-t' }, h('small', { class: 'ls-k', text: kicker }), h('h2', { text: title })),
       h('span', { class: 'ls-n', text: n }),
+      langBtn('hd-lang'),
       iconBtn('close', t('close'), () => this.stop()),
       h('i', { class: 'ls-prog', style: `--p:${at / Math.max(total, 1)}` }));
     if (this.lesson) {

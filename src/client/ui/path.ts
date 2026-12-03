@@ -4,12 +4,14 @@ import { EVENT } from '../../shared/data/events.ts';
 import { tr } from '../../shared/data/i18n.ts';
 import { EPISODES } from '../../shared/data/episodes/index.ts';
 import { LESSON, liveLesson } from '../../shared/data/lessons/index.ts';
-import type { Episode, HistEvent, Lesson, Year } from '../../shared/data/types.ts';
+import { BOOKS } from '../../shared/data/curriculum.ts';
+import type { Book, Episode, HistEvent, Lesson, Year } from '../../shared/data/types.ts';
 import { dueToday, level, score, summarize, type Level } from '../../shared/lib/mastery.ts';
 import { formatYear } from '../../shared/lib/timeline.ts';
 import { lang, t } from '../lib/i18n.ts';
 import { load, save, type Progress } from '../lib/storage.ts';
 import { h, icon, iconBtn } from './dom.ts';
+import { bookShort } from './lesson.ts';
 
 const PASS = 0.6;
 /** every chapter's events to know, in order */
@@ -48,7 +50,8 @@ interface PathHooks {
   maps: (c: Chapter) => void;
   /** the classroom playlist, optionally filled with a chapter's events */
   classroom: (c?: Chapter) => void;
-  course: () => void;
+  /** the textbook course, at a book's units when one is given */
+  course: (book?: Book) => void;
   /** opens an episode (篇章) */
   episode: (ep: Episode) => void;
   close: () => void;
@@ -60,7 +63,8 @@ interface PathHooks {
  * 学习路线 — the Learn view of the side panel: Chinese history in ten chapters, in time order. It is the app's starting
  * point: a newcomer sees where to begin, a returning learner sees where they left off. Each chapter opens to its big
  * idea, the events to know (each opens its card on the map) and its map lessons with their scores; picking a chapter
- * moves the map to its time. Practice — the quiz, mistake review and the textbook course — sits at the foot.
+ * moves the map to its time. Practice — the quiz, mistake review and the textbook course — sits at the foot; a row of
+ * the books at the top goes straight to a book's units (a student looking for 八下 unit 6 need not scroll for it).
  */
 export class PathView {
   readonly el: HTMLElement;
@@ -203,13 +207,21 @@ export class PathView {
       h('span', { text: t('pathProgress', { n: done, m: CHAPTERS.length }) }),
       h('i', {}, ...CHAPTERS.map(c => h('b', { class: this.finished(c) ? 'on' : this.doneIn(c) ? 'half' : '' }))));
 
+    // by textbook: each book opens the course at its units
+    const book = load<string>('book', '', v => typeof v === 'string');
+    const books = h('nav', { class: 'path-books', 'aria-label': t('pathCourse'), 'data-testid': 'path-books' },
+      h('span', { 'aria-hidden': 'true', text: t('pathCourse') }),
+      ...(Object.keys(BOOKS) as Book[]).map(b => h('button', {
+        type: 'button', class: b === book ? 'on' : '', 'data-book': b, text: bookShort(b), title: tr(BOOKS[b].name, L),
+        onclick: () => this.hooks.course(b),
+      })));
     const list = h('ol', { class: 'path-list' }, ...CHAPTERS.map(c => this.chapter(c)));
     const practice = h('div', { class: 'path-practice' },
       h('h3', { text: t('pathPractice') }),
       this.tile('quiz', t('quizTitle'), t('quizDesc'), 'path-quiz', () => this.hooks.quiz()),
       this.tile('book', t('pathCourse'), t('pathCourseDesc'), 'path-course', () => this.hooks.course()),
       this.tile('present', t('pTitle'), t('pTile'), 'path-classroom', () => this.hooks.classroom()));
-    this.body.replaceChildren(intro ?? '', cta, review ?? '', meter, mastery ?? '', list, practice);
+    this.body.replaceChildren(books, intro ?? '', cta, review ?? '', meter, mastery ?? '', list, practice);
     this.hooks.changed?.();
   }
 

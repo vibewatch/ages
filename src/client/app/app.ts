@@ -190,7 +190,7 @@ export class App {
       maps: c => this.startChapterMaps(c),
       classroom: c => { if (c) this.classroom.fromChapter(c); this.classroom.toggle(true); },
       myMap: on => { this.refocus(); if (on) { this.closeCard(); void this.atlas.home(); } },
-      course: () => this.learn.toggle(true),
+      course: b => { if (b) this.learn.openBook(b); else this.learn.toggle(true); },
       episode: ep => this.openEpisode(ep),
       close: () => this.showPath(false),
       changed: () => this.refocus(),

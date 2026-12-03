@@ -591,7 +591,7 @@ test.describe('Ages atlas', () => {
     expect(kinds).toEqual(new Set(['period', 'polity', 'first', 'change', 'draw']));
     const missed = await page.evaluate(() => [...(window as any).__atlas.progress.mistakes].filter((k: string) => k.startsWith('map:')));
     expect(missed).toHaveLength(1);
-    await quiz.locator('[data-act=close], header .ib').first().click();
+    await quiz.locator('[data-act=close], header [data-ib=close]').first().click();
     await expect(app).not.toHaveClass(/map-blind/);
     expect(errs).toEqual([]);
   });
@@ -675,7 +675,7 @@ test.describe('Ages atlas', () => {
     }
     const lv = await page.evaluate(() => { const m = (window as any).__atlas.progress.mastery; return [m.shangyang.r, m.xuanzang.r]; });
     expect(lv).toEqual([2, 2]);
-    await quiz.locator('header .ib').first().click();
+    await quiz.locator('header [data-ib=close]').first().click();
     await expect(path.locator('[data-act=path-review]')).toHaveCount(0);
     await expect(path.locator('[data-testid=path-mastery]')).toContainText('2 mastered');
 
