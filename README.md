@@ -69,7 +69,7 @@ node -e "const s=require('fs').readFileSync('index.html','utf8').match(/<script>
 ## Tests
 ```bash
 npm run typecheck      # both tsconfigs: tsconfig.json (app) and tsconfig.node.json (scripts, tests)
-npm test               # Vitest, 444 tests: data integrity, textbook tags, text invariants, no lines across the sea, timeline/search/quiz logic, CSP, model builders
+npm test               # Vitest, 447 tests: data integrity, textbook tags, text invariants, no lines across the sea, timeline/search/quiz logic, CSP, model builders
 npm run test:e2e       # Playwright, 33 tests (desktop + mobile); see below for headless Linux
 npm run test:all
 ```
