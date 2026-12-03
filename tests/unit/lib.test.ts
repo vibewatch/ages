@@ -22,7 +22,7 @@ import { PLACE } from '../../src/shared/data/places.ts';
 import { TRAIL, TRAILS, trailsForEvent, trailsForPlace } from '../../src/shared/data/trails.ts';
 import { WORLD_MILESTONES, eventWorldLink, worldForRange } from '../../src/shared/data/world-sync.ts';
 import { norm, parseYearQuery, search } from '../../src/shared/lib/search.ts';
-import { addYears, ANCHORS, clampYear, eraAt, formatYear, rulerAt, tToYear, ticks, yearToT } from '../../src/shared/lib/timeline.ts';
+import { addYears, ANCHORS, clampYear, eraAt, formatYear, personYears, rulerAt, tToYear, ticks, yearToT } from '../../src/shared/lib/timeline.ts';
 
 describe('timeline', () => {
   it('maps years monotonically onto [0,1] and back', () => {
@@ -57,6 +57,13 @@ describe('timeline', () => {
     expect(formatYear(-1_700_000, 'zh')).toBe('约170万年前');
     expect(formatYear(-1_700_000, 'en')).toBe('c. 1.7 million years ago');
     expect(formatYear(0, 'zh')).toBe('1年');
+  });
+  it('shows a person card\'s years, and none for a figure of legend', () => {
+    expect(personYears({ span: [-551, -479] }, 'zh')).toBe('前551 – 前479');
+    expect(personYears({ span: [-551, -479] }, 'en')).toBe('551 BCE – 479 BCE');
+    expect(personYears({ span: [1965, 2025], alive: true }, 'zh')).toBe('1965 –');
+    expect(personYears({ span: [-4000, -3000], legend: true }, 'zh')).toBe('传说时代');
+    expect(personYears({ span: [-4000, -3000], legend: true }, 'en')).toBe('Legendary age');
   });
   it('spaces ticks', () => {
     const t = ticks(1000).map(yearToT);

@@ -13,7 +13,7 @@ import { trailsForEvent, trailsForPlace, type Trail } from '../../shared/data/tr
 import type { Episode, Era, EventKind, HistEvent, I18n, Lesson, ModelRecipe, Place, Wiki, Year } from '../../shared/data/types.ts';
 import { phaseAt } from '../../shared/lib/chronicle.ts';
 import { LANE_ERA_RE } from '../../shared/lib/quiz.ts';
-import { eraAt, formatYear } from '../../shared/lib/timeline.ts';
+import { eraAt, formatYear, personYears } from '../../shared/lib/timeline.ts';
 import { kindName, lang, t } from '../lib/i18n.ts';
 import type { Progress } from '../lib/storage.ts';
 import { shareLink } from '../lib/link.ts';
@@ -414,8 +414,7 @@ export class Card {
     return h('button', { type: 'button', class: 'btn primary', 'data-act': 'journey', onclick: () => this.hooks.journey(j) }, icon('play'), h('span', { text: tr(j.title, lang) }));
   }
   private lifespan(p: Person): [string, string] {
-    const [a, b] = p.span.map(y => formatYear(y, lang, { short: true }));
-    return [t(p.fl ? 'active' : 'lifespan'), p.alive ? `${a} –` : `${a} – ${b}`];
+    return [t(p.legend ? 'when' : p.fl ? 'active' : 'lifespan'), personYears(p, lang)];
   }
 
   /** The episodes that tell a subject, as links (篇章). */
@@ -443,7 +442,7 @@ export class Card {
         ...this.journeyBtn(p),
         this.wikiBtn(personWiki(p), tr(p.name, L))),
       jStops.length ? this.sec(t('journey'), true, this.yearRows(jStops.map(s => ({
-        y: formatYear(s.year, L, { short: true }), to: s.year,
+        y: p.legend ? tr(s.era, L) : formatYear(s.year, L, { short: true }), to: s.year,
         label: h('span', { text: `${tr(s.name, L)}${s.title.zh && s.title.zh !== s.name.zh ? ' · ' + tr(s.title, L) : ''}` }),
       })))) : null,
       evs.length ? this.sec(t('events'), true, this.evList(evs)) : null,

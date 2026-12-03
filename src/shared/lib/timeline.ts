@@ -82,6 +82,16 @@ export function formatYear(y: Year, lang: Lang, opts: { short?: boolean } = {}):
   return lang === 'zh' ? `${y}${opts.short ? '' : '年'}` : opts.short || y >= 1000 ? `${y}` : `${y} CE`;
 }
 
+/**
+ * A person's years for their card: 前551 – 前479, 1965 – for the living, and 传说时代 / Legendary age for a figure of
+ * legend (`legend`), whose span only places them on the timeline and is never shown as dates.
+ */
+export function personYears(p: { span: readonly [Year, Year]; alive?: boolean; legend?: boolean }, lang: Lang): string {
+  if (p.legend) return lang === 'zh' ? '传说时代' : 'Legendary age';
+  const [a, b] = p.span.map(y => formatYear(y, lang, { short: true }));
+  return p.alive ? `${a} –` : `${a} – ${b}`;
+}
+
 /** Tick years for the timeline axis at a given pixel width. */
 export function ticks(width: number): Year[] {
   const all: Year[] = [-1_000_000, -10_000, -2000, -1500, -1000, -500, 1, 500, 1000, 1500, 1800, 1900, 1950, 2000];

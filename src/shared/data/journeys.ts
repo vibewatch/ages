@@ -18,19 +18,20 @@ const st = (year: Year, era: T, name: T, modern: T, [lon, lat]: LonLat, title: T
 const jr = (id: string, dyn: string, color: string, short: T, title: T, span: T, stops: JourneyStop[], person?: string): Journey => ({
   id, dyn, color, short: L(short), title: L(title), span: L(span), stops, ...(person ? { person } : {}),
 });
-const pp = (id: string, name: T, title: T, dyn: string, span: [Year, Year], aliases: string[] = [], bio?: T): Person => ({
+/** `legend`: a figure of the 传说时代 — the span only places them on the timeline; the card shows no years */
+const pp = (id: string, name: T, title: T, dyn: string, span: [Year, Year], aliases: string[] = [], bio?: T, legend?: true): Person => ({
   id, name: L(name), title: L(title), dyn, span, aliases, tokens: [name[0], ...aliases],
-  ...(bio ? { bio: L(bio) } : {}),
+  ...(bio ? { bio: L(bio) } : {}), ...(legend ? { legend } : {}),
 });
 
 /** People who only appear through these journeys (the imported list starts in the Warring States). */
 export const EXTRA_PEOPLE: Person[] = [
   pp('pekingman', ['北京人', 'Peking Man'], ['直立人 · 周口店用火者', 'Homo erectus · fire-users of Zhoukoudian'], 'paleo', [-700_000, -200_000], ['北京猿人', '中国猿人'],
     ['距今约70万—20万年前生活在周口店龙骨山洞穴的直立人，会制造打制石器，掌握天然火的使用与保存，是东亚古人类演化的重要实证。', 'Homo erectus communities who lived in the caves of Dragon Bone Hill at Zhoukoudian 700,000–200,000 years ago, making chipped stone tools and keeping fire across generations.']),
-  pp('huangdi', ['黄帝', 'Yellow Emperor'], ['华夏人文初祖', 'Legendary ancestor of the Huaxia'], 'neo', [-2717, -2599], ['轩辕', '轩辕氏', '有熊氏'],
-    ['古史传说中的中原部落联盟首领，与炎帝战于阪泉、合流结盟，又于涿鹿击败蚩尤，被尊为中华“人文初祖”。', 'Legendary chieftain of the Yellow River tribal confederation who united with the Yan Emperor after Banquan and defeated Chiyou at Zhuolu, revered as the cultural ancestor of the Chinese people.']),
+  pp('huangdi', ['黄帝', 'Yellow Emperor'], ['华夏人文初祖', 'Legendary ancestor of the Huaxia'], 'neo', [-4000, -3000], ['轩辕', '轩辕氏', '有熊氏'],
+    ['古史传说中的中原部落联盟首领，与炎帝战于阪泉、合流结盟，又于涿鹿击败蚩尤，被尊为中华“人文初祖”。', 'Legendary chieftain of the Yellow River tribal confederation who united with the Yan Emperor after Banquan and defeated Chiyou at Zhuolu, revered as the cultural ancestor of the Chinese people.'], true),
   pp('dayu', ['大禹', 'Yu the Great'], ['治水英雄 · 夏朝奠基者', 'Tamer of the Flood · founder of Xia'], 'xia', [-2123, -2030], ['禹', '夏禹', '文命'],
-    ['传说以疏导之法治理黄河水患，十三年“三过家门而不入”；受舜禅让继位，涂山会盟诸侯、划定九州，奠定夏王朝基业。', 'Legendary flood-tamer who spent thirteen years dredging channels to guide the rivers to the sea, received Shun’s abdication, assembled the lords at Mount Tu and founded the Xia dynasty.']),
+    ['传说以疏导之法治理黄河水患，十三年“三过家门而不入”；受舜禅让继位，涂山会盟诸侯、划定九州，奠定夏王朝基业。', 'Legendary flood-tamer who spent thirteen years dredging channels to guide the rivers to the sea, received Shun’s abdication, assembled the lords at Mount Tu and founded the Xia dynasty.'], true),
   pp('fuhao', ['妇好', 'Fu Hao'], ['商王武丁之妻 · 女将军', 'Consort of King Wu Ding · general'], 'shang', [-1250, -1200], ['后母辛'],
     ['商王武丁王后，甲骨卜辞记载她多次率万余大军征伐羌方、土方、巴方并主持大型祭祀；1976年殷墟妇好墓完好出土青铜器、玉器近两千件。', 'Queen consort of King Wu Ding of Shang, recorded in oracle-bone inscriptions as leading armies of up to 13,000 soldiers and presiding over state rituals; her intact tomb at Yinxu yielded nearly 2,000 bronzes and jades.']),
   pp('zhougong', ['周公', 'Duke of Zhou'], ['摄政制礼作乐', 'Regent and maker of the Zhou rites'], 'wzhou', [-1100, -1032], ['姬旦', '周公旦'],
@@ -88,36 +89,36 @@ export const EXTRA_JOURNEYS: Journey[] = [
     ], 'pekingman'),
   // ------------------------------------------------------------------ 新石器 · 传说时代
   jr('huangdi', 'neo', '#a08a5c', ['黄帝征伐巡游', 'The Yellow Emperor'], ['黄帝 · 阪泉涿鹿与巡游天下（传说）', 'The Yellow Emperor’s Wars and Progresses (legend)'],
-    ['约前2700年 — 约前2600年（传说时代）', 'c. 2700 – 2600 BCE (legendary)'], [
-      st(-2700, ['传说时代', 'Legendary age'], ['有熊', 'Youxiong'], ['河南新郑', 'Xinzheng, Henan'], [113.74, 34.4],
+    ['距今约五六千年（传说时代）', 'c. 5,000–6,000 years ago (legendary)'], [
+      st(-3100, ['传说时代', 'Legendary age'], ['有熊', 'Youxiong'], ['河南新郑', 'Xinzheng, Henan'], [113.74, 34.4],
         ['轩辕之丘 · 有熊氏之君', 'Hill of Xuanyuan · lord of Youxiong'],
         ['相传黄帝为少典之子，生于轩辕之丘，居有熊（今新郑）。时神农氏世衰，诸侯相侵伐，轩辕习用干戈，以征不享。', 'Legend makes the Yellow Emperor, son of Shaodian, born at the Hill of Xuanyuan and ruling Youxiong (Xinzheng). As Shennong’s line declined he trained his men in arms to punish lords who would not submit.'],
         ['「黄帝者，少典之子，姓公孙，名曰轩辕。生而神灵，弱而能言。」——《史记·五帝本纪》', '“The Yellow Emperor was the son of Shaodian, surnamed Gongsun and named Xuanyuan. He was born divine and could speak as an infant.” — Shiji']),
-      st(-2690, ['传说时代', 'Legendary age'], ['阪泉', 'Banquan'], ['河北怀来、涿鹿间', 'Between Huailai and Zhuolu, Hebei'], [115.5, 40.4],
+      st(-3090, ['传说时代', 'Legendary age'], ['阪泉', 'Banquan'], ['河北怀来、涿鹿间', 'Between Huailai and Zhuolu, Hebei'], [115.5, 40.4],
         ['阪泉之战 · 炎黄合流', 'Battle of Banquan · Yan and Huang unite'],
         ['黄帝教熊罴貔貅貙虎（以猛兽为图腾的部落）与炎帝战于阪泉之野，三战而胜，两大部落联合，后世遂称“炎黄子孙”。', 'With clans bearing bear, leopard and tiger totems he fought the Yan Emperor three times at Banquan and won; the two peoples merged – hence “descendants of Yan and Huang”.'],
         ['「与炎帝战于阪泉之野，三战，然后得其志。」——《史记·五帝本纪》', '“He fought the Yan Emperor in the wilds of Banquan; after three battles he had his will.” — Shiji']),
-      st(-2685, ['传说时代', 'Legendary age'], ['涿鹿', 'Zhuolu'], ['河北涿鹿', 'Zhuolu, Hebei'], [115.22, 40.38],
+      st(-3085, ['传说时代', 'Legendary age'], ['涿鹿', 'Zhuolu'], ['河北涿鹿', 'Zhuolu, Hebei'], [115.22, 40.38],
         ['涿鹿之战 · 擒杀蚩尤', 'Battle of Zhuolu · Chiyou slain'],
         ['九黎首领蚩尤作乱，黄帝征师诸侯，战于涿鹿之野。传说蚩尤作大雾，黄帝造指南车以辨方向，终擒杀蚩尤，诸侯尊轩辕为天子。', 'Chiyou of the Nine Li rebelled. At Zhuolu, legend says, Chiyou raised a great fog and the Emperor built the south-pointing chariot to find his way; Chiyou was captured and killed and the lords hailed Xuanyuan as Son of Heaven.'],
         ['「蚩尤作乱，不用帝命。于是黄帝乃征师诸侯，与蚩尤战于涿鹿之野，遂禽杀蚩尤。」——《史记·五帝本纪》', '“Chiyou rebelled and ignored the Emperor’s command; the Yellow Emperor raised the lords’ armies, fought him at Zhuolu, and took and slew him.” — Shiji']),
-      st(-2680, ['传说时代', 'Legendary age'], ['釜山', 'Mount Fu'], ['河北涿鹿、怀来一带', 'Zhuolu–Huailai area, Hebei'], [115.0, 40.2],
+      st(-3080, ['传说时代', 'Legendary age'], ['釜山', 'Mount Fu'], ['河北涿鹿、怀来一带', 'Zhuolu–Huailai area, Hebei'], [115.0, 40.2],
         ['合符釜山 · 邑于涿鹿之阿', 'Tallies matched at Mount Fu'],
         ['黄帝北逐荤粥（匈奴先民），在釜山与各部落首领核验符契、结成联盟，并在涿鹿山下建邑。他“迁徙往来无常处，以师兵为营卫”。', 'Driving the Xunyu (forebears of the Xiongnu) north, he matched tallies with the clan chiefs at Mount Fu to seal an alliance and built a town below Zhuolu, “moving about with no fixed abode, his troops forming his camp guard”.'],
         ['「北逐荤粥，合符釜山，而邑于涿鹿之阿。」——《史记·五帝本纪》', '“In the north he drove off the Xunyu, matched tallies at Mount Fu, and built his town at the foot of Zhuolu.” — Shiji']),
-      st(-2670, ['传说时代', 'Legendary age'], ['岱宗', 'Mount Tai'], ['山东泰安泰山', 'Mount Tai, Tai’an, Shandong'], [117.1, 36.25],
+      st(-3070, ['传说时代', 'Legendary age'], ['岱宗', 'Mount Tai'], ['山东泰安泰山', 'Mount Tai, Tai’an, Shandong'], [117.1, 36.25],
         ['东至于海 · 登丸山及岱宗', 'East to the sea and up Mount Tai'],
         ['黄帝东巡至海，登丸山与泰山。后世帝王封禅泰山，常追溯黄帝为先例。', 'Travelling east to the sea he climbed Mount Wan and Mount Tai; later emperors who performed the feng and shan rites cited him as precedent.'],
         ['「东至于海，登丸山，及岱宗。」——《史记·五帝本纪》', '“East he went to the sea, climbed Mount Wan and Mount Tai.” — Shiji']),
-      st(-2660, ['传说时代', 'Legendary age'], ['崆峒', 'Kongtong'], ['甘肃平凉崆峒山', 'Mount Kongtong, Pingliang, Gansu'], [106.53, 35.55],
+      st(-3060, ['传说时代', 'Legendary age'], ['崆峒', 'Kongtong'], ['甘肃平凉崆峒山', 'Mount Kongtong, Pingliang, Gansu'], [106.53, 35.55],
         ['西至空桐 · 问道广成子', 'West to Kongtong · asking Guangchengzi the Way'],
         ['黄帝西至空桐，登鸡头山。《庄子·在宥》记黄帝闻广成子居空同之上，前往问“至道之精”，崆峒山遂成道教名山。', 'He went west to Kongtong and climbed Jitou. Zhuangzi says he sought out the sage Guangchengzi there to ask the essence of the Way; the mountain became sacred to Daoists.'],
         ['「西至于空桐，登鸡头。南至于江，登熊、湘。」——《史记·五帝本纪》', '“West he went to Kongtong and climbed Jitou; south to the Yangtze, climbing Xiong and Xiang.” — Shiji']),
-      st(-2620, ['传说时代', 'Legendary age'], ['荆山', 'Mount Jing'], ['河南灵宝阳平镇', 'Yangping, Lingbao, Henan'], [110.72, 34.53],
+      st(-3020, ['传说时代', 'Legendary age'], ['荆山', 'Mount Jing'], ['河南灵宝阳平镇', 'Yangping, Lingbao, Henan'], [110.72, 34.53],
         ['荆山铸鼎 · 乘龙升天', 'Casting the cauldron · riding the dragon'],
         ['传说黄帝采首山之铜，在荆山下铸鼎。鼎成，有龙垂须迎黄帝，黄帝乘龙升天，群臣后宫攀附者七十余人。今灵宝有铸鼎原遗址。', 'He mined copper on Mount Shou and cast a cauldron below Mount Jing; when it was done a dragon lowered its whiskers and carried him to Heaven with seventy followers. Lingbao still has the “Cauldron-Casting Plain”.'],
         ['「黄帝采首山铜，铸鼎于荆山下。鼎既成，有龙垂胡髯下迎黄帝。」——《史记·封禅书》', '“The Yellow Emperor mined copper on Mount Shou and cast a cauldron below Mount Jing. When it was done, a dragon lowered its whiskers to welcome him.” — Shiji, Treatise on the Feng and Shan']),
-      st(-2600, ['传说时代', 'Legendary age'], ['桥山', 'Mount Qiao'], ['陕西黄陵', 'Huangling, Shaanxi'], [109.27, 35.59],
+      st(-3000, ['传说时代', 'Legendary age'], ['桥山', 'Mount Qiao'], ['陕西黄陵', 'Huangling, Shaanxi'], [109.27, 35.59],
         ['黄帝陵 · 人文初祖', 'Mausoleum of the Yellow Emperor'],
         ['“黄帝崩，葬桥山。”桥山古柏森森，相传为黄帝手植柏。历代在此祭祀，今每年清明举行公祭轩辕黄帝典礼。', '“The Yellow Emperor died and was buried at Mount Qiao.” Ancient cypresses – one said to be planted by him – shade the tomb, where state rites are still held every Qingming.'],
         ['「黄帝崩，葬桥山。」——《史记·五帝本纪》', '“The Yellow Emperor died and was buried at Mount Qiao.” — Shiji']),
@@ -125,7 +126,7 @@ export const EXTRA_JOURNEYS: Journey[] = [
 
   // ------------------------------------------------------------------ 夏
   jr('dayu', 'xia', '#b5651d', ['大禹治水', 'Yu Tames the Flood'], ['大禹治水 · 导河疏九州', 'Yu the Great Tames the Flood'],
-    ['约前2083年 — 约前2061年（传说时代）', 'c. 2083 – 2061 BCE (traditional)'], [
+    ['距今四千多年（传说时代）', 'over 4,000 years ago (legendary)'], [
       st(-2083, ['尧舜之际', 'Age of Yao and Shun'], ['崇', 'Chong'], ['河南登封嵩山', 'Mount Song, Dengfeng, Henan'], [113.03, 34.48],
         ['子承父业 · 鲧堙洪水', 'Taking up his father’s task'],
         ['洪水滔天，崇伯鲧以筑堤堵塞之法治水九年无功，被舜殛于羽山。其子禹受命继续治水，改“堵”为“疏”。', 'Floodwaters reached the sky. Gun, lord of Chong, spent nine years damming them in vain and was executed; his son Yu took over and turned from blocking to channelling.'],

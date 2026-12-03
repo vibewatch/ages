@@ -18,7 +18,7 @@ export const TRAVELLER: Record<string, 'army' | { army: Troops } | Omit<ModelRec
   // curated journeys (journeys.ts): Peking Man with a firebrand, Yu with his spade, Fu Hao's war chariot with the 钺,
   // Liu Xiu on the ox he first rode to war, Jianzhen's ship, Marco Polo's camel, the Long March's rifle columns …
   paleo_trail: { role: 'scholar', mount: 'foot', gear: 'torch', person: '北京人', year: -500_000 },
-  huangdi: { role: 'ruler', mount: 'chariot', gear: 'axe', person: '黄帝', year: -2600 },
+  huangdi: { role: 'ruler', mount: 'chariot', gear: 'axe', person: '黄帝', year: -3000 },
   dayu: { role: 'ruler', mount: 'foot', gear: 'spade', person: '大禹', year: -2100 },
   fuhao: { role: 'general', mount: 'chariot', gear: 'axe', person: '妇好', female: true, year: -1200 },
   zhougong: { role: 'scholar', mount: 'chariot', gear: 'scroll', person: '周公', year: -1040 },

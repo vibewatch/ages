@@ -4,7 +4,7 @@ import { ERAS, RULERS } from '../../src/shared/data/eras.ts';
 import { MODEL_KINDS } from '../../src/shared/data/event-kit.ts';
 import { EVENTS, hasStory, storyOf } from '../../src/shared/data/events.ts';
 import { PLACE, PLACES, isCapital, mapName, placeExists, placeName, riverName } from '../../src/shared/data/places.ts';
-import { JOURNEYS, PEOPLE, PERSON, RIVER_LABELS, WORKS, DYNASTIES, GONE, eraIdOfDyn, personNamed, pointGrid, reignAt } from '../../src/shared/data/corpus.ts';
+import { JOURNEYS, PEOPLE, PERSON, RIVER_LABELS, WORKS, DYNASTIES, GONE, eraIdOfDyn, journeysOf, personNamed, pointGrid, reignAt } from '../../src/shared/data/corpus.ts';
 import { FIGURES } from '../../src/shared/data/figures.ts';
 import { OWN_CONTENT } from '../../src/shared/data/content/index.ts';
 import { EXTRA_PEOPLE } from '../../src/shared/data/journeys.ts';
@@ -324,6 +324,26 @@ describe('stories', () => {
         const p = personNamed(n);
         if (p) expect(r.start >= p.span[0] && r.end <= p.span[1], `${r.name.zh} ${r.start}–${r.end} vs ${p.id} ${p.span}`).toBe(true);
       }
+    }
+  });
+  it('mark the figures of legend and keep their spans in the textbook\'s bands', () => {
+    // 七上 2024: 炎帝、黄帝 距今五六千年 (before 2000 → -4000…-3000); 尧舜禹 距今四千多年; 禹 founds 夏 c. -2070
+    const legend = PEOPLE.filter(p => p.legend).map(p => p.id).sort();
+    expect(legend).toEqual(['dayu', 'houji', 'huangdi', 'shennong', 'shun', 'yandi', 'yao']);
+    for (const id of ['shennong', 'yandi', 'huangdi']) expect(PERSON.get(id)!.span, id).toEqual([-4000, -3000]);
+    for (const id of ['yao', 'shun', 'houji', 'dayu']) {
+      const [a, b] = PERSON.get(id)!.span;
+      expect(a >= -2300 && b <= -2000, `${id} ${a}–${b}`).toBe(true);
+    }
+    expect(PERSON.get('dayu')!.span[0] < -2070 && PERSON.get('dayu')!.span[1] > -2070).toBe(true);
+    // their journeys stay inside the span and print no precise years
+    const legendJourneys = legend.flatMap(id => journeysOf(id));
+    expect(legendJourneys.map(j => j.id).sort()).toEqual(['dayu', 'huangdi']);
+    for (const j of legendJourneys) {
+      const [a, b] = PERSON.get(j.person ?? j.id)!.span;
+      for (const st of j.stops) expect(st.year >= a && st.year <= b, `${j.id} ${st.year}`).toBe(true);
+      expect(j.span.zh, j.id).toMatch(/传说时代/);
+      expect(j.span.zh, j.id).not.toMatch(/前\d/);
     }
   });
   it('follow at least one traveller through every era band', () => {

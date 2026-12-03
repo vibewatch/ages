@@ -4,21 +4,21 @@ import type { Year } from './types.ts';
 /**
  * Famous figures (政治家、军事家、思想家、文学家、科学家) that complete the imported people index: everyone the
  * curriculum events name, and the major thinkers, writers, statesmen and generals of every period, from 周武王 to
- * 杨利伟, plus the lesser actors the curriculum names (吴广, 张角, 史思明 …). `dyn` values are era ids. `fl` marks spans that are an active period (birth and death unknown) and `alive`
- * a living person (span ends at the timeline's last year). Costume and pose hints feed personModel (heroes.ts).
+ * 杨利伟, plus the lesser actors the curriculum names (吴广, 张角, 史思明 …). `dyn` values are era ids. `fl` marks spans that are an active period (birth and death unknown), `alive`
+ * a living person (span ends at the timeline's last year) and `legend` a figure of the 传说时代 (card shows no years). Costume and pose hints feed personModel (heroes.ts).
  */
 type T = readonly [string, string];
 type Role = 'ruler' | 'general' | 'monk' | 'woman' | 'scholar';
 interface FigureLook { role: Role; year?: number; prop?: string; female?: boolean; eth?: string }
-interface Opt { role: Role; year?: number; prop?: string; female?: boolean; eth?: string; fl?: boolean; alive?: boolean; bio?: T }
+interface Opt { role: Role; year?: number; prop?: string; female?: boolean; eth?: string; fl?: boolean; alive?: boolean; legend?: boolean; bio?: T }
 
 const LOOK: Record<string, FigureLook> = {};
 const f = (id: string, name: T, title: T, dyn: string, span: [Year, Year], aliases: string[], o: Opt): Person => {
-  const { fl, alive, bio, ...look } = o;
+  const { fl, alive, legend, bio, ...look } = o;
   LOOK[name[0]] = look;
   return {
     id, name: { zh: name[0], en: name[1] }, title: { zh: title[0], en: title[1] }, dyn, span, aliases, tokens: [name[0], ...aliases],
-    ...(fl ? { fl: true } : {}), ...(alive ? { alive: true } : {}),
+    ...(fl ? { fl: true } : {}), ...(alive ? { alive: true } : {}), ...(legend ? { legend: true } : {}),
     ...(bio ? { bio: { zh: bio[0], en: bio[1] } } : {}),
   };
 };
@@ -404,15 +404,15 @@ export const FIGURES: Person[] = [
   // ------------------------------------------------------------------ 篇章 people (the episodes name them)
   f('peiwenzhong', ['裴文中', 'Pei Wenzhong'], ['考古学家 · 发现第一个北京人头盖骨', 'Archaeologist · found the first Peking Man skull'], 'roc', [1904, 1982], [], S({ year: 1929, prop: 'map',
     bio: ['古人类学家、考古学家，河北丰南人。1929年12月在北京周口店主持发掘时，发现了第一个比较完整的北京人头盖骨化石；此后又在那里找到石器和用火的遗迹，为认识北京人提供了重要证据。', 'Palaeoanthropologist and archaeologist from Fengnan, Hebei. Leading the dig at Zhoukoudian near Beijing in December 1929, he found the first fairly complete Peking Man skullcap; later finds of stone tools and traces of fire there were key evidence of how Peking Man lived.'] })),
-  f('shennong', ['神农氏', 'Shennong'], ['传说中的农业和医药始祖', 'Legendary founder of farming and medicine'], 'neo', [-2800, -2700], ['神农'], R({ year: -2800, prop: 'herbs', fl: true,
+  f('shennong', ['神农氏', 'Shennong'], ['传说中的农业和医药始祖', 'Legendary founder of farming and medicine'], 'neo', [-4000, -3000], ['神农'], R({ year: -3500, prop: 'herbs', legend: true,
     bio: ['古史传说中的人物。相传他制作耒耜，教人耕种，又尝百草、辨识药材，被后人尊为农业和医药的始祖。后世不少记载把神农氏和炎帝看作同一个人。', 'A figure of ancient legend. He is said to have made the first digging tools, taught people to farm and tasted hundreds of plants to find medicines, so later ages honoured him as the founder of farming and medicine. Many later writings treat Shennong and the Yan Emperor as one person.'] })),
-  f('yandi', ['炎帝', 'Yan Emperor'], ['传说中的部落首领 · 炎黄联盟', 'Legendary chief · the Yan–Huang alliance'], 'neo', [-2750, -2650], ['赤帝'], R({ year: -2700, fl: true,
+  f('yandi', ['炎帝', 'Yan Emperor'], ['传说中的部落首领 · 炎黄联盟', 'Legendary chief · the Yan–Huang alliance'], 'neo', [-4000, -3000], ['赤帝'], R({ year: -3000, legend: true,
     bio: ['古史传说中黄河流域的部落首领。相传炎帝部落与黄帝部落在阪泉交战后结成联盟，两部落逐渐融合，成为后来华夏族的主体，所以后人常自称“炎黄子孙”。', 'A tribal chief of the Yellow River valley in ancient legend. The story goes that after fighting at Banquan, the Yan and Huang tribes became allies and gradually merged into the core of the later Huaxia people, which is why Chinese people still call themselves “descendants of Yan and Huang”.'] })),
-  f('yao', ['尧', 'Yao'], ['传说中的部落联盟首领 · 禅让给舜', 'Legendary chief · passed his place to Shun'], 'neo', [-2250, -2150], ['唐尧', '帝尧'], R({ year: -2200, fl: true,
+  f('yao', ['尧', 'Yao'], ['传说中的部落联盟首领 · 禅让给舜', 'Legendary chief · passed his place to Shun'], 'neo', [-2250, -2150], ['唐尧', '帝尧'], R({ year: -2200, legend: true,
     bio: ['古史传说中的部落联盟首领。相传他年老时没有把首领之位传给儿子，而是经过考察，推举贤能的舜来继任。这种推举贤人做首领的方式，后人称为“禅让”。', 'A chief of the tribal alliance in ancient legend. When he grew old, the story goes, he did not hand his place to his son but tested and chose the able Shun instead. Later ages called this way of choosing a worthy leader “abdication” (chanrang).'] })),
-  f('shun', ['舜', 'Shun'], ['传说中的部落联盟首领 · 禅让给禹', 'Legendary chief · passed his place to Yu'], 'neo', [-2150, -2070], ['虞舜', '帝舜'], R({ year: -2100, fl: true,
+  f('shun', ['舜', 'Shun'], ['传说中的部落联盟首领 · 禅让给禹', 'Legendary chief · passed his place to Yu'], 'neo', [-2150, -2070], ['虞舜', '帝舜'], R({ year: -2100, legend: true,
     bio: ['古史传说中的部落联盟首领，相传以孝顺著称。他接替尧做首领后，任用禹治理洪水；年老时又把首领之位禅让给治水有功的禹。', 'A chief of the tribal alliance in ancient legend, remembered for his devotion to his parents. After succeeding Yao he put Yu in charge of taming the floods, and in old age he passed his place in turn to Yu.'] })),
-  f('houji', ['后稷', 'Hou Ji'], ['传说中的周人始祖 · 擅长种植', 'Legendary ancestor of the Zhou · a master farmer'], 'neo', [-2150, -2070], ['弃'], S({ year: -2100, prop: 'herbs', fl: true,
+  f('houji', ['后稷', 'Hou Ji'], ['传说中的周人始祖 · 擅长种植', 'Legendary ancestor of the Zhou · a master farmer'], 'neo', [-2150, -2070], ['弃'], S({ year: -2100, prop: 'herbs', legend: true,
     bio: ['传说中周人的始祖，名弃。相传他从小喜欢种植麻、豆等作物，长大后善于耕种，尧、舜时被任命为掌管农业的官员，教百姓种植庄稼。', 'In legend, the first ancestor of the Zhou people, named Qi (“the Abandoned”). He is said to have loved planting hemp and beans as a child and to have become so skilled a farmer that Yao and Shun made him the officer in charge of farming, teaching people to grow crops.'] })),
   f('xiaqi', ['启', 'Qi of Xia'], ['禹的儿子 · 王位世袭的开始', 'Son of Yu · hereditary kingship begins'], 'xia', [-2030, -1980], ['夏启', '夏后启'], R({ year: -2000, fl: true,
     bio: ['禹的儿子。禹死后，启继承了父亲的王位。从此，王位由一家一姓世代相传的“世袭制”取代了“禅让制”，“公天下”变成了“家天下”。', 'The son of Yu. When Yu died, Qi took his father’s throne. From then on hereditary kingship, passed down within one family, replaced the choosing of a worthy successor: the realm “shared by all” became the realm “of one family”.'] })),

@@ -45,8 +45,12 @@ export interface JourneyStop {
 export interface Journey { id: string; dyn: string; color: string; short: I18n; title: I18n; span: I18n; stops: JourneyStop[]; person?: string }
 /** A great work: wall, canal, road or route, drawn as a line through its active years (never a sea lane: no maritime lines). */
 export interface Work { id: string; kind: 'wall' | 'canal' | 'road' | 'route' | string; name: I18n; span: [Year, Year]; summary: I18n; label: LonLat | null; lines: LonLat[][] }
-/** A historical figure; `fl` marks a span that is only their active period, `alive` a living person (span ends today). */
-export interface Person { id: string; name: I18n; title: I18n; dyn: string; span: [Year, Year]; aliases: string[]; tokens: string[]; fl?: boolean; alive?: boolean; bio?: I18n }
+/**
+ * A historical figure; `fl` marks a span that is only their active period, `alive` a living person (span ends today),
+ * `legend` a figure of the 传说时代 (炎帝, 黄帝, 尧, 舜, 禹 …): the span only places them on the timeline (the textbook's
+ * 距今五六千年 / 四千多年) and the card shows 传说时代 instead of years.
+ */
+export interface Person { id: string; name: I18n; title: I18n; dyn: string; span: [Year, Year]; aliases: string[]; tokens: string[]; fl?: boolean; alive?: boolean; legend?: boolean; bio?: I18n }
 interface Dynasty { id: string; name: I18n; short: I18n; start: Year; end: Year; color: string; seat: I18n; summary: I18n }
 
 export const DYNASTIES: Dynasty[] = J.dynasties;
@@ -240,7 +244,7 @@ function peopleIn(zh: string, year: Year): Person[] | undefined {
     PEOPLE.forEach((p, i) => { for (const t of p.tokens) if (t.length > 1) { const l = tokensByChar!.get(t[0]); if (l) l.push({ t, i }); else tokensByChar!.set(t[0], [{ t, i }]); } });
   }
   const hit = new Set<number>();
-  for (let k = 0; k < zh.length; k++) for (const x of tokensByChar.get(zh[k]) ?? []) if (zh.startsWith(x.t, k) && year >= PEOPLE[x.i].span[0] - (PEOPLE[x.i].fl ? 40 : 0)) hit.add(x.i);
+  for (let k = 0; k < zh.length; k++) for (const x of tokensByChar.get(zh[k]) ?? []) if (zh.startsWith(x.t, k) && year >= PEOPLE[x.i].span[0] - (PEOPLE[x.i].fl || PEOPLE[x.i].legend ? 40 : 0)) hit.add(x.i);
   return hit.size ? [...hit].sort((a, b) => a - b).slice(0, 4).map(i => PEOPLE[i]) : undefined;
 }
 
