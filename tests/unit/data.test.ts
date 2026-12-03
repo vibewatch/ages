@@ -201,6 +201,35 @@ describe('places through time', () => {
     }
   });
 
+  it('prints one name entry per site and year, the same in Chinese and English', () => {
+    const years = [...new Set([...ERAS.filter(e => e.start > -5000).map(e => Math.round((e.start + Math.min(e.end, 2026)) / 2)), 1900, 1950, 2000])];
+    const cjk = /[㐀-鿿]/;
+    // the lake site and the city it lies in are both today's names (嘉兴南湖, 嘉兴)
+    const apart = new Set(['jiaxing']);
+    const bad: string[] = [];
+    for (const y of years) {
+      const shown = PLACES.flatMap(p => { const n = mapName(p, y); return n ? [{ p, n }] : []; }).sort((a, b) => a.p.lon - b.p.lon);
+      for (const { p, n } of shown) {
+        // the English label is the Chinese label's own entry, not a fallback or another period's name
+        const entries = [p.name, ...(p.modern ? [p.modern] : []), ...[...(p.names ?? []), ...(p.periods ?? [])].map(x => x.name)];
+        if (!n.en || n.en === n.zh || cjk.test(n.en) || !entries.some(e => e.zh === n.zh && e.en === n.en)) bad.push(`${p.id} @ ${y}: ${n.zh} / ${n.en}`);
+      }
+      // two labels at one site would leave it to the decluttering (which measures each language's text) which of the
+      // two prints: 辽上京 in English but 内蒙古巴林左旗 in Chinese
+      for (let i = 0; i < shown.length; i++) for (let j = i + 1; j < shown.length && shown[j].p.lon - shown[i].p.lon < 0.04; j++) {
+        const a = shown[i], b = shown[j];
+        if (apart.has(a.p.id) || apart.has(b.p.id)) continue;
+        if (Math.hypot(a.p.lon - b.p.lon, a.p.lat - b.p.lat) < 0.04) bad.push(`${y}: ${a.p.id} ${a.n.zh} / ${b.p.id} ${b.n.zh}`);
+      }
+    }
+    expect(bad).toEqual([]);
+    const at = (id: string, y: number) => mapName(PLACE.get(id)!, y)?.en ?? null;
+    expect(at('shangjing', 1000)).toBe('Supreme Capital Linhuang');
+    expect(at('shangjing', 1800)).toBeNull();
+    expect(at('shangjing', 2000)).toBe('Liao Supreme Capital');
+    expect(at('huining', 1130)).toBe('Supreme Capital Huining');
+  });
+
   it('names rivers and lakes by period and only while their course existed', () => {
     const at = (zh: string, y: number) => riverName(RIVER_LABELS.find(r => r.name.zh === zh)!, y)?.zh ?? null;
     expect(at('黄河', -500)).toBe('河水');

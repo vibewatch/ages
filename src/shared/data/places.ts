@@ -44,11 +44,13 @@ const CURATED: Place[] = [
   pl('datong', 113.3, 40.09, '大同', 'Datong', { tier: 3, names: [[398, 494, '平城', 'Pingcheng']], capital: [[398, 494]], since: 1048 }),
   pl('shenyang', 123.43, 41.8, '沈阳', 'Shenyang', { tier: 2, names: [[1634, 1911, '盛京', 'Shengjing']], capital: [[1625, 1644]], since: 1296 }),
   pl('xingqing', 106.23, 38.49, '银川', 'Yinchuan', { tier: 3, names: [[1038, 1227, '兴庆府', 'Xingqing']], capital: [[1038, 1227]], since: 1945 }),
-  pl('shangjing', 119.38, 43.95, '辽上京', 'Liao Supreme Capital', { kind: 'site', tier: 3, capital: [[918, 1120]], since: 918, modern: ['赤峰·巴林左旗', 'Bairin Left Banner, Chifeng'],
+  pl('shangjing', 119.38, 43.95, '辽上京', 'Liao Supreme Capital', { kind: 'site', tier: 3, capital: [[918, 1120]], since: 918,
+    names: [[918, 937, '皇都', 'Huangdu'], [938, 1120, '上京临潢府', 'Supreme Capital Linhuang']], modern: ['赤峰·巴林左旗', 'Bairin Left Banner, Chifeng'],
     lore: ['契丹龙兴 · 南北双城', 'Khitan Imperial Seat · Twin-City Capital',
       '耶律阿保机于神册三年（918）在潢水之滨始建皇都，后改称上京临潢府。城分北皇城（契丹皇族）与南汉城（汉人商工），体现辽代“因俗而治”的南北面官格局。',
       'Founded by Abaoji in 918 along the Xar Moron River as Linhuang-fu, the Liao Supreme Capital paired a northern imperial city for Khitan elites with a southern market city for Han residents, reflecting Liao dual administration.'] }),
-  pl('huining', 126.95, 45.5, '金上京', 'Jin Supreme Capital', { kind: 'site', tier: 3, capital: [[1115, 1153]], since: 1115, modern: ['哈尔滨·阿城', 'Acheng, Harbin'],
+  pl('huining', 126.95, 45.5, '金上京', 'Jin Supreme Capital', { kind: 'site', tier: 3, capital: [[1115, 1153]], since: 1115,
+    names: [[1115, 1126, '会宁', 'Huining'], [1127, 1234, '上京会宁府', 'Supreme Capital Huining']], modern: ['哈尔滨·阿城', 'Acheng, Harbin'],
     lore: ['按出虎水 · 女真兴王之地', 'Ashihe Heartland · First Jin Capital',
       '位于阿什河（女真语“按出虎水”，意为金水）流域。1115年完颜阿骨打在此称帝建金，定为上京会宁府，至1153年完颜亮迁都中都（今北京）前为金朝政治中枢。',
       'Beside the Ashihe (“River of Gold” in Jurchen), Wanyan Aguda proclaimed the Jin dynasty here in 1115; Huining Prefecture served as the Jin Supreme Capital until the court moved south to Zhongdu (Beijing) in 1153.'] }),
@@ -374,7 +376,7 @@ function bridgedName(p: Place, year: Year): I18n | undefined {
   if (!prev || prev.to < -1100) return undefined;
   if (hasLater || (p.since != null && year < p.since)) return prev.name;
   // a city that lives on today keeps its last recorded name (its next name may be unrecorded), then the modern name
-  // from 1912; a capital or fort long abandoned (Karakorum, the Liao Upper Capital) does not linger
+  // from 1912; a capital or fort long abandoned (Karakorum, the Yuan Upper Capital) does not linger
   if (p.periodOnly && p.modern?.zh && prev.to >= 900) return year >= 1912 ? p.modern : p.gone && year - prev.to > BRIDGE_YEARS ? undefined : prev.name;
   return undefined;
 }

@@ -302,10 +302,10 @@ const PLACE_ERA_HERO: Record<string, Partial<Record<string, ModelRecipe>>> = {
   xingqing: {
     xixia: { kind: 'palace', hero: 'capitals/cap_xixia' },
   },
-  'settlement-119.38-43.97': {
+  shangjing: {
     liao: { kind: 'palace', hero: 'capitals/cap_liao' },
   },
-  'settlement-126.97-45.54': {
+  huining: {
     jin: { kind: 'palace', hero: 'capitals/cap_jin' },
   },
   beijing: {
@@ -408,8 +408,6 @@ const MODEL_AT: [string, number, number, string][] = [
   ['settlement-112.2-30.35', 112.2, 30.35, '荆州'],
   ['settlement-116.78-32.58', 116.78, 32.58, '寿县'],
   ['settlement-121.55-29.87', 121.55, 29.87, '宁波'],
-  ['settlement-119.38-43.97', 119.38, 43.97, '赤峰·巴林左旗'],
-  ['settlement-126.97-45.54', 126.97, 45.54, '哈尔滨·阿城'],
 ];
 const SETTLED = /^(j\d+|settlement-|city-)/;
 /**

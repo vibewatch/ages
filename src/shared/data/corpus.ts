@@ -264,7 +264,7 @@ export function importedEvents(curated: HistEvent[]): HistEvent[] {
  * city keeps its last recorded name until 1912 when its later name is not in the records; these do not.
  */
 export const GONE = new Set([
-  '蒙古国哈拉和林', '内蒙古正蓝旗', '内蒙古巴林左旗', '黑龙江哈尔滨阿城', '内蒙古宁城', '黑龙江宁安渤海镇', '陕西靖边',
+  '蒙古国哈拉和林', '内蒙古正蓝旗', '内蒙古宁城', '黑龙江宁安渤海镇', '陕西靖边',
   '重庆合川钓鱼城', '内蒙古额济纳', '阳关', '萧关',
 ]);
 
