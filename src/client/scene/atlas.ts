@@ -1134,8 +1134,11 @@ export class Atlas {
     const sig = (x: typeof next) => (x ? `${[...x.order.keys()].join()}|${x.current}|${x.quiet}|${x.plain}` : '');
     if (sig(next) === sig(this.learnFocus)) return;
     this.learnFocus = next;
-    this.host.classList.toggle('focusing', !!next);
-    this.host.classList.toggle('focus-quiet', !!next?.quiet);
+    // (the labels' layer may live outside the stage: see Shell)
+    for (const el of [this.host, this.labels.root]) {
+      el.classList.toggle('focusing', !!next);
+      el.classList.toggle('focus-quiet', !!next?.quiet);
+    }
     this.showScenery();
     this.buildPins();
     this.layoutDirty = true;

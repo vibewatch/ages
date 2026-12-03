@@ -53,7 +53,7 @@ export class PickCursor {
     this.relabel();
     this.el.addEventListener('keydown', e => {
       if (e.altKey || e.metaKey || e.ctrlKey) return;
-      // Tab goes back to the control that brought focus here (the map sits first in the page's order, far from it)
+      // Tab goes back to the control that brought focus here (the crosshair sits in the stage, first in the page's order)
       if (e.key === 'Tab' && this.opener?.isConnected && this.opener.getClientRects().length) {
         e.preventDefault();
         this.opener.focus({ preventScroll: true });

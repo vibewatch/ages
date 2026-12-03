@@ -119,7 +119,9 @@ export class Shell {
       this.updateInset();
       actions.panelChanged();
     };
-    this.root.append(hud, this.col, ...p.dialogs);
+    // keyboard order: the column (its header holds search and the menus) first, then the map: the HUD and the map's
+    // labels, which the atlas made inside the stage (first in the page) and paint the same here (positioned, no z-index)
+    this.root.append(this.col, hud, p.atlas.labels.root, ...p.dialogs);
     this.relabel();
     this.paintTabs();
 

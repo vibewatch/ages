@@ -637,6 +637,11 @@ test.describe('Ages atlas', () => {
     await expect.poll(() => page.locator('.labels .pin.fk').count()).toBeGreaterThan(40);
     await expect(page.locator('.labels .pin.fk[data-id=shangyang]')).toHaveAttribute('data-m', 'due');
     await expect(page.locator('.labels .pin.fk[data-id=xuanzang]')).toHaveAttribute('data-n', '!');
+    // the map's labels come after the column (search, tabs, menus) in the keyboard's order
+    expect(await page.evaluate(() => {
+      const search = document.querySelector('.search .q')!, tabs = document.querySelector('.col-tabs')!, pin = document.querySelector('.labels .pin.fk')!;
+      return [search, tabs].every(x => !!(x.compareDocumentPosition(pin) & Node.DOCUMENT_POSITION_FOLLOWING));
+    })).toBe(true);
     await shot(page, 'desktop-my-map');
     await path.locator('[data-act=my-map]').click();
     await expect(page.locator('#app')).not.toHaveClass(/my-map/);
@@ -650,10 +655,20 @@ test.describe('Ages atlas', () => {
       const q = await page.evaluate(() => { const z = (window as any).__atlas.quiz; return z.qs[z.i]; });
       if (q.type === 'when') await quiz.locator('.qz-opts .opt').nth(q.options.indexOf(q.answer)).click();
       else {
+        // answered by keyboard: the crosshair steps 12 px per arrow to the place, Enter picks
         await expect.poll(() => page.evaluate(() => (window as any).__atlas.atlas.view.flying), { timeout: 30_000 }).toBe(false);
         await setMapPose(page, { lon: q.lon, lat: q.lat, dist: 30, tilt: 0.8 });
-        const pt = await page.evaluate(([lon, lat]) => (window as any).__atlas.screenOf(lon, lat), [q.lon, q.lat]);
-        await page.mouse.click(pt.x, pt.y);
+        await quiz.locator('[data-act=pick-keys]').click();
+        const cursor = page.locator('.pick-cursor');
+        await expect(cursor).toBeFocused();
+        const steps = await page.evaluate(([lon, lat]) => {
+          const app = (window as any).__atlas, r = app.atlas.view.canvas.getBoundingClientRect();
+          const pt = app.screenOf(lon, lat), at = new DOMMatrix(getComputedStyle(document.querySelector('.pick-cursor')!).transform);
+          return { x: Math.round((pt.x - r.left - at.e) / 12), y: Math.round((pt.y - r.top - at.f) / 12) };
+        }, [q.lon, q.lat]);
+        for (let k = 0; k < Math.abs(steps.x); k++) await page.keyboard.press(steps.x < 0 ? 'ArrowLeft' : 'ArrowRight');
+        for (let k = 0; k < Math.abs(steps.y); k++) await page.keyboard.press(steps.y < 0 ? 'ArrowUp' : 'ArrowDown');
+        await page.keyboard.press('Enter');
       }
       await expect(quiz.locator('.qz-fb')).toContainText(/Correct/);
       await quiz.locator('[data-act=next]').click();
