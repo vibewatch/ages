@@ -49,6 +49,9 @@ interface CardHooks {
   /** adds the event to the classroom playlist or takes it out; returns whether it is in it now */
   present?(e: HistEvent): boolean;
   inShow?(e: HistEvent): boolean;
+  /** the same for a journey */
+  presentJourney?(j: Journey): boolean;
+  journeyInShow?(j: Journey): boolean;
 }
 
 /** The phone layout (the bottom sheet), as in styles.css. */
@@ -409,10 +412,21 @@ export class Card {
     ).sort((a, b) => a.year - b.year).slice(0, 16);
   }
   private journeyBtn(p: Person): HTMLElement[] {
-    return journeysOf(p.id).map(j => this.playJourneyBtn(j));
+    return journeysOf(p.id).flatMap(j => this.playJourneyBtn(j));
   }
-  private playJourneyBtn(j: Journey): HTMLElement {
-    return h('button', { type: 'button', class: 'btn primary', 'data-act': 'journey', onclick: () => this.hooks.journey(j) }, icon('play'), h('span', { text: tr(j.title, lang) }));
+  /** A journey's play button, and beside it (for a teacher) the one that puts it in the classroom playlist. */
+  private playJourneyBtn(j: Journey): HTMLElement[] {
+    const play = h('button', { type: 'button', class: 'btn primary', 'data-act': 'journey', onclick: () => this.hooks.journey(j) }, icon('play'), h('span', { text: tr(j.title, lang) }));
+    if (!this.hooks.presentJourney) return [play];
+    const label = (on: boolean) => `${t(on ? 'pAdded' : 'pAddJourney')} · ${tr(j.title, lang)}`;
+    const on = !!this.hooks.journeyInShow?.(j);
+    const b = iconBtn('present', label(on), () => {
+      const now = this.hooks.presentJourney!(j);
+      b.classList.toggle('on', now);
+      b.title = label(now);
+      b.setAttribute('aria-label', b.title);
+    }, 'card-show-j' + (on ? ' on' : ''));
+    return [play, b];
   }
   private lifespan(p: Person): [string, string] {
     return [t(p.legend ? 'when' : p.fl ? 'active' : 'lifespan'), personYears(p, lang)];
@@ -640,7 +654,7 @@ export class Card {
       rulers.length ? this.sec(t('rulers'), true, this.yearRows(rulers.map(r => ({
         y: this.span(r.start, r.end), to: Math.round((r.start + r.end) / 2), label: h('b', { text: tr(r.name, L) }),
       })))) : null,
-      journeys.length ? this.sec(t('journeys'), true, h('div', { class: 'acts' }, ...journeys.map(j => this.playJourneyBtn(j)))) : null,
+      journeys.length ? this.sec(t('journeys'), true, h('div', { class: 'acts' }, ...journeys.flatMap(j => this.playJourneyBtn(j)))) : null,
       figures.length ? this.sec(t('figures'), true, h('div', { class: 'people' }, ...figures.map(p => this.personChip(p.name)))) : null,
       life.length ? this.sec(t('lifeOf'), true, this.lifeChips(life)) : null,
       evs.length ? this.sec(t('pEvents'), true, this.evList(evs)) : null,

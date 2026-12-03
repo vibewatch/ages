@@ -24,8 +24,21 @@ function playlistUrl(p: Playlist): string {
   const q = new URLSearchParams({ show: encodePlaylist(p.items) });
   if (p.title) q.set('st', p.title);
   q.set('lang', lang);
-  u.hash = q.toString();
+  // (the items' ~ stays as it is: escaped it takes three characters each, and a long list makes a dense QR code)
+  u.hash = q.toString().replace(/%7E/g, '~');
   return u.href;
+}
+
+const off = (b: HTMLButtonElement, disabled: boolean): HTMLButtonElement => { b.disabled = disabled; return b; };
+
+/** Where the last presentation stopped: the list (its link form) and the item on show. */
+interface PresentAt { key: string; i: number }
+const isPresentAt = (v: unknown): v is PresentAt => !!v && typeof v === 'object' && typeof (v as PresentAt).key === 'string' && Number.isInteger((v as PresentAt).i);
+/** The item a presentation of this list stopped at part-way, to go on from (0: start at the beginning — also when it
+ * stopped on the last item, the lesson done). */
+function resumeAt(p: Playlist): number {
+  const at = load<PresentAt | null>('presentAt', null, isPresentAt);
+  return at && at.key === encodePlaylist(p.items) && at.i > 0 && at.i < p.items.length - 1 ? at.i : 0;
 }
 
 /**
@@ -41,7 +54,10 @@ export class ClassroomView {
   private msg = '';
   /** "Save as my list" was pressed and would drop items of the teacher's own list: the dialog asks before replacing it */
   private asking = false;
-  onPresent: (p: Playlist) => void = () => {};
+  /** the list just cleared, until it is put back or the dialog closes */
+  private cleared: Playlist | null = null;
+  /** presents a list, from item `at` */
+  onPresent: (p: Playlist, at?: number) => void = () => {};
 
   constructor() {
     const own = load<Playlist>('playlist', { title: '', items: [] }, isPlaylist);
@@ -55,7 +71,7 @@ export class ClassroomView {
   toggle(on = this.el.hidden): void {
     if (on === this.open) return;
     this.el.hidden = !on;
-    if (on) { this.msg = ''; this.asking = false; this.render(); this.focus.opened(); } else this.focus.closed();
+    if (on) { this.msg = ''; this.asking = false; this.cleared = null; this.render(); this.focus.opened(); } else this.focus.closed();
   }
 
   /** the playlist on show: the teacher's own, or one opened from a link */
@@ -63,7 +79,7 @@ export class ClassroomView {
   private get shared(): boolean { return !!this.slots.shared; }
   private edit(p: Playlist): void { const keep = this.slots.edit(p); if (keep) save('playlist', keep); }
   // (an edit of the list on show takes back a pending "Save as my list?" question: it was about the list before the edit)
-  private set(items: PlayItem[], title = this.list.title): void { this.asking = false; this.edit({ title: cleanTitle(title), items: cleanItems(items) }); this.render(); }
+  private set(items: PlayItem[], title = this.list.title): void { this.asking = false; this.cleared = null; this.edit({ title: cleanTitle(title), items: cleanItems(items) }); this.render(); }
 
   // (a card's 课堂 button and a journey add to the teacher's own list, even while a list opened from a link is held for
   // the dialog: that one is only changed in the dialog, where it is on show)
@@ -78,7 +94,16 @@ export class ClassroomView {
     this.setOwn([...items, { k: 'e', id: e.id }]);
     return true;
   }
-  addJourney(j: Journey): void { this.setOwn([...this.slots.own.items, { k: 'j', id: j.id }]); }
+  /** Whether a journey is in the teacher's own list. */
+  hasJourney(j: Journey): boolean { return this.slots.own.items.some(x => x.k === 'j' && x.id === j.id); }
+  /** Adds a journey to the teacher's own list (or takes it out again); false when the list is full. */
+  toggleJourney(j: Journey): boolean {
+    const items = this.slots.own.items;
+    if (this.hasJourney(j)) { this.setOwn(items.filter(x => !(x.k === 'j' && x.id === j.id))); return true; }
+    if (items.length >= MAX_ITEMS) return false;
+    this.setOwn([...items, { k: 'j', id: j.id }]);
+    return true;
+  }
   /** Replaces the playlist with a chapter's events to know. */
   fromChapter(c: Chapter): void {
     const p = chapterPlaylist(c, t('pChapterTitle', { n: c.n, t: tr(c.title, lang) }));
@@ -114,6 +139,7 @@ export class ClassroomView {
     if (this.asking && (!this.shared || this.slots.keepLoses() === 0)) this.asking = false;
     this.el.setAttribute('aria-label', t('pTitle'));
     const items = this.list.items;
+    const at = resumeAt(this.list);
     const title = h('input', { type: 'text', class: 'cr-title', 'data-testid': 'classroom-title', maxlength: '60', placeholder: t('pTitlePh'), 'aria-label': t('pTitlePh') }) as HTMLInputElement;
     title.value = this.list.title;
     title.addEventListener('change', () => this.edit({ ...this.list, title: cleanTitle(title.value) }));
@@ -137,15 +163,19 @@ export class ClassroomView {
         ? h('ol', { class: 'cr-list', 'data-testid': 'classroom-list' }, ...items.map((x, i) => h('li', {},
           h('i', { text: String(i + 1) }),
           h('span', {}, h('b', { text: itemTitle(x) }), h('small', { text: itemSub(x) })),
-          iconBtn('up', t('pUp'), () => { this.set(move(items, i, -1)); this.refocus(Math.max(0, i - 1), 'cr-up'); }, 'cr-up'),
-          iconBtn('down', t('pDown'), () => { this.set(move(items, i, 1)); this.refocus(Math.min(items.length - 1, i + 1), 'cr-down'); }, 'cr-down'),
+          off(iconBtn('up', t('pUp'), () => { this.set(move(items, i, -1)); this.refocus(Math.max(0, i - 1), 'cr-up'); }, 'cr-up'), i === 0),
+          off(iconBtn('down', t('pDown'), () => { this.set(move(items, i, 1)); this.refocus(Math.min(items.length - 1, i + 1), 'cr-down'); }, 'cr-down'), i === items.length - 1),
           iconBtn('close', t('pRemove'), () => { this.set(items.filter((_, k) => k !== i)); this.refocus(Math.min(i, items.length - 2), 'cr-rm'); }, 'cr-rm'))))
         : h('p', { class: 'cr-empty', text: t('pEmpty') }),
       h('div', { class: 'rp-acts' },
-        h('button', { type: 'button', class: 'btn primary', 'data-act': 'present', disabled: !items.length, onclick: () => { this.toggle(false); this.onPresent(this.list); } },
-          icon('play'), h('span', { text: t('pStart') })),
+        // a presentation of this list that ended part-way (Esc, a clicker's key, a reload) goes on where it stopped
+        h('button', { type: 'button', class: 'btn primary', 'data-act': 'present', disabled: !items.length, onclick: () => { this.toggle(false); this.onPresent(this.list, at); } },
+          icon('play'), h('span', { text: at ? t('pResume', { n: at + 1 }) : t('pStart') })),
+        at ? h('button', { type: 'button', class: 'btn', 'data-act': 'present-restart', onclick: () => { this.toggle(false); this.onPresent(this.list, 0); } , text: t('pRestart') }) : null,
         h('button', { type: 'button', class: 'btn', 'data-act': 'present-link', disabled: !items.length, text: t('pLink'), onclick: () => void this.copy(msg) }),
-        items.length ? h('button', { type: 'button', class: 'btn ghost', 'data-act': 'present-clear', text: t('pClear'), onclick: () => this.set([], '') }) : null),
+        // clearing is one press, so it can be taken back while the dialog stays open
+        items.length ? h('button', { type: 'button', class: 'btn ghost', 'data-act': 'present-clear', text: t('pClear'), onclick: () => this.clear() })
+          : this.cleared ? h('button', { type: 'button', class: 'btn ghost', 'data-act': 'present-unclear', text: t('pUndoClear'), onclick: () => this.unclear() }) : null),
       msg,
       h('p', { class: 'rp-note', text: t('pKeys') }));
   }
@@ -154,7 +184,24 @@ export class ClassroomView {
    * goes to the next one's remove button (the title, once the list is empty). */
   private refocus(i: number, cls: string): void {
     const row = this.box.querySelectorAll('.cr-list > li')[i];
-    (row?.querySelector<HTMLElement>(`.${cls}`) ?? this.box.querySelector<HTMLElement>('.cr-title'))?.focus({ preventScroll: true });
+    // (an item moved to the top or the bottom: its arrow that way is off, so focus takes the other one)
+    const other = cls === 'cr-up' ? 'cr-down' : cls === 'cr-down' ? 'cr-up' : cls;
+    (row?.querySelector<HTMLElement>(`.${cls}:not(:disabled)`) ?? row?.querySelector<HTMLElement>(`.${other}:not(:disabled)`)
+      ?? this.box.querySelector<HTMLElement>('.cr-title'))?.focus({ preventScroll: true });
+  }
+
+  private clear(): void {
+    const was = this.list;
+    this.set([], '');
+    this.cleared = was;
+    this.render();
+    this.box.querySelector<HTMLElement>('[data-act=present-unclear]')?.focus({ preventScroll: true });
+  }
+  private unclear(): void {
+    const p = this.cleared;
+    if (!p) return;
+    this.set(p.items, p.title);
+    this.box.querySelector<HTMLElement>('[data-act=present-clear]')?.focus({ preventScroll: true });
   }
 
   private async copy(msg: HTMLElement): Promise<void> {
@@ -181,10 +228,16 @@ export class Presenter {
   private list: Playlist = { title: '', items: [] };
   private i = 0;
   on = false;
+  /** the screen blacked out (B or ., a clicker's blank-screen key), over everything; any key or a click brings it back */
+  readonly shade: HTMLElement;
 
   constructor(private hooks: PresenterHooks) {
     this.el = h('section', { class: 'present', hidden: true, 'data-testid': 'presenter', role: 'region', 'aria-label': t('pTitle') });
+    this.shade = h('div', { class: 'pr-black', hidden: true, 'data-testid': 'presenter-black', onclick: () => this.blank(false) });
   }
+
+  get black(): boolean { return !this.shade.hidden; }
+  blank(on = !this.black): void { this.shade.hidden = !(on && this.on); }
 
   get index(): number { return this.i; }
   get item(): PlayItem | undefined { return this.list.items[this.i]; }
@@ -200,15 +253,21 @@ export class Presenter {
   stop(): void {
     if (!this.on) return;
     this.on = false;
+    this.blank(false);
     this.el.hidden = true;
     this.hooks.exit();
   }
 
   step(dir: 1 | -1): void { this.go(this.i + dir); }
+  /** to the first item, or the last */
+  end(last: boolean): void { this.go(last ? this.list.items.length - 1 : 0); }
 
   go(i: number): void {
     if (!this.on) return;
+    this.blank(false);
     this.i = Math.max(0, Math.min(this.list.items.length - 1, i));
+    // (remembered, so a presentation left by mistake — or the page reloaded — goes on from here)
+    save('presentAt', { key: encodePlaylist(this.list.items), i: this.i } satisfies PresentAt);
     const x = this.item!;
     if (x.k === 'e') { const e = EVENT.get(x.id); if (e) this.hooks.event(e); } else { const j = journey(x.id); if (j) this.hooks.journey(j); }
     this.render();

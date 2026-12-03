@@ -95,6 +95,8 @@ export class App {
       open: e => this.openEvent(e),
       present: e => { this.classroom.toggleEvent(e); return this.classroom.has(e); },
       inShow: e => this.classroom.has(e),
+      presentJourney: j => { this.classroom.toggleJourney(j); return this.classroom.hasJourney(j); },
+      journeyInShow: j => this.classroom.hasJourney(j),
       era: id => this.openEra(id),
       place: p => this.openPlace(p),
       lesson: l => this.startLesson(l),
@@ -212,10 +214,10 @@ export class App {
       journey: j => { this.stopStory(); void this.playJourney(j); },
       exit: () => this.endPresent(),
     });
-    this.classroom.onPresent = p => this.present(p);
+    this.classroom.onPresent = (p, at) => this.present(p, at);
     this.shell = new Shell(this.root, {
       atlas: this.atlas, timeline: this.timeline, period: this.period, hub: this.hub, settings: this.settings, search: this.search,
-      trail: this.trail, caption: this.caption, music: this.music, lowfx: this.lowfx, qualityAuto: this.qualityAuto, dialogs: [this.learn.el, this.help.el, this.report.el, this.classroom.el, this.presenter.el, this.pro.el],
+      trail: this.trail, caption: this.caption, music: this.music, lowfx: this.lowfx, qualityAuto: this.qualityAuto, dialogs: [this.learn.el, this.help.el, this.report.el, this.classroom.el, this.presenter.el, this.presenter.shade, this.pro.el],
       // the stack's root is the learning path
       views: [
         { el: this.path.el, close: () => this.showPath(false) },
@@ -277,7 +279,7 @@ export class App {
   // ------------------------------------------------------------------------------------------------ classroom
 
   /** Presentation mode: the map for a projector, one playlist item at a time. */
-  present(p: Playlist): void {
+  present(p: Playlist, from = 0): void {
     // (what had focus — the classroom dialog's opener — gets it back when the presentation ends, if it is still on show)
     const at = document.activeElement;
     this.presentFrom = at instanceof HTMLElement && at !== document.body && !this.presenter.el.contains(at) ? at : this.presentFrom;
@@ -291,7 +293,7 @@ export class App {
     this.showPath(false, false);
     this.shell.pop(null);
     this.root.classList.add('present-on');
-    this.presenter.start(p);
+    this.presenter.start(p, from);
   }
 
   private presentEvent(e: HistEvent): void {
@@ -1071,7 +1073,12 @@ export class App {
     // presenting: arrows and a clicker's Page Up / Down move through the playlist, P plays the story, Esc leaves
     if (this.presenter.on && !e.altKey && !e.metaKey && !e.ctrlKey) {
       const k = e.key;
+      // the screen blacked out: Esc, B or . bring it back (Esc does not also leave); another key acts as well
+      if (this.presenter.black && (k === 'Escape' || k === 'b' || k === 'B' || k === '.')) { this.presenter.blank(false); e.preventDefault(); return; }
+      this.presenter.blank(false);
       if (k === 'Escape') { if (this.player.state !== 'idle') this.stopStory(); else this.presenter.stop(); }
+      else if (k === 'b' || k === 'B' || k === '.') this.presenter.blank(true);
+      else if (k === 'Home' || k === 'End') this.presenter.end(k === 'End');
       else if (k === 'ArrowRight' || k === 'PageDown' || k === 'ArrowDown') this.presenter.step(1);
       else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'ArrowUp') this.presenter.step(-1);
       else if (k === 'p' || k === 'P' || (k === 'Enter' && !(e.target as HTMLElement).closest('button'))) this.presenter.play();

@@ -1532,6 +1532,12 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 .pl-present .ic { width: 16px; height: 16px; fill: currentColor; }
 .pl-present:hover { color: var(--zhu-ink); box-shadow: inset 0 0 0 1px var(--zhu); }
 .card-show.on { color: var(--zhu-ink); }
+.acts .card-show-j { width: 28px; height: 28px; }
+.acts .card-show-j .ic { width: 16px; height: 16px; }
+.cr-list .ib:disabled { opacity: .3; pointer-events: none; }
+/* B or . while presenting: the projector goes black (a click brings the map back) */
+.pr-black { position: fixed; inset: 0; z-index: 95; background: #000; cursor: none; }
+.pr-black[hidden] { display: none; }
 
 /* presenting: the map for a projector — no side panel or toolbar, one big caption */
 #app.present-on .app-col { display: none; }
@@ -1941,7 +1947,8 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
   .view-head .ib, .quiz header .ib, .modal-box header .ib { width: 40px; height: 40px; }
   .seg button, .tabs button, .ch-kind-chip { min-height: 36px; }
   /* the card's actions (play, Wikipedia, learned), the story controls, the episode's map chips */
-  .card .acts .btn { height: 40px; }
+  .card .acts .btn, .card .acts .card-show-j { height: 40px; }
+  .card .acts .card-show-j { width: 40px; }
   .caption .ib { width: 40px; height: 40px; }
   .ep-map, .c-backup-btn, .ls-acts .btn, .qz-row select { min-height: 36px; }
   /* the story caption: the text takes the full width, its controls a row under it (not a narrow column beside them) */
