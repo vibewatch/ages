@@ -705,6 +705,7 @@ test.describe('Ages atlas', () => {
 
   test('classroom: a chapter becomes a playlist, presents on the map with a clicker, and opens from its link', async ({ page, context }) => {
     const errs = watchErrors(page);
+    await mockWikipedia(page);
     await openApp(page, 'y=600&lang=en');
     const path = page.locator('[data-testid=path]');
     if (!(await path.isVisible())) await page.locator('.b-path').click();
@@ -720,23 +721,87 @@ test.describe('Ages atlas', () => {
     const order = await page.evaluate(() => (window as any).__atlas.classroom.list.items.map((x: any) => x.id));
     expect(order.slice(0, 2)).toEqual([keys[1], keys[0]]);
 
+    // what the teacher opens in front of the class is not recorded as their own learning
+    const learning = () => page.evaluate(() => { const p = (window as any).__atlas.progress; return JSON.stringify([p.mastery, p.days, [...p.watched], [...p.learned]]); });
+    const before = await learning();
     await dlg.locator('[data-act=present]').click();
     const pr = page.locator('[data-testid=presenter]');
+    const n = pr.locator('[data-testid=presenter-n]');
     await expect(pr).toBeVisible();
     await expect(page.locator('#app')).toHaveClass(/present-on/);
     await expect(page.locator('.panel')).toBeHidden();
-    await expect(pr.locator('[data-testid=presenter-n]')).toHaveText(`1 / ${keys.length}`);
+    await expect(n).toHaveText(`1 / ${keys.length}`);
     await expect.poll(() => page.evaluate(() => (window as any).__atlas.atlas.selected?.id)).toBe(order[0]);
     // a clicker sends Page Down / Page Up
     await page.keyboard.press('PageDown');
-    await expect(pr.locator('[data-testid=presenter-n]')).toHaveText(`2 / ${keys.length}`);
+    await expect(n).toHaveText(`2 / ${keys.length}`);
     await expect.poll(() => page.evaluate(() => (window as any).__atlas.atlas.selected?.id)).toBe(order[1]);
     await shot(page, 'desktop-present');
     await page.keyboard.press('PageUp');
-    await expect(pr.locator('[data-testid=presenter-n]')).toHaveText(`1 / ${keys.length}`);
+    await expect(n).toHaveText(`1 / ${keys.length}`);
+    // Home / End jump to the first and last items
+    await page.keyboard.press('End');
+    await expect(n).toHaveText(`${keys.length} / ${keys.length}`);
+    await page.keyboard.press('Home');
+    await expect(n).toHaveText(`1 / ${keys.length}`);
+    // B blacks the screen out; B brings it back, another key brings it back and acts, a click brings it back
+    const black = page.locator('[data-testid=presenter-black]');
+    await page.keyboard.press('b');
+    await expect(black).toBeVisible();
+    await page.keyboard.press('b');
+    await expect(black).toBeHidden();
+    await page.keyboard.press('b');
+    await expect(black).toBeVisible();
+    await page.keyboard.press('ArrowRight');
+    await expect(black).toBeHidden();
+    await expect(n).toHaveText(`2 / ${keys.length}`);
+    await page.keyboard.press('.');
+    await expect(black).toBeVisible();
+    await black.click();
+    await expect(black).toBeHidden();
+    await expect(pr).toBeVisible();
+    await expect(page.locator('#app')).toHaveClass(/present-on/);
+    // I opens the current event's card over the map, W its article; Esc folds the article, then closes the card
+    const app = page.locator('#app');
+    await page.keyboard.press('i');
+    await expect(app).toHaveClass(/present-card/);
+    await expect(page.locator('.card-main')).toBeVisible();
+    expect(await page.evaluate(() => (window as any).__atlas.card.event?.id)).toBe(order[1]);
+    await page.keyboard.press('Escape');
+    await expect(app).not.toHaveClass(/present-card/);
+    await expect(pr).toBeVisible();
+    await page.keyboard.press('w');
+    await expect(page.locator('.reader')).toBeVisible();
+    await expect(page.locator('.reader')).toContainText('is a mock article used in tests.');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.reader')).toBeHidden();
+    await expect(page.locator('.card-main')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(app).not.toHaveClass(/present-card/);
+    await expect(app).toHaveClass(/present-on/);
+    await expect(n).toHaveText(`2 / ${keys.length}`);
+    expect(await page.evaluate(() => (window as any).__atlas.progress.paused)).toBe(true);
     await page.keyboard.press('Escape');
     await expect(pr).toBeHidden();
     await expect(page.locator('#app')).not.toHaveClass(/present-on/);
+    expect(await page.evaluate(() => (window as any).__atlas.progress.paused)).toBe(false);
+    expect(await learning()).toBe(before);
+    // opened again, the classroom goes on from the item the presentation stopped at
+    await page.evaluate(() => (window as any).__atlas.classroom.toggle(true));
+    await expect(dlg.locator('[data-act=present]')).toHaveText('Resume at item 2');
+    await dlg.locator('[data-act=present]').click();
+    await expect(n).toHaveText(`2 / ${keys.length}`);
+    await page.keyboard.press('Escape');
+    await expect(pr).toBeHidden();
+    // clearing the list can be taken back
+    await page.evaluate(() => (window as any).__atlas.classroom.toggle(true));
+    await dlg.locator('[data-act=present-clear]').click();
+    await expect(dlg.locator('[data-testid=classroom-list] li')).toHaveCount(0);
+    await dlg.locator('[data-act=present-unclear]').click();
+    await expect(dlg.locator('[data-testid=classroom-list] li')).toHaveCount(keys.length);
+    expect(await page.evaluate(() => (window as any).__atlas.classroom.list.items.map((x: any) => x.id))).toEqual(order);
+    await page.keyboard.press('Escape');
+    await expect(dlg).toBeHidden();
 
     // an event card adds itself to the playlist
     await page.evaluate(() => { location.hash = 'e=qin_unify&lang=en'; });
@@ -767,6 +832,12 @@ test.describe('Ages atlas', () => {
     await page.keyboard.press('End');
     await expect(pr.locator('.pr-t')).toHaveText('Qin conquers the six states');
     await expect(pr.locator('.pr-q')).toBeVisible();
+    // I on an episode opens its reading over the map; Esc closes it and the presentation goes on
+    await page.keyboard.press('i');
+    await expect(page.locator('[data-testid=episode]')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(app).not.toHaveClass(/present-card/);
+    await expect(pr.locator('.pr-t')).toHaveText('Qin conquers the six states');
     await page.keyboard.press('Escape');
     await expect(pr).toBeHidden();
     // a lesson link followed with the classroom open: the dialog closes and the lesson is not left under it
