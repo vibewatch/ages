@@ -243,7 +243,8 @@ export type StoryStep =
   /** a camera shot around lon/lat (default: the current target); `heading` in degrees, 0 = looking north */
   | { do: 'shot'; shot: Shot; lon?: number; lat?: number; heading?: number; dur?: number; par?: boolean }
   /** ships in V formation along `pts`, with wakes; at sea no line is drawn, on a river (`river: true`) the route stroke too */
-  | { do: 'fleet'; pts: LonLat[]; dur: number; color?: string; count?: number; model?: 'junk' | 'warship' | 'fireship' | 'boat' | 'redboat'; label?: I18n; follow?: boolean; keep?: boolean; par?: boolean; river?: boolean }
+  | { do: 'fleet'; pts: LonLat[]; dur: number; color?: string; count?: number; model?: 'junk' | 'warship' | 'fireship' | 'boat' | 'redboat';
+      /** 'ironclad': the warship gets steam funnels (the 1890s navies) */ style?: 'ironclad'; label?: I18n; follow?: boolean; keep?: boolean; par?: boolean; river?: boolean }
   /** the map of `year` spreads outwards from lon/lat (conquest, unification, revolution) */
   | { do: 'wipe'; year: Year; lon: number; lat: number; dur?: number; color?: string; par?: boolean }
   /** a cinematic title card (event name, year) */
