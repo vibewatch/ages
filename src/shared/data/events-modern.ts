@@ -413,7 +413,7 @@ export const EVENTS_MODERN: HistEvent[] = [
       'In 2001 China, Russia, Kazakhstan, Kyrgyzstan, Tajikistan and Uzbekistan founded the Shanghai Cooperation Organisation on the “Shanghai Spirit” of mutual trust, mutual benefit, equality, consultation, respect for diverse civilisations and common development.'],
     p: [['2001年上海成立', 'founded in Shanghai, 2001'], ['六个创始成员国', 'six founding members'], ['“上海精神”', 'the “Shanghai Spirit”']],
     wiki: ['上海合作组织', 'Shanghai Cooperation Organisation'] }),
-  ev({ id: 'wto', y: 2001, k: 'economy', at: 'shanghai', w: 2, m: 'junk', c: 'g8b.4 hs1.10',
+  ev({ id: 'wto', y: 2001, k: 'economy', at: 'shanghai', w: 2, m: 'factory', c: 'g8b.4 hs1.10',
     t: ['加入世界贸易组织', 'China joins the WTO'],
     s: ['2001年中国正式加入世界贸易组织，对外开放进入新阶段。',
       'China joined the World Trade Organization in 2001, opening a new stage of opening-up.'],
