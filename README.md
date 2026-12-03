@@ -69,13 +69,13 @@ node -e "const s=require('fs').readFileSync('index.html','utf8').match(/<script>
 ## Tests
 ```bash
 npm run typecheck      # both tsconfigs: tsconfig.json (app) and tsconfig.node.json (scripts, tests)
-npm test               # Vitest, 346 tests: data integrity, textbook tags, text invariants, no lines across the sea, timeline/search/quiz logic, CSP, model builders
+npm test               # Vitest, 347 tests: data integrity, textbook tags, text invariants, no lines across the sea, timeline/search/quiz logic, CSP, model builders
 npm run test:e2e       # Playwright, 33 tests (desktop + mobile); see below for headless Linux
 npm run test:all
 ```
 Both configs are strict with `noUnusedLocals`, `noUnusedParameters`, `noImplicitReturns`, `noImplicitOverride` and `noFallthroughCasesInSwitch`. The node config also sets `erasableSyntaxOnly` (Node runs the TypeScript directly), and the tests pull client code (scene classes, the speech stub) into it, so anything a test imports may not use constructor parameter properties, enums or namespaces; write fields instead.
 
-`tests/unit/text.test.ts` walks every export in `src/shared/data` and checks each `{ zh, en }` pair: non-empty and trimmed, no Chinese in English, full-width punctuation and curly quotes in Chinese, curly double quotes in English, balanced brackets and quotes, no doubled words or punctuation, sentences that start with a capital and end with a stop, whole non-zero years in order and coordinates on the map. `tests/unit/episodes.test.ts` also fails if an episode check's right answer is strictly the longest option in more than 40 % of checks.
+`tests/unit/text.test.ts` walks every export in `src/shared/data` and checks each `{ zh, en }` pair: non-empty and trimmed, no Chinese in English, full-width punctuation and curly quotes in Chinese, curly double quotes in English, balanced brackets and quotes, no doubled words or punctuation, sentences that start with a capital and end with a stop, whole non-zero years in order and coordinates on the map. `tests/unit/episodes.test.ts` and `tests/unit/course.test.ts` also fail if the right answer gives itself away by length: it may be the longest option in at most 12 % of episode checks and 20 % of lesson checks per language, and never 1.5× longer than every wrong option in both languages.
 WebGL in containers needs a display and SwiftShader. Run `xvfb-run -a npx playwright test`. The e2e suite saves screenshots in `docs/assets/screenshots/`; set `AGES_SCREENSHOTS_DIR` to write them elsewhere.
 
 ## Project layout
