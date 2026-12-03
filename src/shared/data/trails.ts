@@ -38,9 +38,9 @@ export const TRAILS: Trail[] = [
         note: { zh: '盘庚迁殷后商朝稳定近三百年，留下甲骨文档案与后母戊鼎。', en: 'King Pangeng stabilized the Shang court at Yin, preserving oracle-bone archives and monumental bronzes.' },
       },
       {
-        event: 'muye',
+        event: 'pingwang',
         place: 'xian',
-        year: -1046,
+        year: -770,
         title: { zh: '西周镐京与东周洛邑', en: 'Western Zhou Haojing & Eastern Zhou Luoyi' },
         note: { zh: '西周定都关中丰镐，前770年平王东迁洛邑，确立“关中—洛阳”双轴传统。', en: 'Western Zhou ruled from Haojing in Guanzhong before moving east to Luoyi in 770 BCE, establishing the Chang’an–Luoyang axis.' },
       },
@@ -130,6 +130,12 @@ export const TRAILS: Trail[] = [
         title: { zh: '郑和七下西洋', en: 'Seven Voyages of Zheng He' },
         note: { zh: '1405—1433年庞大船队远航占城、满剌加、古里乃至东非木骨都束，将古代官方航海推向顶峰。', en: 'Between 1405 and 1433 Zheng He’s treasure fleets sailed across the Indian Ocean to Hormuz, Aden, and the East African coast.' },
       },
+      {
+        event: 'belt_road',
+        year: 2013,
+        title: { zh: '“一带一路”倡议', en: 'The Belt and Road Initiative' },
+        note: { zh: '2013年中国提出共建“丝绸之路经济带”和“21世纪海上丝绸之路”，让古老的陆海商路在新时代重新连通沿线各国。', en: 'In 2013 China proposed the Silk Road Economic Belt and the 21st-Century Maritime Silk Road, renewing the old land and sea routes as links with partner countries.' },
+      },
     ],
   },
   {
@@ -179,6 +185,12 @@ export const TRAILS: Trail[] = [
         year: 1069,
         title: { zh: '北宋王安石变法', en: 'Wang Anshi’s New Policies' },
         note: { zh: '以青苗法、募役法、方田均税法与保甲法整顿财政军政，尝试以国家信用调控农业与商业。', en: 'Green-Sprout rural loans, hired service, and cadastral surveys sought to raise state revenue and ease the Song’s fiscal strains.' },
+      },
+      {
+        event: 'wuxu',
+        year: 1898,
+        title: { zh: '戊戌变法', en: 'The Hundred Days’ Reform' },
+        note: { zh: '甲午战败后，光绪帝采纳康有为、梁启超等人的主张变法图强，仅103天即被慈禧太后扼杀，京师大学堂得以保留。', en: 'After the defeat by Japan, the Guangxu Emperor took up Kang Youwei and Liang Qichao’s plans to modernize the state; Cixi ended the reforms after 103 days, though the Imperial University survived.' },
       },
       {
         event: 'third_plenum',
@@ -290,7 +302,7 @@ export const TRAILS: Trail[] = [
         event: 'zhuzang',
         year: 1727,
         title: { zh: '清代多民族版图奠定', en: 'Qing Multi-Ethnic Realm Consolidated' },
-        note: { zh: '清朝联蒙治藏、设伊犁将军与驻藏大臣，“一座避暑山庄，胜抵十万雄兵”，奠定近代中国疆域。', en: 'Through alliance banners, the Ili General, and Ambans in Lhasa, the Qing unified Inner Asia and China Proper into a single realm.' },
+        note: { zh: '清朝联蒙治藏、设伊犁将军与驻藏大臣，“一座避暑山庄，胜抵十万雄兵”，奠定近代中国疆域。', en: 'Through alliance banners, the Ili General, and Ambans in Lhasa, the Qing brought Mongolia, Xinjiang and Tibet into one realm with the interior provinces.' },
       },
     ],
   },

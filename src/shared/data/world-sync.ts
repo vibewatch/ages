@@ -51,7 +51,7 @@ export const WORLD_MILESTONES: WorldMilestone[] = [
     end: -1595,
     region: { zh: '古巴比伦', en: 'Babylonia' },
     title: { zh: '古巴比伦王国与《汉谟拉比法典》', en: 'Old Babylonian Empire & Code of Hammurabi' },
-    summary: { zh: '汉谟拉比统一两河流域中下游，颁布刻于黑色玄武岩柱上的《汉谟拉比法典》，与夏商之际大致同期。', en: 'Hammurabi united Mesopotamia and promulgated his basalt-stele law code, contemporaneous with the Xia–Shang transition.' },
+    summary: { zh: '汉谟拉比统一两河流域中下游，颁布刻于黑色玄武岩柱上的《汉谟拉比法典》，约与中国夏朝后期同时。', en: 'Hammurabi united Mesopotamia and promulgated his basalt-stele law code, around the time of China’s later Xia.' },
     wiki: { zh: '汉谟拉比法典', en: 'Code of Hammurabi' },
   },
   {
@@ -177,7 +177,7 @@ export const WORLD_MILESTONES: WorldMilestone[] = [
     end: 1913,
     region: { zh: '欧美 · 日本', en: 'Europe, US & Japan' },
     title: { zh: '第二次工业革命、俄国农奴制改革（1861）与日本明治维新（1868）', en: 'Second Industrial Revolution, Russia’s Emancipation Reform (1861) & Japan’s Meiji Restoration (1868)' },
-    summary: { zh: '电力、内燃机与铁路网重塑全球工业格局；1868年日本明治维新走上工业化与对外扩张道路，与晚清洋务运动、甲午战争直接交织。', en: 'Electricity, the internal combustion engine and railway networks reshaped world industry; Japan’s 1868 Meiji Restoration set it on a course of industrialization and expansion that ran alongside Late Qing’s Self-Strengthening Movement and met it in the Sino-Japanese War of 1894.' },
+    summary: { zh: '电力、内燃机与铁路网重塑全球工业格局；1868年日本明治维新走上工业化与对外扩张道路，与晚清洋务运动、甲午战争直接交织。', en: 'Electricity, the internal combustion engine and railway networks reshaped world industry; Japan’s 1868 Meiji Restoration set it on a course of industrialization and expansion that ran alongside the late Qing Self-Strengthening Movement and met it in the Sino-Japanese War of 1894.' },
     wiki: { zh: '明治维新', en: 'Meiji Restoration' },
   },
   {
@@ -186,17 +186,26 @@ export const WORLD_MILESTONES: WorldMilestone[] = [
     end: 1945,
     region: { zh: '全球', en: 'Global' },
     title: { zh: '第一次世界大战、十月革命（1917）、大萧条与世界反法西斯战争', en: 'WWI, 1917 October Revolution, Great Depression & WWII' },
-    summary: { zh: '1919年巴黎和会引发中国五四运动；1931—1945年中国抗日战争开辟世界反法西斯战争东方主战场，与盟军共同赢得二战胜利并创立联合国。', en: 'The 1919 Paris Peace Conference sparked China’s May Fourth Movement, and China’s 1931–1945 War of Resistance formed the main eastern theater of the Allied victory in WWII and the founding of the UN.' },
+    summary: { zh: '1919年巴黎和会引发中国五四运动；1931—1945年中国抗日战争开辟世界反法西斯战争东方主战场，与盟军共同赢得二战胜利并创立联合国。', en: 'The 1919 Paris Peace Conference sparked China’s May Fourth Movement; China’s 1931–1945 War of Resistance was the main eastern theater of the World Anti-Fascist War, and China shared in the Allied victory and the founding of the UN.' },
     wiki: { zh: '第二次世界大战', en: 'World War II' },
   },
   {
     id: 'cold_war_information',
     year: 1946,
-    end: 2025,
+    end: 1991,
     region: { zh: '全球', en: 'Global' },
     title: { zh: '亚非拉民族独立浪潮、冷战与第三次科技（信息）革命', en: 'Decolonization, the Cold War & the Third Technological (Information) Revolution' },
-    summary: { zh: '1955年万隆会议推动亚非团结，计算机、航天与互联网开启信息时代，中国通过改革开放与加入世贸组织深度融入全球经济体系。', en: 'Postwar decolonization (Bandung 1955), spaceflight, semiconductors, and the internet transformed the world as China’s post-1978 Reform and Opening and 2001 WTO accession reshaped global trade.' },
-    wiki: { zh: '信息时代', en: 'Information Age' },
+    summary: { zh: '美苏两大阵营长期冷战对峙，1955年万隆会议推动亚非团结，殖民体系瓦解；计算机、航天与原子能技术开启第三次科技革命。1978年起中国实行改革开放。', en: 'The US and Soviet blocs faced off in the Cold War while Asian and African nations won independence (Bandung 1955) and the colonial empires fell apart; computers, spaceflight and atomic energy opened the Third Technological Revolution. From 1978 China turned to Reform and Opening.' },
+    wiki: { zh: '冷战', en: 'Cold War' },
+  },
+  {
+    id: 'post_cold_war_global',
+    year: 1991,
+    end: 2025,
+    region: { zh: '全球', en: 'Global' },
+    title: { zh: '冷战结束、经济全球化与互联网时代', en: 'After the Cold War: globalization & the Internet age' },
+    summary: { zh: '1991年苏联解体，冷战结束，世界格局朝多极化方向发展；互联网与移动通信普及全球，经济全球化深入发展，中国2001年加入世界贸易组织，2013年提出“一带一路”倡议。', en: 'The Soviet Union broke up in 1991, ending the Cold War, and the world moved towards multipolarity; the internet and mobile phones spread worldwide and economic globalization deepened, as China joined the WTO in 2001 and proposed the Belt and Road Initiative in 2013.' },
+    wiki: { zh: '全球化', en: 'Globalization' },
   },
 ];
 
