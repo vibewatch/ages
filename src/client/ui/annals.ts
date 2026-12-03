@@ -61,6 +61,8 @@ export class Annals {
   private speedBtn: HTMLButtonElement;
   private detailBtn: HTMLButtonElement;
   private rows: Row[] = [];
+  /** `--line-n`, cached until the next measure() */
+  private lineN?: number;
   private sections: { era: Era; el: HTMLElement }[] = [];
   private active = -1;
   private selected: string | null = null;
@@ -230,6 +232,7 @@ export class Annals {
 
   /** Row positions and the ruler, after a build, a resize or an entry opening. `keep` holds the year at the line. */
   private measure(keep: boolean): void {
+    this.lineN = undefined;
     if (!this.rows.length) return;
     for (const r of this.rows) r.top = r.el.offsetTop;
     const H = this.stream.scrollHeight || 1, rh = this.ruler.clientHeight;
@@ -256,7 +259,10 @@ export class Annals {
 
   /** where on the stream the "now" line sits (px from its top) */
   private lineAt(): number {
-    return (this.stream.clientHeight * (parseFloat(getComputedStyle(this.el).getPropertyValue('--line-n')) || LINE_N_DEFAULT)) / 100;
+    // --line-n changes only with a breakpoint, which comes with a resize and so a measure(): read once per measure, as
+    // getComputedStyle on a scroll or a set forces a style pass over the whole list (~0.9 s at boot)
+    this.lineN ??= parseFloat(getComputedStyle(this.el).getPropertyValue('--line-n')) || LINE_N_DEFAULT;
+    return (this.stream.clientHeight * this.lineN) / 100;
   }
 
   /** The stream position of a year: the selected entry's own row when it is of that year, else between two rows. */
