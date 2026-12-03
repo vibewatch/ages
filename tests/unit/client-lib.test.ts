@@ -417,6 +417,53 @@ describe('hostile input', () => {
     expect(decodePlaylist(Array(10_000).fill('e.qin_unify').join('~'))).toEqual([{ k: 'e', id: 'qin_unify' }]);
   });
 
+  it('paused (the teacher presenting), Progress records nothing; resumed, it records again', () => {
+    const store = new Map<string, string>();
+    vi.stubGlobal('localStorage', { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => store.set(k, v) });
+    const p = new Progress();
+    p.addMistake('when:chibi');
+    p.toggleLearned('chibi');
+    const before = new Map(store);
+    let repaints = 0;
+    p.onMastery = () => { repaints++; };
+    p.paused = true;
+    p.see('qin_unify');
+    p.answer('when:zhenguan', false, ['zhenguan']);
+    p.answer('when:chibi', true, ['chibi']);
+    p.watch('qin_unify');
+    expect(p.toggleLearned('chibi')).toBe(true);
+    expect(p.toggleLearned('qin_unify')).toBe(false);
+    p.addMistake('zhenguan');
+    p.resolveMistake('when:chibi');
+    p.saveLessonStep('g7a-3', 'check', 1, [true]);
+    p.clearLessonStep();
+    p.score('g7a-01-early-humans', 5, 5);
+    p.quiz(90);
+    // nothing changed, in memory or on the device, and the map was not told to repaint
+    expect(store).toEqual(before);
+    expect(repaints).toBe(0);
+    expect(p.mastery).toEqual({});
+    expect(p.days).toEqual({});
+    expect([...p.watched]).toEqual([]);
+    expect([...p.learned]).toEqual(['chibi']);
+    expect([...p.mistakes]).toEqual(['when:chibi']);
+    expect(p.lastLesson).toBeNull();
+    expect(p.scores).toEqual({});
+    expect(p.best).toBe(0);
+    // the presentation over: the same actions count again
+    p.paused = false;
+    p.see('qin_unify');
+    p.answer('when:chibi', true, ['chibi']);
+    p.watch('qin_unify');
+    p.quiz(90);
+    expect(p.mastery.qin_unify?.s).toBeTypeOf('number');
+    expect(p.mastery.chibi).toBeDefined();
+    expect(p.mistakes.has('when:chibi')).toBe(false);
+    expect(p.watched.has('qin_unify')).toBe(true);
+    expect(p.best).toBe(90);
+    expect(repaints).toBe(2);
+  });
+
   it('a hand-made backup cannot pollute prototypes or smuggle in bad entries', () => {
     const store = new Map<string, string>();
     vi.stubGlobal('localStorage', { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => store.set(k, v) });

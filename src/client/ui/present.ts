@@ -250,6 +250,9 @@ interface PresenterHooks {
   journey: (j: Journey) => void;
   /** shows an episode's map: its year (`year`, else its first map state) and its frame */
   episode: (ep: Episode, year?: Year) => void;
+  /** opens (or closes again) the event's card — or the episode's reading — over the presentation; `wiki`: the event's
+   * Wikipedia article */
+  info: (x: HistEvent | Episode, wiki: boolean) => void;
   exit: () => void;
 }
 
@@ -319,6 +322,13 @@ export class Presenter {
     if (e && hasStory(e)) this.hooks.play(e);
   }
 
+  /** The current event's card (I) or its Wikipedia article (W), or the episode's reading (I), over the presentation. */
+  info(wiki = false): void {
+    const x = this.item;
+    const it = x?.k === 'e' ? EVENT.get(x.id) : x?.k === 'p' && !wiki ? EPISODE.get(x.id) : undefined;
+    if (this.on && it) this.hooks.info(it, wiki);
+  }
+
   render(): void {
     if (!this.on) return;
     this.el.setAttribute('aria-label', t('pTitle'));
@@ -343,6 +353,7 @@ export class Presenter {
         iconBtn('prev', t('prev'), () => this.step(-1), 'pr-prev'),
         e && hasStory(e) ? h('button', { type: 'button', class: 'btn primary pr-play', 'data-act': 'present-play', onclick: () => this.play() }, icon('play'), h('span', { text: t('pPlay') })) : null,
         iconBtn('next', t('next'), () => this.step(1), 'pr-next'),
+        e || ep ? h('button', { type: 'button', class: 'btn pr-info', 'data-act': 'present-info', 'aria-keyshortcuts': 'I', text: t('pInfo'), onclick: () => this.info() }) : null,
         h('button', { type: 'button', class: 'btn ghost pr-exit', 'data-act': 'present-exit', text: t('pExit'), onclick: () => this.stop() })),
       h('i', { class: 'pr-bar', 'aria-hidden': 'true' }, h('b', { style: `width:${((this.i + 1) / n) * 100}%` })));
     (this.el.querySelector<HTMLElement>('.pr-next') ?? this.el).focus({ preventScroll: true });

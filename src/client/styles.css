@@ -1557,6 +1557,19 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 .pr-ctl .pr-play { display: inline-flex; align-items: center; gap: 6px; }
 .pr-ctl .pr-play .ic { width: 16px; height: 16px; fill: currentColor; }
 .pr-ctl .pr-exit { margin-left: auto; }
+/* I or W while presenting: the current event's card (or its article) over the projected map, in the column's place at
+   the right, wider and on the projector's type scale taken further up (its summary as large as the presenter's), whatever
+   the screen, to be read from the back of the room; the column's own head, "now" and tabs stay hidden (Esc goes back to the presentation) */
+#app.present-on.present-card .app-col { display: flex; --t-2xs: 15px; --t-xs: 17px; --t-s: 19px; --t-m: 21px; --t-l: 23px; --t-xl: 27px; --t-2xl: 36px; }
+#app.present-on.present-card :is(.col-grip, .col-head, .col-now, .col-tabs) { display: none; }
+#app.present-on.present-card .app-col .panel { border-radius: var(--r); }
+#app.present-on.present-card .card h2 { font-size: var(--t-2xl); }
+#app.present-on.present-card :is(.eyebrow, .type-chip, .cat-idx, .cat-idx small, .badge, .stats dt) { font-size: var(--t-xs); }
+#app.present-on.present-card .rd-body p { line-height: 1.75; }
+/* (an episode's reading is set in its own sizes: the same steps up) */
+#app.present-on.present-card .view-head h2.ep-title { font-size: var(--t-2xl); }
+#app.present-on.present-card :is(.ep-q, .ep-p, .ep-src blockquote, .ep-ans p) { font-size: var(--t-m); }
+@media (min-width: 721px) { #app.present-on.present-card .app-col { width: min(680px, calc(100vw - min(620px, 46vw) - 72px)); } }
 .pr-bar { display: block; height: 3px; background: var(--well-2); }
 .pr-bar b { display: block; height: 100%; background: var(--zhu); transition: width .3s var(--ease-out); }
 /* a story played while presenting: its caption sits beside the presenter box (not under it), large enough to read

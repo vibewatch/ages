@@ -110,15 +110,19 @@ export class Progress {
   }
   /** called after the mastery of any event changed (the map repaints its marks) */
   onMastery: () => void = () => {};
+  /** Nothing is recorded (set while the teacher presents to a class: what they open, play or answer in front of the
+   * class is not their own learning). The saved progress is still read, imported, exported and cleaned as usual. */
+  paused = false;
   /** An event was met: its card, a lesson step, its story. */
   see(id: string, now = Date.now()): void {
-    if (!id || this.mastery[id]?.s != null) return;
+    if (this.paused || !id || this.mastery[id]?.s != null) return;
     this.mastery[id] = seen(this.mastery[id], now);
     save('mastery', this.mastery);
     this.onMastery();
   }
   /** A question was answered: the mistake queue (by `key`) and the mastery of the events it was about. */
   answer(key: string, ok: boolean, events: (string | undefined)[] = [], now = Date.now()): void {
+    if (this.paused) return;
     if (key) { if (ok) this.resolveMistake(key, now); else this.addMistake(key); }
     const ids = [...new Set(events.filter((x): x is string => !!x))];
     for (const id of ids) this.mastery[id] = answered(this.mastery[id], ok, now);
@@ -126,14 +130,16 @@ export class Progress {
     this.active(now);
   }
 
-  watch(id: string): void { this.watched.add(id); save('watched', [...this.watched]); }
+  watch(id: string): void { if (this.paused) return; this.watched.add(id); save('watched', [...this.watched]); }
+  /** (paused: unchanged, so the button shows it was not marked) */
   toggleLearned(id: string): boolean {
+    if (this.paused) return this.learned.has(id);
     if (this.learned.has(id)) this.learned.delete(id); else this.learned.add(id);
     save('learned', [...this.learned]);
     return this.learned.has(id);
   }
   addMistake(id: string): void {
-    if (!id) return;
+    if (this.paused || !id) return;
     // missed again: its spacing starts over
     if (this.spaced[id]?.box || this.spaced[id]?.due != null) { this.spaced[id] = { box: 0, due: null }; save('spaced', this.spaced); }
     if (this.mistakes.has(id)) return;
@@ -152,6 +158,7 @@ export class Progress {
   /** A missed question answered right: it leaves the queue and comes back after 1, 3 and then 7 days; right after the
    * last gap it is learned. */
   resolveMistake(id: string, now = Date.now()): void {
+    if (this.paused) return;
     const keys = [id, ...(id.startsWith('when:') ? [id.slice(5)] : [])].filter(k => this.mistakes.delete(k));
     if (!keys.length) return;
     for (const k of keys) {
@@ -179,6 +186,7 @@ export class Progress {
   chapterPassed(id: string): boolean { const b = this.scores[`chapter:${id}`]; return !!b && b[0] / b[1] >= 0.6; }
   /** `sig`: the signature of the lesson's checks, in the check phase (the answers are kept against those checks only) */
   saveLessonStep(id: string, phase: 'steps' | 'check', step: number, got?: (boolean | null)[], seed?: number, sig?: string): void {
+    if (this.paused) return;
     const next: LastLesson = { id, phase, step: Math.max(0, Math.floor(step)) };
     if (got && got.length) next.got = got.map(x => (typeof x === 'boolean' ? x : null));
     if (seed != null && Number.isFinite(seed)) next.seed = seed;
@@ -187,15 +195,15 @@ export class Progress {
     save('lastLesson', this.lastLesson);
   }
   clearLessonStep(id?: string): void {
-    if (id && this.lastLesson?.id !== id) return;
+    if (this.paused || (id && this.lastLesson?.id !== id)) return;
     this.lastLesson = null;
     save('lastLesson', null);
   }
-  quiz(score: number): void { if (score > this.best) { this.best = score; save('quizBest', score); } }
+  quiz(score: number): void { if (!this.paused && score > this.best) { this.best = score; save('quizBest', score); } }
   /** the course: best result per lesson / unit test (`test:<book>-<unit>`), as [right, asked] */
   scores = loadMap('lessons', isScore);
   score(id: string, right: number, n: number): void {
-    if (n <= 0) return;
+    if (this.paused || n <= 0) return;
     const b = this.scores[id];
     if (!b || right / n >= b[0] / b[1]) { this.scores[id] = [right, n]; save('lessons', this.scores); }
   }

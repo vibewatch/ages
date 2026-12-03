@@ -213,8 +213,9 @@ export class App {
     this.presenter = new Presenter({
       event: e => this.presentEvent(e),
       play: e => void this.playStory(e),
-      journey: j => { this.stopStory(); void this.playJourney(j); },
       episode: (ep, y) => this.presentEpisode(ep, y),
+      journey: j => { this.closePresentInfo(); this.stopStory(); void this.playJourney(j); },
+      info: (e, wiki) => this.presentInfo(e, wiki),
       exit: () => this.endPresent(),
     });
     this.classroom.onPresent = (p, at) => this.present(p, at);
@@ -238,6 +239,12 @@ export class App {
         if (epTop && !this.epTop) this.episode.resync(this.timeline.year);
         else if (!epTop && this.epTop) this.episode.hold();
         this.epTop = epTop;
+        // presenting: the card over the presentation closed (Esc, its ✕): the map marks the item on show again
+        if (this.presentCard && !this.shell?.panel.open) {
+          this.root.classList.remove('present-card');
+          const x = this.presenter.item, e = x?.k === 'e' ? EVENT.get(x.id) : undefined;
+          if (this.presenter.on && e) this.atlas.select(e, false);
+        }
         this.refocus();
         this.armBackSoon();
       },
@@ -296,10 +303,49 @@ export class App {
     this.showPath(false, false);
     this.shell.pop(null);
     this.root.classList.add('present-on');
+    // (what the teacher opens, plays or answers in front of the class is not their own learning)
+    this.progress.paused = true;
     this.presenter.start(p, from);
   }
 
+  /** the presenter's card (I) or article (W) is over the presentation */
+  private get presentCard(): boolean { return this.root.classList.contains('present-card'); }
+
+  /** I / W while presenting: the current event's card over the projected map, sized to read from the back of the room
+   * (with its Wikipedia article unfolded for W); Esc, or I again, closes it and the presentation goes on. */
+  private presentInfo(x: HistEvent | Episode, wiki: boolean): void {
+    // an episode: its reading (and its 随堂检测) in the column, as it is read at a desk
+    if ('checks' in x) {
+      if (this.presentCard && this.shell.panel.top === this.episode.el && this.episode.id === x.id) { this.closePresentInfo(); return; }
+      this.root.classList.add('present-card');
+      this.openEpisode(x);
+      return;
+    }
+    const e = x;
+    const shown = this.presentCard && this.shell.panel.top === this.card.el && this.card.event?.id === e.id;
+    if (shown && !wiki) { this.closePresentInfo(); return; }
+    // (on show before the card opens: focus moves to its heading as it does, which a hidden column could not take)
+    this.root.classList.add('present-card');
+    if (!shown) this.openEvent(e, false);
+    const w = this.card.wiki;
+    if (!wiki || !w) return;
+    this.read(w.w, w.title);
+    // (the article takes the card's place, heading and all: focus goes into it, once the panel has given it the card)
+    if (this.reader.open) queueMicrotask(() => this.reader.el.querySelector<HTMLElement>('.rd-fold')?.focus({ preventScroll: true }));
+  }
+
+  /** Closes the presenter's card and whatever was opened from it. */
+  private closePresentInfo(): void {
+    if (!this.presentCard) return;
+    this.closeCard();
+    this.lesson.stop();
+    if (this.quiz.open) this.toggleQuiz();
+    this.episode.stop();
+    this.root.classList.remove('present-card');
+  }
+
   private presentEvent(e: HistEvent): void {
+    this.closePresentInfo();
     this.stopStory();
     this.timeline.set(e.year, true, false);
     this.atlas.setYear(e.year);
@@ -310,7 +356,7 @@ export class App {
   /** An episode presented: the map at its year (its first map state unless one is picked) and, on arrival, its frame. */
   private presentEpisode(ep: Episode, year?: Year): void {
     const y = year ?? ep.maps[0]?.year ?? ep.span[0];
-    if (year == null) { this.stopStory(); this.frameEpisode(ep.at ?? null, ep.events.map(id => EVENT.get(id)).filter((e): e is HistEvent => !!e)); }
+    if (year == null) { this.closePresentInfo(); this.stopStory(); this.frameEpisode(ep.at ?? null, ep.events.map(id => EVENT.get(id)).filter((e): e is HistEvent => !!e)); }
     this.timeline.set(y, true, false);
     this.atlas.setYear(y);
   }
@@ -323,7 +369,8 @@ export class App {
   private endPresent(): void {
     this.stopStory();
     this.atlas.select(null, false);
-    this.root.classList.remove('present-on');
+    this.root.classList.remove('present-on', 'present-card');
+    this.progress.paused = false;
     this.link({ year: this.timeline.year });
     // the presenter's controls are gone: focus returns to where the presentation was started from, or (closed with
     // everything else as it began) to the 编年 tab of the column that is back on show
@@ -1087,11 +1134,15 @@ export class App {
       // the screen blacked out: Esc, B or . bring it back (Esc does not also leave); another key acts as well
       if (this.presenter.black && (k === 'Escape' || k === 'b' || k === 'B' || k === '.')) { this.presenter.blank(false); e.preventDefault(); return; }
       this.presenter.blank(false);
-      if (k === 'Escape') { if (this.player.state !== 'idle') this.stopStory(); else this.presenter.stop(); }
+      // (the card or article over the presentation: Esc folds the article, then closes the card, view by view)
+      if (k === 'Escape') { if (this.player.state !== 'idle') this.stopStory(); else if (this.presentCard) this.back(); else this.presenter.stop(); }
       else if (k === 'b' || k === 'B' || k === '.') this.presenter.blank(true);
       else if (k === 'Home' || k === 'End') this.presenter.end(k === 'End');
+      // (↑ ↓ scroll the card or article over the presentation; ← → and a clicker's keys still move on)
+      else if ((k === 'ArrowUp' || k === 'ArrowDown') && this.presentCard) return;
       else if (k === 'ArrowRight' || k === 'PageDown' || k === 'ArrowDown') this.presenter.step(1);
       else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'ArrowUp') this.presenter.step(-1);
+      else if (k === 'i' || k === 'I' || k === 'w' || k === 'W') this.presenter.info(k === 'w' || k === 'W');
       else if (k === 'p' || k === 'P' || (k === 'Enter' && !(e.target as HTMLElement).closest('button'))) this.presenter.play();
       else if (k === ' ' && this.player.state !== 'idle') this.player.toggle();
       else return;
