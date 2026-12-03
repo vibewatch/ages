@@ -15,28 +15,54 @@ export function hash(s: string): string {
   return (h >>> 0).toString(36);
 }
 
-/** What a check asks, as text: its Chinese question, the events to order or the place to find. */
-const checkText = (c: Check): string => ('q' in c ? `q:${c.q.zh}` : 'order' in c ? `o:${c.order.join(',')}` : `w:${c.where}`);
+/**
+ * A question's wording as its id reads it: compatibility forms folded (full-width ／ half-width, NFKC), whitespace,
+ * punctuation and symbols left out — a review that only fixes punctuation (，→、, quotation marks, a full stop) or spacing
+ * must not orphan the mistakes saved against the question. A changed word is another question.
+ */
+export const wording = (s: string): string => s.normalize('NFKC').replace(/[\s\p{P}\p{S}]/gu, '');
 
-/** A written check's own id: the hash of its question (stays when other checks are added or reordered). */
-export const checkId = (c: Check): string => hash(checkText(c));
+/** What a check asks, as text: its Chinese question (its wording, or as written: `raw`), the events to order or the
+ * place to find. */
+const checkText = (c: Check, raw = false): string =>
+  ('q' in c ? `q:${raw ? c.q.zh : wording(c.q.zh)}` : 'order' in c ? `o:${c.order.join(',')}` : `w:${c.where}`);
+
+const ids = new WeakMap<Check, string>();
+/** A written check's own id: the hash of its question's wording (stays when other checks are added or reordered, or
+ * its punctuation is edited). */
+export function checkId(c: Check): string {
+  let id = ids.get(c);
+  if (id === undefined) { id = hash(checkText(c)); ids.set(c, id); }
+  return id;
+}
+const rawIds = new WeakMap<Check, string>();
+/** The id the first version-2 builds (2026-12-03) gave a check: the hash of its question exactly as written. Keys
+ * saved by them are still read, and rewritten to `checkId` on load (shared/lib/saved.ts). */
+export function rawCheckId(c: Check): string {
+  let id = rawIds.get(c);
+  if (id === undefined) { id = hash(checkText(c, true)); rawIds.set(c, id); }
+  return id;
+}
 
 /** The saved key of a written choice check of lesson `lessonId`. */
 export const choiceKey = (lessonId: string, c: Check): string => `choice:${lessonId}#${checkId(c)}`;
 
 /** The signature of a lesson's checks, in order: a saved check phase belongs to this lesson only if it matches. */
-export const checksSig = (l: Lesson): string => hash(l.checks.map(checkText).join('|'));
+export const checksSig = (l: Lesson): string => hash(l.checks.map(c => checkText(c)).join('|'));
+/** Whether a saved check phase's signature names this lesson's checks (also as the first version-2 builds signed them). */
+export const sameChecks = (l: Lesson, sig: string | undefined): boolean =>
+  sig !== undefined && (sig === checksSig(l) || sig === hash(l.checks.map(c => checkText(c, true)).join('|')));
 
 const ALL = [...LESSONS, ...PATH_LESSONS];
 
 /**
  * The choice check a `choice:<lesson>#<hash>` key names: looked for in its lesson (a retired id reads its successor —
- * the hash makes sure it is the same question), then in every lesson (the question moved). Undefined when no lesson
- * asks it any more.
+ * the hash makes sure it is the same question), then in every lesson (the question moved); by its id or by the id the
+ * first version-2 builds gave it. Undefined when no lesson asks it any more.
  */
 export function checkByKey(key: string): Extract<Check, { q: unknown }> | undefined {
   const m = /^choice:([^#]+)#([0-9a-z]+)$/.exec(key);
   if (!m) return undefined;
-  const isIt = (c: Check): c is Extract<Check, { q: unknown }> => 'q' in c && checkId(c) === m[2];
+  const isIt = (c: Check): c is Extract<Check, { q: unknown }> => 'q' in c && (checkId(c) === m[2] || rawCheckId(c) === m[2]);
   return LESSON.get(m[1])?.checks.find(isIt) ?? ALL.flatMap(l => l.checks).find(isIt);
 }

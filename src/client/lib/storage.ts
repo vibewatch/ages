@@ -211,11 +211,14 @@ export class Progress {
     const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
     const mistakes = cleanMistakes(this.mistakes), spaced = cleanKeyed(this.spaced);
     const scores = cleanScores(this.scores, version), last = cleanLastLesson(this.lastLesson, version);
-    if (!same(mistakes, [...this.mistakes])) { this.mistakes = new Set(mistakes); save('mistakes', mistakes); }
-    if (!same(spaced, this.spaced)) { this.spaced = spaced; save('spaced', spaced); }
-    if (!same(scores, this.scores)) { this.scores = scores; save('lessons', scores); }
-    if (!same(last, this.lastLesson)) { this.lastLesson = last; save('lastLesson', last); }
-    if (version < SAVE_VERSION) save('saveVer', SAVE_VERSION);
+    let stored = true;
+    if (!same(mistakes, [...this.mistakes])) { this.mistakes = new Set(mistakes); stored = save('mistakes', mistakes) && stored; }
+    if (!same(spaced, this.spaced)) { this.spaced = spaced; stored = save('spaced', spaced) && stored; }
+    if (!same(scores, this.scores)) { this.scores = scores; stored = save('lessons', scores) && stored; }
+    if (!same(last, this.lastLesson)) { this.lastLesson = last; stored = save('lastLesson', last) && stored; }
+    // the version is stored last, and only once all of the migration is: a visit cut short (or a write the device's
+    // storage refused) migrates again next time, which changes nothing already migrated
+    if (version < SAVE_VERSION && stored) save('saveVer', SAVE_VERSION);
   }
 
   /** Exports all local learning progress as a versioned JSON backup string. */

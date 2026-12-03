@@ -1,7 +1,7 @@
 import { EVENT } from '../data/events.ts';
 import { LESSONS, liveLesson } from '../data/lessons/index.ts';
 import { PLACE } from '../data/places.ts';
-import { checkByKey, checksSig, choiceKey } from './checkid.ts';
+import { checkByKey, checkId, checksSig, choiceKey, sameChecks } from './checkid.ts';
 
 /**
  * Saved learning progress checked against the lessons as they are now. Lessons change under saved progress: a lesson
@@ -21,9 +21,16 @@ const reusedScore = (k: string): boolean => REUSED.has(k) || REUSED.has(k.replac
 /**
  * A saved mistake key as it should be now, or null when it no longer names a question. A version-1 key naming a lesson
  * check by index (`choice:<lesson>:<n>`) becomes the hash key of the check at that index, unless the lesson was retired
- * or its id reused (the index named a check of the old lesson).
+ * or its id reused (the index named a check of the old lesson). A hash key the first version-2 builds wrote (the
+ * question as written, before its id read only its wording) becomes the key the question has now. Running it again
+ * changes nothing.
  */
 export function migrateMistakeKey(key: string): string | null {
+  const h = /^choice:([^#]+)#([0-9a-z]+)$/.exec(key);
+  if (h) {
+    const c = checkByKey(key);
+    return c && checkId(c) !== h[2] ? choiceKey(h[1], c) : key;
+  }
   const m = /^choice:([^:#]+):(\d+)$/.exec(key);
   if (!m || REUSED.has(m[1])) return m ? null : key;
   const c = liveLesson(m[1])?.checks[Number(m[2])];
@@ -78,9 +85,9 @@ export function cleanLastLesson(x: SavedLesson | null, version: number): SavedLe
   if (x.phase === 'check') {
     if (!l.checks.length) return { id: x.id, phase: 'steps', step: Math.max(0, l.steps.length - 1) };
     const sig = checksSig(l);
-    if (x.sig !== sig) return { id: x.id, phase: 'check', step: 0, sig };
+    if (!sameChecks(l, x.sig)) return { id: x.id, phase: 'check', step: 0, sig };
     const got = x.got?.slice(0, l.checks.length);
-    return { ...x, step: Math.min(x.step, l.checks.length - 1), ...(got ? { got } : {}) };
+    return { ...x, step: Math.min(x.step, l.checks.length - 1), ...(got ? { got } : {}), sig };
   }
   return x.step < l.steps.length ? x : { ...x, step: Math.max(0, l.steps.length - 1) };
 }
