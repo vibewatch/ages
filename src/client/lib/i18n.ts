@@ -183,7 +183,7 @@ const S = {
   pShared: { zh: '这是别人分享给你的演示，可以直接放映；你自己的演示列表不会被替换，除非选择“保存为我的列表”。', en: 'This playlist was shared with you and can be presented as it is; your own playlist is kept unless you choose “Save as my list”.' },
   pKeep: { zh: '保存为我的列表', en: 'Save as my list' },
   pMine: { zh: '回到我的列表', en: 'Back to my list' },
-  pKeepAsk: { zh: '保存后，这个列表会替换你自己的演示列表，你列表里有 {n} 项不在其中，将被移除。确定替换吗？', en: 'Saving replaces your own playlist with this one; {n} item(s) of yours are not in it and will be removed. Replace your list?' },
+  pKeepAsk: { zh: '保存后，这个列表会替换你自己的演示列表，你的列表中有 {n} 项不在其中，将被移除。确定替换吗？', en: 'Saving replaces your own playlist with this one and removes {n} of your items that are not in it. Replace your list?' },
   pReplace: { zh: '替换我的列表', en: 'Replace my list' },
   pKeepNo: { zh: '取消', en: 'Cancel' },
   pEmpty: { zh: '还没有内容：在事件卡片上点“加入演示”，或在学习路线的某一讲里点“用本讲做演示”。', en: 'Nothing yet: press “Add to classroom” on an event card, or “Present this chapter” in a chapter of the learning path.' },

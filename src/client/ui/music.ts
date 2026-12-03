@@ -63,7 +63,7 @@ export class Music {
   }
 
   relabel(): void {
-    const title = this.playing ? `${t('music')} · ${tr(MUSIC[this.i].name, lang)}` : this.failed ? `${t('musicFail')} ${t('musicOn')}` : t('musicOn');
+    const title = this.playing ? `${t('music')} · ${tr(MUSIC[this.i].name, lang)}` : this.failed ? `${t('musicFail')}${lang === 'zh' ? '' : ' '}${t('musicOn')}` : t('musicOn');
     this.el.title = title;
     this.el.setAttribute('aria-label', title);
     this.el.setAttribute('aria-pressed', String(this.playing));
