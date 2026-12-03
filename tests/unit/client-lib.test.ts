@@ -3,7 +3,9 @@ import * as THREE from 'three';
 import { readLink } from '../../src/client/lib/link.ts';
 import { speak } from '../../src/client/lib/speech.ts';
 import { Progress, load, save } from '../../src/client/lib/storage.ts';
-import { articleUrl, parseExtract } from '../../src/client/lib/wikipedia.ts';
+import { articleUrl, parseExtract, thumbOf } from '../../src/client/lib/wikipedia.ts';
+import { hashSubject, linkSubjects, linkYear } from '../../src/client/app/router.ts';
+import { decodePlaylist } from '../../src/shared/lib/playlist.ts';
 import { bakeStaticMeshes } from '../../src/client/models/pp-kit.ts';
 import { packModel, unpackModel } from '../../src/client/models/pack.ts';
 import { animate, rig } from '../../src/client/scene/animate.ts';
@@ -391,6 +393,57 @@ describe('narration', () => {
     await vi.advanceTimersByTimeAsync(20_000);
     expect(finished).toBe(true);
     expect(synth.cancel).toHaveBeenCalledOnce();
+  });
+});
+
+describe('hostile input', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('a link naming prototype keys or unknown ids opens nothing', () => {
+    for (const id of ['__proto__', 'constructor', 'toString', 'hasOwnProperty', 'x'.repeat(5000)]) {
+      const l = readLink(`#e=${id}&era=${id}&p=${id}&person=${id}&life=${id}&j=${id}&lesson=${id}&ep=${id}&trail=${id}`, '');
+      expect(linkSubjects(l)).toEqual([]);
+      expect(hashSubject(l)).toBeNull();
+      expect(linkYear(l)).toBeUndefined();
+    }
+    expect(readLink('#lang=__proto__&y=1e9&ts=-1&cmp=0x10', '')).toEqual({});
+  });
+
+  it('a shared playlist keeps only real, distinct items', () => {
+    expect(decodePlaylist('e.__proto__~e.constructor~j.toString~x.qin_unify~e.~.~~e.<img src=x>')).toEqual([]);
+    expect(decodePlaylist(Array(10_000).fill('e.qin_unify').join('~'))).toEqual([{ k: 'e', id: 'qin_unify' }]);
+  });
+
+  it('a hand-made backup cannot pollute prototypes or smuggle in bad entries', () => {
+    const store = new Map<string, string>();
+    vi.stubGlobal('localStorage', { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => store.set(k, v) });
+    const p = new Progress();
+    const raw = '{"version":1,"watched":[],"learned":["__proto__"],"quizBest":1,"mistakes":["constructor"],'
+      + '"lessons":{"__proto__":[1,2],"constructor":[1,2],"bad":[3,2],"x":"y"},"spaced":{"__proto__":{"box":0,"due":null},"z":{"box":-1}},'
+      + '"mastery":{"__proto__":{"polluted":true}},"days":{"__proto__":5,"2026-01-01":"x"},"lastLesson":null}';
+    expect(p.importData(raw)).toBe(true);
+    expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+    expect(Object.getPrototypeOf(p.scores)).toBe(Object.prototype);
+    expect(Object.keys(p.scores).sort()).toEqual(['__proto__', 'constructor']);
+    expect(Object.keys(p.spaced)).toEqual(['__proto__']);
+    expect(Object.keys(p.days)).toEqual(['__proto__']);
+    expect(p.chapterPassed('x')).toBe(false);
+    // the backup round-trips through storage as plain data
+    expect(new Progress().scores).toEqual(p.scores);
+    expect(p.importData('{"version":1,"watched":[1],"learned":[],"quizBest":0,"lessons":{}}')).toBe(false);
+    expect(p.importData('[]')).toBe(false);
+    expect(p.importData('null')).toBe(false);
+  });
+
+  it('a Wikipedia lead image is used only from upload.wikimedia.org over https', () => {
+    const ok = { source: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/X.jpg/800px-X.jpg', width: 800, height: 600 };
+    expect(thumbOf(ok)).toEqual({ src: ok.source, width: 800, height: 600 });
+    for (const source of ['javascript:alert(1)', 'http://upload.wikimedia.org/a.jpg', 'https://evil.example/a.jpg', 'https://upload.wikimedia.org.evil.example/a.jpg',
+      'https://user@upload.wikimedia.org/a.jpg', 'data:image/png;base64,AAAA', '//upload.wikimedia.org/a.jpg', 'not a url']) expect(thumbOf({ ...ok, source })).toBeUndefined();
+    expect(thumbOf({ ...ok, source: 5 })).toBeUndefined();
+    expect(thumbOf({ ...ok, width: -1 })).toBeUndefined();
+    expect(thumbOf({ ...ok, height: '600' })).toBeUndefined();
+    expect(thumbOf(undefined)).toBeUndefined();
   });
 });
 

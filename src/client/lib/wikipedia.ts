@@ -33,6 +33,19 @@ export function articleUrl(l: Lang, title: string): string {
   return `https://${HOST[l]}/wiki/${encodeURIComponent(wikiTitle(title).replace(/ /g, '_'))}${l === 'zh' ? '?variant=zh-cn' : ''}`;
 }
 
+/**
+ * The lead image, only when it is an https file on upload.wikimedia.org with sane dimensions (the one image host the
+ * CSP allows): anything else the API might return is dropped rather than put into an <img>.
+ */
+export function thumbOf(t: { source?: unknown; width?: unknown; height?: unknown } | undefined): WikiArticle['image'] {
+  if (!t || typeof t.source !== 'string') return undefined;
+  let u: URL;
+  try { u = new URL(t.source); } catch { return undefined; }
+  if (u.protocol !== 'https:' || u.hostname !== 'upload.wikimedia.org' || u.username || u.password || u.port) return undefined;
+  const dim = (n: unknown): n is number => typeof n === 'number' && Number.isInteger(n) && n > 0 && n <= 10_000;
+  return dim(t.width) && dim(t.height) ? { src: u.href, width: t.width, height: t.height } : undefined;
+}
+
 /** Splits an `exsectionformat=wiki` extract into lead paragraphs and sections, dropping reference-style sections. */
 export function parseExtract(text: string): { lead: string[]; sections: WikiSection[] } {
   const lead: string[] = [];
@@ -94,7 +107,7 @@ async function load(l: Lang, title: string): Promise<WikiArticle | null> {
     description: p.description,
     lead, sections,
     minutes: Math.max(1, Math.round(units / (l === 'zh' ? 400 : 220))),
-    image: p.thumbnail ? { src: p.thumbnail.source, width: p.thumbnail.width, height: p.thumbnail.height } : undefined,
+    image: thumbOf(p.thumbnail),
   };
 }
 

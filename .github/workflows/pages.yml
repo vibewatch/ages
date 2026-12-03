@@ -33,6 +33,8 @@ jobs:
           REPO: ${{ github.repository }}
           TESTED: ${{ github.event.workflow_run.head_sha || github.sha }}
         run: |
+          # only a full commit id goes on (it is written to $GITHUB_OUTPUT and checked out below)
+          if ! printf '%s' "$TESTED" | grep -Eqx '[0-9a-f]{40}'; then echo "not a commit id: $TESTED"; exit 1; fi
           # the commit the live site was built from (commit.txt, written by the build job below); the deployment
           # records carry the workflow's own sha, which for workflow_run is main's tip, not the tested commit
           url=$(gh api "repos/$REPO/pages" --jq .html_url)
@@ -60,7 +62,9 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
-      - run: echo "${{ needs.gate.outputs.sha }}" > dist/commit.txt
+      - run: printf '%s\n' "$SHA" > dist/commit.txt
+        env:
+          SHA: ${{ needs.gate.outputs.sha }}
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
