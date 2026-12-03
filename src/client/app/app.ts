@@ -349,8 +349,8 @@ export class App {
     this.stopStory();
     this.timeline.set(e.year, true, false);
     this.atlas.setYear(e.year);
+    // (not counted as seen: progress is paused while presenting)
     this.atlas.select(e, true);
-    this.progress.see(e.id);
   }
 
   /** An episode presented: the map at its year (its first map state unless one is picked) and, on arrival, its frame. */
@@ -1143,7 +1143,9 @@ export class App {
       else if (k === 'ArrowRight' || k === 'PageDown' || k === 'ArrowDown') this.presenter.step(1);
       else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'ArrowUp') this.presenter.step(-1);
       else if (k === 'i' || k === 'I' || k === 'w' || k === 'W') this.presenter.info(k === 'w' || k === 'W');
-      else if (k === 'p' || k === 'P' || (k === 'Enter' && !(e.target as HTMLElement).closest('button'))) this.presenter.play();
+      // (Enter on a control — in the card or article over the presentation too: a link, a section's summary, a list row —
+      // is that control's, not the story's)
+      else if (k === 'p' || k === 'P' || (k === 'Enter' && !(e.target as HTMLElement).closest('button, a[href], summary, [role=button]'))) this.presenter.play();
       else if (k === ' ' && this.player.state !== 'idle') this.player.toggle();
       else return;
       e.preventDefault();

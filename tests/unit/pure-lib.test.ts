@@ -11,13 +11,16 @@ import type { HistEvent, Snapshot } from '../../src/shared/data/types.ts';
 import { SNAPSHOTS } from '../../src/shared/data/territories.ts';
 import { mapQuestionFromKey } from '../../src/shared/lib/mapread.ts';
 
-/** a review key that still names a live map question, so a save holding it is not stale */
-const LIVE_MAP_KEY = SNAPSHOTS.map(s => `map:period:${s.id}`).find(k => mapQuestionFromKey(k))!;
 import { compareYearOf, snapEnd } from '../../src/shared/lib/chronicle.ts';
 import { years } from '../../src/shared/lib/course.ts';
 import { rng } from '../../src/shared/lib/quiz.ts';
 import { parseYearQuery } from '../../src/shared/lib/search.ts';
 import { addYears, clampYear, formatYear, normYear, YEAR_MAX, YEAR_MIN } from '../../src/shared/lib/timeline.ts';
+
+/** review keys that still name live map questions, so a save holding them is not stale (and a record under one is
+ * dropped only when the record itself is bad) */
+const LIVE_MAP_KEYS = SNAPSHOTS.map(s => `map:period:${s.id}`).filter(k => mapQuestionFromKey(k));
+const LIVE_MAP_KEY = LIVE_MAP_KEYS[0];
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -195,7 +198,7 @@ describe('storage with corrupt or foreign data', () => {
       'ages:mistakes': 'garbage',
       'ages:quizBest': '"12"',
       'ages:lessons': '{"ok":[2,3],"neg":[-1,3],"zero":[0,0],"over":[4,3],"short":[1],"str":"x"}',
-      'ages:spaced': JSON.stringify({ [LIVE_MAP_KEY]: { box: 1, due: null }, bad: { box: -1, due: null }, frac: { box: 0.5, due: 1 }, nan: { box: 0, due: 'x' } }),
+      'ages:spaced': JSON.stringify({ [LIVE_MAP_KEY]: { box: 1, due: null }, [LIVE_MAP_KEYS[1]]: { box: -1, due: null }, [LIVE_MAP_KEYS[2]]: { box: 0.5, due: 1 }, [LIVE_MAP_KEYS[3]]: { box: 0, due: 'x' } }),
       'ages:lastLesson': '{"id":"","phase":"steps","step":0}',
       'ages:days': '[1,2]',
       'ages:mastery': '"x"',
