@@ -4,7 +4,7 @@ import type { Lesson } from '../types.ts';
 export const HS1: Lesson[] = [
   {
     id: 'hs1-1', book: 'hs1', unit: 1, minutes: 15,
-    title: { zh: '从中华文明起源到秦汉大一统封建国家的建立与巩固', en: 'From the origins of Chinese civilisation to the unified Qin–Han empire' },
+    title: { zh: '从中华文明起源到秦汉统一多民族封建国家的建立与巩固', en: 'From the origins of Chinese civilisation to the founding and consolidation of the unified multi-ethnic Qin–Han feudal state' },
     blurb: { zh: '早期国家与分封制、宗法制，春秋战国的大变革与百家争鸣，秦朝中央集权制度的建立和汉朝大一统的巩固。', en: 'Early states, enfeoffment and the lineage system; the upheaval of the Spring and Autumn and Warring States periods; Qin’s centralised state and its consolidation under the Han.' },
     steps: [
       {
@@ -617,8 +617,8 @@ export const HS1: Lesson[] = [
   },
   {
     id: 'hs1-10', book: 'hs1', unit: 10, minutes: 12,
-    title: { zh: '改革开放与社会主义现代化建设新时期', en: 'Reform and opening-up and the new period of socialist modernisation' },
-    blurb: { zh: '十一届三中全会的伟大转折，农村和城市改革，对外开放格局的形成，社会主义市场经济体制，“一国两制”的实践，新时代的伟大成就。', en: 'The great turning point of 1978, rural and urban reform, opening to the world, the socialist market economy, “one country, two systems”, and the achievements of the new era.' },
+    title: { zh: '改革开放和社会主义现代化建设新时期', en: 'Reform and opening-up and the new period of socialist modernisation' },
+    blurb: { zh: '十一届三中全会的伟大转折，农村和城市改革，对外开放格局的形成，社会主义市场经济体制，“一国两制”的实践，进入新世纪后的发展成就。', en: 'The great turning point of 1978, rural and urban reform, opening to the world, the socialist market economy, “one country, two systems”, and the achievements of the early twenty-first century.' },
     steps: [
       {
         year: 1978, at: [110, 33, 60],
@@ -649,13 +649,9 @@ export const HS1: Lesson[] = [
       },
       { ev: 'wto' },
       { ev: 'sco' },
+      { ev: 'shenzhou5' },
       { ev: 'change' },
-      {
-        ev: 'cpc19',
-        body: { zh: '2012年中共十八大以来，党和国家事业取得历史性成就、发生历史性变革。2017年中共十九大宣布中国特色社会主义进入新时代，确立了习近平新时代中国特色社会主义思想的指导地位。', en: 'Since the 18th Party Congress of 2012 the Party and the country have made historic achievements and undergone historic change. In 2017 the 19th Congress declared that socialism with Chinese characteristics had entered a new era and established the guiding position of Xi Jinping Thought on Socialism with Chinese Characteristics for a New Era.' },
-      },
-      { ev: 'belt_road' },
-      { ev: 'ep-poverty' },
+      { ev: 'olympics2008' },
     ],
     checks: [
       {
@@ -684,7 +680,56 @@ export const HS1: Lesson[] = [
       { zh: '改革从农村家庭联产承包责任制开始，逐步推向城市；对外开放形成全方位、多层次、宽领域的格局。', en: 'Reform began with the household responsibility system and spread to the cities; opening-up reached all fronts and levels.' },
       { zh: '1992年中共十四大确立建立社会主义市场经济体制的改革目标。', en: 'In 1992 the 14th Party Congress set the goal of a socialist market economy.' },
       { zh: '“一国两制”在香港、澳门成功实践。', en: '“One country, two systems” was successfully applied in Hong Kong and Macao.' },
-      { zh: '2017年中共十九大宣布中国特色社会主义进入新时代；2021年我国全面建成小康社会，实现了第一个百年奋斗目标。', en: 'In 2017 the 19th Party Congress declared that socialism with Chinese characteristics had entered a new era; in 2021 China completed a moderately prosperous society in all respects, its first centenary goal.' },
+      { zh: '中共十七大把邓小平理论、“三个代表”重要思想和科学发展观等重大战略思想概括为中国特色社会主义理论体系。', en: 'The 17th Party Congress (2007) brought Deng Xiaoping Theory, the Three Represents and the Scientific Outlook on Development together as the theoretical system of socialism with Chinese characteristics.' },
+    ],
+  },
+  {
+    id: 'hs1-11', book: 'hs1', unit: 11, minutes: 10,
+    title: { zh: '中国特色社会主义新时代', en: 'Socialism with Chinese characteristics in the new era' },
+    blurb: { zh: '中共十八大和中国梦，中共十九大宣布中国特色社会主义进入新时代，中共二十大开启全面建设社会主义现代化国家新征程；脱贫攻坚与全面建成小康社会，综合国力的提升，“一带一路”与人类命运共同体。', en: 'The 18th Party Congress and the Chinese Dream; the 19th, which declared a new era; the 20th, which set out on building a modern socialist country in all respects; victory over poverty and moderate prosperity; growing national strength; the Belt and Road and a community with a shared future for mankind.' },
+    steps: [
+      {
+        ev: 'cpc18',
+        body: { zh: '2012年11月，中共十八大在北京召开，提出在中国共产党成立100年时全面建成小康社会、在新中国成立100年时建成社会主义现代化国家。会后不久，习近平提出实现中华民族伟大复兴的中国梦。', en: 'The 18th Party Congress met in Beijing in November 2012. It set two goals: a moderately prosperous society in all respects by the Party’s centenary, and a modern socialist country by the PRC’s. Soon afterwards Xi Jinping put forward the Chinese Dream of the great rejuvenation of the Chinese nation.' },
+      },
+      { ev: 'belt_road' },
+      {
+        ev: 'cpc19',
+        body: { zh: '2017年10月，中共十九大宣布中国特色社会主义进入新时代，指出我国社会主要矛盾已经发生转化，确立了习近平新时代中国特色社会主义思想的指导地位，并对从2020年到21世纪中叶分两个阶段推进现代化作出安排。', en: 'In October 2017 the 19th Party Congress declared that socialism with Chinese characteristics had entered a new era, judged that the main contradiction in society had changed, established the guiding position of Xi Jinping Thought on Socialism with Chinese Characteristics for a New Era, and planned modernisation in two stages from 2020 to the middle of the century.' },
+      },
+      {
+        ev: 'ep-poverty',
+        body: { zh: '2013年习近平提出“精准扶贫”。2020年11月最后一批贫困县退出，2021年2月宣告脱贫攻坚战取得全面胜利；同年7月1日宣告全面建成小康社会，实现第一个百年奋斗目标。', en: 'Xi Jinping called for “targeted poverty alleviation” in 2013. The last poor counties left the list in November 2020, and in February 2021 complete victory over poverty was declared; on 1 July that year China declared a moderately prosperous society built in all respects, its first centenary goal.' },
+      },
+      { ev: 'css' },
+      { ev: 'cpc20' },
+    ],
+    checks: [
+      {
+        q: { zh: '宣布中国特色社会主义进入新时代的会议是？', en: 'Which meeting declared that socialism with Chinese characteristics had entered a new era?' },
+        options: [{ zh: '中共十八大', en: 'The 18th Party Congress' }, { zh: '中共十九大', en: 'The 19th Party Congress' }, { zh: '中共二十大', en: 'The 20th Party Congress' }, { zh: '十一届三中全会', en: 'The Third Plenum of 1978' }],
+        answer: 1, ev: 'cpc19',
+        why: { zh: '2017年中共十九大作出这一判断；十八大提出了全面建成小康社会的目标，二十大开启了全面建设社会主义现代化国家新征程。', en: 'The 19th Congress made this judgement in 2017; the 18th set the goal of moderate prosperity and the 20th set out on building a modern socialist country.' },
+      },
+      {
+        q: { zh: '“两个一百年”奋斗目标中的第一个百年奋斗目标是？', en: 'What is the first of the “two centenary goals”?' },
+        options: [{ zh: '基本实现社会主义现代化', en: 'Basically achieving socialist modernisation' }, { zh: '建成社会主义现代化强国', en: 'Building a great modern socialist country' }, { zh: '全面建成小康社会', en: 'Completing a moderately prosperous society in all respects' }, { zh: '建立社会主义市场经济体制', en: 'Setting up a socialist market economy' }],
+        answer: 2, ev: 'ep-poverty',
+        why: { zh: '第一个百年奋斗目标是在中国共产党成立100年时全面建成小康社会，2021年已经实现；建成社会主义现代化强国是第二个百年奋斗目标。', en: 'The first goal, a moderately prosperous society by the Party’s centenary, was met in 2021; a great modern socialist country is the second.' },
+      },
+      {
+        q: { zh: '中共二十大提出，以什么全面推进中华民族伟大复兴？', en: 'Through what did the 20th Party Congress say the rejuvenation of the Chinese nation would be advanced?' },
+        options: [{ zh: '中国式现代化', en: 'Chinese modernisation' }, { zh: '“一国两制”', en: '“One country, two systems”' }, { zh: '家庭联产承包责任制', en: 'The household responsibility system' }, { zh: '“五位一体”总体布局', en: 'The five-sphere plan' }],
+        answer: 0, ev: 'cpc20',
+        why: { zh: '2022年中共二十大提出以中国式现代化全面推进中华民族伟大复兴；“五位一体”总体布局是十八大强调的。', en: 'In 2022 the 20th Congress set out to advance the nation’s rejuvenation through Chinese modernisation; the five-sphere plan was stressed by the 18th.' },
+      },
+      { order: ['cpc18', 'belt_road', 'cpc19', 'ep-poverty', 'cpc20'] },
+    ],
+    keys: [
+      { zh: '2012年中共十八大召开，会后提出实现中华民族伟大复兴的中国梦。', en: 'The 18th Party Congress met in 2012; soon after, the Chinese Dream of national rejuvenation was put forward.' },
+      { zh: '2017年中共十九大宣布中国特色社会主义进入新时代，确立习近平新时代中国特色社会主义思想的指导地位。', en: 'In 2017 the 19th Party Congress declared a new era and established the guiding position of Xi Jinping Thought.' },
+      { zh: '2021年脱贫攻坚战取得全面胜利，我国全面建成小康社会，实现第一个百年奋斗目标。', en: 'In 2021 the fight against poverty was won and a moderately prosperous society was completed: the first centenary goal.' },
+      { zh: '2022年中共二十大提出以中国式现代化全面推进中华民族伟大复兴，开启全面建设社会主义现代化国家新征程。', en: 'In 2022 the 20th Party Congress set out on building a modern socialist country in all respects, advancing rejuvenation through Chinese modernisation.' },
     ],
   },
 ];

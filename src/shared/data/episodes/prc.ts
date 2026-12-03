@@ -1,6 +1,6 @@
 import type { Episode } from '../types.ts';
 
-/** 中华人民共和国 — Batch H (八下 units 1–7, 纲要上 units 9–10). */
+/** 中华人民共和国 — Batch H (八下 units 1–7, 纲要上 units 9–11). */
 export const PRC: Episode[] = [
   // ------------------------------------------------------------------ 中华人民共和国成立
   {
@@ -846,7 +846,7 @@ export const PRC: Episode[] = [
     ],
     causes: ['new-era'],
     leads: [],
-    textbook: [{ book: 'g8b', unit: 6 }, { book: 'g8b', unit: 7 }, { book: 'hs1', unit: 10 }],
+    textbook: [{ book: 'g8b', unit: 6 }, { book: 'g8b', unit: 7 }, { book: 'hs1', unit: 11 }],
     themes: ['society', 'exchange'],
     checks: [
       {
@@ -1235,7 +1235,7 @@ export const PRC: Episode[] = [
     ],
     causes: ['socialist-transform'],
     leads: [],
-    textbook: [{ book: 'g8b', unit: 2 }, { book: 'g8b', unit: 5 }, { book: 'hs1', unit: 9 }, { book: 'hs1', unit: 10 }],
+    textbook: [{ book: 'g8b', unit: 2 }, { book: 'g8b', unit: 5 }, { book: 'hs1', unit: 9 }, { book: 'hs1', unit: 10 }, { book: 'hs1', unit: 11 }],
     themes: ['culture', 'society'],
     checks: [
       {

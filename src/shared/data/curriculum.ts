@@ -2,7 +2,7 @@ import type { Book, I18n, Unit } from './types.ts';
 
 /**
  * Textbooks (统编版). Unit-level tags are used because lesson numbers differ between printings. Unit titles follow the
- * current editions (七上 2024, 七下 2025, 八上 2025, 八下 2026; 《纲要》上 as before). 八上 2025 has seven units and 22 lessons:
+ * current editions (七上 2024, 七下 2025, 八上 2025, 八下 2026, 《纲要》上 revised 2025). 八上 2025 has seven units and 22 lessons:
  * the old unit 8 (近代经济、社会生活与教育文化事业的发展) was folded into the narrative — national capitalism and Zhang Jian
  * into lesson 5, the Tongwen Guan into lesson 4, the Imperial University and the end of the examinations into lesson 6
  * (all unit 2), the Nanjing government's new customs into lesson 9 and the "brief spring" into lesson 10 (unit 3). So its
@@ -11,6 +11,10 @@ import type { Book, I18n, Unit } from './types.ts';
  * 八下 2026 (first used spring 2026) drops the old six topic units and tells the PRC's history in time order in seven
  * units: 1–2 socialist revolution and construction, 3–5 reform and opening-up, 6–7 the new era. Material the old topic
  * units held (ethnic autonomy, Hong Kong and Macao, defence, diplomacy, science, daily life) sits in the unit of its years.
+ * 《纲要》上, revised edition (on the national smart-education platform since September 2025): eleven units and 30 lessons.
+ * The Liao–Song–Xia–Jin–Yuan economy, society and culture are one lesson (11), and a new unit 11, 中国特色社会主义新时代
+ * (lessons 29–30), takes the years from the 18th Party Congress (2012) to the 20th (2022) out of unit 10, which now runs
+ * 1976–2012. Unit 1 says 秦汉统一多民族封建国家 and unit 10 改革开放和社会主义现代化建设新时期, as the book does.
  * A unit's `range` is the years it teaches; a book's ranges leave no gap, and a tagged event lies inside its unit's range
  * unless tests/unit/curriculum.test.ts lists it as a deliberate exception (Humen 1839 opens 八上 unit 1).
  */
@@ -46,7 +50,7 @@ export const UNITS: Unit[] = [
   U('g8b', 5, '在新形势下坚持和发展中国特色社会主义', 'Upholding and developing socialism with Chinese characteristics in new conditions', [2002, 2012]),
   U('g8b', 6, '中国特色社会主义进入新时代', 'Socialism with Chinese characteristics enters a new era', [2012, 2021]),
   U('g8b', 7, '全面建设社会主义现代化国家', 'Building a modern socialist country in all respects', [2021, 2025]),
-  U('hs1', 1, '从中华文明起源到秦汉大一统封建国家的建立与巩固', 'From the origins of Chinese civilisation to the unified Qin–Han empire', [-1_700_000, 220]),
+  U('hs1', 1, '从中华文明起源到秦汉统一多民族封建国家的建立与巩固', 'From the origins of Chinese civilisation to the founding and consolidation of the unified multi-ethnic Qin–Han feudal state', [-1_700_000, 220]),
   U('hs1', 2, '三国两晋南北朝的民族交融与隋唐统一多民族封建国家的发展', 'Ethnic integration (220–589) and the Sui–Tang empire', [220, 907]),
   U('hs1', 3, '辽宋夏金多民族政权的并立与元朝的统一', 'Coexisting regimes of Liao, Song, Xia and Jin; Yuan unification', [907, 1368]),
   U('hs1', 4, '明清中国版图的奠定与面临的挑战', 'Ming and Qing: shaping China’s territory and facing new challenges', [1368, 1840]),
@@ -55,7 +59,8 @@ export const UNITS: Unit[] = [
   U('hs1', 7, '中国共产党成立与新民主主义革命兴起', 'The founding of the CPC and the rise of the New Democratic Revolution', [1915, 1937]),
   U('hs1', 8, '中华民族的抗日战争和人民解放战争', 'The War of Resistance against Japan and the War of Liberation', [1931, 1949]),
   U('hs1', 9, '中华人民共和国成立和社会主义革命与建设', 'Founding of the PRC; socialist revolution and construction', [1949, 1976]),
-  U('hs1', 10, '改革开放与社会主义现代化建设新时期', 'Reform and opening-up and the new period of socialist modernisation', [1976, 2025]),
+  U('hs1', 10, '改革开放和社会主义现代化建设新时期', 'Reform and opening-up and the new period of socialist modernisation', [1976, 2012]),
+  U('hs1', 11, '中国特色社会主义新时代', 'Socialism with Chinese characteristics in the new era', [2012, 2025]),
 ];
 
 export const unitOf = (book: Book, unit: number): Unit | undefined => UNITS.find(u => u.book === book && u.unit === unit);

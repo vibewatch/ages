@@ -50,6 +50,9 @@ describe('textbook tags', () => {
     // 八上 2025 has seven units; 八下 2026 has seven
     expect(UNITS.filter(u => u.book === 'g8a').length).toBe(7);
     expect(UNITS.filter(u => u.book === 'g8b').length).toBe(7);
+    // 《纲要》上, revised edition: eleven units, unit 11 the new era from 2012
+    expect(UNITS.filter(u => u.book === 'hs1').length).toBe(11);
+    expect(unitOf('hs1', 10)!.range[1]).toBe(2012);
   });
 
   it('an event’s tags name real units, and its years fall in each unit (or it is a listed exception)', () => {

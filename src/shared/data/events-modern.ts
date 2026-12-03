@@ -1,7 +1,7 @@
 import { ev } from './event-kit.ts';
 import type { HistEvent } from './types.ts';
 
-/** 1840 → today (八上 / 八下 / 纲要上 units 5–10). 八下 follows the 2026 edition's seven units in time order (curriculum.ts). */
+/** 1840 → today (八上 / 八下 / 纲要上 units 5–11). 八下 follows the 2026 edition's seven units in time order (curriculum.ts). */
 export const EVENTS_MODERN: HistEvent[] = [
   // ---------------------------------------------------------------- 八上 第一单元
   ev({ id: 'humen', y: 1839, k: 'politics', at: 'humen', w: 1, m: { kind: 'fireship', style: 'humen' }, c: 'g8a.1 hs1.5', who: [['林则徐', 'Lin Zexu']],
@@ -489,21 +489,21 @@ export const EVENTS_MODERN: HistEvent[] = [
       'Chang’e 1 orbited the Moon in 2007; Chang’e 4 made the first soft landing on the far side in 2019; Chang’e 5 brought back lunar samples in 2020, completing the orbit–land–return programme.'],
     p: [['2007年嫦娥一号', 'Chang’e 1, 2007'], ['2019年首次月背着陆', 'first far-side landing, 2019'], ['“绕、落、回”', 'orbit, land, return']],
     wiki: ['中国探月工程', 'Chinese Lunar Exploration Program'] }),
-  ev({ id: 'belt_road', y: 2013, k: 'diplomacy', at: 'xian', w: 2, m: 'camel', c: 'g8b.6 hs1.10',
+  ev({ id: 'belt_road', y: 2013, k: 'diplomacy', at: 'xian', w: 2, m: 'camel', c: 'g8b.6 hs1.11',
     t: ['“一带一路”倡议', 'The Belt and Road Initiative'],
     s: ['2013年中国提出共建“丝绸之路经济带”和“21世纪海上丝绸之路”的倡议，秉持共商、共建、共享原则，推动与沿线国家政策沟通、设施联通、贸易畅通、资金融通、民心相通。',
       'In 2013 China proposed the Silk Road Economic Belt and the 21st-Century Maritime Silk Road, built on joint consultation, joint building and shared benefit: policy, infrastructure, trade, finance and people-to-people links.'],
     p: [['丝绸之路经济带', 'Silk Road Economic Belt'], ['21世纪海上丝绸之路', 'Maritime Silk Road'], ['共商、共建、共享', 'consultation, joint building, shared benefit']],
     wiki: ['一带一路', 'Belt and Road Initiative'] }),
   // 八下 2026 units 6–7: the new era (lessons 18–23)
-  ev({ id: 'cpc18', y: 2012, k: 'politics', at: 'beijing', w: 2, c: 'g8b.6 hs1.10',
+  ev({ id: 'cpc18', y: 2012, k: 'politics', at: 'beijing', w: 2, c: 'g8b.6 hs1.11',
     t: ['中共十八大', 'The 18th Party Congress'],
     aka: ['党的十八大', '中国共产党第十八次全国代表大会', '18th Congress', '18th CPC National Congress'],
     s: ['2012年11月，中国共产党第十八次全国代表大会在北京召开，提出确保到2020年全面建成小康社会，强调全面落实经济建设、政治建设、文化建设、社会建设、生态文明建设“五位一体”总体布局。会后，习近平提出实现中华民族伟大复兴的中国梦。',
       'In November 2012 the Communist Party of China held its 18th National Congress in Beijing. It set out to complete a moderately prosperous society in all respects by 2020 and to carry out the “five-sphere” plan – economic, political, cultural, social and ecological progress together. Soon after, Xi Jinping put forward the Chinese Dream of the great rejuvenation of the Chinese nation.'],
     p: [['2012年11月', 'November 2012'], ['“五位一体”总体布局', 'the five-sphere plan'], ['中国梦', 'the Chinese Dream']],
     wiki: ['中国共产党第十八次全国代表大会', '18th National Congress of the Chinese Communist Party'] }),
-  ev({ id: 'cpc19', y: 2017, k: 'politics', at: 'beijing', w: 2, c: 'g8b.6 hs1.10',
+  ev({ id: 'cpc19', y: 2017, k: 'politics', at: 'beijing', w: 2, c: 'g8b.6 hs1.11',
     t: ['中共十九大', 'The 19th Party Congress'],
     aka: ['党的十九大', '中国共产党第十九次全国代表大会', '19th Congress', '19th CPC National Congress'],
     s: ['2017年10月，中共十九大在北京召开，宣布中国特色社会主义进入新时代，指出我国社会主要矛盾已经转化为人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾，把习近平新时代中国特色社会主义思想确立为党的指导思想，并对从2020年到本世纪中叶分两个阶段建设社会主义现代化强国作出安排。',
@@ -517,14 +517,14 @@ export const EVENTS_MODERN: HistEvent[] = [
       'In October 2018 the Hong Kong–Zhuhai–Macao Bridge opened, linking the three cities. Its 55 kilometres of bridges, artificial islands and undersea tunnel made travel between them far easier and helped build the Guangdong–Hong Kong–Macao Greater Bay Area.'],
     p: [['2018年10月', 'October 2018'], ['全长55公里', '55 km long'], ['粤港澳大湾区', 'the Greater Bay Area']],
     wiki: ['港珠澳大桥', 'Hong Kong–Zhuhai–Macau Bridge'] }),
-  ev({ id: 'css', y: 2021, end: 2022, k: 'science', at: [110.95, 19.61], w: 2, c: 'g8b.7',
+  ev({ id: 'css', y: 2021, end: 2022, k: 'science', at: [110.95, 19.61], w: 2, c: 'g8b.7 hs1.11',
     t: ['中国空间站', 'The Chinese space station'],
     aka: ['天宫空间站', 'Tiangong space station', 'China Space Station'],
     s: ['2021年4月，中国空间站天和核心舱在海南文昌发射升空；2022年，问天、梦天两个实验舱先后发射并与核心舱对接，空间站“T”字基本构型在轨组装完成，中国空间站全面建成。',
       'The core module Tianhe of the Chinese space station lifted off from Wenchang, Hainan, in April 2021. In 2022 the laboratory modules Wentian and Mengtian followed and docked with it, completing the station’s T-shaped basic layout in orbit.'],
     p: [['2021年 天和核心舱', 'Tianhe core module, 2021'], ['问天、梦天实验舱', 'Wentian and Mengtian modules'], ['2022年全面建成', 'completed in 2022']],
     wiki: ['天宫空间站', 'Tiangong space station'] }),
-  ev({ id: 'cpc20', y: 2022, k: 'politics', at: 'beijing', w: 2, c: 'g8b.7',
+  ev({ id: 'cpc20', y: 2022, k: 'politics', at: 'beijing', w: 2, c: 'g8b.7 hs1.11',
     t: ['中共二十大', 'The 20th Party Congress'],
     aka: ['党的二十大', '中国共产党第二十次全国代表大会', '20th Congress', '20th CPC National Congress'],
     s: ['2022年10月，中共二十大在北京召开，总结新时代十年的伟大变革，提出从现在起党的中心任务是团结带领全国各族人民全面建成社会主义现代化强国、实现第二个百年奋斗目标，以中国式现代化全面推进中华民族伟大复兴：到2035年基本实现社会主义现代化，到本世纪中叶把我国建成富强民主文明和谐美丽的社会主义现代化强国。',
