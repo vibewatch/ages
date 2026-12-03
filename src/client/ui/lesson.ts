@@ -204,6 +204,8 @@ export class LessonView {
     else if (this.phase === 'check') this.renderQuestion(move);
     else this.renderDone();
     this.body.scrollTop = 0;
+    // an answered recall: its verdict in view (the scroll above would leave it below a phone's fold)
+    if (this.phase === 'steps' && this.recall?.picked != null) this.body.querySelector('.ls-res')?.scrollIntoView({ block: 'nearest' });
     this.hooks.moved?.();
   }
 
@@ -268,6 +270,8 @@ export class LessonView {
       this.progress.saveLessonStep(this.lesson.id, 'check', Math.min(this.i + 1, Math.max(0, this.qs.length - 1)), this.got, this.checkSeed);
     }
     this.renderNav();
+    // the verdict comes into view, as an episode's (on a phone it lands below the sheet's fold otherwise)
+    this.body.querySelector('.ls-res')?.scrollIntoView({ block: 'nearest' });
   }
 
   private renderNav(): void {

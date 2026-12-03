@@ -380,8 +380,12 @@ export class App {
       if (l.lang && l.lang !== lang) setLang(l.lang, false);
       const cmp = compareYearOf(l.compare);
       if (cmp !== this.period.compareYear) this.setCompare(cmp, false);
+      const q = new URLSearchParams(location.hash.slice(1));
+      // a followed or pasted link leads away from any open dialog or popover: it closes first (focus going back to its
+      // opener), so what the link opens is not left under it — but a shared playlist re-fills an open classroom
+      this.closeDialogs(decodePlaylist(q.get('show')).length > 0);
       // a classroom playlist pasted into an open tab (only the hash changes, so the page does not reload)
-      if (this.openShared(new URLSearchParams(location.hash.slice(1)))) return;
+      if (this.openShared(q)) return;
       // no trail in the link, or one that does not exist: the running trail ends
       if ((!l.trail || !TRAIL.get(l.trail)) && this.trail.active) this.trail.close(false);
       if (l.trail) {
@@ -970,6 +974,16 @@ export class App {
     else if (this.trail.active && (!this.shell.panel.open || this.shell.panel.top === this.path.el)) this.trail.close(true);
     else if (this.presenter.on && !this.shell.panel.open) this.presenter.stop();
     else this.shell.panel.pop();
+  }
+
+  /** Closes the popovers and every modal dialog (all but the classroom with `keepClassroom`). */
+  private closeDialogs(keepClassroom = false): void {
+    if (this.shell.popOpen) this.shell.pop(null);
+    this.help.toggle(false);
+    this.report.toggle(false);
+    if (!keepClassroom) this.classroom.toggle(false);
+    this.pro.toggle(false);
+    this.learn.toggle(false);
   }
 
   /** Something is open that Back can close. */

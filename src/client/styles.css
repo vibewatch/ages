@@ -1784,6 +1784,17 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
   .ep-evs .ep-play { width: 40px; height: 40px; }
   .ep-ppl li { padding: 0; }
   .ep-who { padding: 8px 0; }
+  /* a lesson or a quiz round, as an episode: the search, tabs and reign / area lines step aside (each has its own
+     close), and a lesson's half sheet is taller, so a 随堂检测 question shows all its options without scrolling (a quiz
+     keeps the map's share: its map questions are answered on the map) */
+  #app.lesson-on:not(.card-on) .app-col .col-head, #app.lesson-on:not(.card-on) .app-col .col-tabs,
+  #app.quiz-on:not(.card-on) .app-col .col-head, #app.quiz-on:not(.card-on) .app-col .col-tabs { display: none; }
+  #app.lesson-on:not(.card-on) .app-col .col-now > :not(.tl-head), #app.quiz-on:not(.card-on) .app-col .col-now > :not(.tl-head) { display: none; }
+  #app.lesson-on .app-col:not([data-sheet]), #app.lesson-on .app-col[data-sheet=half] { height: 62%; }
+  .ls-q { margin-bottom: 8px; line-height: 1.45; }
+  .ls-opts { gap: 3px; }
+  .ls-opt { min-height: 40px; padding: 6px 10px; line-height: 1.35; }
+  .qz-q { margin-bottom: 8px; line-height: 1.45; }
 }
 
 /* a phone held sideways (the column at the right, 300-odd px tall): reading an episode, the column's search, tabs and
