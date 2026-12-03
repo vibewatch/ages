@@ -627,7 +627,7 @@ export const PRC: Episode[] = [
     id: 'new-era',
     era: 'prc',
     title: { zh: '走向社会主义现代化', en: 'Towards socialist modernisation' },
-    span: [1992, 2021],
+    span: [1992, 2022],
     question: {
       zh: '1992年以后，中国怎样把改革开放推向深入，又取得了哪些新的进展？',
       en: 'After 1992, how did China take reform and opening further, and what new progress followed?',
@@ -687,12 +687,12 @@ export const PRC: Episode[] = [
       },
       {
         text: {
-          zh: '全面建成小康社会后，我国开启了全面建设社会主义现代化国家的新征程。发展中仍有新的问题和挑战，需要在继续深化改革、扩大开放中加以解决。',
-          en: 'With moderate prosperity achieved, China set out on a new journey to build a modern socialist country in all respects. New problems and challenges remain, to be met by deepening reform and widening opening further.',
+          zh: '全面建成小康社会后，我国开启了全面建设社会主义现代化国家的新征程。2022年[[cpc20|中共二十大]]提出，以中国式现代化全面推进中华民族伟大复兴。发展中仍有新的问题和挑战，需要在继续深化改革、扩大开放中加以解决。',
+          en: 'With moderate prosperity achieved, China set out on a new journey to build a modern socialist country in all respects; in 2022 the [[cpc20|20th Party Congress]] called for advancing the rejuvenation of the Chinese nation on all fronts through Chinese modernisation. New problems and challenges remain, to be met by deepening reform and widening opening further.',
         },
       },
     ],
-    events: ['nanxun', 'l-prc-15', 'wto', 'olympics2008', 'l-prc-19', 'belt_road', 'cpc18', 'ep-poverty'],
+    events: ['nanxun', 'l-prc-15', 'wto', 'olympics2008', 'l-prc-19', 'belt_road', 'cpc18', 'ep-poverty', 'cpc20'],
     people: [
       { name: { zh: '邓小平', en: 'Deng Xiaoping' }, role: { zh: '1992年视察南方并发表重要谈话', en: 'Toured the south and spoke in 1992' }, person: 'dengxiaoping' },
     ],
