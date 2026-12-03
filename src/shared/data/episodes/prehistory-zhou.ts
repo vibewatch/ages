@@ -227,7 +227,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
           { zh: '两地的自然环境不同', en: 'Their natural surroundings differed' },
           { zh: '两地的统治者不同', en: 'They had different rulers' },
           { zh: '半坡的人更富有', en: 'Banpo people were richer' },
-          { zh: '河姆渡的人不会挖土', en: 'Hemudu people could not dig' },
+          { zh: '河姆渡的人不会挖土', en: 'Hemudu people did not know how to dig' },
         ],
         answer: 0,
         why: { zh: '南方潮湿多水，房子架高可防潮；北方寒冷干燥，半地穴可保暖。人们的居住方式适应了当地环境。', en: 'The wet south called for raised houses, the cold dry north for sunken warm ones: dwellings suited the land.' },

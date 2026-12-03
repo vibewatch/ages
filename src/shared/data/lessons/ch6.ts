@@ -48,7 +48,7 @@ export const CH6: Lesson[] = [
       },
       {
         q: { zh: '澶渊之盟后，宋辽关系的主要特点是？', en: 'What marked Song–Liao relations after the Chanyuan treaty?' },
-        options: [{ zh: '连年大战', en: 'War year after year' }, { zh: '辽向宋称臣', en: 'The Liao submitting to the Song' }, { zh: '宋收回燕云十六州', en: 'The Song recovering the Sixteen Prefectures' }, { zh: '长期和平，贸易发展', en: 'A long peace and growing trade' }],
+        options: [{ zh: '连年大战', en: 'War year after year' }, { zh: '辽向宋称臣', en: 'The Liao submitting to the Song' }, { zh: '宋从辽收回燕云十六州', en: 'The Song regaining the Sixteen Prefectures from the Liao' }, { zh: '长期和平，贸易发展', en: 'A long peace and growing trade' }],
         answer: 3, ev: 'chanyuan',
         why: { zh: '澶渊之盟后宋每年给辽岁币，双方长期保持和平，边境榷场贸易发展；燕云十六州仍在辽手中。', en: 'After the treaty the Song paid a yearly sum and the two kept a long peace with thriving border markets; the Sixteen Prefectures stayed with the Liao.' },
       },
@@ -166,7 +166,7 @@ export const CH6: Lesson[] = [
       },
       {
         q: { zh: '“苏湖熟，天下足”反映了什么？', en: 'What does “when Suzhou and Huzhou ripen, the realm has enough” show?' },
-        options: [{ zh: '南方成为全国经济重心', en: 'The south had become the centre of the economy' }, { zh: '北方农业恢复发展', en: 'Farming in the north had recovered' }, { zh: '海外贸易超过农业', en: 'Overseas trade had overtaken farming' }, { zh: '南宋定都苏州', en: 'The Southern Song had its capital at Suzhou' }],
+        options: [{ zh: '南方成为全国经济重心', en: 'The south had become the centre of the economy' }, { zh: '北方农业恢复发展', en: 'Farming in the north had recovered' }, { zh: '海外贸易收入超过农业', en: 'Overseas trade earned more than farming' }, { zh: '南宋定都苏州', en: 'The Southern Song had its capital at Suzhou' }],
         answer: 0, ev: 'south_shift',
         why: { zh: '这句谚语说明太湖流域已成为全国重要的粮仓，南宋时经济重心南移完成；南宋的都城是临安。', en: 'The saying shows the Lake Tai region had become a major granary of the realm as the economy’s centre finished moving south; the Southern Song capital was Lin’an.' },
       },

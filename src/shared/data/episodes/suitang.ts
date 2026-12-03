@@ -870,8 +870,8 @@ export const SUITANG: Episode[] = [
       {
         q: { zh: '唐玄宗时进士科以诗赋为主要考试内容，这对唐诗的影响是？', en: 'Under Xuanzong the jinshi examination tested mainly poetry. How did this affect Tang poetry?' },
         options: [
-          { zh: '束缚了诗人的创作，限制了诗歌发展', en: 'It fettered poets and held poetry back' },
-          { zh: '促使读书人钻研诗歌，推动诗歌繁荣', en: 'It drove scholars to master poetry and helped it flourish' },
+          { zh: '束缚了诗人的创作，限制了诗歌发展', en: 'It fettered poets’ creativity and held poetry back' },
+          { zh: '促使读书人钻研诗歌，推动诗歌繁荣', en: 'It drove scholars to master poetry, so it flourished' },
           { zh: '使诗歌只在宫廷流传', en: 'It kept poetry inside the palace' },
           { zh: '与诗歌的繁荣无关', en: 'It had nothing to do with poetry’s flowering' },
         ],
@@ -881,7 +881,7 @@ export const SUITANG: Episode[] = [
       {
         q: { zh: '杜甫的诗被称为“诗史”，主要是因为？', en: 'Why are Du Fu’s poems called “history in verse”?' },
         options: [
-          { zh: '他的诗专门歌颂前代历史人物', en: 'His poems sang only of historical heroes of the past' },
+          { zh: '他的诗专门歌颂前代的帝王将相和英雄人物', en: 'His poems sang only of past emperors, generals and heroes' },
           { zh: '他担任过史官', en: 'He served as an official historian' },
           { zh: '他的诗真实记录了唐朝由盛转衰的社会', en: 'His poems truly record society as the Tang declined' },
           { zh: '他的诗都按年代排列', en: 'His poems are arranged by date' },

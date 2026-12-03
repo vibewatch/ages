@@ -42,13 +42,13 @@ export const HS1: Lesson[] = [
     checks: [
       {
         q: { zh: '西周宗法制的核心是？', en: 'What lay at the heart of the Western Zhou lineage system?' },
-        options: [{ zh: '嫡长子继承制', en: 'Succession by the eldest son of the principal wife' }, { zh: '郡县制', en: 'Commanderies and counties' }, { zh: '禅让制', en: 'Abdication to the worthy' }, { zh: '三公九卿制', en: 'The Three Lords and Nine Ministers' }],
+        options: [{ zh: '嫡长子继承制', en: 'Succession by the eldest son of the principal wife' }, { zh: '郡县制', en: 'Commanderies and counties' }, { zh: '传贤不传子的禅让制', en: 'Abdication: passing the throne to the worthy, not to a son' }, { zh: '三公九卿制', en: 'The Three Lords and Nine Ministers' }],
         answer: 0, ev: 'fenfeng',
         why: { zh: '宗法制以血缘关系为纽带，核心是嫡长子继承制，与分封制互为表里；禅让制属于传说时代，郡县制和三公九卿制属于秦朝。', en: 'The lineage system was bound by blood and centred on the eldest son of the principal wife; abdication belongs to the legendary age, and commanderies and the Three Lords to Qin.' },
       },
       {
         q: { zh: '与西周分封制相比，秦朝郡县制最主要的不同是？', en: 'Compared with Zhou enfeoffment, what was the key difference of the Qin commandery–county system?' },
-        options: [{ zh: '地方享有较大的自治权', en: 'Localities enjoyed wide self-rule' }, { zh: '按血缘亲疏分配土地和人民', en: 'Land and people were granted by closeness of kinship' }, { zh: '地方官由皇帝任免，不得世袭', en: 'Local officials were appointed by the emperor and could not pass on their posts' }, { zh: '以诸侯定期朝贡维系中央权威', en: 'Central authority rested on lords’ regular tribute' }],
+        options: [{ zh: '地方享有较大的自治权', en: 'Localities enjoyed wide self-rule' }, { zh: '按血缘亲疏分配土地和人民', en: 'Land and people were granted to lords by closeness of kinship' }, { zh: '地方官由皇帝任免，不得世袭', en: 'Local officials were appointed by the emperor, not hereditary' }, { zh: '以诸侯定期朝贡维系中央权威', en: 'Central authority rested on lords’ regular tribute' }],
         answer: 2, ev: 'qin_unify',
         why: { zh: '郡守、县令由皇帝直接任免、不能世袭，地方完全听命于中央，这是中央集权的关键；其余选项都是分封制的特点。', en: 'Commandery and county heads were appointed and dismissed by the emperor and could not inherit office, which is what made the state centralised; the other options describe enfeoffment.' },
       },
@@ -127,7 +127,7 @@ export const HS1: Lesson[] = [
       },
       {
         q: { zh: '与魏晋以来的九品中正制相比，科举制的进步主要在于？', en: 'Compared with the earlier Nine-Rank system, what was the main advance of the examinations?' },
-        options: [{ zh: '以考试成绩选官，打破门第限制', en: 'Officials were chosen by examination, not by family standing' }, { zh: '由地方官员推荐人才', en: 'Local officials recommended candidates' }, { zh: '根据家世门第评定等级', en: 'Candidates were ranked by their family’s status' }, { zh: '官职由贵族子弟世袭', en: 'Offices passed down in noble families' }],
+        options: [{ zh: '以考试成绩选官，打破门第限制', en: 'Officials were chosen by examination, not by family standing' }, { zh: '由地方官员考察推荐孝廉', en: 'Local officials observed and recommended filial, honest men' }, { zh: '由中正官根据家世门第评定等级', en: 'Zhongzheng assessors ranked candidates by family status' }, { zh: '官职由贵族子弟世袭', en: 'Offices passed down in noble families' }],
         answer: 0, ev: 'keju',
         why: { zh: '九品中正制后期“上品无寒门，下品无势族”；科举制以考试选官，使出身寒微的读书人也能入仕，扩大了统治基础。', en: 'The Nine-Rank system came to favour the great families; examinations let able men of humble birth enter office and broadened the regime’s base.' },
       },
@@ -185,7 +185,7 @@ export const HS1: Lesson[] = [
     checks: [
       {
         q: { zh: '宋初加强中央集权的措施，带来的消极后果是？', en: 'What harmful result did early Song centralisation bring?' },
-        options: [{ zh: '藩镇割据愈演愈烈', en: 'Regional warlords grew ever stronger' }, { zh: '“冗官、冗兵、冗费”，积贫积弱', en: 'Surplus officials, troops and spending left the state poor and weak' }, { zh: '宦官专权、朋党相争', en: 'Eunuchs ruled and factions feuded' }, { zh: '经济重心向北方转移', en: 'The economic centre moved north' }],
+        options: [{ zh: '藩镇割据愈演愈烈，地方尾大不掉', en: 'Regional warlords grew ever stronger and slipped out of central control' }, { zh: '冗官、冗兵、冗费，积贫积弱', en: 'Surplus officials, troops and spending left the state poor and weak' }, { zh: '宦官专权、朋党相争，朝政腐败', en: 'Eunuchs ruled, factions feuded and the court decayed' }, { zh: '经济重心向北方转移', en: 'The economic centre moved north' }],
         answer: 1, ev: 'wanganshi',
         why: { zh: '宋初措施消除了割据隐患，但机构重叠、军队战斗力下降，造成“三冗”和积贫积弱；藩镇割据和宦官专权是唐后期的问题。', en: 'The measures ended the warlord threat but bred overlapping offices and weak armies, hence the surplus officials, troops and spending that left the state poor and weak; warlords and eunuch power were late-Tang problems.' },
       },
@@ -329,7 +329,7 @@ export const HS1: Lesson[] = [
       },
       {
         q: { zh: '洋务运动的指导思想是？', en: 'What principle guided the Self-Strengthening Movement?' },
-        options: [{ zh: '中学为体，西学为用', en: 'Chinese learning as the core, Western learning for use' }, { zh: '民主与科学', en: 'Democracy and science' }, { zh: '驱除鞑虏，恢复中华', en: 'Drive out the Manchus and restore China' }, { zh: '实行君主立宪', en: 'Constitutional monarchy' }],
+        options: [{ zh: '中学为体，西学为用', en: 'Chinese learning for the core, Western for use' }, { zh: '民主与科学', en: 'Democracy and science' }, { zh: '驱除鞑虏，恢复中华', en: 'Drive out the Manchus and restore Chinese rule' }, { zh: '实行君主立宪', en: 'Setting up a constitutional monarchy' }],
         answer: 0, ev: 'yangwu',
         why: { zh: '洋务派在维护清朝统治的前提下学习西方技术，即“中体西用”；民主与科学是新文化运动的口号，君主立宪是维新派的主张。', en: 'The Self-Strengtheners borrowed Western technique to preserve Qing rule; democracy and science were New Culture slogans and constitutional monarchy the reformers’ goal.' },
       },
@@ -397,19 +397,19 @@ export const HS1: Lesson[] = [
     checks: [
       {
         q: { zh: '三民主义中，“民权主义”的核心内容是？', en: 'What was the core of the principle of democracy (minquan)?' },
-        options: [{ zh: '驱除鞑虏，恢复中华', en: 'Drive out the Manchus and restore China' }, { zh: '推翻君主专制，创立民国', en: 'Overthrow the monarchy and found a republic' }, { zh: '平均地权', en: 'Equalise land rights' }, { zh: '实行君主立宪', en: 'Constitutional monarchy' }],
+        options: [{ zh: '驱除鞑虏，恢复中华', en: 'Drive out the Manchus and restore Chinese rule' }, { zh: '推翻君主专制，创立民国', en: 'Overthrow the monarchy and found a republic' }, { zh: '平均地权', en: 'Equalise land rights' }, { zh: '仿效日本，实行君主立宪', en: 'Copy Japan and set up a constitutional monarchy' }],
         answer: 1, ev: 'tongmenghui',
         why: { zh: '民族主义是“驱除鞑虏，恢复中华”，民权主义是“创立民国”，民生主义是“平均地权”；君主立宪是立宪派的主张。', en: 'Nationalism meant driving out the Manchus, democracy meant founding a republic, livelihood meant equalising land rights; constitutional monarchy was the reformers’ aim.' },
       },
       {
         q: { zh: '《中华民国临时约法》的历史地位是？', en: 'What is the historical standing of the 1912 Provisional Constitution?' },
-        options: [{ zh: '第一部资产阶级共和国性质的宪法文件', en: 'China’s first constitutional document of a bourgeois republic' }, { zh: '中国第一部社会主义类型的宪法', en: 'China’s first socialist constitution' }, { zh: '确立了君主立宪制', en: 'It set up a constitutional monarchy' }, { zh: '宣布废除列强强加给中国的一切不平等条约', en: 'It declared all unequal treaties imposed on China void' }],
+        options: [{ zh: '第一部资产阶级共和国性质的宪法文件', en: 'The first constitutional law of a bourgeois republic' }, { zh: '中国第一部社会主义类型的宪法', en: 'China’s first socialist constitution' }, { zh: '确立了君主立宪制', en: 'It set up a constitutional monarchy' }, { zh: '宣布废除列强强加给中国的一切不平等条约', en: 'It declared all unequal treaties imposed on China void' }],
         answer: 0, ev: 'roc_found',
         why: { zh: '临时约法规定主权属于国民全体、实行三权分立，是第一部资产阶级共和国性质的宪法文件；第一部社会主义类型的宪法是1954年宪法。', en: 'It vested sovereignty in the people and separated the powers: the first constitutional document of a bourgeois republic. The first socialist constitution came in 1954.' },
       },
       {
         q: { zh: '有人说辛亥革命“成功了，也失败了”。说它失败，主要是因为它？', en: 'The 1911 Revolution is said to have both succeeded and failed. In what sense did it fail?' },
-        options: [{ zh: '没有推翻清朝在全国的统治', en: 'It did not overthrow Qing rule across China' }, { zh: '没有建立资产阶级共和政体', en: 'It did not set up a bourgeois republic' }, { zh: '没有改变半殖民地半封建的社会性质', en: 'It did not change China’s semi-colonial, semi-feudal society' }, { zh: '没有颁布资产阶级宪法性文件', en: 'It issued no republican constitution' }],
+        options: [{ zh: '没有推翻清朝在全国的统治', en: 'It did not overthrow Qing rule across China' }, { zh: '没有建立资产阶级共和政体', en: 'It did not set up a bourgeois democratic republic' }, { zh: '没有改变半殖民地半封建社会', en: 'It left China a semi-colonial, semi-feudal society' }, { zh: '没有颁布资产阶级宪法性文件', en: 'It issued no republican constitution' }],
         answer: 2, ev: 'wuchang',
         why: { zh: '辛亥革命推翻了清朝、建立了共和、颁布了临时约法，但没有完成反帝反封建的任务，社会性质没有改变，果实被袁世凯窃取。', en: 'It overthrew the Qing, founded a republic and issued a constitution, but did not end imperialist and feudal domination; society was unchanged and Yuan Shikai took power.' },
       },
@@ -458,13 +458,13 @@ export const HS1: Lesson[] = [
     checks: [
       {
         q: { zh: '五四运动成为中国新民主主义革命开端的主要标志是？', en: 'Why does the May Fourth Movement mark the start of the New Democratic Revolution?' },
-        options: [{ zh: '青年学生是运动的先锋', en: 'Students led the way' }, { zh: '中国工人阶级开始登上政治舞台', en: 'The Chinese working class entered politics' }, { zh: '提出了民主和科学的口号', en: 'It raised the call for democracy and science' }, { zh: '中国代表拒绝在和约上签字', en: 'China’s delegates refused to sign the peace treaty' }],
+        options: [{ zh: '青年学生是运动的先锋', en: 'Students led the way' }, { zh: '中国工人阶级开始登上政治舞台', en: 'The Chinese working class entered politics' }, { zh: '提出了民主和科学的口号', en: 'It raised the call for democracy and science' }, { zh: '中国代表最终拒绝在巴黎和约上签字', en: 'China’s delegates in the end refused to sign the Paris treaty' }],
         answer: 1, ev: 'may4',
         why: { zh: '六三以后上海工人罢工，工人阶级以独立的姿态登上政治舞台，这是新民主主义革命开端的重要标志；民主和科学是新文化运动的口号。', en: 'From June the Shanghai workers struck, entering politics as an independent force; democracy and science were the New Culture slogans.' },
       },
       {
         q: { zh: '中国共产党探索农村包围城市、武装夺取政权道路的开端是？', en: 'Where did the CPC begin the road of surrounding the cities from the countryside?' },
-        options: [{ zh: '南昌起义', en: 'The Nanchang Uprising' }, { zh: '八七会议', en: 'The August 7 Meeting' }, { zh: '井冈山革命根据地的创建', en: 'Founding the Jinggangshan base' }, { zh: '遵义会议', en: 'The Zunyi Conference' }],
+        options: [{ zh: '南昌起义', en: 'The Nanchang Uprising' }, { zh: '八七会议确定武装反抗方针', en: 'The August 7 Meeting’s call for armed resistance' }, { zh: '创建井冈山革命根据地', en: 'Founding the Jinggangshan base' }, { zh: '遵义会议', en: 'The Zunyi Conference' }],
         answer: 2, ev: 'jinggang',
         why: { zh: '井冈山革命根据地是第一个农村革命根据地，由此开辟了农村包围城市、武装夺取政权的道路；南昌起义是武装反抗的第一枪。', en: 'Jinggangshan was the first rural base and opened that road; Nanchang was the first shot of armed resistance.' },
       },
@@ -537,7 +537,7 @@ export const HS1: Lesson[] = [
       },
       {
         q: { zh: '中国人民抗日战争胜利的历史意义是？', en: 'What was the historical significance of victory in the War of Resistance?' },
-        options: [{ zh: '结束了两千多年的君主专制制度', en: 'It ended two thousand years of autocratic monarchy' }, { zh: '推翻了国民党在大陆的统治', en: 'It overthrew Kuomintang rule on the mainland' }, { zh: '结束了半殖民地半封建社会', en: 'It ended semi-colonial, semi-feudal society' }, { zh: '近代反抗外敌入侵的首次完全胜利', en: 'The first full victory over invaders in modern times' }],
+        options: [{ zh: '结束了两千多年的君主专制制度', en: 'It ended two thousand years of autocratic monarchy' }, { zh: '推翻了国民党在中国大陆的反动统治', en: 'It overthrew the Kuomintang’s reactionary rule on the mainland' }, { zh: '结束了半殖民地半封建社会', en: 'It ended semi-colonial, semi-feudal society' }, { zh: '近代反抗外敌入侵的首次完全胜利', en: 'The first full victory over invaders in modern times' }],
         answer: 3, ev: 'victory1945',
         why: { zh: '抗战胜利洗雪了近代以来的民族耻辱；结束君主专制的是辛亥革命，推翻国民党统治、结束半殖民地半封建社会的是新民主主义革命的胜利（1949年）。', en: 'Victory wiped out a century of national humiliation; monarchy ended in 1911, and Kuomintang rule and the old society ended with the revolution’s victory in 1949.' },
       },

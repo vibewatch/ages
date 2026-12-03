@@ -66,3 +66,23 @@ export function checkLesson(l: Lesson): void {
     }
   });
 }
+
+type Choice = { q: I18n; options: I18n[]; answer: number };
+const longerBy = (c: Choice, l: 'zh' | 'en', margin: number) =>
+  c.options.every((o, j) => j === c.answer || o[l].length + margin < c.options[c.answer][l].length);
+const ratio = (c: Choice, l: 'zh' | 'en') =>
+  c.options[c.answer][l].length / Math.max(...c.options.filter((_, j) => j !== c.answer).map(o => o[l].length));
+/**
+ * Written multiple-choice questions must not give the answer away by its length. With four options the right one is
+ * the longest about a quarter of the time by chance; an authored set stays at or under `share` in Chinese (strictly
+ * longest) and in English (longest by more than 3 characters), and no answer is over half as long again as every
+ * wrong option in both languages at once.
+ */
+export function noLengthGiveaway(checks: Choice[], share: number): void {
+  expect(checks.length).toBeGreaterThan(0);
+  const zh = checks.filter(c => longerBy(c, 'zh', 0)).length / checks.length;
+  const en = checks.filter(c => longerBy(c, 'en', 3)).length / checks.length;
+  expect(zh, 'zh: answer strictly the longest').toBeLessThanOrEqual(share);
+  expect(en, 'en: answer the longest by > 3 characters').toBeLessThanOrEqual(share);
+  for (const c of checks) expect(Math.min(ratio(c, 'zh'), ratio(c, 'en')), c.q.zh).toBeLessThanOrEqual(1.5);
+}

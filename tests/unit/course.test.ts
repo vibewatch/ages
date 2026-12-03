@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { BOOKS, UNITS } from '../../src/shared/data/curriculum.ts';
 import { EVENT } from '../../src/shared/data/events.ts';
-import { LESSONS, unitLessons } from '../../src/shared/data/lessons/index.ts';
+import { LESSONS, PATH_LESSONS, unitLessons } from '../../src/shared/data/lessons/index.ts';
 import { PLACE } from '../../src/shared/data/places.ts';
 import { POLITY } from '../../src/shared/data/polities.ts';
 import type { Book, I18n } from '../../src/shared/data/types.ts';
 import { ask, courseLessons, lessonQuestions, nextLesson, unitTest } from '../../src/shared/lib/course.ts';
+import { noLengthGiveaway } from './lesson-rules.ts';
 
 const CJK = /[\u3400-\u9fff]/;
 /** English without Chinese characters, Chinese with them. */
@@ -95,6 +96,11 @@ describe('course content', () => {
       expect(new Set(pos).size, b).toBeGreaterThanOrEqual(3);
       expect(Math.max(...[0, 1, 2, 3].map(k => pos.filter(p => p === k).length)) / pos.length, b).toBeLessThan(0.6);
     }
+  });
+
+  it('right answers are not given away by their length (textbook and path lessons)', () => {
+    // 2026-12-03: zh 11%, en 7% of the written questions; chance with four options is ~25%
+    noLengthGiveaway([...LESSONS, ...PATH_LESSONS].flatMap(l => l.checks.flatMap(c => ('q' in c ? [c] : []))), 0.2);
   });
 });
 

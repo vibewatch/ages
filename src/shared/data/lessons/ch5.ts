@@ -229,7 +229,7 @@ export const CH5: Lesson[] = [
     checks: [
       {
         q: { zh: '安史之乱最主要的影响是？', en: 'What was the main effect of the An Lushan rebellion?' },
-        options: [{ zh: '唐朝由盛转衰', en: 'The Tang turned from prosperity to decline' }, { zh: '唐朝随即灭亡', en: 'The Tang fell at once' }, { zh: '结束了藩镇割据', en: 'It ended rule by warlord governors' }, { zh: '开创了开元盛世', en: 'It began the Kaiyuan golden age' }],
+        options: [{ zh: '唐朝由盛转衰', en: 'The Tang turned from prosperity to decline' }, { zh: '唐朝随即灭亡', en: 'The Tang fell at once' }, { zh: '结束了藩镇割据', en: 'It put an end to rule by warlord governors' }, { zh: '开创了开元盛世', en: 'It began the Kaiyuan golden age' }],
         answer: 0, ev: 'anshi',
         why: { zh: '安史之乱是唐朝由盛转衰的转折点，此后藩镇割据出现；唐朝直到907年才灭亡。', en: 'The rebellion was the turning point towards decline and left warlord governors in power; the Tang itself lasted until 907.' },
       },

@@ -92,7 +92,7 @@ export const G7A: Lesson[] = [
     checks: [
       {
         q: { zh: '“卧薪尝胆”的故事说的是哪位国君？', en: 'Which ruler “slept on brushwood and tasted gall” to prepare his revenge?' },
-        options: [{ zh: '晋文公', en: 'Duke Wen of Jin' }, { zh: '越王勾践', en: 'King Goujian of Yue' }, { zh: '齐桓公', en: 'Duke Huan of Qi' }, { zh: '楚庄王', en: 'King Zhuang of Chu' }],
+        options: [{ zh: '晋文公', en: 'Duke Wen of Jin' }, { zh: '越王勾践', en: 'King Goujian of Yue' }, { zh: '齐桓公', en: 'Duke Huan of Qi' }, { zh: '吴王夫差', en: 'King Fuchai of Wu' }],
         answer: 1, ev: 'goujian',
         why: { zh: '越王勾践被吴国打败后卧薪尝胆、发愤图强，公元前473年灭吴，成为春秋末期的霸主；晋文公在城濮之战中打败楚国。', en: 'Defeated by Wu, Goujian of Yue toughened himself, rebuilt his state and destroyed Wu in 473 BCE, becoming a hegemon at the end of the period; Duke Wen of Jin beat Chu at Chengpu.' },
       },
@@ -152,7 +152,7 @@ export const G7A: Lesson[] = [
     checks: [
       {
         q: { zh: '秦朝在地方推行的行政制度是？', en: 'What system did the Qin use to govern local areas?' },
-        options: [{ zh: '分封制', en: 'Enfeoffment' }, { zh: '郡县制', en: 'Commanderies and counties' }, { zh: '行省制', en: 'Provinces (xingsheng)' }, { zh: '科举制', en: 'Imperial examinations' }],
+        options: [{ zh: '分封制', en: 'Enfeoffment' }, { zh: '郡县制', en: 'Commanderies and counties' }, { zh: '行省制', en: 'Provinces (xingsheng)' }, { zh: '科举制', en: 'The imperial examination system' }],
         answer: 1, ev: 'qin_unify',
         why: { zh: '秦朝在全国推行郡县制，郡守、县令由皇帝直接任免；分封制属于西周，行省制始于元朝。', en: 'Qin divided the realm into commanderies and counties whose officials the emperor appointed; enfeoffment belongs to the Western Zhou and the province system to the Yuan.' },
       },
@@ -160,7 +160,7 @@ export const G7A: Lesson[] = [
       { where: 'zhangqian', tol: 500 },
       {
         q: { zh: '汉武帝“罢黜百家，独尊儒术”主要是为了？', en: 'Why did Emperor Wu make Confucianism the sole state teaching?' },
-        options: [{ zh: '发展商业', en: 'To promote trade' }, { zh: '加强思想统一，巩固大一统', en: 'To unify thought and secure the unified empire' }, { zh: '抵御匈奴', en: 'To fight the Xiongnu' }, { zh: '开通丝绸之路', en: 'To open the Silk Road' }],
+        options: [{ zh: '鼓励商业，增加财政收入', en: 'To encourage trade and raise the state’s revenue' }, { zh: '统一思想，巩固大一统', en: 'To unify thought and secure the unified empire' }, { zh: '集中力量抵御匈奴', en: 'To rally the realm against the Xiongnu' }, { zh: '开通丝绸之路', en: 'To open the Silk Road' }],
         answer: 1, ev: 'hanwudi',
         why: { zh: '汉武帝采纳董仲舒的建议，以儒家思想统一人们的思想，为大一统服务。', en: 'Following Dong Zhongshu, Emperor Wu used Confucian teaching to unify thought in the service of the unified state.' },
       },

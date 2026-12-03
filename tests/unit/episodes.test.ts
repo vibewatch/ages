@@ -5,6 +5,7 @@ import { CHAPTERS } from '../../src/shared/data/chapters.ts';
 import { ERAS } from '../../src/shared/data/eras.ts';
 import { EVENT } from '../../src/shared/data/events.ts';
 import type { I18n } from '../../src/shared/data/types.ts';
+import { noLengthGiveaway } from './lesson-rules.ts';
 
 const texts = (x: I18n) => [x.zh, x.en];
 
@@ -103,9 +104,7 @@ describe('episodes', () => {
   });
 
   it('do not give the answer away by its length', () => {
-    // the right answer is strictly the longest option (zh) no more often than chance would make it
-    const checks = EPISODES.flatMap(e => e.checks);
-    const longest = checks.filter(c => c.options.every((o, j) => j === c.answer || o.zh.length < c.options[c.answer].zh.length));
-    expect(longest.length / checks.length).toBeLessThanOrEqual(0.4);
+    // the right answer is the longest option well under the ~25% chance would give (2026-12-03: zh 5%, en 7%)
+    noLengthGiveaway(EPISODES.flatMap(e => e.checks), 0.12);
   });
 });

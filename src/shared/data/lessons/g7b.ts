@@ -169,7 +169,7 @@ export const G7B: Lesson[] = [
       },
       {
         q: { zh: '郑和下西洋最远到达了哪里？', en: 'How far did Zheng He’s voyages reach?' },
-        options: [{ zh: '日本和朝鲜', en: 'Japan and Korea' }, { zh: '印度半岛南端', en: 'The southern tip of India' }, { zh: '非洲东海岸和红海沿岸', en: 'The coast of East Africa and the Red Sea' }, { zh: '欧洲地中海沿岸', en: 'The Mediterranean coast of Europe' }],
+        options: [{ zh: '朝鲜半岛和日本列岛', en: 'The Korean peninsula and the Japanese islands' }, { zh: '印度半岛南端', en: 'The southern tip of India' }, { zh: '非洲东海岸和红海沿岸', en: 'The coast of East Africa and the Red Sea' }, { zh: '欧洲南部的地中海沿岸', en: 'The Mediterranean shores of southern Europe' }],
         answer: 2, ev: 'zhenghe',
         why: { zh: '1405—1433年郑和七次远航，访问了亚非三十多个国家和地区，最远到达非洲东海岸和红海沿岸。', en: 'On seven voyages between 1405 and 1433 Zheng He visited over thirty countries in Asia and Africa, reaching as far as East Africa and the Red Sea.' },
       },

@@ -101,7 +101,7 @@ export const CH2: Lesson[] = [
     checks: [
       {
         q: { zh: '西周分封制规定，诸侯对周王的义务不包括？', en: 'Under Zhou enfeoffment, which was NOT a duty the lords owed the king?' },
-        options: [{ zh: '服从周王的命令', en: 'Obeying the king’s orders' }, { zh: '定期朝贡', en: 'Bringing tribute regularly' }, { zh: '随从作战', en: 'Fighting at the king’s side' }, { zh: '由周王任免地方官员', en: 'Letting the king appoint and dismiss their officials' }],
+        options: [{ zh: '镇守疆土，拱卫王室', en: 'Guarding their lands and defending the royal house' }, { zh: '定期向周王朝贡', en: 'Bringing tribute to the king regularly' }, { zh: '出兵随从周王作战', en: 'Sending troops to fight at the king’s side' }, { zh: '由周王任免地方官员', en: 'Letting the king appoint and dismiss their officials' }],
         answer: 3, ev: 'fenfeng',
         why: { zh: '诸侯在封国内世代相传，自己管理封地；由皇帝直接任免地方官员是秦朝郡县制的特点。', en: 'Lords passed their fiefs down and ran them themselves; officials appointed and dismissed by the emperor belong to Qin’s system of commanderies and counties.' },
       },

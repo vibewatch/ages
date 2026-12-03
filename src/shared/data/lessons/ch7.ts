@@ -37,7 +37,7 @@ export const CH7: Lesson[] = [
     checks: [
       {
         q: { zh: '明太祖加强皇权的措施是？', en: 'How did the Ming founder strengthen the throne?' },
-        options: [{ zh: '设立军机处', en: 'He set up the Grand Council' }, { zh: '在地方首创行省制度', en: 'He first created provinces in the regions' }, { zh: '杯酒释兵权', en: 'He took his generals’ commands over wine' }, { zh: '废丞相，权分六部', en: 'He abolished the chancellor and split power among the Six Ministries' }],
+        options: [{ zh: '设立军机处', en: 'He set up the Grand Council to handle military affairs' }, { zh: '在地方首创行省制度', en: 'He first created the province system in the regions' }, { zh: '杯酒释兵权', en: 'He took back his generals’ commands at a banquet' }, { zh: '废丞相，权分六部', en: 'He abolished the chancellor; the Six Ministries took over' }],
         answer: 3, ev: 'ming_autocracy',
         why: { zh: '1380年明太祖废除丞相，六部直接对皇帝负责；军机处是清朝雍正帝设立的，杯酒释兵权是宋太祖的做法。', en: 'In 1380 the Ming founder abolished the chancellor and had the Six Ministries report to him; the Grand Council came with the Qing Yongzheng emperor, and the wine banquet was the Song founder’s move.' },
       },
@@ -224,7 +224,7 @@ export const CH7: Lesson[] = [
     checks: [
       {
         q: { zh: '标志着我国君主专制达到顶峰的是？', en: 'What marked the peak of imperial autocracy in China?' },
-        options: [{ zh: '明成祖设立内阁', en: 'The Yongle Emperor creating the Grand Secretariat' }, { zh: '明太祖设锦衣卫', en: 'The Ming founder creating the Embroidered Uniform Guard' }, { zh: '雍正帝设立军机处', en: 'Yongzheng setting up the Grand Council' }, { zh: '元朝设中书省', en: 'The Yuan creating the Central Secretariat' }],
+        options: [{ zh: '明成祖设立内阁', en: 'The Yongle Emperor creating the Grand Secretariat' }, { zh: '明太祖设立锦衣卫', en: 'The Ming founder creating the Embroidered Uniform Guard' }, { zh: '雍正帝设立军机处', en: 'Yongzheng setting up the Grand Council' }, { zh: '元朝设中书省', en: 'The Yuan creating the Central Secretariat' }],
         answer: 2, ev: 'junjichu',
         why: { zh: '军机处设立后，军国大事由皇帝一人裁决，君主专制达到顶峰；内阁和锦衣卫是明朝加强皇权的措施。', en: 'With the Grand Council the emperor alone decided affairs of state, the peak of autocracy; the Grand Secretariat and the Guard were earlier Ming steps.' },
       },
@@ -236,7 +236,7 @@ export const CH7: Lesson[] = [
       },
       {
         q: { zh: '闭关锁国政策带来的主要后果是？', en: 'What was the main result of the closed-door policy?' },
-        options: [{ zh: '中国对外贸易大幅增长', en: 'China’s foreign trade grew sharply' }, { zh: '中国逐渐落后于世界潮流', en: 'China gradually fell behind the world' }, { zh: '西方工业革命被阻止', en: 'The Western industrial revolution was halted' }, { zh: '清朝君主专制被削弱', en: 'Qing autocracy was weakened' }],
+        options: [{ zh: '中国对外贸易大幅增长', en: 'China’s foreign trade grew sharply' }, { zh: '中国逐渐落后于世界潮流', en: 'China gradually fell behind the world' }, { zh: '西方工业革命被阻止', en: 'The Western industrial revolution was halted' }, { zh: '清朝的君主专制统治被削弱', en: 'Qing autocratic rule was weakened' }],
         answer: 1, ev: 'canton',
         why: { zh: '闭关锁国在一定程度上对殖民者的侵略起到自卫作用，但隔绝了中外交往，使中国看不到世界发展大势，逐渐落后于世界潮流。', en: 'The closed door served to some extent as self-defence against colonial encroachment, but it cut China off from a changing world, so it gradually fell behind.' },
       },

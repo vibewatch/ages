@@ -762,7 +762,7 @@ export const WEIJIN: Episode[] = [
           { zh: '促进了鲜卑族与汉族的融合', en: 'It sped the merging of Xianbei and Han' },
           { zh: '使北魏统一了南方', en: 'It let the Wei conquer the south' },
           { zh: '彻底消灭了鲜卑文化', en: 'It wiped out Xianbei culture entirely' },
-          { zh: '使六镇军民地位提高', en: 'It raised the status of the garrison soldiers' },
+          { zh: '使北方六镇军民的地位提高', en: 'It raised the status of the northern garrison soldiers' },
         ],
         answer: 0,
         why: { zh: '改姓、通婚让两族在家族和血缘上联系起来，加速了民族交融。北魏没有统一南方，六镇军民的地位反而下降了。', en: 'New names and marriages joined the two peoples by family and blood. The Wei never took the south, and the garrison soldiers’ status in fact fell.' },
