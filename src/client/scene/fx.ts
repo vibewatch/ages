@@ -15,7 +15,7 @@ type FxKind = 'battle' | 'fire' | 'glow' | 'flag' | 'smoke' | 'firework';
 type Layer = 'story' | 'event' | 'base' | 'scenery' | 'works';
 interface ArmyOpts { trail?: boolean; from?: LonLat; to?: LonLat; pts?: LonLat[]; color: string; dur: number; count?: number; unit?: Troops; formation?: Formation; label?: string; follow?: boolean; keep?: boolean; retreat?: boolean; sea?: boolean }
 interface ClashOpts { lon: number; lat: number; a: string; b: string; winner?: 'a' | 'b'; angle?: number; dur?: number; count?: number; labels?: [string?, string?]; units?: [Troops?, Troops?]; formations?: [Formation?, Formation?]; siege?: boolean; cam?: boolean }
-interface FleetOpts { pts: LonLat[]; dur: number; color?: string; count?: number; model?: 'junk' | 'warship' | 'fireship' | 'boat' | 'redboat'; style?: 'ironclad'; label?: string; follow?: boolean; keep?: boolean; river?: boolean }
+interface FleetOpts { pts: LonLat[]; dur: number; color?: string; count?: number; model?: 'junk' | 'warship' | 'frigate' | 'fireship' | 'boat' | 'redboat'; style?: 'ironclad' | 'paddle'; label?: string; follow?: boolean; keep?: boolean; river?: boolean }
 
 /** A gently bowed route between two points (opposing arrows don't overlap). */
 function bow(a: LonLat, b: LonLat): LonLat[] {

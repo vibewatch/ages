@@ -1025,13 +1025,13 @@ export const STORIES: Record<string, StoryStep[]> = {
   opium_war: [
     year(1840), title('鸦片战争', 'The Opium War', '1840—1842年 · 中国近代史的开端', '1840–1842 · the start of modern Chinese history'), fly(118, 28, 38, 0.85),
     cap('1840年6月，英国舰队封锁珠江口，鸦片战争爆发。', 'June 1840: a British fleet blockades the Pearl River; the Opium War begins.'),
-    { do: 'fleet', model: 'warship', dur: 8, color: '#566573', count: 6, keep: true, follow: true, label: lbl('英国舰队', 'British fleet'),
+    { do: 'fleet', model: 'frigate', dur: 8, color: '#566573', count: 6, keep: true, follow: true, label: lbl('英国舰队', 'British fleet'),
       pts: [[114.2, 22.0], [117.5, 23.0], [120.2, 25.5], [121.4, 27.6], [122.4, 29.0], [122.1, 29.8]] },
     { do: 'fx', lon: 122.1, lat: 30.0, fx: 'battle', dur: 2.5 },
     banner(122.1, 30.0, '定海失陷', 'Dinghai falls', '#566573'),
     year(1842),
     // up the Yangtze from Wusong: on the river the route is drawn (the sea passage before it is not)
-    { do: 'fleet', model: 'warship', dur: 5, color: '#566573', count: 5, pts: [[121.5, 31.38], [120.3, 31.95], [119.4, 32.2], [118.85, 32.1]], river: true },
+    { do: 'fleet', model: 'frigate', dur: 5, color: '#566573', count: 5, pts: [[121.5, 31.38], [120.3, 31.95], [119.4, 32.2], [118.85, 32.1]], river: true },
     { do: 'spawn', lon: 118.78, lat: 32.06, model: { kind: 'scroll' }, label: lbl('《南京条约》', 'Treaty of Nanking') },
     banner(118.78, 32.06, '《南京条约》', 'Treaty of Nanking', '#7b241c', lbl('中国第一个不平等条约', 'China’s first unequal treaty')),
     { do: 'fx', lon: 114.17, lat: 22.32, fx: 'flag', color: '#566573' },

@@ -331,6 +331,29 @@ describe('stories', () => {
       expect(JOURNEYS.some(j => eraIdOfDyn(j.dyn) === e.id), e.id).toBe(true);
     }
   });
+  it('sail the Western fleets of 1840–1860 as Western sailing warships, not Chinese galleys', () => {
+    // a Western fleet is named British / French / Anglo-… in its label; an unlabelled fleet in a colour such a fleet
+    // already used is the same fleet sailing on (the opium_war Yangtze leg)
+    const western = /British|French|Anglo|English|American|Russian/;
+    let seen = 0;
+    for (const [id, steps] of Object.entries(STORIES)) {
+      let y = 0;
+      const colours = new Set<string>();
+      for (const st of steps) {
+        if (st.do === 'year') y = st.year;
+        if (st.do !== 'fleet') continue;
+        const isWest = st.label ? western.test(st.label.en) : !!st.color && colours.has(st.color);
+        if (!isWest) continue;
+        if (st.color) colours.add(st.color);
+        if (y < 1840 || y > 1860) continue;
+        seen++;
+        expect(st.model, `${id} ${y}`).toBe('frigate');
+        expect(st.style ?? 'sail', `${id} ${y}`).not.toBe('ironclad');
+      }
+    }
+    expect(seen).toBeGreaterThanOrEqual(2);
+  });
+
     it('open with a title, and unscripted wars stage a battle', () => {
     for (const [id, steps] of Object.entries(STORIES)) expect(steps.some(s => s.do === 'title'), id).toBe(true);
     const war = EVENTS.find(e => e.kind === 'war' && !e.story)!;

@@ -4,7 +4,7 @@ import { PLACE } from './places.ts';
 /** Procedural model kinds the client knows how to build (builders: src/client/models/rich.ts, rich2.ts). */
 export const MODEL_KINDS = [
   'cave', 'hut', 'stilt', 'jade', 'ding', 'oracle', 'chariot', 'bell', 'wall', 'beacon', 'palace', 'gate', 'pagoda', 'warrior', 'camel',
-  'junk', 'boat', 'fireship', 'warship', 'weir', 'bridge', 'scroll', 'army', 'rider', 'cannon', 'flag', 'train', 'factory', 'rocket',
+  'junk', 'boat', 'fireship', 'warship', 'frigate', 'weir', 'bridge', 'scroll', 'army', 'rider', 'cannon', 'flag', 'train', 'factory', 'rocket',
   'monument', 'redboat', 'statue', 'temple', 'seismoscope', 'stadium', 'skyline', 'printing', 'compass', 'tent', 'yurt', 'dam', 'trebuchet',
 ] as const;
 type ModelKind = typeof MODEL_KINDS[number];

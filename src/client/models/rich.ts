@@ -2772,6 +2772,144 @@ const warship: Builder = (gp, r) => {
 };
 
 /**
+ * A square sail bent to a yard whose middle is at (x, y, z) of the parent: a thin canvas lens hanging `h` below the yard,
+ * `w0` wide at the head and `w1` at the foot, bellied forward (+z) by up to `belly`. It sways a little on its yard.
+ */
+function squareSail(p: THREE.Object3D, x: number, y: number, z: number, w0: number, w1: number, h: number, belly: number, c: string): void {
+  const s = anim(p, 'sway', x, y, z, { amp: 0.04, speed: 1.2 });
+  const rings: V3[][] = [];
+  for (const v of [0, 0.5, 1]) {
+    const w = w0 + (w1 - w0) * v, bl = belly * (0.35 + 0.65 * Math.sin(Math.PI * (0.2 + 0.6 * v))), ring: V3[] = [];
+    for (let i = 0; i <= 4; i++) { const u = i / 4; ring.push([-w / 2 + u * w, -v * h, bl * Math.sin(Math.PI * u) + 0.002]); }
+    for (let i = 4; i >= 0; i--) { const u = i / 4; ring.push([-w / 2 + u * w, -v * h, bl * Math.sin(Math.PI * u) - 0.002]); }
+    rings.push(ring);
+  }
+  skin(s, rings, c, { caps: true, flat: true });
+  rod(s, [-w0 / 2 - 0.012, 0.003, 0], [w0 / 2 + 0.012, 0.003, 0], 0.0035, '#2a221c', 4);
+}
+
+const frigate: Builder = (gp, r) => {
+  // A Western sailing warship of the 1840s–1850s, as the British (and later Anglo-French) fleets brought to China: a
+  // two-decker ship of the line / heavy frigate with a black hull, two ochre gun strakes pierced by gunports (the
+  // "Nelson chequer"), a coppered bottom, stern galleries, a bowsprit with jibs and three square-rigged masts with a
+  // spanker on the mizzen. No national flag is drawn: the ensign and masthead pennant take r.color (the story colour).
+  // Bow +z, ≈0.015 units/m (a 55 m ship). r.style 'paddle': an iron paddle steamer of the Nemesis type (1840), low and
+  // black with one tall funnel, paddle boxes amidships and two light masts.
+  const steamer = r.style === 'paddle';
+  const sea = seaPatch(gp, 0.3, 0.46);
+  const b = anim(gp, 'bob', 0, sea - 0.008);
+  const flag = str(r.color, '#8a3a2e'), canvas = '#e6dcc4', black = '#1f1d1c', ochre = '#d2b46a', spar = '#3a2c22';
+  const L = steamer ? 0.74 : 0.82, Wm = steamer ? 0.085 : 0.1, wl = 0.012, fb = steamer ? 0.05 : 0.1;
+  const zt = (t: number) => -L / 2 + t * L;
+  const wAt = (t: number) => Wm * (t < 0.6 ? 0.8 + 0.2 * Math.sin((Math.PI / 2) * (t / 0.6)) : 1 - 0.78 * ((t - 0.6) / 0.4) ** 1.6);
+  const sAt = (t: number) => wl + fb + 0.014 * (1 - t) ** 2 + 0.014 * t ** 3;
+  const dAt = (t: number) => 0.05 * (0.4 + 0.6 * Math.sin(Math.PI * Math.min(1, t * 1.08)));
+  // gun strakes (offsets of their top and bottom below the sheer): two on the ship of the line, none on the black steamer
+  const strakes: [number, number][] = steamer ? [] : [[0.02, 0.032], [0.052, 0.064]];
+  const rings: V3[][] = [];
+  const N = 16;
+  for (let i = 0; i <= N; i++) {
+    const t = i / N, w = wAt(t), s = sAt(t), d = dAt(t), z = zt(t);
+    // vertices sit on the paint lines (strakes, waterline) so each face takes one colour; the sides tumble home
+    const side: [number, number][] = [[0.93, s], [0.96, s - 0.01]];
+    strakes.forEach(([a, c], k) => side.push([0.97 + k * 0.012, s - a], [0.975 + k * 0.012, s - c]));
+    side.push([1, wl + 0.008], [0.97, wl - 0.004], [0.62, wl - d * 0.6]);
+    rings.push([...side.map(([k, y]) => [-w * k, y, z] as V3), [0, wl - d, z], ...side.slice().reverse().map(([k, y]) => [w * k, y, z] as V3)]);
+  }
+  skin(b, rings, black, {
+    caps: true, flat: true,
+    paint: (_x, y, z, _nx, ny, nz) => {
+      const t = Math.min(1, Math.max(0, (z + L / 2) / L)), s = sAt(t);
+      // the deck (the smoothed normals of the rail row's faces also point up: they stay black)
+      if (ny > 0.6 && y > s - 0.0015) return '#9a8462';
+      if (Math.abs(nz) > 0.8) return null;
+      if (y < wl - 0.002) return '#8c5a3a';
+      for (const [a, c] of strakes) if (y < s - a + 0.001 && y > s - c - 0.001) return ochre;
+      return null;
+    },
+  });
+  // gunports along each strake and a rail along the bulwark
+  for (const sx of [-1, 1]) {
+    strakes.forEach(([a, c], k) => {
+      for (let j = 0; j < 11 - k; j++) {
+        const t = 0.16 + (j + k * 0.5) * 0.066, w = wAt(t) * (0.975 + k * 0.012);
+        box(b, '#12100f', sx * (w + 0.001), sAt(t) - (a + c) / 2 - 0.0045, zt(t), 0.004, 0.009, 0.012);
+      }
+    });
+    const rail: V3[] = [];
+    for (let i = 1; i < N; i++) { const t = i / N; rail.push([sx * wAt(t) * 0.93, sAt(t) + 0.008, zt(t)]); }
+    for (let i = 0; i < rail.length - 1; i++) rod(b, rail[i], rail[i + 1], 0.003, steamer ? black : ochre, 3);
+  }
+  const s0 = sAt(0), w0 = wAt(0), zs = zt(0) - 0.002;
+  if (!steamer) {
+    // stern gallery with its windows, quarterdeck and forecastle bulwarks, a figurehead under the bowsprit
+    box(b, ochre, 0, s0 - 0.03, zs, w0 * 1.7, 0.022, 0.006);
+    for (let k = 0; k < 5; k++) box(b, '#2a2a30', -w0 * 0.64 + k * w0 * 0.32, s0 - 0.026, zs - 0.003, 0.014, 0.013, 0.004);
+    box(b, black, 0, s0, zt(0.13), w0 * 1.75, 0.014, zt(0.26) - zt(0));
+    box(b, black, 0, sAt(0.9), zt(0.9), wAt(0.9) * 1.7, 0.012, zt(0.98) - zt(0.82));
+    ellip(b, ochre, 0, sAt(1) - 0.02, zt(1) + 0.01, 0.008, 0.016, 0.012);
+  }
+  box(b, black, 0, wl - 0.045, zs - 0.006, 0.008, s0 - wl + 0.02, 0.02);
+  // bowsprit
+  const fore = steamer ? 0.72 : 0.76;
+  const bowRoot: V3 = [0, sAt(0.97) + 0.006, zt(0.97)], bowTip: V3 = [0, sAt(1) + (steamer ? 0.05 : 0.1), zt(1) + (steamer ? 0.12 : 0.2)];
+  rod(b, bowRoot, bowTip, 0.005, spar, 5);
+  // masts: [position t, height above deck, square sails top-down as [width at head, at foot, depth], spanker?]
+  const rigs: [number, number, [number, number, number][], boolean][] = steamer
+    ? [[fore, 0.42, [[0.13, 0.17, 0.14]], false], [0.3, 0.38, [], true]]
+    : [[fore, 0.6, [[0.12, 0.15, 0.1], [0.17, 0.22, 0.16], [0.24, 0.27, 0.15]], false],
+      [0.5, 0.68, [[0.13, 0.17, 0.11], [0.19, 0.25, 0.18], [0.26, 0.3, 0.17]], false],
+      [0.22, 0.5, [[0.1, 0.13, 0.08], [0.14, 0.18, 0.14]], true]];
+  for (const [t, h, sails, spanker] of rigs) {
+    const y = sAt(t), z = zt(t), top = y + h;
+    rod(b, [0, y - 0.02, z], [0, top, z], 0.0065, spar, 6);
+    box(b, spar, 0, y + h * 0.46, z, 0.04, 0.006, 0.03);
+    let yy = top - 0.03;
+    for (const [wh, wf, d] of sails) {
+      squareSail(b, 0, yy, z + 0.012, wh, wf, d, 0.03 + d * 0.12, canvas);
+      yy -= d + 0.018;
+    }
+    if (spanker) {
+      // gaff-headed spanker abaft the mast (a fore-and-aft sail in the y-z plane; the group's local -x runs forward)
+      const S = grp(b, 0, 0, Math.PI / 2, 0), z0 = z - 0.008, z1 = z - (steamer ? 0.15 : 0.17), y0 = y + 0.04, y1 = y + h * 0.48;
+      slab(S, [[-z0, y0], [-z1, y0], [-z1, y1 - 0.02], [-z0, y1 + 0.05]], 0.004, canvas, 0, false);
+      rod(b, [0, y0, z0], [0, y0, z1], 0.003, spar, 4);
+    }
+    if (t === 0.5 || (steamer && t === fore)) {
+      // a long masthead pennant in the fleet's colour
+      const pen = anim(b, 'flap', 0, top, z, { amp: 0.3 });
+      slab(pen, [[0, 0], [0, -0.022], [-0.16, -0.008]], 0.003, flag, 0, false).rotation.y = Math.PI / 2;
+    }
+  }
+  // jibs from the foremast to the bowsprit
+  const fy = sAt(fore), fz = zt(fore), J = grp(b, 0, 0, Math.PI / 2, 0);
+  const jib = (yHead: number, k: number) => slab(J, [[-(fz + 0.02), fy + yHead], [-(bowRoot[2] + (bowTip[2] - bowRoot[2]) * k), bowRoot[1] + (bowTip[1] - bowRoot[1]) * k + 0.004], [-(fz + 0.4 * (bowRoot[2] - fz)), fy + 0.11]], 0.003, canvas, 0, false);
+  jib(steamer ? 0.36 : 0.5, 0.95);
+  if (!steamer) jib(0.38, 0.6);
+  // the ensign on a staff over the stern: a plain field in the fleet's colour, no national flag
+  rod(b, [0, s0, zs + 0.004], [0, s0 + 0.12, zs - 0.03], 0.003, spar, 4);
+  const en = anim(b, 'flap', 0, s0 + 0.115, zs - 0.028, { amp: 0.25 });
+  slab(en, [[0, 0], [0, -0.05], [-0.08, -0.05], [-0.08, 0]], 0.003, flag, 0, false).rotation.y = Math.PI / 2;
+  if (steamer) {
+    // tall black funnel with smoke, paddle boxes amidships on sponsons
+    const tf = 0.5, yf = sAt(tf), zf = zt(tf);
+    cyl(b, '#2a2726', 0, yf - 0.01, zf, 0.02, 0.2, 10);
+    cyl(b, '#141312', 0, yf + 0.18, zf, 0.022, 0.014, 10);
+    smoke(b, 0, yf + 0.2, zf - 0.02, 0.022, 6, '#4a4542');
+    for (const sx of [-1, 1]) {
+      const R = 0.048, x = sx * (wAt(tf) + 0.016);
+      cyl(b, '#2a2726', x - 0.016, wl + 0.02, zf, R, 0.032, 14).rotation.z = Math.PI / 2;
+      box(b, '#d8d2c2', x, wl + 0.02 + R - 0.006, zf, 0.034, 0.006, R * 1.6);
+      box(b, '#2a2726', sx * (wAt(tf) + 0.005), yf - 0.01, zf, 0.012, 0.008, 0.2);
+    }
+  }
+  // a few sailors in white and an officer in blue on the quarterdeck
+  for (const [x, t] of [[0.03, 0.62], [-0.04, 0.4], [0.0, 0.1]] as const) {
+    human(b, x, sAt(t) + (t < 0.2 && !steamer ? 0.014 : 0), zt(t), { h: 0.04, pose: 'stand', top: t < 0.2 ? '#1f2a44' : '#e4ddd0', bottom: t < 0.2 ? '#e4ddd0' : '#2a3448', hat: '#1c1c22', detail: 'min', ry: Math.PI });
+  }
+};
+
+/**
  * Flat-bottomed Chinese river/canal hull (漕船 / 舢板 type): transom ends, hard chine, sheer rising to a high stern and a
  * lifted square bow, tung-oiled planking with a dark wale and a wet band at the waterline. Bow +z. Returns sheer(t), z(t),
  * half-beam(t) for fitting out.
@@ -3882,7 +4020,7 @@ const traveller: Builder = (gp, r) => {
 
 export const RICH: Record<string, Builder> = {
   army, rider, warrior, chariot, camel, flag, beacon, wall, gate, palace, pagoda, temple, bell, ding, scroll, printing, compass, seismoscope,
-  yurt, tent, hut, junk, warship, boat, fireship, redboat, bridge, cannon, trebuchet, monument, statue, traveller, ...RICH2,
+  yurt, tent, hut, junk, warship, frigate, boat, fireship, redboat, bridge, cannon, trebuchet, monument, statue, traveller, ...RICH2,
 };
 
 /**

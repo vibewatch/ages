@@ -96,7 +96,7 @@ export const whenModelReady = (recipe: ModelRecipe): Promise<void> => whenHeroRe
 const KNOWN_RICH_STYLES = new Set([
   'gallop', 'heavy', 'nomad', 'qing', 'plough', 'modern', 'ming', 'tiananmen',
   'early', 'han', 'tang', 'grotto', 'tibet', 'siyang', 'mao', 'simuwu',
-  'slips', 'handscroll', 'siku', 'codex', 'movable', 'press', 'farm', 'humen',
+  'slips', 'handscroll', 'siku', 'codex', 'movable', 'press', 'farm', 'humen', 'paddle',
   'hongqiao', 'lugou', 'field', 'zunyi', 'shikumen', 'seawall', 'crh', 'diesel',
   'soviet', 'faw', 'oil', 'daqing', 'jiangnan', 'yangwu', 'joint', 'dasheng',
   'launch', 'cz2f', 'shenzhou', 'shenzhen', 'shandingdong', 'hongshan',
