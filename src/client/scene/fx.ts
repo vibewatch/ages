@@ -8,7 +8,7 @@ import { animate, rig } from './animate.ts';
 import type { Geo } from './geo.ts';
 import type { Label, Labels } from './labels.ts';
 import type { View } from './view.ts';
-import { INK, ink } from './ink.ts';
+import { INK, ink, inkRing } from './ink.ts';
 
 type FxKind = 'battle' | 'fire' | 'glow' | 'flag' | 'smoke' | 'firework';
 /** story: the playing animation · event: the selected event's model · base: the capital · scenery: the dynasty's landmarks and people · works */
@@ -122,10 +122,14 @@ export class Fx {
   private missiles = new Missiles();
   private shadowTex = blobTexture();
   private shadowGeo = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
-  private shadowMat = new THREE.MeshBasicMaterial({ map: this.shadowTex, transparent: true, depthWrite: false, opacity: 0.55 });
+  // drawn double-sided in one pass like the field textures (the ground blob is only ever seen from above), so both
+  // share one shader program
+  private shadowMat = new THREE.MeshBasicMaterial({
+    map: this.shadowTex, transparent: true, depthWrite: false, opacity: 0.55, side: THREE.DoubleSide, forceSinglePass: true,
+  });
   private ringMats = new Map<string, THREE.MeshBasicMaterial>();
-  /** shared geometry of the base rings map items stand in */
-  private baseRing = new THREE.RingGeometry(0.92, 1, 64).rotateX(-Math.PI / 2);
+  /** shared geometry of the base rings map items stand in (no normals; see inkRing) */
+  private baseRing = inkRing(0.92, 1, 64);
   /** the story year: troops are equipped for its period */
   year = 1000;
   speed = 1;
@@ -1250,7 +1254,7 @@ export class Fx {
 
   /** Expanding glow rings on the ground. */
   ring(p: THREE.Vector3, color: string, dur: number, layer: Layer = 'story', period = 1.3): void {
-    const geo = new THREE.RingGeometry(0.82, 1, 48).rotateX(-Math.PI / 2);
+    const geo = inkRing(0.82, 1, 48);
     const mats: THREE.MeshBasicMaterial[] = [];
     const g = new THREE.Group();
     g.position.copy(p);

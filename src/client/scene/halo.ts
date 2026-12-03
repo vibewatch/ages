@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import type { Geo } from './geo.ts';
-import { INK, ink } from './ink.ts';
+import { INK, ink, inkRing } from './ink.ts';
 
 interface Part { mesh: THREE.Mesh; mat: THREE.MeshBasicMaterial; alpha: number }
 
@@ -25,7 +25,7 @@ export class Halo {
   }
 
   private add(r0: number, r1: number, color: string, alpha: number): void {
-    const g = new THREE.RingGeometry(r0, r1, 96, 1).rotateX(-Math.PI / 2);
+    const g = inkRing(r0, r1, 96);
     const mat = ink(new THREE.MeshBasicMaterial({ color, opacity: 0, side: THREE.DoubleSide }));
     const mesh = new THREE.Mesh(g, mat);
     mesh.renderOrder = INK.halo;

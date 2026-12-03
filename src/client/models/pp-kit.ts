@@ -1,17 +1,29 @@
 import * as THREE from 'three';
 import { PBR_ATTR, inferPbr, useVertexPbr } from './pbr.ts';
 
-// Shared vertex-colored materials for baked static meshes: smooth or flat; roughness / metalness ride per vertex.
-const bakedMats = new Map<string, THREE.MeshStandardMaterial>();
-function bakedMat(flat: boolean): THREE.MeshStandardMaterial {
-  const k = `${flat}`;
-  let m = bakedMats.get(k);
-  if (!m) {
-    // roughness / metalness come per vertex (see pbr.ts); these only seed the material
-    m = useVertexPbr(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.66, metalness: 0.04, flatShading: flat }));
-    bakedMats.set(k, m);
+// One shared vertex-colored material for every baked static mesh; roughness / metalness ride per vertex. Flat-shaded
+// parts get their face normals baked in (see faceNormals) rather than `flatShading`, so smooth and flat parts link a
+// single shader program instead of two (each a full link of the ~84 KB standard shader at startup).
+let bakedMaterial: THREE.MeshStandardMaterial | null = null;
+function bakedMat(): THREE.MeshStandardMaterial {
+  // roughness / metalness come per vertex (see pbr.ts); these only seed the material
+  return (bakedMaterial ??= useVertexPbr(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.66, metalness: 0.04 })));
+}
+
+/**
+ * Face normals for a triangle soup: what `flatShading` derives per pixel from screen-space derivatives (for the
+ * front faces a FrontSide material draws), baked per vertex. Degenerate triangles keep their normals.
+ */
+export function faceNormals(pos: ArrayLike<number>, norm: number[]): number[] {
+  for (let i = 0; i + 8 < pos.length; i += 9) {
+    const ax = pos[i + 3] - pos[i], ay = pos[i + 4] - pos[i + 1], az = pos[i + 5] - pos[i + 2];
+    const bx = pos[i + 6] - pos[i], by = pos[i + 7] - pos[i + 1], bz = pos[i + 8] - pos[i + 2];
+    const nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx;
+    const l = Math.hypot(nx, ny, nz);
+    if (!(l > 0)) continue;
+    for (let k = i; k < i + 9; k += 3) { norm[k] = nx / l; norm[k + 1] = ny / l; norm[k + 2] = nz / l; }
   }
-  return m;
+  return norm;
 }
 
 /** Triangle soup; `parts` holds the first vertex of every source mesh (for per-part simplification). */
@@ -212,6 +224,49 @@ function clusterLod(b: Bucket, R: number, withColor: boolean): Bucket {
 const LOD_DETAIL = 0.045;
 const KEEP = new Set(['spin', 'flap', 'sway', 'bob', 'flicker', 'smoke']);
 
+const twinMats = new WeakMap<THREE.Material, THREE.MeshStandardMaterial>();
+const twinGeos = new WeakMap<THREE.BufferGeometry, Map<THREE.Material, THREE.BufferGeometry>>();
+/**
+ * Moves the meshes the baker leaves on their own material (emissive flames, transparent smoke and glass, single-mesh
+ * animated parts) onto the baked meshes' shader: white vertex colours, the material's own roughness / metalness as the
+ * per-vertex `pbr` attribute and baked face normals in place of `flatShading`. Colour, emission and opacity stay on
+ * the material, so they look the same, but an opaque flame or flag no longer links a standard program of its own
+ * (smooth and flat, ~84 KB each). Geometries and materials shared between meshes stay shared.
+ */
+export function unifyMaterials(root: THREE.Object3D): void {
+  root.traverse(o => {
+    const mesh = o as THREE.Mesh, m = mesh.material as THREE.MeshStandardMaterial;
+    if (!mesh.isMesh || (mesh as THREE.InstancedMesh).isInstancedMesh || Array.isArray(m) || !m?.isMeshStandardMaterial) return;
+    const src = mesh.geometry;
+    if (m.vertexColors || m.userData.vertexPbr || src.getAttribute(PBR_ATTR) || Object.keys(src.morphAttributes).length || !src.getAttribute('position')) return;
+    let twin = twinMats.get(m);
+    if (!twin) {
+      twin = m.clone();
+      twin.vertexColors = true;
+      twin.flatShading = false;
+      twinMats.set(m, useVertexPbr(twin));
+    }
+    let byMat = twinGeos.get(src);
+    if (!byMat) twinGeos.set(src, (byMat = new Map()));
+    let geo = byMat.get(m);
+    if (!geo) {
+      geo = m.flatShading && src.index ? src.toNonIndexed() : src.clone();
+      const pos = geo.getAttribute('position');
+      if (m.flatShading) geo.setAttribute('normal', new THREE.Float32BufferAttribute(faceNormals(pos.array, new Array<number>(pos.count * 3).fill(0)), 3));
+      else if (!geo.getAttribute('normal')) geo.computeVertexNormals();
+      const n = pos.count;
+      geo.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(n * 3).fill(255), 3, true));
+      const r = Math.round(Math.min(1, Math.max(0, m.roughness)) * 255), mt = Math.round(Math.min(1, Math.max(0, m.metalness)) * 255);
+      const pbr = new Uint8Array(n * 2);
+      for (let i = 0; i < n; i++) { pbr[i * 2] = r; pbr[i * 2 + 1] = mt; }
+      geo.setAttribute(PBR_ATTR, new THREE.BufferAttribute(pbr, 2, true));
+      byMat.set(m, geo);
+    }
+    mesh.geometry = geo;
+    mesh.material = twin;
+  });
+}
+
 /**
  * Merges static child meshes of a built model group into a few vertex-colored meshes (smooth / flat) that keep each
  * part's roughness and metalness per vertex, baking ambient occlusion, while preserving animated sub-groups (`spin`, `flap`). Remaining emissive/transparent
@@ -306,14 +361,15 @@ export function bakeStaticMeshes(gp: THREE.Group): void {
   for (const b of list) for (let i = 1; i < b.pos.length; i += 3) lo = Math.min(lo, b.pos[i]);
   bakeAO(list, Math.min(minY, lo));
 
-  const toGeo = ({ main, detail }: Pair, withColor: boolean, withPbr = true) => {
+  const toGeo = ({ main, detail }: Pair, withColor: boolean, withPbr = true, flat = false) => {
     const near = main.pos.length + detail.pos.length;
     const far = main.pos.length ? clusterLod(main, R, withColor) : null;
     const useFar = far && far.pos.length < main.pos.length * 0.8;
     const cat = (k: 'pos' | 'norm' | 'col' | 'pbr') => main[k].concat(detail[k], useFar ? far[k] : []);
     const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.Float32BufferAttribute(cat('pos'), 3));
-    geo.setAttribute('normal', new THREE.Float32BufferAttribute(cat('norm'), 3));
+    const pos = cat('pos');
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute('normal', new THREE.Float32BufferAttribute(flat ? faceNormals(pos, cat('norm')) : cat('norm'), 3));
     if (withColor) geo.setAttribute('color', new THREE.Float32BufferAttribute(cat('col'), 3));
     if (withPbr) geo.setAttribute(PBR_ATTR, new THREE.BufferAttribute(Uint8Array.from(cat('pbr'), v => Math.round(Math.min(1, Math.max(0, v)) * 255)), 2, true));
     if (useFar) geo.userData.lod = [near / 3, far.pos.length / 3];
@@ -327,7 +383,7 @@ export function bakeStaticMeshes(gp: THREE.Group): void {
   };
   for (const [key, b] of buckets) {
     if (!b.main.pos.length && !b.detail.pos.length) continue;
-    const mesh = new THREE.Mesh(toGeo(b, true), bakedMat(key === 'true'));
+    const mesh = new THREE.Mesh(toGeo(b, true, true, key === 'true'), bakedMat());
     mesh.castShadow = true;
     mesh.receiveShadow = true;
     gp.add(mesh);

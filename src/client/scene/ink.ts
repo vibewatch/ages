@@ -32,3 +32,11 @@ export function ink<M extends THREE.Material>(m: M, additive = false): M {
   m.blendDstAlpha = THREE.OneFactor;
   return m;
 }
+
+/**
+ * A flat ring lying on the ground for an unlit ink material. Without normals (which a MeshBasicMaterial never reads),
+ * like the ribbons and darts drawn with the same materials, so they all share one shader program instead of two.
+ */
+export function inkRing(r0: number, r1: number, segments: number): THREE.BufferGeometry {
+  return new THREE.RingGeometry(r0, r1, segments, 1).rotateX(-Math.PI / 2).deleteAttribute('normal');
+}

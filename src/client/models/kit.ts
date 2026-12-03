@@ -4,7 +4,7 @@ import { C, box, cone, type Builder as LiteBuilder } from './lite.ts';
 import { cyl as pCyl, tbox as pTbox, ellip as pEllip, rod as pRod, type Builder } from './prims.ts';
 import { grp, proof, gourd, setPlaceEraContext } from './timber.ts';
 import { RICH, personModel } from './rich.ts';
-import { bakeStaticMeshes } from './pp-kit.ts';
+import { bakeStaticMeshes, unifyMaterials } from './pp-kit.ts';
 import { heroBuilder, whenHeroReady } from './heroes/index.ts';
 
 /** Every model kind the content may reference (see MODEL_KINDS in shared/data/event-kit.ts; a unit test keeps them in sync). */
@@ -422,6 +422,7 @@ export function buildFresh(recipe: ModelRecipe): THREE.Group {
   bakeAnimated(root);
   bakeStaticMeshes(root);
   gradeModel(root);
+  unifyMaterials(root);
   root.updateMatrixWorld(true);
   const box3 = new THREE.Box3().setFromObject(root);
   const obb = new THREE.Box3(), pt = new THREE.Vector3();
