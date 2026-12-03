@@ -1,5 +1,7 @@
 # Product spec (phase 1: Chinese history)
 
+> **Partly superseded.** Audience, goals and principles still hold. The layout described here (toolbar, dot timeline, cut-corner controls) was replaced on 2026-11-30 by the one-column annals layout with rounded controls — see [annals](../design/annals.md), [map design](../design/map-design.md) and [architecture](../architecture/architecture.md) for how the app works now. Counts in this file are from the time it was written.
+
 ## Audience and goal
 Chinese middle-school (grades 7–8, 统编版 textbooks) and high-school students (《中外历史纲要（上）》), plus their teachers. They should be able to **see** history in space and time: where and when an event happened, what the country looked like then, and how events connect. The app helps students review exam points (考点) rather than replacing the textbook.
 
