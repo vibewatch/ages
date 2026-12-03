@@ -31,7 +31,7 @@ From the ground up (`scene/ink.ts` `INK` orders, then depth-tested models, then 
 |---|---|---|---|
 | 1 | Terrain | relief, water, finer relief streamed in close up | `terrain.ts`, `detail.ts` |
 | 2 | Territory | polity fills lit by the relief beneath, borders with a pale rim under the line, the previous phase dashed | crossfades between phases |
-| 3 | Works | walls (3D), canals, roads (no sea lanes) | one style table, `WORK` in `fx.ts` |
+| 3 | Works | walls (3D), canals, roads (no sea lanes) | one style table, `WORK` in `fx/common.ts` |
 | 4 | Map ink | route strokes, arrowheads, base rings, selection ring, battlefields | painted flat on the map: no depth test, so hills never cut them |
 | 5 | Models | capital, dynasty scenery, event models, story actors | depth-tested and stand on top of the ink |
 | 6 | Labels | polities, places, rivers, admin areas, works, pins | HTML, decluttered by priority |
@@ -104,7 +104,7 @@ While a story plays, the dynasty scenery steps aside and map-object activation i
 
 ## 4. Lines: one route stroke
 
-Everything that moves is drawn with **one stroke** (`trailArrow` in `fx.ts`). This covers journeys, campaigns, fleets, missions and trade.
+Everything that moves is drawn with **one stroke** (`trailArrow` in `fx/trail.ts`). This covers journeys, campaigns, fleets, missions and trade.
 - **Body:** a brush stroke with a fine dark rim and a soft shadow. It starts slim, like a brush touching paper.
 - **Direction:** paper dashes flow along its spine in the direction of travel.
 - **Head:** a barbed two-tone dart whose tip lands exactly on the leading point.

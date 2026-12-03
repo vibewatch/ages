@@ -1,43 +1,25 @@
 import * as THREE from 'three';
 import type { Formation, LonLat, ModelRecipe, Shot, Troops } from '../../shared/data/types.ts';
-import { defaultFormation, eraOf } from '../../shared/data/era.ts';
-import { deploy, type Slot } from './formation.ts';
+import { defaultFormation } from '../../shared/data/era.ts';
+import { deploy } from './formation.ts';
 import { instance, watchScene } from '../models/library.ts';
-import { troopMaterial, unitGeometry, type UnitType } from './troops.ts';
 import { animate, rig } from './animate.ts';
 import type { Geo } from './geo.ts';
 import type { Label, Labels } from './labels.ts';
 import type { View } from './view.ts';
 import { INK, ink, inkRing } from './ink.ts';
+import { FADE, FIG, GAP, HOLD, RISE, WORK, easeBack, easeOut, lessMotion, mapScale, scaleFor, setModelLod, swapEase, tag, blobTexture, type FxKind } from './fx/common.ts';
+import { bow, pathAt, ribbon, terrainPath, type Path } from './fx/path.ts';
+import { trailArrow, type Arrow, type StrokeOpts } from './fx/trail.ts';
+import { battlefield, troopFormation } from './fx/troops.ts';
+import { Particles, type Emitter } from './fx/particles.ts';
+import { Missiles } from './fx/missiles.ts';
 
-type FxKind = 'battle' | 'fire' | 'glow' | 'flag' | 'smoke' | 'firework';
 /** story: the playing animation · event: the selected event's model · base: the capital · scenery: the dynasty's landmarks and people · works */
 type Layer = 'story' | 'event' | 'base' | 'scenery' | 'works';
 interface ArmyOpts { trail?: boolean; from?: LonLat; to?: LonLat; pts?: LonLat[]; color: string; dur: number; count?: number; unit?: Troops; formation?: Formation; label?: string; follow?: boolean; keep?: boolean; retreat?: boolean; sea?: boolean }
 interface ClashOpts { lon: number; lat: number; a: string; b: string; winner?: 'a' | 'b'; angle?: number; dur?: number; count?: number; labels?: [string?, string?]; units?: [Troops?, Troops?]; formations?: [Formation?, Formation?]; siege?: boolean; cam?: boolean }
 interface FleetOpts { pts: LonLat[]; dur: number; color?: string; count?: number; model?: 'junk' | 'warship' | 'frigate' | 'fireship' | 'boat' | 'redboat'; style?: 'ironclad' | 'paddle'; label?: string; follow?: boolean; keep?: boolean; river?: boolean }
-
-/** A gently bowed route between two points (opposing arrows don't overlap). */
-function bow(a: LonLat, b: LonLat): LonLat[] {
-  const mid: LonLat = [(a[0] + b[0]) / 2 - (b[1] - a[1]) * 0.12, (a[1] + b[1]) / 2 + (b[0] - a[0]) * 0.12];
-  const pts: LonLat[] = [];
-  for (let i = 0; i <= 12; i++) {
-    const u = i / 12;
-    pts.push([(1 - u) * (1 - u) * a[0] + 2 * u * (1 - u) * mid[0] + u * u * b[0], (1 - u) * (1 - u) * a[1] + 2 * u * (1 - u) * mid[1] + u * u * b[1]]);
-  }
-  return pts;
-}
-
-type Path = { p: THREE.Vector3[]; len: number[]; total: number };
-
-/** A path arrow: `reveal` grows it, `frame` places the head each frame (sc: current model scale), `fade` 0..1 hides it. */
-interface Arrow {
-  obj: THREE.Object3D;
-  own: { dispose(): void }[];
-  reveal(k: number): void;
-  frame(k: number, sc: number, carried: boolean): void;
-  fade(x: number): void;
-}
 
 /** Live state of a spawned model (in its group's userData), read by the atlas for hover picking and highlights. */
 export interface SpawnState {
@@ -53,17 +35,6 @@ export interface SpawnState {
   grow?: number;
 }
 
-function setModelLod(obj: THREE.Object3D, far: boolean): void {
-  obj.traverse(o => {
-    const mesh = o as THREE.Mesh;
-    if (!mesh.isMesh) return;
-    if (mesh.userData.lodHide) mesh.visible = !far;
-    const ud = mesh.geometry.userData as { lod?: [number, number]; near?: [number, number] };
-    const range = far ? ud.lod : ud.near;
-    if (range) mesh.geometry.setDrawRange(range[0], range[1]);
-  });
-}
-
 interface Item {
   layer: Layer;
   obj: THREE.Object3D;
@@ -77,37 +48,6 @@ interface Item {
 }
 
 interface Tween { dur: number; t: number; fn: (k: number) => void; done: () => void }
-
-/**
- * Sand-table miniatures: figure scale and file spacing relative to the screen-constant model scale `s`, so soldiers
- * stand about 20 px tall at every zoom and read as real 3D figures rather than specks.
- */
-const FIG = 0.7, GAP = 0.5;
-/** Animation timing standard (seconds): models rise in RISE, story marks hold HOLD after they finish, then fade over FADE. */
-const RISE = 0.7, HOLD = 3, FADE = 0.8;
-/** Variants of the one route stroke: weight (1 = journey), dashes for planned/uncertain routes, dimmed for a retreat. */
-interface StrokeOpts { weight?: number; dashed?: boolean; dim?: boolean }
-/** One style per kind of great work, shared by the build animation and the permanent works layer (widths are world units). */
-const WORK = {
-  wall: { w: 0, c: '#a8916a', a: 1 },
-  canal: { w: 0.075, c: '#2f7fc4', a: 0.9 },
-  road: { w: 0.05, c: '#8a5a2b', a: 0.75 },
-  rail: { w: 0.05, c: '#3d3229', a: 0.9 },
-  /** a learner's outline (画疆域) */
-  sketch: { w: 0.07, c: '#c8372d', a: 0.95 },
-} as const;
-
-/** Model scale for a viewing distance. */
-const scaleFor = (d: number) => THREE.MathUtils.clamp(d * 0.028, 0.09, 1.5);
-/** Map models (scenery, capital, event models) also grow on screen as the camera closes in: ~1.7× at 10, ~2.3× at 5. */
-const mapScale = (d: number) => (d >= 40 ? scaleFor(d) : 1.12 * (d / 40) ** 0.6);
-
-const easeOut = (k: number) => 1 - Math.pow(1 - k, 3);
-/** seconds a journey traveller takes to change figure (land figure ↔ vessel) at a leg boundary */
-const SWAP = 0.45;
-/** 0 → 1 over SWAP seconds after a swap began `t` seconds ago (smoothstep; 0 before it, 1 long after) */
-const swapEase = (t: number) => THREE.MathUtils.smoothstep(t, 0, SWAP);
-const easeBack = (k: number) => { const c = 1.9; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
 
 /**
  * Everything the story player draws on the map: animated routes and arrows, walls/canals/railways that build
@@ -260,211 +200,11 @@ export class Fx {
   // ---------------------------------------------------------------- paths
 
   /** Dense path on the terrain surface (so lines climb mountains), with cumulative lengths. */
-  path(pts: LonLat[], lift: number): Path {
-    const p: THREE.Vector3[] = [];
-    for (let i = 0; i < pts.length; i++) {
-      const [a, b] = pts[i];
-      if (i === 0) { p.push(this.geo.pos(a, b, lift)); continue; }
-      const [pa, pb] = pts[i - 1];
-      const n = Math.max(1, Math.ceil(Math.hypot((a - pa) * this.geo.kx, b - pb) / 0.2));
-      for (let k = 1; k <= n; k++) {
-        const u = k / n;
-        // a slight bow so straight arrows read as movement rather than borders
-        p.push(this.geo.pos(pa + (a - pa) * u, pb + (b - pb) * u, lift));
-      }
-    }
-    const len = [0];
-    for (let i = 1; i < p.length; i++) len.push(len[i - 1] + p[i].distanceTo(p[i - 1]));
-    return { p, len, total: len[len.length - 1] || 1e-6 };
-  }
+  path(pts: LonLat[], lift: number): Path { return terrainPath(this.geo, pts, lift); }
 
-  private at(path: Path, k: number, out = new THREE.Vector3()): { pos: THREE.Vector3; dir: THREE.Vector3; i: number } {
-    const d = THREE.MathUtils.clamp(k, 0, 1) * path.total;
-    let i = 1;
-    while (i < path.len.length - 1 && path.len[i] < d) i++;
-    const a = path.p[i - 1] ?? path.p[0], b = path.p[i] ?? a;
-    const seg = path.len[i] - path.len[i - 1] || 1;
-    const u = THREE.MathUtils.clamp((d - path.len[i - 1]) / seg, 0, 1);
-    out.lerpVectors(a, b, u);
-    return { pos: out, dir: b.clone().sub(a).setY(0).normalize(), i };
-  }
-
-  /** A flat ribbon along a path (optionally tapering), revealed progressively via drawRange; `setWidth` re-lays it. */
-  private ribbon(path: Path, width: number, color: string, opacity: number, taper = false): { mesh: THREE.Mesh; reveal: (k: number) => void; mat: THREE.MeshBasicMaterial; setWidth: (w: number) => void } {
-    const n = path.p.length;
-    const pos = new Float32Array(n * 2 * 3);
-    const attr = new THREE.BufferAttribute(pos, 3);
-    const side = new THREE.Vector3(), dir = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
-    const lay = (width: number) => {
-      for (let i = 0; i < n; i++) {
-        const a = path.p[Math.max(0, i - 1)], b = path.p[Math.min(n - 1, i + 1)];
-        dir.copy(b).sub(a).setY(0).normalize();
-        side.crossVectors(up, dir).normalize();
-        const w = (width / 2) * (taper ? 0.45 + 0.55 * (path.len[i] / path.total) : 1);
-        for (let s = 0; s < 2; s++) {
-          const sx = path.p[i].x + side.x * w * (s ? -1 : 1), sz = path.p[i].z + side.z * w * (s ? -1 : 1);
-          const y = Math.max(path.p[i].y, Math.max(0, this.geo.height(this.geo.lon(sx), this.geo.lat(sz))) + 0.02);
-          pos.set([sx, y, sz], (i * 2 + s) * 3);
-        }
-      }
-      attr.needsUpdate = true;
-      g.boundingSphere = null;
-    };
-    const idx: number[] = [];
-    for (let i = 0; i < n - 1; i++) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', attr);
-    g.setIndex(idx);
-    lay(width);
-    const mat = ink(new THREE.MeshBasicMaterial({ color, opacity, side: THREE.DoubleSide }));
-    const mesh = new THREE.Mesh(g, mat);
-    mesh.renderOrder = INK.ribbon;
-    const reveal = (k: number) => {
-      const d = k * path.total;
-      let i = 0;
-      while (i < n - 1 && path.len[i + 1] <= d) i++;
-      g.setDrawRange(0, Math.max(0, i) * 6);
-    };
-    reveal(0);
-    return { mesh, reveal, mat, setWidth: lay };
-  }
-
-  /** Journey-trail colour: the journey's own hue, enriched just enough to read on the terrain (neutral inks stay ink). */
-  private trailColors(color: string): { body: THREE.Color; rim: THREE.Color; light: THREE.Color; dark: THREE.Color } {
-    const hsl = { h: 0, s: 0, l: 0 };
-    new THREE.Color(color).getHSL(hsl, THREE.SRGBColorSpace);
-    const ink = hsl.s < 0.12;
-    const s = ink ? hsl.s : THREE.MathUtils.clamp(hsl.s * 1.1, 0.45, 0.8), l = THREE.MathUtils.clamp(hsl.l, ink ? 0.22 : 0.38, ink ? 0.3 : 0.5);
-    const mk = (dl: number, ds = 0) => new THREE.Color().setHSL(hsl.h, THREE.MathUtils.clamp(s + ds, 0, 1), THREE.MathUtils.clamp(l + dl, 0, 1), THREE.SRGBColorSpace);
-    return { body: mk(0), rim: mk(-l * 0.6, 0.05), light: mk(ink ? 0.12 : 0.1, -0.05), dark: mk(-l * 0.25) };
-  }
-
-  /**
-   * A journey leg drawn like a brush stroke on the sand table: a rich body with a fine dark rim and a soft shadow, paper
-   * dashes flowing along its spine in the direction of travel, and a barbed two-tone arrowhead whose tip lands on the
-   * stop. Its on-screen width is kept at every zoom so earlier legs still read in the closing overview. This is the one
-   * line design of every moving thing (journeys, routes, armies, fleets); variants only change its weight, break the
-   * body into dashes (a planned or uncertain route) or dim it (a retreat). See docs/design/map-design.md.
-   */
+  /** The one route stroke (see trailArrow), laid at the current model scale and flowing on the story clock. */
   private trailArrow(path: Path, color: string, v: StrokeOpts = {}): Arrow {
-    // half-widths in model-scale units: body, rim and shadow (the ribbon spans all three)
-    const wk = v.weight ?? 1, BODY = 0.2, RIM = 0.25, SHADOW = 0.34 * wk, H = 0.95 * wk, OPACITY = v.dim ? 0.55 : 1;
-    const C = this.trailColors(color);
-    const n = path.p.length;
-    const pos = new Float32Array(n * 2 * 3), side = new Float32Array(n * 2), dist = new Float32Array(n * 2), lift = new Float32Array(n);
-    const attr = new THREE.BufferAttribute(pos, 3);
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', attr);
-    g.setAttribute('aSide', new THREE.BufferAttribute(side, 1));
-    g.setAttribute('aDist', new THREE.BufferAttribute(dist, 1));
-    const idx: number[] = [];
-    for (let i = 0; i < n - 1; i++) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
-    g.setIndex(idx);
-    const sv = new THREE.Vector3(), dv = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
-    const lay = (sc: number) => {
-      const brush = Math.min(path.total * 0.2, 1.6 * sc);
-      for (let i = 0; i < n; i++) {
-        const a = path.p[Math.max(0, i - 1)], b = path.p[Math.min(n - 1, i + 1)];
-        dv.copy(b).sub(a).setY(0).normalize();
-        sv.crossVectors(up, dv).normalize();
-        // the stroke starts slim like a brush touching paper, then swells to full width
-        const t = THREE.MathUtils.smoothstep(path.len[i], 0, brush);
-        const w = SHADOW * sc * (0.45 + 0.55 * t);
-        // level cross-sections over the higher bank, so the stroke lies flat instead of folding on slopes
-        let y = path.p[i].y;
-        for (let s = 0; s < 2; s++) {
-          const sx = path.p[i].x + sv.x * w * (s ? -1 : 1), sz = path.p[i].z + sv.z * w * (s ? -1 : 1);
-          y = Math.max(y, Math.max(0, this.geo.height(this.geo.lon(sx), this.geo.lat(sz))) + 0.02);
-          pos.set([sx, 0, sz], (i * 2 + s) * 3);
-          side[i * 2 + s] = s ? -1 : 1;
-          dist[i * 2 + s] = path.len[i];
-        }
-        lift[i] = y;
-      }
-      // a short running max smooths ridges into gentle humps
-      for (let i = 0; i < n; i++) {
-        let y = lift[i];
-        for (let d = -2; d <= 2; d++) y = Math.max(y, lift[Math.min(n - 1, Math.max(0, i + d))] - Math.abs(d) * 0.01);
-        pos[i * 6 + 1] = pos[i * 6 + 4] = y;
-      }
-      attr.needsUpdate = true;
-      g.boundingSphere = null;
-    };
-    let built = this.s;
-    lay(built);
-    // the shader writes sRGB directly (like the terrain), while THREE.Color holds linear values
-    const v3 = (c: THREE.Color) => { const k = c.clone().convertLinearToSRGB(); return new THREE.Vector3(k.r, k.g, k.b); };
-    const mat = ink(new THREE.ShaderMaterial({
-      vertexShader: TRAIL_VERT, fragmentShader: TRAIL_FRAG, side: THREE.DoubleSide,
-      uniforms: {
-        uBody: { value: v3(C.body) }, uRim: { value: v3(C.rim) }, uLight: { value: v3(C.light) }, uPaper: { value: new THREE.Vector3(0.984, 0.953, 0.875) },
-        uB: { value: (BODY * wk) / SHADOW }, uR: { value: (RIM * wk) / SHADOW }, uFlow: { value: 0 }, uPeriod: { value: 0.8 * built }, uOpacity: { value: OPACITY },
-        uGap: { value: v.dashed ? 1.1 * built : 0 },
-      },
-    }));
-    const mesh = new THREE.Mesh(g, mat);
-    mesh.renderOrder = INK.trail;
-    const reveal = (k: number) => {
-      const d = k * path.total;
-      let i = 0;
-      while (i < n - 1 && path.len[i + 1] <= d) i++;
-      g.setDrawRange(0, Math.max(0, i) * 6);
-    };
-    reveal(0);
-
-    // the arrowhead: a barbed dart (tip, wings and a notch) with a lit and a shaded half, a dark rim and a soft shadow
-    const dart = (pts: number[][], cols: THREE.Color[] | null, c: string | THREE.Color, opacity: number, order: number) => {
-      const hg = new THREE.BufferGeometry();
-      hg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pts.flatMap(([x, z]) => [x, 0, z])), 3));
-      if (cols) hg.setAttribute('color', new THREE.BufferAttribute(new Float32Array(cols.flatMap(k => [k.r, k.g, k.b])), 3));
-      const m = new THREE.Mesh(hg, ink(new THREE.MeshBasicMaterial({
-        color: cols ? '#ffffff' : c, vertexColors: !!cols, opacity, side: THREE.DoubleSide, toneMapped: false,
-      })));
-      m.renderOrder = order;
-      return m;
-    };
-    const T = [0, 1], R = [0.55, -0.2], N = [0, 0.14], L = [-0.55, -0.2];
-    const grow = (k: number, [x, z]: number[]) => [x * k, 0.2 + (z - 0.2) * k];
-    const tri = (k: number) => [T, L, N, T, N, R].map(p => grow(k, p));
-    const face = dart(tri(1), [C.light, C.light, C.light, C.dark, C.dark, C.dark], '#fff', 1, INK.dart);
-    const rim = dart(tri(1.16), null, '#' + C.rim.getHexString(THREE.SRGBColorSpace), 1, INK.dartRim);
-    const shadow = dart(tri(1.3), null, '#1c140c', 0.22, INK.dartShadow);
-    const head = new THREE.Group().add(shadow, rim, face);
-    if (v.dim) for (const m of [face, rim, shadow]) (m.material as THREE.MeshBasicMaterial).opacity *= OPACITY;
-    shadow.position.set(0.05, -0.002, -0.06);
-    const obj = new THREE.Group().add(mesh, head);
-    const tmp = new THREE.Vector3();
-    let flow = 0, last = this.clock;
-    return {
-      obj, own: [g, mat, ...[face, rim, shadow].flatMap(m => [m.geometry, m.material as THREE.Material])],
-      reveal,
-      frame: (x, sc) => {
-        if (Math.abs(sc / built - 1) > 0.06) {
-          built = sc; lay(sc);
-          mat.uniforms.uPeriod.value = 0.8 * sc;
-          if (v.dashed) mat.uniforms.uGap.value = 1.1 * sc;
-        }
-        flow += Math.max(0, this.clock - last) * 0.55 * sc;
-        last = this.clock;
-        mat.uniforms.uFlow.value = flow;
-        const size = H * sc;
-        // the stroke ends beneath the head, whose tip lands exactly on the revealed end
-        reveal(Math.max(0, x - (size * 0.75) / path.total));
-        const a = this.at(path, x, tmp);
-        head.visible = x * path.total > size * 0.6;
-        head.position.copy(a.pos).addScaledVector(a.dir, -size);
-        // a flat head floats over the highest ground beneath it so slopes don't swallow its wings
-        let y = a.pos.y;
-        for (const [f, sd] of [[1, 0], [0.2, 0], [-0.2, 0.64], [-0.2, -0.64], [0.5, 0.35], [0.5, -0.35]]) {
-          const px = head.position.x + (a.dir.x * f + a.dir.z * sd) * size, pz = head.position.z + (a.dir.z * f - a.dir.x * sd) * size;
-          y = Math.max(y, this.geo.height(this.geo.lon(px), this.geo.lat(pz)));
-        }
-        head.position.y = y + 0.04;
-        head.rotation.y = Math.atan2(a.dir.x, a.dir.z);
-        head.scale.setScalar(size);
-      },
-      fade: x => { mat.uniforms.uOpacity.value = OPACITY * (1 - x); head.visible = false; },
-    };
+    return trailArrow(this.geo, path, color, v, this.s, () => this.clock);
   }
 
   /**
@@ -510,7 +250,7 @@ export class Fx {
       if (!o.sea) line.frame(k, sc, !!carrier);
       const seaLabel = o.sea && k < 1 ? it.label : undefined;
       if (!carrier && !seaLabel) return;
-      const a = this.at(path, k, tmp);
+      const a = pathAt(path, k, tmp);
       if (seaLabel) { seaLabel.pos.copy(a.pos).setY(1.3 * sc); this.boundsDirty = true; }
       if (carrier) {
         // swapping figures: the newcomer grows from nothing, the one handed over shrinks away and is then dropped
@@ -551,7 +291,7 @@ export class Fx {
       const mats: THREE.Matrix4[] = [], tmats: THREE.Matrix4[] = [];
       const q = new THREE.Quaternion(), v = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1);
       for (let i = 0; i < n; i++) {
-        const a = this.at(path, (i + 0.5) / n, v);
+        const a = pathAt(path, (i + 0.5) / n, v);
         q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.atan2(a.dir.x, a.dir.z) + Math.PI / 2);
         mats.push(new THREE.Matrix4().compose(a.pos.clone(), q.clone(), one));
         if (i % 6 === 0) tmats.push(new THREE.Matrix4().compose(a.pos.clone(), q.clone(), one));
@@ -577,7 +317,7 @@ export class Fx {
     }
     const canal = o.kind === 'canal';
     const st = WORK[o.kind];
-    const rb = this.ribbon(path, st.w, o.color ?? st.c, st.a);
+    const rb = ribbon(this.geo, path, st.w, o.color ?? st.c, st.a);
     g.add(rb.mesh);
     it.own.push(rb.mesh.geometry, rb.mat);
     let mover: THREE.Object3D | null = null, rigs: ReturnType<typeof rig> = [];
@@ -589,7 +329,7 @@ export class Fx {
     const tmp = new THREE.Vector3();
     it.update = (_dt, t, sc) => {
       if (!mover) return;
-      const a = this.at(path, k, tmp);
+      const a = pathAt(path, k, tmp);
       mover.position.copy(a.pos);
       mover.rotation.y = Math.atan2(a.dir.x, a.dir.z);
       mover.scale.setScalar(Math.min(sc, 0.8) * 0.55);
@@ -619,7 +359,7 @@ export class Fx {
         const q = new THREE.Quaternion(), v = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1), m = new THREE.Matrix4(), up = new THREE.Vector3(0, 1, 0);
         let ti = 0;
         for (let i = 0; i < n; i++) {
-          const a = this.at(path, (i + 0.5) / n, v);
+          const a = pathAt(path, (i + 0.5) / n, v);
           q.setFromAxisAngle(up, Math.atan2(a.dir.x, a.dir.z) + Math.PI / 2);
           m.compose(a.pos, q, one);
           segs.setMatrixAt(i, m);
@@ -633,7 +373,7 @@ export class Fx {
       } else {
         const path = this.path(line, 0.012);
         const style = WORK[o.kind as keyof typeof WORK] ?? WORK.road;
-        const rb = this.ribbon(path, style.w, style.c, style.a);
+        const rb = ribbon(this.geo, path, style.w, style.c, style.a);
         rb.reveal(1);
         rb.mesh.matrixAutoUpdate = false;
         g.add(rb.mesh);
@@ -662,7 +402,7 @@ export class Fx {
     line.obj.visible = drawn;
     const n = Math.min(48, o.count ?? 30);
     const unit = o.unit ?? 'foot';
-    const troops = this.formation(deploy(o.formation ?? 'column', unit, n, this.year), o.color, unit);
+    const troops = troopFormation(deploy(o.formation ?? 'column', unit, n, this.year), o.color, unit, this.year);
     const g = new THREE.Group();
     g.add(line.obj, ...troops.meshes);
     const it = this.add({ layer, obj: g, own: [...line.own, ...troops.own] });
@@ -677,19 +417,19 @@ export class Fx {
     it.update = (_dt, t, scale) => {
       const z = Math.min(scale, s * 1.5);
       if (drawn) line.frame(k, scale, false);
-      const hd = this.at(path, k, tmp);
+      const hd = pathAt(path, k, tmp);
       const yaw = Math.atan2(hd.dir.x, hd.dir.z);
       q.setFromAxisAngle(up, yaw);
       const side = new THREE.Vector3().crossVectors(up, hd.dir).normalize();
       const gap = GAP * z;
       troops.place((i, sl, out) => {
         const back = (sl.z * troops.zs + 2) * gap + troops.jit[i * 2] * gap * 0.3;
-        const p = this.at(path, Math.max(0, k - back / path.total), v).pos;
+        const p = pathAt(path, Math.max(0, k - back / path.total), v).pos;
         p.addScaledVector(side, (sl.x * troops.xs + troops.jit[i * 2 + 1] * 0.25) * gap);
         p.y = Math.max(0, this.geo.height(this.geo.lon(p.x), this.geo.lat(p.z))) + (moving ? Math.abs(Math.sin(t * 9 + i * 1.7)) * 0.012 * z : 0);
         out.compose(p, q, sc.setScalar(z * FIG));
       });
-      const rear = this.at(path, Math.max(0, k - (troops.depth * troops.zs + 2) * gap / path.total), v).pos;
+      const rear = pathAt(path, Math.max(0, k - (troops.depth * troops.zs + 2) * gap / path.total), v).pos;
       dust.p.copy(rear);
       dust.k = moving ? 1 : 0;
       if (general) {
@@ -723,44 +463,6 @@ export class Fx {
   }
 
   /**
-   * Instanced troops of a deployment: one InstancedMesh per unit type (period-specific kit), sharing a team-tinted
-   * material. `xs`/`zs` are the file and rank spacings in GAP units (cavalry need more room); `place` positions slot i.
-   */
-  private formation(slots: Slot[], color: string, unit: Troops) {
-    const era = eraOf(this.year);
-    const mat = troopMaterial();
-    const count = new Map<UnitType, number>(), idx = new Int32Array(slots.length);
-    slots.forEach((sl, i) => { const c = count.get(sl.t) ?? 0; idx[i] = c; count.set(sl.t, c + 1); });
-    const meshes = new Map<UnitType, THREE.InstancedMesh>();
-    for (const [t, c] of count) {
-      const m = new THREE.InstancedMesh(unitGeometry(t, era), mat, c);
-      m.frustumCulled = false;
-      meshes.set(t, m);
-    }
-    const col = new THREE.Color(color), tc = new THREE.Color();
-    slots.forEach((sl, i) => meshes.get(sl.t)!.setColorAt(idx[i], tc.copy(col).offsetHSL(0, 0, (i % 3) * 0.05 - 0.05)));
-    const jit = new Float32Array(slots.length * 2).map(() => Math.random() - 0.5);
-    const m4 = new THREE.Matrix4();
-    const horse = unit === 'horse' || unit === 'chariot';
-    return {
-      meshes: [...meshes.values()],
-      // the baked unit geometry is shared; the instance buffers are not
-      own: [mat, ...meshes.values()],
-      jit,
-      slots,
-      xs: horse ? 1.3 : 1,
-      zs: horse ? 1.7 : 1.3,
-      depth: Math.max(0, ...slots.map(sl => sl.z)),
-      width: Math.max(1, ...slots.map(sl => Math.abs(sl.x))),
-      place(fn: (i: number, sl: Slot, out: THREE.Matrix4) => void) {
-        slots.forEach((sl, i) => { fn(i, sl, m4); meshes.get(sl.t)!.setMatrixAt(idx[i], m4); });
-        for (const m of meshes.values()) m.instanceMatrix.needsUpdate = true;
-      },
-      fade(a: number) { mat.opacity = a; },
-    };
-  }
-
-  /**
    * A pitched battle at a point, staged on a trampled battlefield with each side's camp behind it. Side A and side B
    * advance in their formations from opposite directions (`angle`: the direction A comes from, degrees clockwise from
    * west); square and circle formations stand their ground. Archers halt and loose volleys, riflemen fire, cavalry on
@@ -784,7 +486,7 @@ export class Fx {
     const sides = (['a', 'b'] as const).map((id, si) => {
       const color = si ? o.b : o.a;
       const unit = o.units?.[si] ?? 'foot';
-      const f = this.formation(deploy(forms[si], unit, n, this.year), color, unit);
+      const f = troopFormation(deploy(forms[si], unit, n, this.year), color, unit, this.year);
       g.add(...f.meshes);
       it.own.push(...f.own);
       const dir = si ? ax.clone().negate() : ax.clone();
@@ -805,7 +507,7 @@ export class Fx {
     const at = (sd: typeof sides[number], back: number, lat: number, out = new THREE.Vector3()) => out.copy(c).addScaledVector(sd.dir, -back).addScaledVector(side, lat);
 
     // the battlefield: trampled earth under both armies, camps behind them, siege engines and the city gate
-    const field = this.field(c, ax, side, Math.max(rear(sides[0]), rear(sides[1])) + gap * 3, Math.max(sides[0].f.width * sides[0].f.xs, sides[1].f.width * sides[1].f.xs) * gap + gap * 5);
+    const field = battlefield(this.geo, c, ax, side, Math.max(rear(sides[0]), rear(sides[1])) + gap * 3, Math.max(sides[0].f.width * sides[0].f.xs, sides[1].f.width * sides[1].f.xs) * gap + gap * 5, (d, fn) => this.tween(d, fn));
     g.add(field.mesh);
     it.own.push(field.mesh.geometry, field.mat);
     const props: { m: THREE.Object3D; k: number }[] = [];
@@ -837,8 +539,8 @@ export class Fx {
     let k = 0;
     const loser = o.winner === 'a' ? 'b' : o.winner === 'b' ? 'a' : null;
     const q = new THREE.Quaternion(), v = new THREE.Vector3(), sc = new THREE.Vector3(), e = new THREE.Euler(), w = new THREE.Vector3();
-    let battle: ReturnType<Particles['emitter']> | null = null;
-    const fires: ReturnType<Particles['emitter']>[] = [];
+    let battle: Emitter | null = null;
+    const fires: Emitter[] = [];
     let shell = 0;
     it.update = (dt, t) => {
       const charge = Math.min(1, k / 0.35), fight = THREE.MathUtils.clamp((k - 0.35) / 0.35, 0, 1), rout = THREE.MathUtils.clamp((k - 0.7) / 0.3, 0, 1);
@@ -977,24 +679,6 @@ export class Fx {
     });
   }
 
-  /** A patch of trampled earth draped over the terrain, `len` along the battle axis and `wid` across each way. */
-  private field(c: THREE.Vector3, ax: THREE.Vector3, side: THREE.Vector3, len: number, wid: number) {
-    const N = 20, geo = new THREE.PlaneGeometry(1, 1, N, N);
-    const P = geo.getAttribute('position') as THREE.BufferAttribute, v = new THREE.Vector3();
-    for (let i = 0; i < P.count; i++) {
-      const u = P.getX(i) * 2, w = P.getY(i) * 2;
-      v.copy(c).addScaledVector(ax, u * len).addScaledVector(side, w * wid);
-      v.y = Math.max(0, this.geo.height(this.geo.lon(v.x), this.geo.lat(v.z))) + 0.006;
-      P.setXYZ(i, v.x, v.y, v.z);
-    }
-    geo.computeVertexNormals();
-    const alpha = 0.7;
-    const mat = ink(new THREE.MeshBasicMaterial({ map: fieldTexture(), opacity: 0, side: THREE.DoubleSide }));
-    const mesh = new THREE.Mesh(geo, mat);
-    mesh.renderOrder = INK.field;
-    return { mesh, mat, alpha, show: (dur: number) => { void this.tween(dur, x => { mat.opacity = alpha * x; }); } };
-  }
-
   /**
    * A camera shot around a point (default: the current target): `wide` establishing view, `low` angle near the
    * ground, `close` push-in, `top` overhead, `side` swing 90°, or `shake`. `heading` (degrees, 0 = looking north) fixes
@@ -1018,7 +702,7 @@ export class Fx {
     const g = new THREE.Group();
     g.add(line.obj);
     const it = this.add({ layer, obj: g, own: line.own });
-    const ships: { m: THREE.Object3D; rigs: ReturnType<typeof rig>; wake: ReturnType<Particles['emitter']> }[] = [];
+    const ships: { m: THREE.Object3D; rigs: ReturnType<typeof rig>; wake: Emitter }[] = [];
     for (let i = 0; i < n; i++) {
       instance({ kind: o.model ?? 'junk', color: o.color, ...(o.style ? { style: o.style } : {}) }, true).then(m => {
         if (!this.items.includes(it)) return;
@@ -1032,12 +716,12 @@ export class Fx {
     it.update = (_dt, t, scale) => {
       if (o.river) line.frame(k, scale, true);
       const z = Math.min(scale, s * 1.4), gap = 0.75 * z;
-      const hd = this.at(path, k, tmp);
+      const hd = pathAt(path, k, tmp);
       const sideV = new THREE.Vector3().crossVectors(up, hd.dir).normalize();
       ships.forEach((sh, i) => {
         if (!sh) return;
         const rank = Math.ceil(i / 2), lr = i % 2 ? 1 : -1;
-        const a = this.at(path, Math.max(0, k - (rank * gap) / path.total), v);
+        const a = pathAt(path, Math.max(0, k - (rank * gap) / path.total), v);
         sh.m.position.copy(a.pos).addScaledVector(sideV, lr * rank * gap * 0.7);
         // inland rivers sit above sea level
         sh.m.position.y = Math.max(0, this.geo.height(this.geo.lon(sh.m.position.x), this.geo.lat(sh.m.position.z))) + 0.01 + Math.sin(t * 2 + i) * 0.006 * z;
@@ -1279,441 +963,3 @@ export class Fx {
     };
   }
 }
-
-function tag(text: string, cls: string, color?: string): HTMLElement {
-  const el = document.createElement('div');
-  el.className = `tag tag-${cls}`;
-  if (color) el.style.setProperty('--c', color);
-  el.textContent = text;
-  return el;
-}
-
-function blobTexture(): THREE.Texture {
-  const c = document.createElement('canvas');
-  c.width = c.height = 64;
-  const x = c.getContext('2d')!;
-  const gr = x.createRadialGradient(32, 32, 2, 32, 32, 32);
-  gr.addColorStop(0, 'rgba(30,20,10,0.75)');
-  gr.addColorStop(0.6, 'rgba(30,20,10,0.25)');
-  gr.addColorStop(1, 'rgba(30,20,10,0)');
-  x.fillStyle = gr;
-  x.fillRect(0, 0, 64, 64);
-  return new THREE.CanvasTexture(c);
-}
-
-let fieldTex: THREE.Texture | null = null;
-/** Trampled, scuffed earth fading out at the edges. */
-function fieldTexture(): THREE.Texture {
-  if (fieldTex) return fieldTex;
-  const c = document.createElement('canvas');
-  c.width = c.height = 256;
-  const x = c.getContext('2d')!;
-  const gr = x.createRadialGradient(128, 128, 20, 128, 128, 128);
-  gr.addColorStop(0, 'rgba(120,96,64,0.7)');
-  gr.addColorStop(0.65, 'rgba(120,96,64,0.45)');
-  gr.addColorStop(1, 'rgba(120,96,64,0)');
-  x.fillStyle = gr;
-  x.fillRect(0, 0, 256, 256);
-  for (let i = 0; i < 900; i++) {
-    const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * 118;
-    x.fillStyle = `rgba(${Math.random() < 0.5 ? '70,56,40' : '160,136,98'},${0.12 + Math.random() * 0.2})`;
-    x.fillRect(128 + Math.cos(a) * r, 128 + Math.sin(a) * r, 2 + Math.random() * 5, 1 + Math.random() * 2);
-  }
-  fieldTex = new THREE.CanvasTexture(c);
-  fieldTex.colorSpace = THREE.SRGBColorSpace;
-  return fieldTex;
-}
-
-// ---------------------------------------------------------------- missiles
-
-/** Keep pending edits together even when a hidden object has not uploaded its buffer yet. */
-function updateRange(attribute: THREE.BufferAttribute, start: number, count: number): void {
-  let end = start + count;
-  for (const range of attribute.updateRanges) {
-    start = Math.min(start, range.start);
-    end = Math.max(end, range.start + range.count);
-  }
-  attribute.clearUpdateRanges();
-  attribute.addUpdateRange(start, end - start);
-  attribute.needsUpdate = true;
-}
-
-interface Missile { a: THREE.Vector3; b: THREE.Vector3; h: number; t: number; T: number; s: number; stone: boolean; hit?: () => void }
-
-/** Arrows and stones in flight on parabolic arcs (instanced; arrows point along their velocity). */
-class Missiles {
-  readonly arrows: THREE.InstancedMesh;
-  readonly stones: THREE.InstancedMesh;
-  private list: Missile[] = [];
-  private dirty = false;
-
-  constructor() {
-    const ag = new THREE.CylinderGeometry(0.012, 0.012, 1, 3).rotateX(Math.PI / 2);
-    this.arrows = new THREE.InstancedMesh(ag, new THREE.MeshBasicMaterial({ color: '#efe4c8' }), 400);
-    this.stones = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: '#4a4540', roughness: 0.9, flatShading: true }), 40);
-    for (const m of [this.arrows, this.stones]) {
-      m.count = 0; m.visible = false; m.frustumCulled = false; m.matrixAutoUpdate = false;
-      m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-    }
-  }
-
-  fire(kind: 'arrow' | 'stone', a: THREE.Vector3, b: THREE.Vector3, h: number, T: number, s: number, hit?: () => void): void {
-    const stone = kind === 'stone';
-    if (this.list.filter(m => m.stone === stone).length >= (stone ? 40 : 400)) return;
-    this.list.push({ a: a.clone(), b: b.clone(), h, t: 0, T, s, stone, hit });
-    this.dirty = true;
-  }
-
-  clear(): void {
-    this.list = [];
-    this.arrows.count = this.stones.count = 0;
-    this.arrows.visible = this.stones.visible = false;
-    this.dirty = false;
-  }
-
-  private m4 = new THREE.Matrix4(); private q = new THREE.Quaternion(); private p = new THREE.Vector3(); private d = new THREE.Vector3(); private sc = new THREE.Vector3();
-  private fwd = new THREE.Vector3(0, 0, 1);
-
-  step(dt: number): void {
-    if (!this.list.length || (!dt && !this.dirty)) return;
-    this.dirty = false;
-    let na = 0, ns = 0;
-    for (const m of this.list.slice()) {
-      m.t += dt;
-      const u = Math.min(1, m.t / m.T);
-      if (u >= 1) { this.list.splice(this.list.indexOf(m), 1); m.hit?.(); continue; }
-      this.p.lerpVectors(m.a, m.b, u);
-      this.p.y += 4 * m.h * u * (1 - u);
-      if (m.stone) {
-        this.m4.compose(this.p, this.q.identity(), this.sc.setScalar(m.s * 0.05));
-        this.stones.setMatrixAt(ns++, this.m4);
-      } else {
-        this.d.subVectors(m.b, m.a);
-        this.d.y += 4 * m.h * (1 - 2 * u);
-        this.q.setFromUnitVectors(this.fwd, this.d.normalize());
-        this.m4.compose(this.p, this.q, this.sc.set(m.s, m.s, m.s * 0.22));
-        this.arrows.setMatrixAt(na++, this.m4);
-      }
-    }
-    this.arrows.count = na;
-    this.stones.count = ns;
-    this.arrows.visible = na > 0;
-    this.stones.visible = ns > 0;
-    if (na) updateRange(this.arrows.instanceMatrix, 0, na * 16);
-    if (ns) updateRange(this.stones.instanceMatrix, 0, ns * 16);
-  }
-}
-
-// ---------------------------------------------------------------- particles
-
-type EmitKind = Exclude<FxKind, 'flag' | 'glow'> | 'dust' | 'wake';
-interface Emitter { kind: EmitKind; p: THREE.Vector3; scale: () => number; color?: string; acc: number; k: number; stop: boolean; age: number }
-
-/** Journey trail: rich body, fine dark rim, soft shadow and paper dashes flowing along the spine (colours are sRGB). */
-const TRAIL_VERT = /* glsl */ `
-attribute float aSide;
-attribute float aDist;
-varying float vSide;
-varying float vDist;
-void main() {
-  vSide = aSide;
-  vDist = aDist;
-  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-}`;
-
-const TRAIL_FRAG = /* glsl */ `
-uniform vec3 uBody;
-uniform vec3 uRim;
-uniform vec3 uLight;
-uniform vec3 uPaper;
-uniform float uB;
-uniform float uR;
-uniform float uFlow;
-uniform float uPeriod;
-uniform float uOpacity;
-uniform float uGap;
-varying float vSide;
-varying float vDist;
-void main() {
-  // a dashed variant breaks the whole stroke into even dashes (planned or uncertain routes)
-  float on = 1.0;
-  if (uGap > 0.0) {
-    float g = fract(vDist / uGap), w = max(fwidth(vDist / uGap), 1e-4);
-    on = smoothstep(0.0, w, g) * (1.0 - smoothstep(0.62 - w, 0.62 + w, g));
-  }
-  float a = abs(vSide);
-  float aa = max(fwidth(a), 1e-4);
-  float body = 1.0 - smoothstep(uB - aa, uB + aa, a);
-  float stroke = 1.0 - smoothstep(uR - aa, uR + aa, a);
-  // lit from the upper left like the terrain: a soft sheen on one flank of the stroke
-  float lit = smoothstep(-uB, uB, vSide) * (1.0 - smoothstep(uB * 0.55, uB, a));
-  vec3 c = mix(uBody, uLight, lit * 0.55);
-  c = mix(uRim, c, body);
-  // flowing paper dashes on the spine show the direction of travel
-  float ph = fract((vDist - uFlow) / uPeriod);
-  float dash = smoothstep(0.0, 0.06, ph) * (1.0 - smoothstep(0.42, 0.48, ph));
-  float spine = 1.0 - smoothstep(0.17 * uB - aa, 0.17 * uB + aa, a);
-  c = mix(c, uPaper, dash * spine * 0.92);
-  float shadow = (1.0 - smoothstep(uR, 1.0, a)) * 0.38;
-  float alpha = stroke + (1.0 - stroke) * shadow;
-  vec3 col = mix(vec3(0.11, 0.08, 0.05), c, stroke / max(alpha, 1e-4));
-  gl_FragColor = vec4(col, alpha * on * uOpacity);
-}`;
-
-const PVERT = /* glsl */ `
-attribute float aSize;
-attribute vec4 aColor;
-uniform float uPx;
-varying vec4 vColor;
-void main() {
-  vColor = aColor;
-  vec4 mv = modelViewMatrix * vec4(position, 1.0);
-  gl_PointSize = clamp(aSize * uPx / -mv.z, 0.0, 160.0);
-  gl_Position = projectionMatrix * mv;
-}`;
-const PFRAG = /* glsl */ `
-varying vec4 vColor;
-void main() {
-  vec2 d = gl_PointCoord - 0.5;
-  float r = length(d) * 2.0;
-  if (r > 1.0) discard;
-  gl_FragColor = vec4(vColor.rgb, vColor.a * smoothstep(1.0, 0.25, r));
-}`;
-
-/** Two CPU-simulated point pools: additive (sparks, flames, fireworks) and normal-blended (smoke). */
-class Particles {
-  readonly add: THREE.Points;
-  readonly norm: THREE.Points;
-  private pools: Pool[];
-  private emitters: Emitter[] = [];
-
-  constructor() {
-    const a = new Pool(1600, true), n = new Pool(700, false);
-    this.pools = [a, n];
-    this.add = a.points;
-    this.norm = n.points;
-  }
-
-  emitter(kind: FxKind | EmitKind, p: THREE.Vector3, scale: () => number, color?: string): Emitter {
-    const e: Emitter = { kind: kind as EmitKind, p: p.clone(), scale, color, acc: 0, k: kind === 'dust' || kind === 'wake' ? 1 : 0, stop: false, age: 0 };
-    this.emitters.push(e);
-    return e;
-  }
-
-  clear(): void {
-    this.emitters = [];
-    for (const p of this.pools) p.clear();
-  }
-
-  /** One-off bursts: a musket/cannon muzzle flash with powder smoke, or a stone striking (flame, dust and smoke). */
-  burst(kind: 'muzzle' | 'boom', p: THREE.Vector3, s: number): void {
-    const [A, N] = this.pools;
-    const r = () => (Math.random() - 0.5) * 2;
-    if (kind === 'muzzle') {
-      for (let i = 0; i < 3; i++) A.spawn(p.x, p.y, p.z, r() * 0.15 * s, r() * 0.15 * s, r() * 0.15 * s, 0.18, 0.08 * s, [1, 0.8, 0.35], 0);
-      N.spawn(p.x, p.y, p.z, r() * 0.06 * s, 0.08 * s, r() * 0.06 * s, 1.8, 0.16 * s, [0.86, 0.84, 0.8], -0.02, 0.5);
-    } else {
-      for (let i = 0; i < 14; i++) A.spawn(p.x, p.y, p.z, r() * 0.7 * s, Math.random() * 0.9 * s, r() * 0.7 * s, 0.5, 0.1 * s, Math.random() < 0.5 ? [1, 0.6, 0.15] : [1, 0.85, 0.4], 1.6);
-      for (let i = 0; i < 5; i++) N.spawn(p.x + r() * 0.1 * s, p.y, p.z + r() * 0.1 * s, r() * 0.12 * s, 0.25 * s, r() * 0.12 * s, 2.4, 0.3 * s, i < 2 ? [0.62, 0.52, 0.4] : [0.3, 0.28, 0.27], -0.04, 0.55);
-    }
-  }
-
-  /** Swirling golden-bronze embers and warm loess mist ("历史的尘埃") drifting across the stage. */
-  dustAges(p: THREE.Vector3, s: number, span: number, intensity = 1): void {
-    const [A, N] = this.pools;
-    const countA = Math.min(220, Math.round(95 * intensity));
-    const countN = Math.min(70, Math.round(32 * intensity));
-    for (let i = 0; i < countA; i++) {
-      const th = Math.random() * Math.PI * 2;
-      const rad = Math.pow(Math.random(), 0.7) * span;
-      const ox = Math.cos(th) * rad, oz = Math.sin(th) * rad * 0.72;
-      const oy = Math.random() * 1.6 * s;
-      // Tangential swirl + gentle upward drift
-      const vx = (-Math.sin(th) * 0.45 + (Math.random() - 0.5) * 0.35) * s;
-      const vz = (Math.cos(th) * 0.35 + (Math.random() - 0.5) * 0.35) * s;
-      const vy = (0.18 + Math.random() * 0.42) * s;
-      const palette = i % 5 === 0 ? [0.92, 0.34, 0.22] : i % 2 === 0 ? [0.98, 0.82, 0.42] : [0.86, 0.64, 0.32];
-      A.spawn(p.x + ox, p.y + oy, p.z + oz, vx, vy, vz, 2.2 + Math.random() * 2.0, (0.07 + Math.random() * 0.11) * s, palette, -0.04, 0.85);
-    }
-    for (let i = 0; i < countN; i++) {
-      const th = Math.random() * Math.PI * 2;
-      const rad = Math.random() * span * 0.85;
-      const ox = Math.cos(th) * rad, oz = Math.sin(th) * rad * 0.7;
-      N.spawn(
-        p.x + ox, p.y + 0.05 * s, p.z + oz,
-        (Math.random() - 0.5) * 0.25 * s, (0.08 + Math.random() * 0.18) * s, (Math.random() - 0.5) * 0.25 * s,
-        2.6 + Math.random() * 1.6, (0.28 + Math.random() * 0.32) * s, [0.76, 0.65, 0.48], -0.02, 0.32,
-      );
-    }
-  }
-
-  step(dt: number, px: number): void {
-    const [A, N] = this.pools;
-    if (this.emitters.length) {
-      for (const e of this.emitters.slice()) {
-        if (e.stop) { this.emitters.splice(this.emitters.indexOf(e), 1); continue; }
-        e.age += dt;
-        const s = e.scale();
-        const r = () => (Math.random() - 0.5) * 2;
-        e.acc += dt;
-        switch (e.kind) {
-          case 'battle':
-            while (e.acc > 0.03) {
-              e.acc -= 0.03;
-              const ox = r() * 0.5 * s, oz = r() * 0.5 * s;
-              for (let i = 0; i < 4; i++) A.spawn(e.p.x + ox, e.p.y + 0.05 * s, e.p.z + oz, r() * 0.6 * s, (0.5 + Math.random()) * 0.9 * s, r() * 0.6 * s, 0.5, 0.09 * s, Math.random() < 0.5 ? [1, 0.75, 0.2] : [1, 0.35, 0.1], 1.4);
-              if (Math.random() < 0.5) N.spawn(e.p.x + ox, e.p.y + 0.05 * s, e.p.z + oz, r() * 0.05 * s, 0.25 * s, r() * 0.05 * s, 2.2, 0.35 * s, [0.35, 0.32, 0.3], -0.05, 0.55);
-            }
-            break;
-          case 'fire':
-            while (e.acc > 0.02) {
-              e.acc -= 0.02;
-              A.spawn(e.p.x + r() * 0.35 * s, e.p.y, e.p.z + r() * 0.35 * s, r() * 0.05 * s, (0.4 + Math.random() * 0.4) * s, r() * 0.05 * s, 0.9, 0.22 * s, Math.random() < 0.6 ? [1, 0.5, 0.1] : [1, 0.85, 0.3], -0.1);
-              if (Math.random() < 0.25) N.spawn(e.p.x + r() * 0.2 * s, e.p.y + 0.3 * s, e.p.z + r() * 0.2 * s, r() * 0.06 * s, 0.35 * s, r() * 0.06 * s, 2.6, 0.4 * s, [0.25, 0.22, 0.2], -0.04, 0.5);
-            }
-            break;
-          case 'smoke':
-            while (e.acc > 0.06) {
-              e.acc -= 0.06;
-              N.spawn(e.p.x + r() * 0.25 * s, e.p.y, e.p.z + r() * 0.25 * s, r() * 0.06 * s, 0.3 * s, r() * 0.06 * s, 3.2, 0.45 * s, [0.45, 0.42, 0.4], -0.02, 0.5);
-            }
-            break;
-          case 'dust':
-            while (e.acc > 0.05) {
-              e.acc -= 0.05;
-              if (e.k <= 0) continue;
-              N.spawn(e.p.x + r() * 0.25 * s, e.p.y + 0.02 * s, e.p.z + r() * 0.25 * s, r() * 0.08 * s, 0.12 * s, r() * 0.08 * s, 2.0, 0.42 * s, [0.72, 0.62, 0.46], -0.02, 0.42);
-            }
-            break;
-          case 'wake':
-            while (e.acc > 0.07) {
-              e.acc -= 0.07;
-              if (e.k <= 0.3 && Math.random() > e.k) continue;
-              N.spawn(e.p.x + r() * 0.04 * s, e.p.y, e.p.z + r() * 0.04 * s, r() * 0.05 * s, 0, r() * 0.05 * s, 2.4, 0.16 * s, [0.97, 0.98, 1], 0, 0.6);
-            }
-            break;
-          case 'firework':
-            while (e.acc > 0.45) {
-              e.acc -= 0.45;
-              const c = new THREE.Color(e.color && Math.random() < 0.4 ? e.color : new THREE.Color().setHSL(Math.random(), 0.9, 0.6));
-              const cx = e.p.x + r() * 0.8 * s, cy = e.p.y + (1.2 + Math.random() * 0.8) * s, cz = e.p.z + r() * 0.8 * s;
-              for (let i = 0; i < 70; i++) {
-                const th = Math.random() * Math.PI * 2, ph = Math.acos(r());
-                const v = (0.7 + Math.random() * 0.3) * 0.9 * s;
-                A.spawn(cx, cy, cz, Math.sin(ph) * Math.cos(th) * v, Math.cos(ph) * v, Math.sin(ph) * Math.sin(th) * v, 1.3, 0.09 * s, [c.r, c.g, c.b], 0.9);
-              }
-            }
-            break;
-        }
-      }
-    }
-    for (const p of this.pools) p.step(dt, px);
-  }
-}
-
-class Pool {
-  readonly points: THREE.Points;
-  private pos: Float32Array;
-  private vel: Float32Array;
-  private col: Float32Array;
-  private size: Float32Array;
-  private life: Float32Array;
-  private max: Float32Array;
-  private base: Float32Array;
-  private grav: Float32Array;
-  private alpha: Float32Array;
-  private next = 0;
-  private live = 0;
-  private dirty = false;
-  private mat: THREE.ShaderMaterial;
-
-  private n: number;
-  constructor(n: number, additive: boolean) {
-    this.n = n;
-    this.pos = new Float32Array(n * 3);
-    this.vel = new Float32Array(n * 3);
-    this.col = new Float32Array(n * 4);
-    this.size = new Float32Array(n);
-    this.life = new Float32Array(n);
-    this.max = new Float32Array(n);
-    this.base = new Float32Array(n);
-    this.grav = new Float32Array(n);
-    this.alpha = new Float32Array(n);
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(this.pos, 3).setUsage(THREE.DynamicDrawUsage));
-    g.setAttribute('aColor', new THREE.BufferAttribute(this.col, 4).setUsage(THREE.DynamicDrawUsage));
-    g.setAttribute('aSize', new THREE.BufferAttribute(this.size, 1).setUsage(THREE.DynamicDrawUsage));
-    g.setDrawRange(0, 0);
-    this.mat = new THREE.ShaderMaterial({
-      vertexShader: PVERT, fragmentShader: PFRAG, uniforms: { uPx: { value: 500 } },
-      transparent: true, depthWrite: false, blending: additive ? THREE.AdditiveBlending : THREE.NormalBlending,
-    });
-    this.points = new THREE.Points(g, this.mat);
-    this.points.visible = false;
-    this.points.frustumCulled = false;
-    this.points.matrixAutoUpdate = false;
-    this.points.renderOrder = additive ? 7 : 6;
-  }
-
-  spawn(x: number, y: number, z: number, vx: number, vy: number, vz: number, life: number, size: number, rgb: number[], grav: number, alpha = 1): void {
-    const i = this.next;
-    this.next = (this.next + 1) % this.n;
-    if (this.life[i] <= 0) this.live++;
-    this.pos.set([x, y, z], i * 3);
-    this.vel.set([vx, vy, vz], i * 3);
-    this.col.set([rgb[0], rgb[1], rgb[2], alpha], i * 4);
-    this.life[i] = life;
-    this.max[i] = life;
-    this.base[i] = size;
-    this.grav[i] = grav;
-    this.alpha[i] = alpha;
-    this.dirty = true;
-  }
-
-  clear(): void {
-    this.life.fill(0);
-    this.size.fill(0);
-    this.next = 0;
-    this.live = 0;
-    this.dirty = false;
-    this.points.visible = false;
-    this.points.geometry.setDrawRange(0, 0);
-    // Cleared slots may fall inside a later draw range after the ring buffer wraps.
-    updateRange(this.points.geometry.getAttribute('aSize') as THREE.BufferAttribute, 0, this.n);
-  }
-
-  step(dt: number, px: number): void {
-    this.mat.uniforms.uPx.value = px;
-    if (!this.live || (!dt && !this.dirty)) return;
-    this.dirty = false;
-    let first = this.n, end = 0, drawFirst = this.n, drawEnd = 0;
-    const drag = Math.pow(0.35, dt);
-    for (let i = 0; i < this.n; i++) {
-      if (this.life[i] <= 0) continue;
-      first = Math.min(first, i); end = i + 1;
-      this.life[i] -= dt;
-      if (this.life[i] <= 0) { this.size[i] = 0; this.live--; continue; }
-      drawFirst = Math.min(drawFirst, i); drawEnd = i + 1;
-      const k = 1 - Math.max(0, this.life[i]) / this.max[i];
-      this.vel[i * 3 + 1] -= this.grav[i] * dt;
-      this.vel[i * 3] *= drag; this.vel[i * 3 + 1] *= drag; this.vel[i * 3 + 2] *= drag;
-      this.pos[i * 3] += this.vel[i * 3] * dt;
-      this.pos[i * 3 + 1] += this.vel[i * 3 + 1] * dt;
-      this.pos[i * 3 + 2] += this.vel[i * 3 + 2] * dt;
-      const smoke = this.grav[i] < 0 && this.alpha[i] < 0.9;
-      this.size[i] = this.base[i] * (smoke ? 0.6 + k * 1.6 : 1 - k * 0.6);
-      this.col[i * 4 + 3] = this.alpha[i] * (k < 0.1 ? k / 0.1 : 1 - k);
-    }
-    const g = this.points.geometry;
-    this.points.visible = this.live > 0;
-    g.setDrawRange(this.live ? drawFirst : 0, this.live ? drawEnd - drawFirst : 0);
-    if (end > first) {
-      updateRange(g.getAttribute('position') as THREE.BufferAttribute, first * 3, (end - first) * 3);
-      updateRange(g.getAttribute('aColor') as THREE.BufferAttribute, first * 4, (end - first) * 4);
-      updateRange(g.getAttribute('aSize') as THREE.BufferAttribute, first, end - first);
-    }
-  }
-}
-
-/** The user asks for less motion (prefers-reduced-motion): no decorative swirls or camera swings. */
-const lessMotion = (): boolean => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
