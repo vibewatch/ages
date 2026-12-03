@@ -190,7 +190,7 @@ describe('storage with corrupt or foreign data', () => {
       'ages:mistakes': 'garbage',
       'ages:quizBest': '"12"',
       'ages:lessons': '{"ok":[2,3],"neg":[-1,3],"zero":[0,0],"over":[4,3],"short":[1],"str":"x"}',
-      'ages:spaced': '{"ok":{"box":1,"due":null},"bad":{"box":-1,"due":null},"frac":{"box":0.5,"due":1},"nan":{"box":0,"due":"x"}}',
+      'ages:spaced': '{"map:ok":{"box":1,"due":null},"map:bad":{"box":-1,"due":null},"map:frac":{"box":0.5,"due":1},"map:nan":{"box":0,"due":"x"}}',
       'ages:lastLesson': '{"id":"","phase":"steps","step":0}',
       'ages:days': '[1,2]',
       'ages:mastery': '"x"',
@@ -201,7 +201,7 @@ describe('storage with corrupt or foreign data', () => {
     expect(p.mistakes.size).toBe(0);
     expect(p.best).toBe(0);
     expect(p.scores).toEqual({ ok: [2, 3] });
-    expect(p.spaced).toEqual({ ok: { box: 1, due: null } });
+    expect(p.spaced).toEqual({ 'map:ok': { box: 1, due: null } });
     expect(p.lastLesson).toBeNull();
     expect(p.days).toEqual({});
     expect(p.mastery).toEqual({});
@@ -212,7 +212,7 @@ describe('storage with corrupt or foreign data', () => {
     const p = new Progress();
     p.watch('kept');
     const base = { version: 1, exportedAt: '', watched: [], learned: [], quizBest: 0, lessons: {}, mistakes: [], lastLesson: null };
-    for (const bad of ['', 'null', '[]', '{}', JSON.stringify({ ...base, version: 2 }), JSON.stringify({ ...base, watched: [1] }),
+    for (const bad of ['', 'null', '[]', '{}', JSON.stringify({ ...base, version: 3 }), JSON.stringify({ ...base, watched: [1] }),
       JSON.stringify({ ...base, quizBest: -1 }), JSON.stringify({ ...base, lessons: [] }), JSON.stringify({ ...base, lastLesson: { id: 'x', phase: 'nope', step: 0 } })]) {
       expect(p.importData(bad), bad).toBe(false);
     }
