@@ -325,7 +325,7 @@ h2, h3 { font-weight: 700; }
   .view-head .ib.lang.hd-lang, .quiz header .ib.lang.hd-lang { display: grid; flex: none; width: 40px; height: 40px; }
 }
 @media (min-width: 721px) and (max-height: 560px) {
-  .ep-head .ib.lang.hd-lang { display: grid; flex: none; width: 40px; height: 40px; }
+  .view-head .ib.lang.hd-lang, .quiz header .ib.lang.hd-lang { display: grid; flex: none; width: 40px; height: 40px; }
 }
 
 .btn {
@@ -413,7 +413,7 @@ b.w { font-family: 'Linux Libertine', 'Times New Roman', serif; font-weight: 700
 
 /* the foot: line key (left) and the phase line / story caption over the timeline (centre) */
 /* (beside the column, in the part of the map it leaves free) */
-.hud-bot { position: absolute; z-index: 1; left: max(18px, env(safe-area-inset-left)); right: calc(var(--col-r, 0px) + 18px); bottom: calc(var(--col-b, 0px) + 12px); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: end; }
+.hud-bot { position: absolute; z-index: 1; left: max(18px, env(safe-area-inset-left)); right: calc(var(--col-r, 0px) + 18px); bottom: calc(var(--col-b, 0px) + max(12px, env(safe-area-inset-bottom))); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: end; }
 .hud-bl { min-width: 0; padding-bottom: 2px; }
 .map-key { display: flex; flex-direction: column; gap: 6px; padding: 6px 12px; border-radius: var(--r); background: var(--panel); box-shadow: var(--shadow-1); font-size: var(--t-xs); color: var(--ink-2); transition: opacity .4s; }
 .mk-row { display: flex; flex-wrap: wrap; gap: 5px 14px; }
@@ -434,7 +434,7 @@ b.w { font-family: 'Linux Libertine', 'Times New Roman', serif; font-weight: 700
 }
 .amb:hover { color: var(--zhu-ink); }
 .story-on .amb { display: none; }
-.story-on .hud-bot, .hud-bot:has(.caption:not([hidden])) { left: 24px; right: calc(var(--col-r, 0px) + 24px); grid-template-columns: minmax(0, 1fr); }
+.story-on .hud-bot, .hud-bot:has(.caption:not([hidden])) { left: max(24px, env(safe-area-inset-left)); right: calc(var(--col-r, 0px) + 24px); grid-template-columns: minmax(0, 1fr); }
 .story-on .hud-bl, .hud-bot:has(.caption:not([hidden])) .hud-bl { display: none; }
 /* the masthead drops its area line in stories, lessons and quizzes (folding away, not leaving a blank strip) */
 .story-on .hud-stats, .quiz-on .hud-stats, .lesson-on .hud-stats { display: none; }
@@ -1855,15 +1855,39 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 }
 
 /* a phone held sideways (the column at the right, 300-odd px tall): reading an episode, the column's search, tabs and
-   reign / area lines step aside as on phones and the episode's head is tighter, so the text keeps more than a few lines */
+   reign / area lines step aside as on phones and the episode's head is tighter, so the text keeps more than a few lines;
+   a lesson or a quiz round the same, so a step's text or a 随堂检测 question's options show (not one line of them) */
 @media (min-width: 721px) and (max-height: 560px) {
-  #app.episode-on:not(.card-on) .app-col .col-head, #app.episode-on:not(.card-on) .app-col .col-tabs { display: none; }
-  #app.episode-on:not(.card-on) .app-col .col-now > :not(.tl-head) { display: none; }
-  #app.episode-on:not(.card-on) .app-col .col-now { padding-top: 8px; }
+  #app.episode-on:not(.card-on) .app-col .col-head, #app.episode-on:not(.card-on) .app-col .col-tabs,
+  #app.lesson-on:not(.card-on) .app-col .col-head, #app.lesson-on:not(.card-on) .app-col .col-tabs,
+  #app.quiz-on:not(.card-on) .app-col .col-head, #app.quiz-on:not(.card-on) .app-col .col-tabs { display: none; }
+  #app.episode-on:not(.card-on) .app-col .col-now > :not(.tl-head),
+  #app.lesson-on:not(.card-on) .app-col .col-now > :not(.tl-head), #app.quiz-on:not(.card-on) .app-col .col-now > :not(.tl-head) { display: none; }
+  #app.episode-on:not(.card-on) .app-col .col-now, #app.lesson-on:not(.card-on) .app-col .col-now, #app.quiz-on:not(.card-on) .app-col .col-now { padding-top: 8px; }
+  .ls-q, .qz-q { margin-bottom: 8px; line-height: 1.45; }
+  .ls-opt { padding: 6px 10px; line-height: 1.35; }
   .view-head h2.ep-title { font-size: 19px; }
   .ep-head { padding: 6px 12px 8px; }
   .ep-q { margin-top: 6px; padding: 6px 10px; }
   .ep-maps { margin-top: 6px; }
+}
+/* a small phone held sideways (667×375): still the bottom sheet, but a half sheet of 52% would hold only the "now", the
+   tabs and the search. The reign and area lines step aside, the sheet is taller, and a card, like a lesson, quiz or
+   episode, has the search and tabs step aside (it has its own close), so its text shows */
+@media (max-width: 720px) and (max-height: 560px) {
+  .app-col .col-now > :not(.tl-head), .app-col .col-now .tl-ruler { display: none; }
+  .app-col[data-sheet=peek] { height: calc(84px + env(safe-area-inset-bottom)); }
+  .app-col:not([data-sheet]), .app-col[data-sheet=half] { height: 66%; }
+  #app.card-on .app-col .col-head, #app.card-on .app-col .col-tabs { display: none; }
+  #app.episode-on .app-col:not([data-sheet]), #app.episode-on .app-col[data-sheet=half],
+  #app.lesson-on .app-col:not([data-sheet]), #app.lesson-on .app-col[data-sheet=half],
+  #app.quiz-on .app-col:not([data-sheet]), #app.quiz-on .app-col[data-sheet=half] { height: 76%; }
+  /* a story: the map is what is watched — the half sheet gives back room and the caption keeps its controls beside the
+     text (one band, not two rows over the action) */
+  #app.story-on .app-col:not([data-sheet]), #app.story-on .app-col[data-sheet=half] { height: 45%; }
+  .hud-bot .caption { flex-wrap: nowrap; }
+  .caption .cap-t { flex-basis: auto; }
+  .caption .cap-ctl { width: auto; }
 }
 
 /* an event card: the episodes that tell it */
@@ -1908,6 +1932,15 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
   .caption { flex-wrap: wrap; row-gap: 0; }
   .cap-t { flex-basis: 100%; }
   .cap-ctl { width: 100%; }
+}
+/* touch tablets (and a phone held sideways): the column keeps its desktop layout, but its smallest buttons (the card's
+   26px step / present / share / close, the 28px closes, the playlist's arrows, the story controls) get a finger's target */
+@media (min-width: 721px) and (pointer: coarse) {
+  .card-nav .ib { width: 34px; height: 34px; }
+  .hero-tag { max-width: calc(100% - 196px); }
+  .view-head .ib, .quiz header .ib, .modal-box header .ib { width: 36px; height: 36px; }
+  .cr-list .ib { width: 36px; height: 36px; }
+  .caption .ib { width: 38px; height: 38px; }
 }
 /* a touch screen has no keyboard to pick a map point with: the "pick by keyboard" button would only confuse */
 @media (hover: none) and (pointer: coarse) {
