@@ -581,7 +581,7 @@ export class Fx {
     g.add(rb.mesh);
     it.own.push(rb.mesh.geometry, rb.mat);
     let mover: THREE.Object3D | null = null, rigs: ReturnType<typeof rig> = [];
-    instance(canal ? { kind: 'boat' } : { kind: 'train' }, true).then(m => {
+    instance(canal ? { kind: 'boat' } : { kind: 'train', year: this.year }, true).then(m => {
       if (!this.items.includes(it)) return;
       mover = m; rigs = rig(m); g.add(m);
     }).catch(() => {});

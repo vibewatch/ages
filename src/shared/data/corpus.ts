@@ -192,7 +192,7 @@ export function modelOf(zh: string, kind: EventKind, year: Year): ModelRecipe | 
   if (year >= 1861 && /船政局|制造局|制造总局|军械所|机器局/.test(zh)) return k('factory', 'jiangnan'); // Qing arsenals and shipyards
   if (year >= 1950 && /汽车/.test(zh)) return k('factory', 'faw');
   if (year >= 1950 && /油田/.test(zh)) return k('factory', 'daqing');
-  if (year >= 1876 && /铁路/.test(zh)) return k('train', year >= 1990 ? 'crh' : undefined); // steam before then
+  if (year >= 1876 && /铁路/.test(zh)) return k('train'); // its year picks steam, a 东风 diesel or CRH (trainVariant in rich2.ts)
   if (year >= 1950 && /水利枢纽|大坝|水电站/.test(zh)) return k('dam');
   if (year >= 1950 && /奥运/.test(zh)) return k('stadium');
   if (year >= 1979 && /世博会|博览会|经济特区|浦东/.test(zh)) return k('skyline', /深圳|经济特区/.test(zh) ? 'shenzhen' : undefined);

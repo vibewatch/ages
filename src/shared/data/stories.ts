@@ -1524,11 +1524,12 @@ export const STORIES: Record<string, StoryStep[]> = {
     year(1992), title('邓小平南方谈话与社会主义市场经济', 'Deng Xiaoping’s Southern Tour', '1992年春 · 发展才是硬道理 · 浦东开发开放', 'Spring 1992 · “Development is the hard truth” & market economy'),
     fly(114.2, 26.5, 32, 0.85),
     cap('1992年初，邓小平先后视察武昌、深圳、珠海、上海等地，发表重要谈话：“计划和市场都是经济手段，发展才是硬道理。”', 'Early 1992: Deng Xiaoping visits Wuchang, Shenzhen, Zhuhai and Shanghai, declaring that both planning and markets are economic tools.'),
-    { do: 'route', model: { kind: 'train', style: 'crh' }, dur: 2.4, color: '#de2910', keep: true, trail: true, label: lbl('1992南方谈话足迹', '1992 Southern Tour'),
+    // Deng's special train of 1992 was diesel-hauled: China's first CRH service came only in 2007
+    { do: 'route', model: { kind: 'train', style: 'diesel' }, dur: 2.4, color: '#de2910', keep: true, trail: true, label: lbl('1992南方谈话足迹', '1992 Southern Tour'),
       pts: [[114.3, 30.56], [114.06, 22.54], [113.91, 22.48]] },
     // from Shekou to Zhuhai by boat across the Pearl River estuary: no line across the water
     { do: 'route', model: { kind: 'boat' }, dur: 0.8, color: '#de2910', keep: true, trail: true, sea: true, pts: [[113.91, 22.48], [113.57, 22.27]] },
-    { do: 'route', model: { kind: 'train', style: 'crh' }, dur: 2.6, color: '#de2910', keep: true, trail: true,
+    { do: 'route', model: { kind: 'train', style: 'diesel' }, dur: 2.6, color: '#de2910', keep: true, trail: true,
       pts: [[113.57, 22.27], [113.26, 23.13], [117.0, 27.0], [121.47, 31.23]] },
     { do: 'spawn', lon: 121.5, lat: 31.24, model: { kind: 'skyline', style: 'story_pudong', year: 1992 }, label: lbl('上海浦东陆家嘴', 'Pudong Lujiazui, Shanghai') },
     { do: 'fx', lon: 121.5, lat: 31.24, fx: 'glow', color: '#f1c40f', dur: 3 },

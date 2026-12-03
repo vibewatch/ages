@@ -97,7 +97,7 @@ const KNOWN_RICH_STYLES = new Set([
   'gallop', 'heavy', 'nomad', 'qing', 'plough', 'modern', 'ming', 'tiananmen',
   'early', 'han', 'tang', 'grotto', 'tibet', 'siyang', 'mao', 'simuwu',
   'slips', 'handscroll', 'siku', 'codex', 'movable', 'press', 'farm', 'humen',
-  'hongqiao', 'lugou', 'field', 'zunyi', 'shikumen', 'seawall', 'crh',
+  'hongqiao', 'lugou', 'field', 'zunyi', 'shikumen', 'seawall', 'crh', 'diesel',
   'soviet', 'faw', 'oil', 'daqing', 'jiangnan', 'yangwu', 'joint', 'dasheng',
   'launch', 'cz2f', 'shenzhou', 'shenzhen', 'shandingdong', 'hongshan',
 ]);

@@ -939,6 +939,99 @@ function steam(gp: THREE.Group, body: string, year: number): void {
   ellip(gp, '#fff3c4', 0.3, h0 + 0.15, 0.204, 0.006, 0.006, 0.003).material = mat('#ffef9a', { emissive: '#ffd24a' });
 }
 
+function diesel(gp: THREE.Group): void {
+  // Dongfeng-4 (东风4, series-built from 1969; the mainline diesel of the 1970s–2000s) hauling two type-22 "green
+  // skin" (绿皮车) coaches on a plain line through farmland: a double-cab full-width carbody in dark green with a
+  // cream waist band, raked windscreens, a headlight over each cab, roof radiator fans and exhaust stacks, on two
+  // three-axle (Co-Co) bogies with the fuel tank slung between them; telegraph poles, a colour-light signal and a
+  // railwayman with a green flag. Same layout and scale as the steam scene (gauge 1435 mm = 0.06).
+  // Ref: zh Wikipedia "东风4型柴油机车", "22型客车"; 京九铁路 (1996) photographs.
+  const h0 = ground(gp, 0.46, '#8f8a5a', '#5a4a34');
+  gp = grp(gp, 0, 0, 0, h0 * 0.08);
+  gp.scale.setScalar(0.92);
+  // low hills and wheat strips behind the line, poplars at the edges
+  lump(gp, -0.05, h0, -0.34, 0.36, 0.12, 0.09, '#6f7a44', { seed: 7, rough: 0.25, paint: rockPaint('#8a826e', '#6f7a44', 7) });
+  for (let i = 0; i < 4; i++) box(gp, i % 2 ? '#b8a65a' : '#7f9a52', -0.13 + i * 0.09, h0, -0.2, 0.085, 0.004, 0.09);
+  for (const [x, z] of [[-0.38, -0.12], [0.37, -0.16], [-0.33, 0.27], [0.36, 0.26]]) leafTree(gp, x, h0, z, 0.09, '#55703e');
+  const zt = 0.04, G = 0.06, rt = track(gp, h0, zt, 0.88, G);
+  const wz = G / 2 + 0.006, WH = '#1c1d1f', grn = '#2f5a3e', dk = '#24463a', cream = '#e6d79a', glass = '#26303a';
+  // ---- locomotive (a cab at each end, front = +x)
+  const x0 = 0.12, x1 = 0.44, xm = (x0 + x1) / 2, L = x1 - x0, yb = rt + 0.046, bh = 0.088, W = 0.104;
+  box(gp, '#2a2b2e', xm, rt + 0.03, zt, L, 0.016, G + 0.02);
+  box(gp, '#3a3c40', xm, rt + 0.018, zt, 0.1, 0.028, 0.08);
+  box(gp, '#2a2b2e', xm, yb - 0.004, zt, L + 0.004, 0.006, W + 0.006);
+  box(gp, grn, xm, yb, zt, L - 0.06, bh, W);
+  for (const d of [-1, 1]) {
+    const xe = xm + d * (L / 2 - 0.015);
+    box(gp, grn, xe, yb, zt, 0.03, bh * 0.62, W);
+    // raked cab top with its two windscreens; the headlight on the roof edge above
+    tbox(gp, 0.03, W, 0.022, W - 0.004, bh * 0.38, grn, xe, yb + bh * 0.62, zt, -d * 0.004, 0);
+    for (const s of [-1, 1]) box(gp, glass, xe + d * 0.0128, yb + bh * 0.66, zt + s * 0.024, 0.002, bh * 0.25, 0.04, 0, 0, d * 0.2);
+    for (const s of [-1, 1]) box(gp, glass, xe, yb + bh * 0.66, zt + s * (W / 2 + 0.0006), 0.016, bh * 0.22, 0.002);
+    box(gp, cream, xe + d * 0.0152, yb + bh * 0.3, zt, 0.002, 0.012, W - 0.004);
+    add(gp, CYLX(10), mat('#fff3c4', { emissive: '#ffd27a' }), xe + d * 0.006, yb + bh + 0.008, zt, 0.014, 0.014, 0.006).rotation.y = Math.PI / 2;
+    box(gp, '#2a2b2e', xe, yb + bh - 0.002, zt, 0.012, 0.012, 0.02);
+    for (const s of [-1, 1]) ellip(gp, '#f2ead0', xe + d * 0.0155, yb + bh * 0.14, zt + s * 0.034, 0.004, 0.004, 0.003).material = mat('#f2ead0', { emissive: '#e8dcb0' });
+    // red buffer beam and coupler
+    box(gp, '#9a2a22', xm + d * (L / 2 + 0.004), rt + 0.02, zt, 0.01, 0.02, W - 0.01);
+    box(gp, '#2a2a2a', xm + d * (L / 2 + 0.012), rt + 0.024, zt, 0.014, 0.008, 0.012);
+  }
+  // cream waist band, cab doors, engine-room windows and the red number plate
+  for (const s of [-1, 1]) {
+    const zs = zt + s * (W / 2 + 0.0008);
+    box(gp, cream, xm, yb + bh * 0.3, zs, L - 0.002, 0.012, 0.002);
+    for (const x of [xm - 0.08, xm - 0.04, xm, xm + 0.04, xm + 0.08]) box(gp, dk, x, yb + bh * 0.52, zs, 0.026, 0.026, 0.002);
+    for (const x of [x0 + 0.042, x1 - 0.042]) box(gp, dk, x, yb + 0.006, zs, 0.016, bh * 0.56, 0.002);
+    box(gp, '#b91c1c', xm, yb + bh * 0.12, zs, 0.03, 0.01, 0.002);
+  }
+  // roof: radiator fans at the rear, hatches, twin exhaust stacks with a grey haze, and the horn
+  box(gp, '#6e7370', xm, yb + bh, zt, L - 0.06, 0.008, W - 0.012);
+  for (const x of [x0 + 0.075, x0 + 0.112]) {
+    cyl(gp, '#4a4f52', x, yb + bh + 0.008, zt, 0.017, 0.006, 12);
+    cyl(gp, '#1e2022', x, yb + bh + 0.011, zt, 0.013, 0.004, 12);
+  }
+  for (const x of [xm + 0.02, xm + 0.07]) box(gp, '#5d6360', x, yb + bh + 0.008, zt, 0.03, 0.006, 0.05);
+  for (const s of [-1, 1]) cyl(gp, '#2a2b2e', xm - 0.015, yb + bh + 0.008, zt + s * 0.014, 0.006, 0.012, 8);
+  smoke(gp, xm - 0.015, yb + bh + 0.03, zt, 0.025, '#8f8c88', 5, 0.45);
+  rod(gp, [x1 - 0.05, yb + bh + 0.012, zt + 0.025], [x1 - 0.034, yb + bh + 0.012, zt + 0.025], 0.004, '#9aa0a6', 6);
+  // two Co-Co bogies with their side frames
+  for (const xc of [x0 + 0.065, x1 - 0.065]) for (const s of [-1, 1]) {
+    for (const k of [-1, 0, 1]) rwheel(gp, xc + k * 0.035, rt + 0.017, zt + s * wz, 0.017, WH);
+    box(gp, '#2e3033', xc, rt + 0.01, zt + s * (wz + 0.008), 0.11, 0.016, 0.006);
+  }
+  // ---- two type-22 coaches: dark green with cream lining, a row of windows, grey roof with ventilators
+  for (const cx of [-0.075, -0.31]) {
+    const Lc = 0.225;
+    box(gp, '#2a2a2a', cx, rt + 0.03, zt, Lc, 0.01, G + 0.01);
+    rbox(gp, grn, cx, rt + 0.04, zt, Lc - 0.01, 0.082, 0.1, 0.003);
+    for (const s of [-1, 1]) {
+      const zs = zt + s * 0.0505;
+      for (let k = 0; k < 8; k++) box(gp, '#cfd6cf', cx - Lc / 2 + 0.035 + k * ((Lc - 0.07) / 7), rt + 0.08, zs, 0.016, 0.02, 0.002);
+      box(gp, cream, cx, rt + 0.068, zs, Lc - 0.014, 0.005, 0.002);
+      box(gp, cream, cx, rt + 0.104, zs, Lc - 0.014, 0.003, 0.002);
+      for (const sx of [-1, 1]) box(gp, dk, cx + sx * (Lc / 2 - 0.016), rt + 0.05, zs, 0.012, 0.05, 0.002);
+      for (const x of [cx - Lc / 2 + 0.035, cx - Lc / 2 + 0.06, cx + Lc / 2 - 0.06, cx + Lc / 2 - 0.035]) rwheel(gp, x, rt + 0.014, zt + s * wz, 0.014, WH);
+    }
+    rbox(gp, '#8e928e', cx, rt + 0.118, zt, Lc - 0.008, 0.012, 0.096, 0.006);
+    for (const x of [cx - 0.06, cx, cx + 0.06]) cyl(gp, '#7a7e7a', x, rt + 0.129, zt, 0.008, 0.007, 8);
+    box(gp, '#2a2a2a', cx + Lc / 2 + 0.006, rt + 0.035, zt, 0.012, 0.008, 0.01);
+  }
+  // telegraph poles behind the line, a colour-light signal (green), a railwayman with a green flag and a passenger
+  for (const x of [-0.36, -0.12, 0.12, 0.36]) {
+    rod(gp, [x, h0, -0.06], [x, h0 + 0.2, -0.06], 0.004, '#5a4434', 5);
+    box(gp, '#5a4434', x, h0 + 0.18, -0.06, 0.004, 0.004, 0.04);
+  }
+  for (const z of [-0.075, -0.045]) rod(gp, [-0.4, h0 + 0.186, z], [0.4, h0 + 0.186, z], 0.0012, '#3a3a3a', 3);
+  // the signal stands ahead of the engine and faces it (-x)
+  rod(gp, [0.4, h0, 0.17], [0.4, h0 + 0.17, 0.17], 0.005, '#3a3a3a', 5);
+  box(gp, '#1e2022', 0.398, h0 + 0.13, 0.17, 0.012, 0.05, 0.022);
+  ellip(gp, '#4ade80', 0.391, h0 + 0.165, 0.17, 0.003, 0.006, 0.006).material = mat('#4ade80', { emissive: '#22c55e' });
+  ellip(gp, '#3a1a1a', 0.391, h0 + 0.145, 0.17, 0.003, 0.006, 0.006);
+  const man = person(gp, 0.05, h0, 0.2, { h: 0.072, pose: 'wave', top: '#24384f', bottom: '#24384f', hat: '#24384f', hatStyle: 'cap', ry: -0.3 });
+  box(gp, '#16a34a', man.handR[0] + 0.012, man.handR[1], man.handR[2], 0.022, 0.014, 0.002);
+  person(gp, -0.16, h0, 0.22, { h: 0.068, pose: 'stand', top: '#5a6a7a', bottom: '#2a2a2a', ry: 0.3 });
+}
+
 function crh(gp: THREE.Group): void {
   // CRH380A (China Railway High-speed, 2010): white body, long 'dragon' nose with dark windscreen, dark window band and
   // blue waist stripe, single-arm pantograph, on a standard 32 m simply-supported box-girder viaduct with catenary masts.
@@ -1016,11 +1109,31 @@ function crh(gp: THREE.Group): void {
   person(gp, 0.16, h0, 0.24, { h: 0.055, pose: 'stand', top: '#2563eb', bottom: '#1e293b', hat: '#facc15', hatStyle: 'helmet', ry: -0.4, detail: 'hi' });
 }
 
+export type TrainVariant = 'steam' | 'diesel' | 'crh';
+/** First year an undated-style train is drawn as a diesel (东风4 series production began in 1969). */
+export const DIESEL_FROM = 1970;
+/** First year it is a CRH high-speed train (the first CRH services ran on 18 April 2007). */
+export const CRH_FROM = 2007;
+/**
+ * Which train a recipe gets: an explicit style ('steam' | 'diesel' | 'crh') wins; otherwise its year picks it — steam
+ * before 1970 (成渝 1952, 宝成 1958 opened with steam), a 东风 diesel 1970–2006 (京九 1996, 青藏 2006), CRH from 2007.
+ * No year means the 1909 steam scene.
+ */
+export function trainVariant(year?: unknown, style?: unknown): TrainVariant {
+  if (style === 'steam' || style === 'diesel' || style === 'crh') return style;
+  if (typeof year !== 'number') return 'steam';
+  return year >= CRH_FROM ? 'crh' : year >= DIESEL_FROM ? 'diesel' : 'steam';
+}
+
 const train: Builder = (gp, r) => {
   // the track (and the train on it) runs along x: an event's marker post keeps off it (see addEventAccent in kit.ts)
-  if (r.style === 'crh') {
+  const v = trainVariant(r.year, r.style);
+  if (v === 'crh') {
     gp.userData.keepOut = [[-0.46, -0.085, 0.46, 0.085]];
     crh(gp);
+  } else if (v === 'diesel') {
+    gp.userData.keepOut = [[-0.44, -0.09, 0.44, 0.13]];
+    diesel(gp);
   } else {
     gp.userData.keepOut = [[-0.44, -0.06, 0.44, 0.13]];
     steam(gp, str(r.color, '#1f2124'), typeof r.year === 'number' ? r.year : 1909);

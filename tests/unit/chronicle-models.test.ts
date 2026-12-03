@@ -44,6 +44,7 @@ describe('chronicle headline models (modelOf)', () => {
       ['蒙恬连接秦、赵、燕旧城墙，筑成万里长城', -214, 'wall'],
       ['长安大秦寺立《大秦景教流行中国碑》', 781, 'scroll'],
       ['唐胥铁路建成，开平煤矿的煤由此外运', 1881, 'train'],
+      ['青藏铁路全线通车', 2006, 'train'], // no style: its year picks the diesel (trainVariant in rich2.ts)
       ['长江三峡水利枢纽工程正式开工', 1994, 'dam'],
       ['上海世界博览会举办', 2010, 'skyline'],
       ['“中国天眼”在贵州平塘落成启用，是世界最大的单口径射电天文望远镜', 2016, undefined],
@@ -72,6 +73,7 @@ describe('chronicle headline models (modelOf)', () => {
       if (m.kind === 'warship' && y >= 1950) say('no model for a modern warship');
       if (m.kind === 'cannon' && y < 1840) say('cannon before 1840');
       if (m.kind === 'train' && y < 1876) say('train before 1876');
+      if (m.kind === 'train' && m.style) say('a train style fixed by keyword: the year picks steam, diesel or CRH');
       if (m.kind === 'rocket' && (y < 1960 || !/卫星|飞船|神舟|嫦娥|航天|火箭|探月|空间站/.test(zh))) say('rocket for a non-space event');
       if (m.kind === 'factory' && y < 1861) say('factory before the Self-Strengthening Movement');
       if (m.kind === 'wall' && !/长城|城墙|筑城/.test(zh)) say('wall for a non-wall event');

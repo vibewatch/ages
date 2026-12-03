@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { MODEL_KINDS } from '../../src/shared/data/event-kit.ts';
 import { BUILDERS, buildFresh, postSpot } from '../../src/client/models/kit.ts';
-import { lujiazuiStage, shenzhenStage } from '../../src/client/models/rich2.ts';
+import { lujiazuiStage, shenzhenStage, trainVariant } from '../../src/client/models/rich2.ts';
 import { packModel, unpackModel } from '../../src/client/models/pack.ts';
 import { loadPack, PACK_IDS, parseHero } from '../../src/client/models/heroes/index.ts';
 import { LIFE } from '../../src/shared/data/life.ts';
@@ -319,6 +319,39 @@ describe('year-aware event models', () => {
 
   it('dresses the steam train’s engineer for the year (Qing official dress only before 1912)', () => {
     expect(stats(buildFresh({ kind: 'train', year: 1881 })).tris).not.toBe(stats(buildFresh({ kind: 'train', year: 1952 })).tris);
+  });
+
+  it('picks the train for its year: steam before 1970, a 东风 diesel to 2006, CRH from 2007', () => {
+    const cases: [number | undefined, string | undefined, string][] = [
+      [undefined, undefined, 'steam'], [1881, undefined, 'steam'], [1909, undefined, 'steam'], [1952, undefined, 'steam'],
+      [1958, undefined, 'steam'], [1969, undefined, 'steam'], [1970, undefined, 'diesel'], [1996, undefined, 'diesel'],
+      [2006, undefined, 'diesel'], [2007, undefined, 'crh'], [2008, undefined, 'crh'],
+      [1992, 'diesel', 'diesel'], [2013, 'crh', 'crh'], [2006, 'm-prc-2006', 'diesel'],
+    ];
+    for (const [y, s, v] of cases) expect(trainVariant(y, s), `${y} ${s}`).toBe(v);
+    // three distinct scenes, the diesel within the steam and CRH budgets
+    const tris = (y: number) => stats(buildFresh({ kind: 'train', year: y })).tris;
+    const [st, di, hs] = [tris(1952), tris(1996), tris(2010)];
+    expect(new Set([st, di, hs]).size).toBe(3);
+    expect(di).toBeLessThan(Math.max(st, hs) * 1.2);
+    // every train in an event, a life card or a story agrees with its year (a story step takes the story's year)
+    const bad: string[] = [];
+    const check = (where: string, m: { kind: string; style?: unknown; year?: unknown } | undefined, y: number | undefined) => {
+      if (m?.kind !== 'train' || y === undefined) return;
+      const v = trainVariant(m.year ?? y, m.style);
+      if (v !== trainVariant(y)) bad.push(`${where} ${y}: ${v}`);
+    };
+    for (const e of EVENTS) check(e.id, e.model, e.year);
+    for (const [id, steps] of Object.entries(STORIES)) {
+      let y: number | undefined;
+      for (const s of steps) {
+        if (s.do === 'year') y = s.year;
+        else if ((s.do === 'route' || s.do === 'spawn') && typeof s.model === 'object') check(`story ${id}`, s.model, y);
+      }
+    }
+    expect(bad).toEqual([]);
+    expect(EVENTS.filter(e => e.model?.kind === 'train').map(e => `${e.year}:${trainVariant(e.model?.year, e.model?.style)}`).sort())
+      .toEqual(expect.arrayContaining(['1881:steam', '1909:steam', '2006:diesel']));
   });
 
   it('keeps an event’s marker post out of a ship’s hull or a train’s track', () => {
