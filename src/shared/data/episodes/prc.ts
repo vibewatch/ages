@@ -794,6 +794,12 @@ export const PRC: Episode[] = [
         },
       },
       {
+        text: {
+          zh: '发展离不开安全。2014年，习近平提出总体国家安全观，把政治、国土、军事、经济、文化、科技等多个领域的安全统筹起来。2020年6月，全国人大常委会通过香港特别行政区维护国家安全法，在香港建立维护国家安全的法律制度和执行机制。',
+          en: 'Development depends on security. In 2014 Xi Jinping set out a holistic approach to national security, taking political, territorial, military, economic, cultural, technological and other kinds of security together. In June 2020 the NPC Standing Committee passed the Law on Safeguarding National Security in the Hong Kong SAR, setting up a legal system and enforcement bodies for national security there.',
+        },
+      },
+      {
         year: 2021,
         text: {
           zh: '2020年，[[l-prc-24|中国人民抗击新冠肺炎疫情]]，4月武汉解除离汉通道管控。2021年2月，我国宣告[[ep-poverty|脱贫攻坚战取得全面胜利]]，832个贫困县全部摘帽；7月1日，又宣告全面建成小康社会，实现了第一个百年奋斗目标。',
@@ -813,7 +819,7 @@ export const PRC: Episode[] = [
         year: 2024,
         text: {
           zh: '科技进步是这段时期的一个缩影：2016年[[l-prc-22|“中国天眼”]]落成启用，2022年[[css|中国空间站]]全面建成，2024年[[l-prc-25|嫦娥六号]]带回月球背面样品。发展不平衡不充分的问题依然存在，现代化的新征程还很长。',
-          en: 'Science shows the change in small: [[l-prc-22|FAST, the “China Sky Eye”]], came into use in 2016, the [[css|Chinese space station]] was completed in 2022, and in 2024 [[l-prc-25|Chang’e-6]] brought back samples from the far side of the Moon. Growth is still unbalanced and inadequate, and the new journey to modernisation is a long one.',
+          en: 'Science and technology give a snapshot of the period: [[l-prc-22|FAST, the “China Sky Eye”]], came into use in 2016, the [[css|Chinese space station]] was completed in 2022, and in 2024 [[l-prc-25|Chang’e-6]] brought back samples from the far side of the Moon. Growth is still unbalanced and inadequate, and the new journey to modernisation is a long one.',
         },
       },
     ],
@@ -848,7 +854,7 @@ export const PRC: Episode[] = [
         options: [
           { zh: '人民日益增长的物质文化需要同落后的社会生产之间的矛盾', en: 'the people’s growing material and cultural needs and backward production' },
           { zh: '人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾', en: 'the people’s growing needs for a better life and unbalanced, inadequate development' },
-          { zh: '人民对于经济文化迅速发展的需要同经济文化不能满足人民需要的状况之间的矛盾', en: 'the people’s need for rapid economic and cultural growth and an economy and culture still unable to meet that need' },
+          { zh: '人民对于经济文化迅速发展的需要同当前经济文化不能满足人民需要的状况之间的矛盾', en: 'the people’s need for rapid economic and cultural growth and an economy and culture still unable to meet that need' },
           { zh: '无产阶级和资产阶级之间的矛盾', en: 'the proletariat and the bourgeoisie' },
         ],
         answer: 1,
