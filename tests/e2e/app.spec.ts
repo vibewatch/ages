@@ -2025,11 +2025,11 @@ test.describe('Ages atlas', () => {
     await expect(trailBar).toBeVisible();
     await expect(trailBar.locator('.tb-title')).toContainText('Silk Roads');
     await trailBar.locator('[data-act=trail-next]').click();
-    await expect(trailBar.locator('[data-testid=trail-index]')).toHaveText('2 / 7');
+    await expect(trailBar.locator('[data-testid=trail-index]')).toHaveText('2 / 8');
 
     await switchLang(page);
     await expect(trailBar.locator('.tb-title')).toContainText('丝路驼铃');
-    await expect(trailBar.locator('[data-testid=trail-index]')).toHaveText('2 / 7');
+    await expect(trailBar.locator('[data-testid=trail-index]')).toHaveText('2 / 8');
     await trailBar.locator('[data-act=trail-close]').click();
 
     // 5. Clicking a dynasty capital chip on a scrolled Place Card preserves scrollTop and updates historical name
