@@ -312,6 +312,8 @@ const S = {
   prev: { zh: '上一个事件', en: 'Previous event' },
   next: { zh: '下一个事件', en: 'Next event' },
   skip: { zh: '下一步', en: 'Next step' },
+  storyCtl: { zh: '动画播放（→ 下一句，← 重读上一句）', en: 'Story playback (→ next caption, ← hear the previous one)' },
+  capLog: { zh: '已播字幕', en: 'Captions so far' },
   stop: { zh: '停止', en: 'Stop' },
   speed: { zh: '速度', en: 'Speed' },
   era: { zh: '时期', en: 'Period' },

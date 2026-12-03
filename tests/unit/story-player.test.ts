@@ -46,4 +46,22 @@ describe('StoryPlayer', () => {
     expect(ended).toBe(true);
     expect(p.state).toBe('idle');
   });
+
+  it('announces the map outline, the title and banners once, with the next caption, and hands over the map outline', async () => {
+    const { atlas, fx } = fakeAtlas();
+    Object.assign(fx, { banner: () => Promise.resolve() });
+    const said: (string | undefined)[] = [], outlines: string[] = [];
+    const p = new StoryPlayer(atlas, { onCaption: (_t, _i, _n, spoken) => said.push(spoken), onOutline: o => outlines.push(o), onYear() {}, onState() {}, onTitle() {} });
+    const en = (s: string) => ({ zh: s, en: s });
+    const steps: StoryStep[] = [
+      { do: 'title', text: en('Journey'), sub: en('100 BCE'), dur: 0.1 },
+      { do: 'banner', lon: 0, lat: 0, text: en('Luoyang'), sub: en('start') },
+      { do: 'caption', text: en('He sets out.'), dur: 0.1 },
+      { do: 'caption', text: en('He arrives.'), dur: 0.1 },
+    ];
+    void p.playSteps(steps);
+    for (let k = 0; k < 40; k++) { fx.tick(1); await flush(); }
+    expect(outlines).toEqual(['On the map: place: Luoyang.']);
+    expect(said).toEqual(['On the map: place: Luoyang. Journey: 100 BCE. Luoyang: start. He sets out.', 'He arrives.']);
+  });
 });

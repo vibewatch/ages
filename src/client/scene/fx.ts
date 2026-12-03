@@ -1074,6 +1074,8 @@ export class Fx {
 
   /** Swings the camera around its target by `deg` degrees. */
   orbit(deg: number, dur: number): Promise<void> {
+    // users who ask for less motion keep the camera still (the story waits the same time)
+    if (lessMotion()) return this.wait(dur);
     const v = this.view, t = v.controls.target, up = new THREE.Vector3(0, 1, 0);
     let last = 0;
     return this.tween(dur, k => {
@@ -1240,6 +1242,8 @@ export class Fx {
    * around (lon, lat), used when the atlas first opens and when awakening a new dynasty.
    */
   dustOfAges(lon: number, lat: number, span = 14, intensity = 1): void {
+    // decorative: none for users who ask for less motion
+    if (lessMotion()) return;
     const c = this.geo.pos(lon, lat, 0.12);
     this.particles.dustAges(c, Math.max(0.45, this.s), span, intensity);
   }
@@ -1706,3 +1710,6 @@ class Pool {
     }
   }
 }
+
+/** The user asks for less motion (prefers-reduced-motion): no decorative swirls or camera swings. */
+const lessMotion = (): boolean => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -137,7 +137,8 @@ export class App {
     this.watchStale();
     this.watchContext(this.atlas.view.canvas);
     this.player = new StoryPlayer(this.atlas, {
-      onCaption: (text, i, n) => this.caption.say(text, i, n),
+      onCaption: (text, i, n, spoken) => this.caption.say(text, i, n, spoken),
+      onOutline: text => this.caption.outline(text),
       onYear: y => this.timeline.set(y, false, false),
       onState: s => {
         this.caption.state(s);
@@ -626,7 +627,8 @@ export class App {
     if (!this.cine) {
       this.cine = document.createElement('div');
       this.cine.className = 'cine';
-      this.cine.setAttribute('aria-live', 'polite');
+      // (read out by the caption's live region with the next caption, so the two announcements never pile up)
+      this.cine.setAttribute('aria-hidden', 'true');
       this.root.append(this.cine);
     }
     const c = this.cine;
@@ -1082,6 +1084,8 @@ export class App {
     if (e.key === 'Escape') { this.back(); return; }
     // a dialog is open: the map, timeline and cards behind it don't take keys
     if (modal) return;
+    // on the story controls, → skips to the next caption and ← reads the previous one again (not the card's neighbours)
+    if (this.player.state !== 'idle' && this.caption.keys(e)) { e.preventDefault(); return; }
     if ((e.key === '[' || e.key === ']') && !e.altKey && !e.metaKey && !e.ctrlKey && this.trail.active) {
       this.trail.step(e.key === ']' ? 1 : -1);
       e.preventDefault();

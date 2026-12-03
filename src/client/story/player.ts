@@ -1,11 +1,15 @@
-import { tr, type Lang } from '../../shared/data/i18n.ts';
+import { tr, type I18n, type Lang } from '../../shared/data/i18n.ts';
 import type { Formation, HistEvent, StoryStep, Year } from '../../shared/data/types.ts';
 import { FORMATION_NAME, defaultFormation } from '../../shared/data/era.ts';
 import { storyOf } from '../../shared/data/events.ts';
 import type { Atlas } from '../scene/atlas.ts';
+import { announcement, storyOutline } from './outline.ts';
 
 interface PlayerHooks {
-  onCaption(text: string, i: number, n: number): void;
+  /** `spoken`: what a screen reader announces (the caption, after the title and banners shown since the last one) */
+  onCaption(text: string, i: number, n: number, spoken?: string): void;
+  /** a text equivalent of what the story shows on the map (stops, marked routes, battles); '' when it names nothing */
+  onOutline?(text: string): void;
   onYear(y: Year): void;
   onState(s: 'playing' | 'paused' | 'idle'): void;
   onTitle?(text: string, sub: string, dur: number): void;
@@ -21,6 +25,8 @@ export class StoryPlayer {
   state: 'playing' | 'paused' | 'idle' = 'idle';
   event: HistEvent | null = null;
   narrate = false;
+  /** titles and banners shown since the last caption: announced with the next caption, in one message */
+  private lead: string[] = [];
 
   private atlas: Atlas;
   private hooks: PlayerHooks;
@@ -52,6 +58,10 @@ export class StoryPlayer {
     if (e) this.atlas.fx.year = e.year;
     const caps = steps.filter(s => s.do === 'caption').length;
     let ci = 0;
+    // the map in words is read once, before the first caption (and stays on the controls as their description)
+    const outline = storyOutline(steps, this.atlas.lang);
+    this.lead = outline ? [outline] : [];
+    this.hooks.onOutline?.(outline);
     this.set('playing');
     this.atlas.fx.clear('event');
     const pending: Promise<unknown>[] = [];
@@ -85,7 +95,7 @@ export class StoryPlayer {
       }
       case 'caption': {
         const text = tr(st.text, L);
-        this.hooks.onCaption(text, nextCap(), caps);
+        this.hooks.onCaption(text, nextCap(), caps, announcement(this.lead.splice(0), text, L));
         const read = Math.max(st.dur ?? 3, L === 'zh' ? text.length * 0.16 : text.split(/\s+/).length * 0.3);
         const said = this.narrate && this.hooks.speak ? this.hooks.speak(text, L) : null;
         await Promise.all([fx.wait(read), said]);
@@ -117,10 +127,12 @@ export class StoryPlayer {
         return a.wipeTo(st.year, st.lon, st.lat, st.dur ?? 3, st.color);
       case 'title': {
         const dur = st.dur ?? 2.6;
+        this.heard(st.text, st.sub, L);
         this.hooks.onTitle?.(tr(st.text, L), st.sub ? tr(st.sub, L) : '', dur / sp());
         return fx.wait(dur);
       }
       case 'banner':
+        this.heard(st.text, st.sub, L);
         return fx.banner({ lon: st.lon, lat: st.lat, text: tr(st.text, L), sub: st.sub ? tr(st.sub, L) : undefined, color: st.color, dur: st.dur });
       case 'orbit':
         return fx.orbit(st.deg, st.dur);
@@ -130,6 +142,12 @@ export class StoryPlayer {
       case 'wait':
         return fx.wait(st.dur);
     }
+  }
+
+  /** Notes a title or banner for the next caption's announcement (the map's text is not otherwise read out). */
+  private heard(text: I18n, sub: I18n | undefined, L: Lang): void {
+    const t = tr(text, L), s = sub ? tr(sub, L) : '';
+    if (t) this.lead.push(s ? `${t}${L === 'zh' ? '：' : ': '}${s}` : t);
   }
 
   pause(): void { if (this.state === 'playing') this.set('paused'); }
