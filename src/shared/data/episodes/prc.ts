@@ -102,7 +102,7 @@ export const PRC: Episode[] = [
       {
         q: { zh: '为什么说新中国的成立是中国历史上的新起点？', en: 'Why was the founding of the PRC a new starting point?' },
         options: [
-          { zh: '它推翻了清朝统治，结束了两千多年的君主专制', en: 'It overthrew the Qing and ended two thousand years of monarchy' },
+          { zh: '它推翻了清朝统治，结束了两千多年的封建君主专制制度', en: 'It overthrew the Qing and ended two thousand years of monarchy' },
           { zh: '它使中国一举成为世界经济强国，摆脱了贫困', en: 'It made China an economic great power at once and ended poverty' },
           { zh: '它结束了百余年被侵略被奴役的历史，人民成为国家主人', en: 'It ended a century of invasion and subjugation and made the people masters' },
           { zh: '它标志着三大改造完成，社会主义基本制度已经建立', en: 'It marked the three transformations done and the basic socialist system in place' },
@@ -214,9 +214,9 @@ export const PRC: Episode[] = [
       {
         q: { zh: '中国人民志愿军赴朝作战的直接原因是什么？', en: 'What directly led the Chinese People’s Volunteers to enter Korea?' },
         options: [
-          { zh: '为了夺取朝鲜北部的领土和港口', en: 'To take territory and ports in northern Korea' },
+          { zh: '为了夺取朝鲜北部的领土和出海港口', en: 'To take territory and ports in northern Korea' },
           { zh: '美军越过三八线，战火烧到鸭绿江边', en: 'US forces crossed the 38th parallel and reached the Yalu' },
-          { zh: '为了配合国内土地改革的开展', en: 'To win support at home for the land reform campaign' },
+          { zh: '为了配合国内土地改革的开展', en: 'To rally support at home behind the nationwide land reform campaign' },
           { zh: '苏联要求中国出兵', en: 'The Soviet Union demanded that China send troops' },
         ],
         answer: 1,
@@ -343,7 +343,7 @@ export const PRC: Episode[] = [
         q: { zh: '“一五”计划为什么把重点放在重工业上？', en: 'Why did the First Five-Year Plan put heavy industry first?' },
         options: [
           { zh: '重工业是工业化和国防的基础，而我国重工业十分薄弱', en: 'Heavy industry underpins industry and defence, and China’s was very weak' },
-          { zh: '当时我国农业已经十分发达，不再需要投入', en: 'Chinese farming was already advanced and needed no more investment' },
+          { zh: '当时我国农业已经十分发达，不再需要国家的投入和扶持', en: 'Chinese farming was already advanced and needed no more state investment or support' },
           { zh: '重工业投资少、见效快，能迅速改善生活', en: 'Heavy industry is cheap, pays off fast and quickly raises living standards' },
           { zh: '轻工业已经全部实现了公有制', en: 'Light industry was already fully state-owned' },
         ],
@@ -466,7 +466,7 @@ export const PRC: Episode[] = [
       {
         q: { zh: '“大跃进”和人民公社化运动失误的根本原因是', en: 'The root cause of the Great Leap and the commune movement’s failure was' },
         options: [
-          { zh: '苏联撕毁合同、撤走全部专家', en: 'The Soviet Union tearing up contracts and recalling its experts' },
+          { zh: '苏联撕毁合同、撤走了全部在华专家', en: 'The Soviet Union tearing up contracts and recalling its experts' },
           { zh: '连续几年的严重自然灾害', en: 'Several years of severe natural disaster' },
           { zh: '急于求成，忽视了客观经济规律', en: 'Impatience that ignored objective economic laws' },
           { zh: '“一五”计划没有完成', en: 'Failure to complete the First Five-Year Plan' },
@@ -478,7 +478,7 @@ export const PRC: Episode[] = [
         q: { zh: '中共八大对国内形势作出的重要判断是', en: 'The Eighth Party Congress’s key judgement was that' },
         options: [
           { zh: '主要任务是集中力量发展社会生产力', en: 'The main task was to concentrate on developing production' },
-          { zh: '主要任务是继续完成土地改革', en: 'The main task was to finish land reform' },
+          { zh: '主要任务是继续完成农村的土地改革', en: 'The main task was to finish land reform in the countryside' },
           { zh: '要以阶级斗争为纲', en: 'Class struggle should be the key link' },
           { zh: '主要任务是建立社会主义市场经济体制', en: 'The main task was to build a socialist market economy' },
         ],
@@ -594,7 +594,7 @@ export const PRC: Episode[] = [
       {
         q: { zh: '十一届三中全会被称为“伟大转折”，主要是因为它', en: 'The Third Plenum is called a great turning point mainly because it' },
         options: [
-          { zh: '宣告“文化大革命”结束，粉碎了江青集团', en: 'Ended the Cultural Revolution and brought down Jiang Qing’s group' },
+          { zh: '宣告“文化大革命”结束，粉碎了江青集团', en: 'Declared the Cultural Revolution over and brought down Jiang Qing’s group' },
           { zh: '把工作重心转到经济建设上，决定改革开放', en: 'Shifted the focus to the economy and decided on reform and opening-up' },
           { zh: '确立了社会主义市场经济体制的改革目标', en: 'Set the reform goal of a socialist market economy' },
           { zh: '通过了第一部社会主义宪法', en: 'Adopted the first socialist constitution' },
@@ -718,7 +718,7 @@ export const PRC: Episode[] = [
         options: [
           { zh: '作出改革开放的决策', en: 'Make the decision for reform and opening-up' },
           { zh: '回答了计划与市场的争论，推动改革进入新阶段', en: 'Settle the plan-or-market debate and push reform into a new stage' },
-          { zh: '提出“一国两制”构想，推动港澳回归', en: 'Propose “one country, two systems” to bring back Hong Kong and Macao' },
+          { zh: '提出“一国两制”构想，推动香港、澳门顺利回归', en: 'Propose “one country, two systems” to bring back Hong Kong and Macao' },
           { zh: '决定设立深圳等第一批经济特区', en: 'Decide on Shenzhen and the first special economic zones' },
         ],
         answer: 1,
@@ -832,7 +832,7 @@ export const PRC: Episode[] = [
     ],
     causes: ['prc-founding'],
     leads: [],
-    textbook: [{ book: 'g8b', unit: 1 }, { book: 'g8b', unit: 3 }, { book: 'g8b', unit: 4 }, { book: 'hs1', unit: 9 }, { book: 'hs1', unit: 10 }],
+    textbook: [{ book: 'g8b', unit: 1 }, { book: 'g8b', unit: 2 }, { book: 'g8b', unit: 3 }, { book: 'g8b', unit: 4 }, { book: 'hs1', unit: 9 }, { book: 'hs1', unit: 10 }],
     themes: ['unity', 'frontier'],
     checks: [
       {
@@ -840,7 +840,7 @@ export const PRC: Episode[] = [
         options: [
           { zh: '让各民族地区像独立国家一样自主外交', en: 'Let minority regions run their own foreign affairs like states' },
           { zh: '既维护国家统一，又保障少数民族当家作主', en: 'Keep the country united while letting minorities run their own affairs' },
-          { zh: '让少数民族地区实行资本主义制度，五十年不变', en: 'Let minority regions keep capitalism unchanged for fifty years' },
+          { zh: '让少数民族地区实行资本主义制度，五十年不变', en: 'Let minority regions keep their capitalist systems unchanged for fifty years' },
           { zh: '减少少数民族的人口', en: 'Reduce minority populations' },
         ],
         answer: 1,
@@ -983,7 +983,7 @@ export const PRC: Episode[] = [
       {
         q: { zh: '1971年中国恢复在联合国的合法席位，主要得益于', en: 'China regained its UN seat in 1971 mainly thanks to' },
         options: [
-          { zh: '美国改变立场，带头提出恢复议案', en: 'The United States changing course and sponsoring the resolution' },
+          { zh: '美国改变了立场，带头提出恢复议案', en: 'The United States changing course and sponsoring the resolution' },
           { zh: '亚非拉国家支持，中国国际地位提高', en: 'Support from Asia, Africa and Latin America and China’s rise' },
           { zh: '中国加入了世界贸易组织', en: 'China joining the WTO' },
           { zh: '苏联让出了自己的常任理事国席位', en: 'The USSR giving up its own permanent seat on the Security Council' },
@@ -1118,7 +1118,7 @@ export const PRC: Episode[] = [
         q: { zh: '“两弹一星”是在苏联撤走专家后研制成功的，这说明', en: 'The bombs and satellite succeeded after the Soviet experts left. This shows' },
         options: [
           { zh: '中国的科技水平已经全面超过所有国家', en: 'China’s science had overtaken that of every other country' },
-          { zh: '尖端科技可以不需要科学家', en: 'Advanced technology needs no scientists' },
+          { zh: '尖端科技的突破主要依靠外国专家的援助', en: 'Breakthroughs in advanced technology rest mainly on foreign experts' },
           { zh: '自力更生、集中力量和科学家的无私奉献', en: 'Self-reliance, pooled national effort and scientists’ devotion' },
           { zh: '国防科技与经济建设毫无关系', en: 'Defence technology has nothing to do with the economy' },
         ],

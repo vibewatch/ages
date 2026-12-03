@@ -115,7 +115,7 @@ export const ROC: Episode[] = [
       {
         q: { zh: '袁世凯死后，中国政局最突出的特点是什么？', en: 'What most marked Chinese politics after Yuan Shikai’s death?' },
         options: [
-          { zh: '国共两党合作', en: 'Cooperation between the Kuomintang and the Communists' },
+          { zh: '国共两党合作', en: 'Close cooperation between the Kuomintang and the Communist Party' },
           { zh: '全国统一于南京国民政府', en: 'The whole country united under the Nanjing government' },
           { zh: '军阀割据，连年混战', en: 'Warlords carving up the country and fighting year after year' },
           { zh: '实行君主立宪', en: 'A constitutional monarchy' },
@@ -372,7 +372,7 @@ export const ROC: Episode[] = [
         options: [
           { zh: '确定了党的名称', en: 'Naming the party' },
           { zh: '第一次提出彻底的反帝反封建的民主革命纲领', en: 'The first thoroughgoing anti-imperialist, anti-feudal programme' },
-          { zh: '确立了毛泽东在党中央的领导地位', en: 'Establishing Mao’s leadership of the party' },
+          { zh: '实际上确立了毛泽东在红军和党中央的领导地位', en: 'In effect establishing Mao’s leadership of the Red Army and the party' },
           { zh: '提出农村包围城市的道路', en: 'Proposing the road of encircling the cities from the countryside' },
         ],
         answer: 1,
@@ -509,7 +509,7 @@ export const ROC: Episode[] = [
         options: [
           { zh: '列强出兵援助北伐军', en: 'Foreign powers sent troops to help' },
           { zh: '国共合作，工农群众大力支持', en: 'The alliance, and strong support from workers and peasants' },
-          { zh: '北洋军阀主动投降，交出了地盘', en: 'The warlords surrendered and handed over their lands' },
+          { zh: '北洋军阀主动投降，交出了地盘', en: 'The warlords surrendered of their own accord and gave up their lands' },
           { zh: '清政府提供了武器', en: 'The Qing supplied weapons' },
         ],
         answer: 1,
@@ -645,7 +645,7 @@ export const ROC: Episode[] = [
         options: [
           { zh: '大城市已经被共产党牢牢控制', en: 'The Communists already held the big cities firmly' },
           { zh: '在敌人薄弱的农村建立根据地更符合国情', en: 'Bases in the weakly held countryside suited China better' },
-          { zh: '国民政府同意并支持红军上井冈山', en: 'The Nationalist government agreed to the move and backed it' },
+          { zh: '国民政府同意并支持工农革命军上井冈山', en: 'The Nationalist government agreed to the move and backed it' },
           { zh: '井冈山工业发达', en: 'Jinggangshan was industrialised' },
         ],
         answer: 1,
@@ -776,7 +776,7 @@ export const ROC: Episode[] = [
         q: { zh: '西安事变和平解决的主要意义是什么？', en: 'What was the main significance of the peaceful settlement at Xi’an?' },
         options: [
           { zh: '十年内战基本结束，成为时局转换的枢纽', en: 'It all but ended ten years of civil war and turned the course of events' },
-          { zh: '标志着全民族抗战开始，国共第二次合作形成', en: 'It began the national war and formed the second KMT–CPC alliance' },
+          { zh: '标志着全民族抗战开始，国共第二次合作形成', en: 'It began the national war of resistance and formed the second KMT–CPC alliance' },
           { zh: '东北三省被收复', en: 'The Northeast was recovered' },
           { zh: '抗日战争取得胜利', en: 'The war against Japan was won' },
         ],
@@ -788,7 +788,7 @@ export const ROC: Episode[] = [
         options: [
           { zh: '学生要求恢复帝制', en: 'Students wanted the monarchy back' },
           { zh: '民族危机加深，全国人民要求团结抗日', en: 'A deepening crisis made the people demand unity against Japan' },
-          { zh: '国共两党已经正式合作，共同抗日', en: 'The two parties had already formally allied against Japan' },
+          { zh: '国共两党已经正式合作，共同抗击日本侵略', en: 'The two parties had already formally allied to resist Japan together' },
           { zh: '日本已经停止了对华北的侵略', en: 'Japan had already halted its advance into North China' },
         ],
         answer: 1,
@@ -911,7 +911,7 @@ export const ROC: Episode[] = [
           { zh: '日本主动撤军', en: 'Japan withdrew of its own accord' },
           { zh: '中国的武器装备和工业实力超过日本', en: 'China’s arms and industry outmatched Japan’s' },
           { zh: '以国共合作为基础的全民族团结抗战', en: 'National unity in resistance, built on KMT–CPC cooperation' },
-          { zh: '国民政府单独作战，没有外援', en: 'The Nationalist government fought alone, without help' },
+          { zh: '国民政府单独作战，没有外援', en: 'The Nationalist government fought alone, without any outside help' },
         ],
         answer: 2,
         why: { zh: '中国共产党发挥了中流砥柱作用，正面战场和敌后战场相互配合，全民族团结持久作战，是胜利的根本；国际援助也起了重要作用。', en: 'With the Communist Party as the mainstay, both theatres working together and a whole nation fighting a long war were the root of victory; foreign aid also mattered.' },
@@ -1031,7 +1031,7 @@ export const ROC: Episode[] = [
         q: { zh: '揭开人民解放军战略进攻序幕的是哪一事件？', en: 'Which event opened the PLA’s strategic offensive?' },
         options: [
           { zh: '重庆谈判', en: 'The Chongqing talks' },
-          { zh: '辽沈战役解放东北', en: 'The Liaoshen campaign freeing the Northeast' },
+          { zh: '辽沈战役解放东北全境', en: 'The Liaoshen campaign freeing the whole Northeast' },
           { zh: '刘邓大军挺进大别山', en: 'Liu and Deng’s march into the Dabie Mountains' },
           { zh: '渡江战役解放南京', en: 'The Yangtze crossing that took Nanjing' },
         ],
@@ -1042,7 +1042,7 @@ export const ROC: Episode[] = [
         q: { zh: '三大战役的主要意义是什么？', en: 'What was the main significance of the three great campaigns?' },
         options: [
           { zh: '基本消灭了国民党军队的主力', en: 'They wiped out the main Kuomintang forces' },
-          { zh: '推翻了国民党在大陆的统治', en: 'They ended Kuomintang rule on the mainland' },
+          { zh: '彻底推翻了国民党在大陆的统治', en: 'They ended Kuomintang rule on the mainland' },
           { zh: '实现了国共第二次合作', en: 'They made the second KMT–CPC alliance' },
           { zh: '结束了抗日战争', en: 'They ended the war against Japan' },
         ],
@@ -1055,7 +1055,7 @@ export const ROC: Episode[] = [
           { zh: '美国援助太少', en: 'Too little American aid' },
           { zh: '坚持独裁和内战，失去了民心', en: 'Dictatorship and civil war cost it the people’s support' },
           { zh: '军队人数始终比解放军少', en: 'It had fewer troops than the PLA from the start' },
-          { zh: '国民党主动把政权让给了共产党', en: 'It handed over power to the Communists willingly' },
+          { zh: '国民党主动把政权让给了共产党', en: 'It handed over power to the Communists of its own free will' },
         ],
         answer: 1,
         why: { zh: '国民党军队起初人数和装备都占优，美国也给予大量援助；它失败的根本在于失去了人民的支持。', en: 'It began with more men and arms and much American aid; it lost because it lost the people.' },
@@ -1173,7 +1173,7 @@ export const ROC: Episode[] = [
         q: { zh: '第一次世界大战期间，中国民族工业出现“短暂的春天”，主要原因是什么？', en: 'Why did native industry enjoy a “brief spring” during the First World War?' },
         options: [
           { zh: '清政府大力扶持民族工业发展', en: 'The Qing government strongly backed native industry' },
-          { zh: '北洋政府废除了全部不平等条约', en: 'The Beiyang government had abolished all the unequal treaties' },
+          { zh: '北洋政府通过谈判废除了全部不平等条约', en: 'The Beiyang government had abolished all the unequal treaties' },
           { zh: '欧洲列强忙于战争，暂时放松了经济侵略', en: 'The European powers, busy at war, eased their economic grip' },
           { zh: '在华外国资本全部撤出了中国市场', en: 'All foreign capital had pulled out of the Chinese market' },
         ],

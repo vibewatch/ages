@@ -118,7 +118,7 @@ export const LATEQING: Episode[] = [
         q: { zh: '《南京条约》中哪一项破坏了中国的关税主权？', en: 'Which term of the Treaty of Nanking broke China’s control of its tariffs?' },
         options: [
           { zh: '割香港岛给英国', en: 'Ceding Hong Kong Island' },
-          { zh: '向英国赔款2100万银元', en: 'Paying Britain an indemnity of 21 million dollars' },
+          { zh: '向英国赔款2100万银元，分期交清', en: 'Paying Britain an indemnity of 21 million dollars in instalments' },
           { zh: '英商进出口货物税率须由双方协商', en: 'Tariffs on British goods to be settled jointly' },
           { zh: '开放广州、厦门等五处通商口岸', en: 'Opening Guangzhou, Xiamen and three other ports' },
         ],
@@ -131,7 +131,7 @@ export const LATEQING: Episode[] = [
           { zh: '清朝从此灭亡', en: 'The Qing dynasty fell' },
           { zh: '中国开始沦为半殖民地半封建社会', en: 'China began to become semi-colonial and semi-feudal' },
           { zh: '中国开始对外通商', en: 'China began trading abroad for the first time' },
-          { zh: '中国从此完全实行了西方制度', en: 'China adopted Western institutions wholesale' },
+          { zh: '中国从此全面学习并实行了西方的制度', en: 'China took up Western institutions wholesale from then on' },
         ],
         answer: 1,
         why: { zh: '战后中国主权遭到破坏，社会性质开始改变；清朝到1912年才灭亡，对外贸易也早已有之。', en: 'After the war China’s sovereignty was broken and the nature of its society began to change; the Qing lasted until 1912, and foreign trade was centuries old.' },
@@ -383,7 +383,7 @@ export const LATEQING: Episode[] = [
           { zh: '列强势力从沿海深入到内地', en: 'Foreign power reached from the coast deep inland' },
           { zh: '中国开始拥有近代海军', en: 'China gained a modern navy' },
           { zh: '中国收回了关税主权', en: 'China won back control of its tariffs' },
-          { zh: '长江流域从此禁止通商', en: 'Trade on the Yangtze was banned' },
+          { zh: '长江流域从此禁止外国船只通商', en: 'Foreign ships were banned from trading on the Yangtze' },
         ],
         answer: 0,
         why: { zh: '长江贯通中国腹地，外国商船军舰可以自由进出，说明侵略已经深入内地。', en: 'The Yangtze runs through China’s heartland; free passage meant aggression had reached the interior.' },
@@ -514,7 +514,7 @@ export const LATEQING: Episode[] = [
         options: [
           { zh: '第二次鸦片战争', en: 'The Second Opium War' },
           { zh: '甲午中日战争的失败', en: 'Defeat in the Sino-Japanese War' },
-          { zh: '太平天国运动失败', en: 'The fall of the Taiping' },
+          { zh: '太平天国运动的失败', en: 'The fall of the Taiping Heavenly Kingdom' },
           { zh: '辛亥革命', en: 'The 1911 Revolution' },
         ],
         answer: 1,
@@ -623,7 +623,7 @@ export const LATEQING: Episode[] = [
         options: [
           { zh: '新疆盛产鸦片', en: 'Xinjiang produced opium' },
           { zh: '新疆关系到蒙古和京师的安全', en: 'The safety of Mongolia and the capital depended on it' },
-          { zh: '新疆是洋务企业最集中的地方', en: 'Most new enterprises were in Xinjiang' },
+          { zh: '新疆是洋务企业最集中的地方', en: 'Most of the Self-Strengthening enterprises were in Xinjiang' },
           { zh: '收复新疆可以换回台湾', en: 'Recovering Xinjiang would win back Taiwan' },
         ],
         answer: 1,
@@ -635,7 +635,7 @@ export const LATEQING: Episode[] = [
           { zh: '清军在陆上和海上一仗也没有打赢', en: 'The Qing army and navy lost every single battle they fought' },
           { zh: '取胜后清政府仍签订了有损主权的条约', en: 'After winning, the Qing still signed a treaty that hurt its rights' },
           { zh: '法国割占了台湾和澎湖列岛', en: 'France took Taiwan and the Penghu Islands as its prize' },
-          { zh: '战争失败直接导致了清朝统治的灭亡', en: 'Defeat in this war led directly to the fall of Qing rule' },
+          { zh: '战争失败直接导致了清朝统治的迅速灭亡', en: 'Defeat in this war led directly and quickly to the fall of Qing rule' },
         ],
         answer: 1,
         why: { zh: '清军在镇南关取胜，清政府却“乘胜即收”，签订《中法新约》，法国势力伸入西南。', en: 'The army won at Zhennan Pass, but the court stopped there and signed a treaty that let France into the south-west.' },
@@ -645,7 +645,7 @@ export const LATEQING: Episode[] = [
         options: [
           { zh: '使它们脱离了清朝管辖', en: 'It took them out of Qing control' },
           { zh: '加强了中央对边疆的管辖和防务', en: 'It strengthened central rule and defence of the frontiers' },
-          { zh: '把它们全部开放为对外通商口岸', en: 'It opened them up entirely as treaty ports for trade' },
+          { zh: '把它们全部开放为对外通商口岸', en: 'It opened them up entirely to foreign trade as treaty ports' },
           { zh: '交给列强共同管理', en: 'It put them under joint foreign control' },
         ],
         answer: 1,
@@ -774,7 +774,7 @@ export const LATEQING: Episode[] = [
       {
         q: { zh: '甲午战争的失败对中国人探索救国道路有什么影响？', en: 'How did defeat in this war change Chinese thinking about saving the country?' },
         options: [
-          { zh: '人们认为应当恢复闭关锁国、断绝对外往来', en: 'People wanted to close the country and cut all foreign ties' },
+          { zh: '人们认为应当恢复闭关锁国，断绝一切对外往来', en: 'People wanted to close the country and cut all foreign ties' },
           { zh: '人们认识到只学技术不够，要求改革政治制度', en: 'People saw technique was not enough and sought political reform' },
           { zh: '人们放弃了一切改革', en: 'People gave up all reform' },
           { zh: '人们认为洋务运动已经大获成功', en: 'People thought self-strengthening had triumphed and should go on' },
@@ -1136,7 +1136,7 @@ export const LATEQING: Episode[] = [
       {
         q: { zh: '清政府调湖北新军入川，为什么为武昌起义创造了条件？', en: 'Why did sending the Hubei New Army into Sichuan open the way for the Wuchang rising?' },
         options: [
-          { zh: '新军到四川后加入了保路运动', en: 'The New Army joined the railway movement in Sichuan' },
+          { zh: '新军到四川后随即加入了保路运动的行列', en: 'The New Army went over to the railway protection movement in Sichuan' },
           { zh: '武昌兵力空虚，革命党人得以起事', en: 'Wuchang was left weakly held, so the revolutionaries could act' },
           { zh: '清政府因此宣布退位', en: 'It made the Qing abdicate' },
           { zh: '列强因此支持革命', en: 'It made the powers back the revolution' },
