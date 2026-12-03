@@ -13,6 +13,8 @@ export class Music {
   playing = false;
   /** tracks that failed in a row: offline, every one fails, so stop instead of cycling forever */
   private fails = 0;
+  /** every track failed (offline): the button says so until it is pressed again */
+  private failed = false;
 
   constructor() {
     this.name = h('span', { class: 'mu-t' });
@@ -27,6 +29,7 @@ export class Music {
 
   toggle(on = !this.playing): void {
     this.playing = on;
+    this.failed = false;
     if (on) {
       if (!this.audio) {
         this.audio = new Audio();
@@ -35,7 +38,7 @@ export class Music {
         this.audio.addEventListener('playing', () => { this.fails = 0; });
         this.audio.addEventListener('error', () => {
           if (!this.playing) return;
-          if (++this.fails >= MUSIC.length) { this.fails = 0; this.toggle(false); } else this.next();
+          if (++this.fails >= MUSIC.length) { this.fails = 0; this.toggle(false); this.failed = true; this.relabel(); } else this.next();
         });
         this.audio.src = this.src();
       } else if (this.audio.error) {
@@ -60,7 +63,7 @@ export class Music {
   }
 
   relabel(): void {
-    const title = this.playing ? `${t('music')} · ${tr(MUSIC[this.i].name, lang)}` : t('musicOn');
+    const title = this.playing ? `${t('music')} · ${tr(MUSIC[this.i].name, lang)}` : this.failed ? `${t('musicFail')} ${t('musicOn')}` : t('musicOn');
     this.el.title = title;
     this.el.setAttribute('aria-label', title);
     this.el.setAttribute('aria-pressed', String(this.playing));

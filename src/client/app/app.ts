@@ -134,6 +134,7 @@ export class App {
     this.atlas.onEraProgress = (era, done, total) => intro.setProgress(era, done, total);
     await this.atlas.init(year, lang);
     this.atlas.onShapes = () => this.period.setYear(this.timeline.year);
+    this.watchStale();
     this.watchContext(this.atlas.view.canvas);
     this.player = new StoryPlayer(this.atlas, {
       onCaption: (text, i, n) => this.caption.say(text, i, n),
@@ -931,6 +932,23 @@ export class App {
     this.caption.show(false);
     this.root.classList.remove('story-on');
     if (hadFocus) this.card.el.querySelector<HTMLElement>('[data-act=play]')?.focus({ preventScroll: true });
+  }
+
+  /**
+   * The year's borders could not be fetched yet (flaky network; ShapeStore retries): after a moment a small note says
+   * the map still shows the previous borders, and goes once they land. A normal chapter load never shows it.
+   */
+  private watchStale(): void {
+    // (the live region is in the page from the start, empty and so not shown, so its text is announced when it comes)
+    const note = h('div', { class: 'sw-note map-wait', role: 'status', 'aria-live': 'polite' });
+    this.root.append(note);
+    let timer = 0;
+    this.atlas.onStale = stale => {
+      clearTimeout(timer);
+      if (!stale) { note.textContent = ''; return; }
+      timer = window.setTimeout(() => { note.textContent = t('mapWait'); }, 3000);
+    };
+    onLang(() => { if (note.textContent) note.textContent = t('mapWait'); });
   }
 
   /** A lost GPU context (driver reset, too many tabs): say so, and offer a reload if three.js cannot restore it. */

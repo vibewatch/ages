@@ -359,6 +359,8 @@ const S = {
   phase2: { zh: '即将推出：世界历史。', en: 'Coming next: world history.' },
   webgl: { zh: '你的浏览器不支持 WebGL，无法显示 3D 地图。', en: 'Your browser does not support WebGL, so the 3D map cannot be shown.' },
   loadFail: { zh: '地图数据加载失败，请检查网络连接后重试。', en: 'The map data could not be loaded. Please check your connection and try again.' },
+  mapWait: { zh: '这一时期的疆域图还没加载好，地图上暂时是上一幅。正在重试，请检查网络。', en: 'The borders for this period have not loaded yet, so the map still shows the previous ones. Retrying — please check your connection.' },
+  musicFail: { zh: '雅乐无法播放，请检查网络后再试。', en: 'The music could not be played. Check your connection and try again.' },
   glLost: { zh: '显卡绘图上下文已丢失，正在尝试恢复…', en: 'The graphics context was lost; trying to recover…' },
   reload: { zh: '重新加载', en: 'Reload' },
   updReady: { zh: '新版本已就绪，重新加载即可使用。', en: 'A new version is ready. Reload to use it.' },

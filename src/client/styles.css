@@ -1038,6 +1038,9 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
   font-size: var(--t-s); color: var(--ink); background: var(--panel); -webkit-backdrop-filter: var(--glass); backdrop-filter: var(--glass);
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18);
 }
+/* the year's borders are still on their way (app.ts watchStale): below the toolbar, out of the way */
+.sw-note.map-wait { top: calc(max(12px, env(safe-area-inset-top)) + 56px); padding: 8px 14px; pointer-events: none; }
+.sw-note.map-wait:empty { display: none; }
 
 /* ================================================================ narrower screens */
 /* ================================================================ corner radii (docs/design/map-design.md § Buttons)

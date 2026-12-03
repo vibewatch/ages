@@ -119,6 +119,8 @@ export class Atlas {
   onPlace: (p: Place) => void = () => {};
   /** a chapter's territory maps arrived and the map was repainted with them (the period panel re-reads its regions) */
   onShapes: () => void = () => {};
+  /** the year's borders are not here yet (the previous ones stay on screen) — or are again (false) */
+  onStale: (stale: boolean) => void = () => {};
   onPerson: (p: Person) => void = () => {};
   onLife: (l: LifeItem) => void = () => {};
   /** Reports dynasty-by-dynasty model streaming progress (`done / total` for `era`). */
@@ -831,7 +833,9 @@ export class Atlas {
     // the dashed outline joins once its own chapter lands
     if (!ghostOk) ghost = null;
     this.shapesPending = !snapOk || !ghostOk;
+    const stale0 = this.snapStale;
     this.snapStale = !snapOk && !!this.texA;
+    if (this.snapStale !== stale0) this.onStale(this.snapStale);
     // a paint made before its shapes arrived (the very first one) is keyed apart, so it is redone — and never reused
     const key = [snap?.id + (snapOk ? '' : '~'), ghost?.id, lakes.length, lakes.map(l => l.from).join(), this.layers.admin, this.layers.modern, this.painter.light].join('|');
     if ((key !== this.paintKey || !this.texA) && !(!snapOk && this.texA)) {

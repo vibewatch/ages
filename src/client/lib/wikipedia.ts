@@ -4,6 +4,7 @@
  * If an item only names an article in the other language, the title is resolved through interlanguage links.
  */
 import type { Lang, Wiki } from '../../shared/data/types.ts';
+import { httpError, retrying } from './retry.ts';
 
 interface WikiSection { title: string; level: number; paras: string[] }
 export interface WikiArticle {
@@ -64,10 +65,13 @@ async function api(l: Lang, params: Record<string, string>): Promise<unknown> {
   const q = new URLSearchParams({ action: 'query', format: 'json', formatversion: '2', origin: '*', redirects: '1', ...params });
   // zh: a title written in simplified characters finds an article stored under traditional ones (金谷園, 點茶)
   if (l === 'zh') { q.set('variant', 'zh-cn'); q.set('converttitles', '1'); }
-  // a stalled network must not leave the reader on its placeholder (and a cached promise) forever
-  const r = await fetch(`https://${HOST[l]}/w/api.php?${q}`, { signal: AbortSignal.timeout(15_000) });
-  if (!r.ok) throw new Error('wikipedia ' + r.status);
-  return r.json();
+  // a stalled network must not leave the reader on its placeholder (and a cached promise) forever; a busy server (429 —
+  // a whole school shares one address — or 5xx) gets one more try after a short pause, offline and timeouts none
+  return retrying(async () => {
+    const r = await fetch(`https://${HOST[l]}/w/api.php?${q}`, { signal: AbortSignal.timeout(15_000) });
+    if (!r.ok) throw httpError('wikipedia', r.status, r.headers.get('retry-after'));
+    return r.json();
+  }, { tries: 2, base: 1500, cap: 4000 });
 }
 
 interface Page { title: string; missing?: boolean; extract?: string; description?: string; varianttitles?: Record<string, string>; thumbnail?: { source: string; width: number; height: number }; langlinks?: { lang: string; title: string }[] }

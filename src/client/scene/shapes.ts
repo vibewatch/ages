@@ -1,6 +1,10 @@
 import type { AdminUnit, I18n, LonLat, Region, Snapshot, Year } from '../../shared/data/types.ts';
 import { ownFile } from '../../shared/data/own-files.ts';
 import { decodeRing } from '../../shared/lib/rings.ts';
+import { backoff } from '../lib/retry.ts';
+
+/** attempts at a chapter's file while the map waits for it, before waiting for the network to come back */
+const PART_TRIES = 4;
 
 /** Admin entry: [name index, category index, anchor, ring indices]. */
 type RawAdmin = [number, number, LonLat | null, number[]];
@@ -73,25 +77,59 @@ export class ShapeStore {
       return imported || own ? store : null;
     }
     store.index = { base: base + 'own/', ...index };
+    store.watchOnline();
     const g = first ? index.snaps[first] : undefined;
     if (g && g === g0 && early) { merge(store.raw, early); store.parts.set(g, Promise.resolve()); }
-    else if (g) await store.part(g);
+    else if (g) { store.wanted.add(g); await store.part(g); }
     setTimeout(() => void store.rest(), 1500);
     return store;
   }
 
-  /** Loads one chapter's file (once; a failure is retried on the next request). */
-  private part(g: string): Promise<void> {
+  /**
+   * Loads one chapter's file (once). A failure is retried: by itself a few times with growing pauses while the map waits
+   * for that chapter (flaky Wi-Fi), and again when the browser comes back online or the chapter is asked for anew —
+   * but a scrub across a chapter that keeps failing does not refetch it on every frame (`force`: a caller awaiting it).
+   */
+  private part(g: string, force = false): Promise<void> {
     let p = this.parts.get(g);
-    if (!p && this.index) {
-      p = ShapeStore.json<RawShapes>(this.index.base + this.index.files[g]).then(raw => {
-        if (!raw) { this.parts.delete(g); return; }
-        merge(this.raw, raw);
-        this.onPart();
-      });
-      this.parts.set(g, p);
+    if (p || !this.index) return p ?? Promise.resolve();
+    const r = this.retry.get(g);
+    if (r && !force && performance.now() < r.at) {
+      // pausing after a failure: one try when the pause ends, if the map is waiting for it and tries are left
+      if (!r.timer && this.wanted.has(g) && r.n < PART_TRIES) {
+        r.timer = setTimeout(() => { r.timer = undefined; if (this.wanted.has(g)) void this.part(g); }, r.at - performance.now());
+      }
+      return Promise.resolve();
     }
-    return p ?? Promise.resolve();
+    p = ShapeStore.json<RawShapes>(this.index.base + this.index.files[g]).then(raw => {
+      if (!raw) {
+        this.parts.delete(g);
+        const was = this.retry.get(g);
+        clearTimeout(was?.timer);
+        const n = (was?.n ?? 0) + 1;
+        this.retry.set(g, { n, at: performance.now() + backoff(n, 2000, 30_000) });
+        // (schedules the next try while the map waits for this chapter)
+        if (this.wanted.has(g)) void this.part(g);
+        return;
+      }
+      this.retry.delete(g);
+      this.wanted.delete(g);
+      merge(this.raw, raw);
+      this.onPart();
+    });
+    this.parts.set(g, p);
+    return p;
+  }
+  /** failed chapters: attempts so far and when the next may start */
+  private retry = new Map<string, { n: number; at: number; timer?: ReturnType<typeof setTimeout> }>();
+  /** chapters the map is waiting for (a snapshot on screen needs them) */
+  private wanted = new Set<string>();
+  private watchOnline(): void {
+    addEventListener('online', () => {
+      for (const r of this.retry.values()) clearTimeout(r.timer);
+      this.retry.clear();
+      for (const g of this.wanted) void this.part(g);
+    });
   }
 
   /** The remaining chapters, one at a time, so they never compete with what the visitor is looking at. */
@@ -125,6 +163,7 @@ export class ShapeStore {
       // its chapter's file is not here yet: fetch it now (onPart fires when it lands)
       const g = this.index?.snaps[s.shapes];
       if (g === undefined) return true;
+      this.wanted.add(g);
       void this.part(g);
       return false;
     }
@@ -140,7 +179,7 @@ export class ShapeStore {
   async ensure(s: Snapshot | null): Promise<boolean> {
     if (this.hydrate(s)) return true;
     const g = this.index?.snaps[s!.shapes!];
-    if (g !== undefined) await this.part(g);
+    if (g !== undefined) await this.part(g, true);
     return this.hydrate(s);
   }
 
