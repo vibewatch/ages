@@ -524,3 +524,6 @@ const PLACE: Record<string, Pair> = {
   '喜峰口': ['喜峰口', ''], '娄山关': ['娄山关', ''], '武胜关': ['武胜关', ''], '仙霞关': ['仙霞关', ''],
 };
 export const placeWiki = (name: string): Wiki | undefined => wiki(PLACE[name]);
+
+/** the place names the table covers — a test checks each still names a place, so a renamed place can't lose its article */
+export const PLACE_WIKI_KEYS: readonly string[] = Object.keys(PLACE);
