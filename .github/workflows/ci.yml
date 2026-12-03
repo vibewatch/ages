@@ -30,10 +30,17 @@ jobs:
       - run: npm test
       - run: npm run build
 
+  # The e2e suite renders WebGL in software, about half an hour on one runner: it runs as four shards on their own
+  # runners, beside the check job rather than after it (it builds for itself). The workflow, and so the Pages gate,
+  # succeeds only when every job, each shard included, has passed.
   e2e:
-    needs: check
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    name: e2e (${{ matrix.shard }}/4)
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -43,10 +50,10 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run build
-      - run: npm run test:e2e
+      - run: npm run test:e2e -- --shard=${{ matrix.shard }}/4
       - if: failure()
         uses: actions/upload-artifact@v5
         with:
-          name: e2e-results
+          name: e2e-results-${{ matrix.shard }}
           path: test-results/
           retention-days: 7

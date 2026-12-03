@@ -1,6 +1,7 @@
 name: Deploy to GitHub Pages
 
-# Deploys only a commit that passed CI (typecheck, unit tests, build and the e2e suite) on main.
+# Deploys only a commit that passed CI (typecheck, unit tests, build and the e2e suite) on main. A CI run concludes
+# 'success' only when all its jobs pass, so every e2e shard must pass too.
 on:
   workflow_run:
     workflows: [CI]

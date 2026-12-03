@@ -8,7 +8,11 @@ export default defineConfig({
   testDir: 'tests/e2e',
   timeout: 240_000,
   expect: { timeout: 30_000 },
+  // one browser per machine: software WebGL already uses every core, and a second worker starves the first's clicks.
+  // CI spreads the suite over parallel jobs instead (--shard in ci.yml); fullyParallel lets a shard take single tests
+  // out of the one spec file (without it the whole file is one unit and lands in one shard). Tests share no state.
   workers: 1,
+  fullyParallel: true,
   // shared CI runners render WebGL in software: one retry absorbs timing hiccups there
   retries: process.env.CI ? 1 : 0,
   reporter: [['list']],
