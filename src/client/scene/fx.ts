@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { Formation, LonLat, ModelRecipe, Shot, Troops } from '../../shared/data/types.ts';
 import { defaultFormation, eraOf } from '../../shared/data/era.ts';
 import { deploy, type Slot } from './formation.ts';
-import { instance } from '../models/library.ts';
+import { instance, watchScene } from '../models/library.ts';
 import { troopMaterial, unitGeometry, type UnitType } from './troops.ts';
 import { animate, rig } from './animate.ts';
 import type { Geo } from './geo.ts';
@@ -156,6 +156,7 @@ export class Fx {
     this.root.name = 'fx';
     this.root.matrixAutoUpdate = false;
     view.scene.add(this.root);
+    watchScene(view.scene);
     this.particles = new Particles();
     this.root.add(this.particles.add, this.particles.norm, this.missiles.arrows, this.missiles.stones);
     view.onFrame((dt, t) => this.frame(dt, t));

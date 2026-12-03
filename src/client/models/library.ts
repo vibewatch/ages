@@ -207,16 +207,29 @@ export function cancelByTag(prefix: string, keepTag?: string): void {
   }
 }
 
+/** Scenes whose standing models pin their prototypes (the map, the card's turntable). */
+const watched = new Set<THREE.Object3D>();
 /**
- * Evicts cold prototypes beyond `MAX_PROTOS` while preserving any recipe in `keep` (the active and adjacent dynasties).
+ * Registers a scene: a prototype with an instance standing in it is not evicted, since evicting it disposes buffers
+ * the instance still draws with — the renderer then uploads them again and nothing ever frees that copy.
+ */
+export function watchScene(root: THREE.Object3D): void { watched.add(root); }
+
+/**
+ * Evicts cold prototypes beyond `MAX_PROTOS` while preserving any recipe in `keep` (the active and adjacent dynasties)
+ * and any whose own resources a model in a watched scene still uses (a story's banner across an era switch).
  */
 export function prunePrototypes(keep: Iterable<ModelRecipe> = []): void {
   if (protos.size <= MAX_PROTOS) return;
   const protectedKeys = new Set<string>();
   for (const r of keep) protectedKeys.add(keyOf(r));
+  const live = new Set<THREE.BufferGeometry | THREE.Material>();
+  for (const root of watched) for (const r of resourcesOf(root)) live.add(r);
+  // only what eviction would dispose matters: resources other cached prototypes hold stay anyway
+  const standing = (g: THREE.Group) => [...resourcesOf(g)].some(r => (holders.get(r) ?? 1) <= 1 && live.has(r));
   for (const [k, g] of protos) {
     if (protos.size <= MAX_PROTOS) break;
-    if (protectedKeys.has(k)) continue;
+    if (protectedKeys.has(k) || standing(g)) continue;
     protos.delete(k);
     release(g);
   }

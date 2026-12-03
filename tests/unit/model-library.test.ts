@@ -181,6 +181,39 @@ describe('model worker pool', () => {
     expect(disposedMat).not.toHaveBeenCalled();
     expect(disposedBox).not.toHaveBeenCalled();
   });
+
+  it('never evicts a prototype whose instance is still standing in a watched scene', async () => {
+    const own: THREE.BufferGeometry[] = [];
+    vi.doMock('../../src/client/models/kit.ts', () => ({
+      whenModelReady: async () => {},
+      buildFresh: () => {
+        const g = new THREE.Group(), geo = new THREE.BufferGeometry();
+        own.push(geo);
+        g.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial()));
+        return g;
+      },
+    }));
+    const library = await import('../../src/client/models/library.ts');
+    const scene = new THREE.Scene();
+    library.watchScene(scene);
+    const recipes = Array.from({ length: 100 }, (_, i) => ({ kind: 'hut', color: `#${(i + 16).toString(16)}0000` }));
+    // the oldest (coldest) model is on the map, e.g. a story's banner, and stays there through an era switch
+    const standing = await library.instance(recipes[0]);
+    scene.add(standing);
+    for (const r of recipes.slice(1)) await library.prototype(r);
+    const disposed = vi.fn();
+    own[0].addEventListener('dispose', disposed);
+    library.prunePrototypes([]);
+    expect(disposed).not.toHaveBeenCalled();
+    expect(library.ready(recipes[0])).toBe(true);
+    expect(recipes.filter(r => library.ready(r))).toHaveLength(96);
+    // once it leaves the map it is evictable again
+    standing.removeFromParent();
+    await library.prototype({ kind: 'hut', color: '#ffffff' });
+    library.prunePrototypes([]);
+    expect(library.ready(recipes[0])).toBe(false);
+    expect(disposed).toHaveBeenCalled();
+  });
 });
 
 describe('hero pack loading', () => {

@@ -69,6 +69,8 @@ export class Annals {
   private lastEraId: string | undefined = '__init__';
   year: Year = 0;
   playing = false;
+  /** bumped on every play/stop, so a stop and restart within one frame leaves only the newest scroll loop running */
+  private playRun = 0;
   /** a view or page lies over the stream (set by the shell): its scrolling then is layout, not reading */
   covered = false;
   // scrolling: who moved the stream, and what waits on it
@@ -391,6 +393,7 @@ export class Annals {
   setPlaying(on: boolean): void {
     if (on === this.playing) return;
     this.playing = on;
+    const run = ++this.playRun;
     setIcon(this.playBtn, on ? 'pause' : 'play');
     this.labelPlay();
     this.el.classList.toggle('playing', on);
@@ -398,7 +401,7 @@ export class Annals {
     if (!on) { clearTimeout(this.settle); this.onYear(this.year, true); return; }
     let last = 0, pos = NaN, at = NaN;
     const tick = (now: number) => {
-      if (!this.playing) return;
+      if (!this.playing || run !== this.playRun) return;
       const dt = last ? Math.min(PLAY_MAX_DT, (now - last) / 1000) : 0;
       last = now;
       // (the browser snaps scrollTop to whole pixels, and a frame's step is under one at 0.5× or on a 120 Hz screen: the

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import type { ModelRecipe } from '../../shared/data/types.ts';
 import { outdoorEnvironment } from '../models/environment.ts';
-import { instance } from '../models/library.ts';
+import { instance, watchScene } from '../models/library.ts';
 
 /**
  * The turntable at the top of the info panel: the subject's 3D model (landmark, figure, army …) on its own base,
@@ -51,6 +51,7 @@ export class Preview {
     this.scene.matrixAutoUpdate = false;
     this.turn.matrixAutoUpdate = false;
     this.scene.add(this.turn);
+    watchScene(this.scene);
     if (typeof IntersectionObserver !== 'undefined') {
       new IntersectionObserver(entries => {
         const vis = entries[0]?.isIntersecting ?? true;
