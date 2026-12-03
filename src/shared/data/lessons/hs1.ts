@@ -686,7 +686,7 @@ export const HS1: Lesson[] = [
   {
     id: 'hs1-11', book: 'hs1', unit: 11, minutes: 10,
     title: { zh: '中国特色社会主义新时代', en: 'Socialism with Chinese characteristics in the new era' },
-    blurb: { zh: '中共十八大和中国梦，中共十九大宣布中国特色社会主义进入新时代，中共二十大开启全面建设社会主义现代化国家新征程；脱贫攻坚与全面建成小康社会，综合国力的提升，“一带一路”与人类命运共同体。', en: 'The 18th Party Congress and the Chinese Dream; the 19th, which declared a new era; the 20th, which set out on building a modern socialist country in all respects; victory over poverty and moderate prosperity; growing national strength; the Belt and Road and a community with a shared future for mankind.' },
+    blurb: { zh: '中共十八大和中国梦，中共十九大宣布中国特色社会主义进入新时代，中共二十大提出全面建成社会主义现代化强国的中心任务；脱贫攻坚与全面建成小康社会，综合国力的提升，“一带一路”与人类命运共同体。', en: 'The 18th Party Congress and the Chinese Dream; the 19th, which declared a new era; the 20th, which made building a great modern socialist country in all respects the central task; victory over poverty and moderate prosperity; growing national strength; the Belt and Road and a community with a shared future for mankind.' },
     steps: [
       {
         ev: 'cpc18',
@@ -709,13 +709,13 @@ export const HS1: Lesson[] = [
         q: { zh: '宣布中国特色社会主义进入新时代的会议是？', en: 'Which meeting declared that socialism with Chinese characteristics had entered a new era?' },
         options: [{ zh: '中共十八大', en: 'The 18th Party Congress' }, { zh: '中共十九大', en: 'The 19th Party Congress' }, { zh: '中共二十大', en: 'The 20th Party Congress' }, { zh: '十一届三中全会', en: 'The Third Plenum of 1978' }],
         answer: 1, ev: 'cpc19',
-        why: { zh: '2017年中共十九大作出这一判断；十八大提出了全面建成小康社会的目标，二十大开启了全面建设社会主义现代化国家新征程。', en: 'The 19th Congress made this judgement in 2017; the 18th set the goal of moderate prosperity and the 20th set out on building a modern socialist country.' },
+        why: { zh: '2017年中共十九大作出这一判断；十八大提出了全面建成小康社会的目标，二十大提出了全面建成社会主义现代化强国的中心任务。', en: 'The 19th Congress made this judgement in 2017; the 18th set the goal of moderate prosperity and the 20th made building a great modern socialist country the central task.' },
       },
       {
         q: { zh: '“两个一百年”奋斗目标中的第一个百年奋斗目标是？', en: 'What is the first of the “two centenary goals”?' },
-        options: [{ zh: '基本实现社会主义现代化', en: 'Basically achieving socialist modernisation' }, { zh: '建成社会主义现代化强国', en: 'Building a great modern socialist country' }, { zh: '全面建成小康社会', en: 'Completing a moderately prosperous society in all respects' }, { zh: '建立社会主义市场经济体制', en: 'Setting up a socialist market economy' }],
+        options: [{ zh: '基本实现社会主义现代化', en: 'Basically achieving socialist modernisation' }, { zh: '全面建成社会主义现代化强国', en: 'Building a great modern socialist country in all respects' }, { zh: '全面建成小康社会', en: 'Completing a moderately prosperous society in all respects' }, { zh: '建立社会主义市场经济体制', en: 'Setting up a socialist market economy' }],
         answer: 2, ev: 'ep-poverty',
-        why: { zh: '第一个百年奋斗目标是在中国共产党成立100年时全面建成小康社会，2021年已经实现；建成社会主义现代化强国是第二个百年奋斗目标。', en: 'The first goal, a moderately prosperous society by the Party’s centenary, was met in 2021; a great modern socialist country is the second.' },
+        why: { zh: '第一个百年奋斗目标是在中国共产党成立100年时全面建成小康社会，2021年已经实现；全面建成社会主义现代化强国是第二个百年奋斗目标。', en: 'The first goal, a moderately prosperous society by the Party’s centenary, was met in 2021; a great modern socialist country is the second.' },
       },
       {
         q: { zh: '中共二十大提出，以什么全面推进中华民族伟大复兴？', en: 'Through what did the 20th Party Congress say the rejuvenation of the Chinese nation would be advanced?' },
@@ -729,7 +729,7 @@ export const HS1: Lesson[] = [
       { zh: '2012年中共十八大召开，会后提出实现中华民族伟大复兴的中国梦。', en: 'The 18th Party Congress met in 2012; soon after, the Chinese Dream of national rejuvenation was put forward.' },
       { zh: '2017年中共十九大宣布中国特色社会主义进入新时代，确立习近平新时代中国特色社会主义思想的指导地位。', en: 'In 2017 the 19th Party Congress declared a new era and established the guiding position of Xi Jinping Thought.' },
       { zh: '2021年脱贫攻坚战取得全面胜利，我国全面建成小康社会，实现第一个百年奋斗目标。', en: 'In 2021 the fight against poverty was won and a moderately prosperous society was completed: the first centenary goal.' },
-      { zh: '2022年中共二十大提出以中国式现代化全面推进中华民族伟大复兴，开启全面建设社会主义现代化国家新征程。', en: 'In 2022 the 20th Party Congress set out on building a modern socialist country in all respects, advancing rejuvenation through Chinese modernisation.' },
+      { zh: '2021年起，我国开启全面建设社会主义现代化国家新征程；2022年中共二十大提出以中国式现代化全面推进中华民族伟大复兴。', en: 'From 2021 China set out on building a modern socialist country in all respects; in 2022 the 20th Party Congress called for national rejuvenation through Chinese modernisation.' },
     ],
   },
 ];

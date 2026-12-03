@@ -31,7 +31,7 @@ const OUT_OF_RANGE: Record<string, string> = {
 /** Path-lesson steps on an event the event's tags do not put in the lesson's unit. */
 const STEP_ELSEWHERE: Record<string, string> = {};
 
-const CN_NUM = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+const CN_NUM = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一'];
 const CITED: [RegExp, (m: RegExpMatchArray) => CurriculumRef][] = [
   [/统编版([七八])年级([上下])册第([一二三四五六七八九十]+)单元/g, m => ({ book: `g${m[1] === '七' ? 7 : 8}${m[2] === '上' ? 'a' : 'b'}` as Book, unit: CN_NUM.indexOf(m[3]) })],
   [/《中外历史纲要（上）》第([一二三四五六七八九十]+)单元/g, m => ({ book: 'hs1', unit: CN_NUM.indexOf(m[1]) })],
