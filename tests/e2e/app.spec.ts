@@ -1,7 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
+import { CHAPTER } from '../../src/shared/data/chapters.ts';
+import { JOURNEYS } from '../../src/shared/data/corpus.ts';
 import { ERAS } from '../../src/shared/data/eras.ts';
+import { LESSON } from '../../src/shared/data/lessons/index.ts';
 import { PLACE } from '../../src/shared/data/places.ts';
 import { sceneryOf } from '../../src/shared/data/scenery.ts';
+import { TRAIL } from '../../src/shared/data/trails.ts';
 import { markPoints, mockWikipedia, nextFrames, openApp, setMapPose, settleMap, shot, state, watchErrors } from './helpers.ts';
 
 /** The language switch is a standalone toggle button in the top-right toolbar. */
@@ -103,7 +107,7 @@ test.describe('Ages atlas', () => {
     await expect(ls.locator('.ls-q')).toBeVisible();
     await page.locator('.app-col').evaluate(el => Promise.all(el.getAnimations({ subtree: true }).map(a => a.finished)));
     let seen = 0;
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < LESSON.get('g7a-3')!.checks.length; i++) {
       await expect(ls.locator('.ls-q')).toBeVisible();
       const opts = ls.locator('.ls-opts .ls-opt');
       const n = await opts.count();
@@ -840,7 +844,7 @@ test.describe('Ages atlas', () => {
     await expect(page.locator('.tl-ruler')).toHaveText('宋神宗 · 元丰八年');
     await page.locator('.b-hub').click();
     await page.locator('.hub-tabs [data-tab=journeys]').click();
-    await expect(page.locator('.journeys .jn')).toHaveCount(43);
+    await expect(page.locator('.journeys .jn')).toHaveCount(JOURNEYS.length);
     await page.locator('[data-journey=sushi]').click();
     await expect(page.locator('.caption')).toBeVisible();
     await expect.poll(() => page.evaluate(() => (window as any).__atlas.player.state)).toBe('playing');
@@ -1184,7 +1188,7 @@ test.describe('Ages atlas', () => {
     await path.locator('[data-chapter=sui-tang]').click();
     await expect.poll(() => state(page).then(s => s.year)).toBe(589);
     const ch = path.locator('.pl.open');
-    await expect(ch.locator('.pl-key')).toHaveCount(6);
+    await expect(ch.locator('.pl-key')).toHaveCount(CHAPTER.get('sui-tang')!.keys.length);
     await expect(ch.locator('.pl-key em').first()).not.toBeEmpty();
     await expect(ch.locator('.pl-here')).toBeVisible();
     await expect(ch.locator('[data-act=chapter-watch]')).toContainText('Watch the opening story');
@@ -1230,7 +1234,8 @@ test.describe('Ages atlas', () => {
     await path.locator('[data-chapter=sui-tang]').click();
     await expect.poll(() => state(page).then(s => (s as any).focus?.mode)).toBe('chapter');
     // the events to know are numbered on the map, as in the list
-    await expect(page.locator('.pin.fk')).toHaveCount(6);
+    const keys = CHAPTER.get('sui-tang')!.keys, canal = keys.indexOf('grand_canal');
+    await expect(page.locator('.pin.fk')).toHaveCount(keys.length);
     await expect(page.locator('#stage')).toHaveClass(/\bfocusing\b/);
     await expect(path.locator('.pl.open .pl-kn').first()).toHaveText('1');
     // the chapter is marked beside the dynasty ruler; the "now" names the dynasty
@@ -1238,9 +1243,9 @@ test.describe('Ages atlas', () => {
     await expect(page.locator('.tl-era')).toHaveText('Sui dynasty');
     // an event card opened from the chapter steps through the chapter's events
     await path.locator('.pl.open .pl-key[data-ev=grand_canal]').click();
-    await expect(page.locator('[data-testid=card-track]')).toHaveText('Chapter 5 · 2/6');
+    await expect(page.locator('[data-testid=card-track]')).toHaveText(`Chapter 5 · ${canal + 1}/${keys.length}`);
     await page.keyboard.press('ArrowRight');
-    await expect.poll(() => state(page).then(s => s.event)).toBe('keju');
+    await expect.poll(() => state(page).then(s => s.event)).toBe(keys[canal + 1]);
     await page.keyboard.press('Escape');
     // a lesson: "chapter 5 · lesson 1", the dynasty's figures step aside, a quick recall after three steps
     await path.locator('.pl.open [data-lesson=ch5-1]').click();
@@ -1322,13 +1327,14 @@ test.describe('Ages atlas', () => {
     expect(lb.y).toBeGreaterThanOrEqual(tabs.y + tabs.height - 1);
     expect(lb.y + lb.height).toBeLessThanOrEqual(col.y + col.height + 1);
     await expect(page).toHaveURL(/#lesson=g7a-3/);
-    await expect(ls.locator('.ls-n')).toHaveText('1 / 13');
+    const g7a3 = LESSON.get('g7a-3')!;
+    await expect(ls.locator('.ls-n')).toHaveText(`1 / ${g7a3.steps.length}`);
     await page.keyboard.press('ArrowRight');
-    await expect(ls.locator('.ls-n')).toHaveText('2 / 13');
+    await expect(ls.locator('.ls-n')).toHaveText(`2 / ${g7a3.steps.length}`);
     await shot(page, 'desktop-lesson');
     // through the steps (a quick recall every three steps is skipped) to the check
     while (await ls.locator('.ls-h, [data-testid=lesson-recall]').count()) await ls.locator('[data-act=next]').click();
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < g7a3.checks.length; i++) {
       await expect(ls.locator('.ls-q')).toBeVisible();
       if (await ls.locator('[data-act=check]').count()) {
         const opts = ls.locator('.ls-opts .ls-opt:not([disabled])');
@@ -1342,8 +1348,8 @@ test.describe('Ages atlas', () => {
       await expect(ls.locator('.ls-res')).toBeVisible();
       await ls.locator('[data-act=next]').click();
     }
-    await expect(ls.locator('.ls-score b')).toHaveText(/^\d\/4$/);
-    await expect(ls.locator('.ls-keys li')).toHaveCount(3);
+    await expect(ls.locator('.ls-score b')).toHaveText(new RegExp(`^\\d+/${g7a3.checks.length}$`));
+    await expect(ls.locator('.ls-keys li')).toHaveCount(g7a3.keys.length);
     await ls.locator('[data-act=back], [data-act=next-lesson]').first().click();
     expect(errs).toEqual([]);
   });
@@ -1637,7 +1643,7 @@ test.describe('Ages atlas', () => {
     await expect(ls).toBeVisible();
     await ls.locator('[data-act=next]').click();
     await ls.locator('[data-act=next]').click();
-    await expect(ls.locator('.ls-n')).toHaveText('3 / 13');
+    await expect(ls.locator('.ls-n')).toHaveText(`3 / ${LESSON.get('g7a-3')!.steps.length}`);
     await page.keyboard.press('Escape');
 
     // Re-open course picker: Resume button restores step 3
@@ -1646,7 +1652,7 @@ test.describe('Ages atlas', () => {
     await expect(resumeBtn).toBeVisible();
     await expect(resumeBtn).toContainText('3');
     await resumeBtn.click();
-    await expect(ls.locator('.ls-n')).toHaveText('3 / 13');
+    await expect(ls.locator('.ls-n')).toHaveText(`3 / ${LESSON.get('g7a-3')!.steps.length}`);
     await page.keyboard.press('Escape');
 
     // Progress backup export / reset / undo-reset / import (including typed mistakes)
@@ -1742,20 +1748,20 @@ test.describe('Ages atlas', () => {
 
     const trailBar = page.locator('[data-testid=trail-bar]');
     await expect(trailBar).toBeVisible();
-    await expect(trailBar.locator('[data-testid=trail-index]')).toHaveText('1 / 8');
+    await expect(trailBar.locator('[data-testid=trail-index]')).toHaveText(`1 / ${TRAIL.get('capitals')!.stops.length}`);
     await expect(page).toHaveURL(/trail=capitals/);
     await expect(page.locator('.card h2')).toContainText('夏朝建立');
 
     await trailBar.locator('[data-act=trail-next]').click();
-    await expect(trailBar.locator('[data-testid=trail-index]')).toHaveText('2 / 8');
+    await expect(trailBar.locator('[data-testid=trail-index]')).toHaveText(`2 / ${TRAIL.get('capitals')!.stops.length}`);
     await expect(page).toHaveURL(/trail=capitals&ts=1/);
     await expect(page.locator('.card h2')).toContainText('盘庚迁殷');
 
     // Keyboard [ / ] steps along the active trail
     await page.keyboard.press(']');
-    await expect(trailBar.locator('[data-testid=trail-index]')).toHaveText('3 / 8');
+    await expect(trailBar.locator('[data-testid=trail-index]')).toHaveText(`3 / ${TRAIL.get('capitals')!.stops.length}`);
     await page.keyboard.press('[');
-    await expect(trailBar.locator('[data-testid=trail-index]')).toHaveText('2 / 8');
+    await expect(trailBar.locator('[data-testid=trail-index]')).toHaveText(`2 / ${TRAIL.get('capitals')!.stops.length}`);
 
     await trailBar.locator('[data-act=trail-close]').click();
     await expect(trailBar).toBeHidden();
@@ -2025,11 +2031,11 @@ test.describe('Ages atlas', () => {
     await expect(trailBar).toBeVisible();
     await expect(trailBar.locator('.tb-title')).toContainText('Silk Roads');
     await trailBar.locator('[data-act=trail-next]').click();
-    await expect(trailBar.locator('[data-testid=trail-index]')).toHaveText('2 / 8');
+    await expect(trailBar.locator('[data-testid=trail-index]')).toHaveText(`2 / ${TRAIL.get('silk-maritime')!.stops.length}`);
 
     await switchLang(page);
     await expect(trailBar.locator('.tb-title')).toContainText('丝路驼铃');
-    await expect(trailBar.locator('[data-testid=trail-index]')).toHaveText('2 / 8');
+    await expect(trailBar.locator('[data-testid=trail-index]')).toHaveText(`2 / ${TRAIL.get('silk-maritime')!.stops.length}`);
     await trailBar.locator('[data-act=trail-close]').click();
 
     // 5. Clicking a dynasty capital chip on a scrolled Place Card preserves scrollTop and updates historical name
