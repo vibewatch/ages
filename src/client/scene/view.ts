@@ -382,6 +382,10 @@ export class View {
 
   /** something on the map is animating (a story, a cross-fade, a played timeline): render at the full rate */
   busy: () => boolean = () => false;
+  /** a modal dialog dims and blurs the whole map: while nothing on it moves, its last frame stays and the GPU rests */
+  covered: () => boolean = () => false;
+  /** the camera held still and nothing animated at the last frame */
+  private still = false;
   private lastInput = -Infinity;
   private camKey = '';
   /** The map needs frames now (input, a year change): the next frames render at the full rate. */
@@ -396,7 +400,8 @@ export class View {
     const p = this.camera.position, key = `${p.x.toFixed(4)},${p.y.toFixed(4)},${p.z.toFixed(4)}`;
     const moved = key !== this.camKey;
     this.camKey = key;
-    const idle = !moved && !this.flight && now - this.lastInput > 2.5 && !this.busy();
+    this.still = !moved && !this.flight && !this.busy();
+    const idle = this.still && now - this.lastInput > 2.5;
     if (navigator.webdriver) return 0;
     return idle ? (this.lowfx ? 1 / 6 : 1 / 30) : this.lowfx ? 1 / 30 : 0;
   }
@@ -415,7 +420,10 @@ export class View {
     this.constrain();
     for (const h of this.hooks) h(dt, this.elapsed);
     this.sky.position.copy(this.camera.position);
-    if (!document.hidden) this.renderer.render(this.scene, this.camera);
+    // behind a dialog a still map is not drawn again (the canvas keeps showing its last frame); a flight, a story or a
+    // cross-fade running under it still is
+    if (document.hidden || (this.still && this.covered())) return;
+    this.renderer.render(this.scene, this.camera);
     this.frames++;
     // only frames at the full rate tell how fast the device draws
     if (!gap) this.adapt(rawDt);

@@ -686,8 +686,14 @@ test.describe('Ages atlas', () => {
     await expect(report.locator('[data-testid=report-mastery]')).toContainText('2 mastered');
     await expect(report.locator('.rp-answers b')).toHaveText('2');
     await shot(page, 'desktop-report');
-    const [dl] = await Promise.all([page.waitForEvent('download'), report.locator('[data-act=report-image]').click()]);
+    // (the listener is attached before the click; the map under the dialog is not redrawn, so the click is not queued
+    // behind slow software-rendered frames — the bounds are generous for a loaded machine all the same)
+    const [dl] = await Promise.all([
+      page.waitForEvent('download', { timeout: 90_000 }),
+      report.locator('[data-act=report-image]').click({ timeout: 90_000 }),
+    ]);
     expect(dl.suggestedFilename()).toMatch(/^ages-report-\d{4}-\d{2}-\d{2}\.png$/);
+    await expect(report.locator('.rp-msg')).toHaveText('Image saved.');
     await page.keyboard.press('Escape');
     await expect(report).toBeHidden();
     expect(errs).toEqual([]);

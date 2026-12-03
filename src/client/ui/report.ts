@@ -164,10 +164,14 @@ export class ReportView {
     const file = new File([blob], name, { type: 'image/png' });
     try {
       if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], title: t('rpTitle') }); return; }
-    } catch { /* fall back to a download */ }
+    } catch (e) {
+      // a cancelled share sheet means no; anything else (the click's activation ran out, say) falls back to a download
+      if ((e as Error)?.name === 'AbortError') return;
+    }
     const a = h('a', { href: URL.createObjectURL(blob), download: name }) as HTMLAnchorElement;
     document.body.append(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    // the browser holds the blob once the download starts; a minute leaves a slow, busy one time to get there
+    setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
     msg.textContent = t('rpSaved');
   }
 }

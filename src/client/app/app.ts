@@ -560,6 +560,8 @@ export class App {
     };
     this.atlas.masteryOf = id => level(this.progress.mastery[id]);
     this.report.onEvent = e => this.openEvent(e);
+    // the modal dialogs dim and blur the whole map: a still map is not drawn again under them
+    this.atlas.view.covered = () => this.report.open || !this.help.el.hidden || this.classroom.open || this.pro.open || this.learn.open;
     // free / Pro (a gated build only: VITE_PRO_GATE=1)
     this.quiz.beforeMaps = () => { if (!this.plan.can('mapread')) { this.pro.show('mapread'); return false; } this.plan.useMapRound(); return true; };
     this.report.beforeImage = () => { if (this.plan.can('reportImage')) return true; this.report.toggle(false); this.pro.show('reportImage'); return false; };
