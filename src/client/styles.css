@@ -1157,11 +1157,11 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
   content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%;
   background: var(--tc, var(--gold)); margin-right: 5px; vertical-align: middle;
 }
-.caps-list .chip.on {
-  border-color: var(--gold); background: rgba(201, 164, 92, .16); color: var(--ink);
-}
+/* the capital span the year is in: the app's one selected look (vermilion tint, no border), like .sw.on and the tabs */
+.caps-list .chip.on { background: var(--zhu-fill); color: var(--zhu-ink); font-weight: 600; }
 .era-phases { gap: 4px; }
-.era-phase-row {
+/* (.card .periods li is a two-column grid; the phase row is a flex row: title fills, compare pill hugs its label) */
+.card .era-phases .era-phase-row {
   display: flex; align-items: center; gap: 6px; padding: 2px 0 !important;
 }
 .era-phase-jump {
@@ -1178,23 +1178,23 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
   flex: none; font-size: var(--t-xs); color: var(--ink-3); font-variant-numeric: tabular-nums;
 }
 .era-phase-cmp {
-  flex: none; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--rule);
+  flex: none; padding: var(--pad-badge); border-radius: var(--r-pill); border: 0;
   background: var(--well); color: var(--ink-2); font: inherit; font-size: var(--t-xs); cursor: pointer;
 }
-.era-phase-cmp:hover { border-color: var(--gold); color: var(--ink); }
-.era-phase-cmp.on { border-color: var(--zhu-ink); background: var(--zhu-fill); color: var(--zhu-ink); font-weight: 700; }
+.era-phase-cmp:hover { background: var(--well-2); color: var(--ink); }
+.era-phase-cmp.on { background: var(--zhu-fill); color: var(--zhu-ink); font-weight: 600; }
 .ch-kinds {
   display: flex; flex-wrap: wrap; gap: 4px; padding: 0 12px 6px;
 }
 .ch-kind-chip {
-  padding: 2px 8px; border-radius: 999px; border: 1px solid var(--rule);
+  padding: var(--pad-badge); border-radius: var(--r-pill); border: 0;
   background: var(--well); color: var(--ink-2); font: inherit; font-size: var(--t-xs);
   cursor: pointer; line-height: 1.4;
 }
-.ch-kind-chip:hover { color: var(--ink); border-color: var(--rule-2); }
-.ch-kind-chip.on {
-  background: rgba(201, 164, 92, .18); border-color: var(--gold); color: var(--ink); font-weight: 600;
-}
+.ch-kind-chip:hover { background: var(--well-2); color: var(--ink); }
+.ch-kind-chip.on { background: var(--zhu-fill); color: var(--zhu-ink); font-weight: 600; }
+/* the ring inside the pill, like .chip's (a 2px-out ring would touch the next chip across the 4px gap) */
+.ch-kind-chip:focus-visible, .era-phase-cmp:focus-visible { outline-offset: -2px; }
 .ch-ok {
   flex: none; font-style: normal; font-size: var(--t-xs); color: var(--ok-ink); font-weight: 700;
 }

@@ -77,6 +77,8 @@ describe('style tokens', () => {
     const solid = k['--panel-solid'], panel = on(k['--panel'], solid);
     const surfaces: Record<string, string> = {
       panel, solid, well: on(k['--well'], panel), 'well-2': on(k['--well-2'], panel), 'zhu-fill': on(k['--zhu-fill'], panel),
+      // the selected chip (filter chips, capitals, .sw.on) on a solid card: the tint over --panel-solid
+      'zhu-fill/solid': on(k['--zhu-fill'], solid),
     };
     // a wrong answer (.opt.no): the vermilion at 16% over a well, with its text in --zhu-ink
     const wrong = over(k['--zhu'], on(k['--well'], panel), 0.16);

@@ -389,6 +389,8 @@ export class Card {
             return h('button', {
               type: 'button',
               class: 'chip link' + (year >= a && year <= b ? ' on' : ''),
+              // (the span the map's year is in: a jump, not a toggle, so aria-current rather than aria-pressed)
+              'aria-current': year >= a && year <= b ? 'true' : undefined,
               'data-act': 'jump-capital',
               'data-year': String(y),
               onclick: () => this.hooks.year?.(y),
