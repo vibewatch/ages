@@ -1138,7 +1138,7 @@ export const SUITANG: Episode[] = [
         q: { zh: '五代时期北方政权更替频繁的主要原因是？', en: 'Why did regimes change so often in the north during the Five Dynasties?' },
         options: [
           { zh: '科举制被废除', en: 'The examinations had been abolished' },
-          { zh: '武将拥兵自重，常以兵变夺取皇位', en: 'Generals with their own armies often seized the throne by mutiny' },
+          { zh: '武将拥兵自重，常以兵变夺取皇位', en: 'Generals with private armies often seized the throne by mutiny' },
           { zh: '南方各国不断北伐，攻占中原都城', en: 'The southern states kept marching north and taking the capital' },
           { zh: '大运河被破坏', en: 'The Grand Canal had been destroyed' },
         ],
@@ -1148,7 +1148,7 @@ export const SUITANG: Episode[] = [
       {
         q: { zh: '石敬瑭割让燕云十六州，带来的严重后果是？', en: 'What serious consequence followed Shi Jingtang’s cession of the Sixteen Prefectures?' },
         options: [
-          { zh: '契丹得到土地后满足，从此不再南下', en: 'Satisfied with the land, the Khitan stopped coming south' },
+          { zh: '契丹得到土地后满足，从此不再南下', en: 'Satisfied with their new land, the Khitan stopped raiding the south' },
           { zh: '中原失去北方屏障，契丹可长驱南下', en: 'The heartland lost its northern shield against Khitan cavalry' },
           { zh: '南方各国被统一', en: 'The southern states were united' },
           { zh: '后晋得到契丹支持，国力大增', en: 'Backed by the Khitan, the Later Jin grew much stronger' },

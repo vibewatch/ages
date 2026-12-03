@@ -107,7 +107,7 @@ export const SONGYUAN: Episode[] = [
           { zh: '武将拥兵夺取皇位', en: 'Generals using their armies to seize the throne' },
           { zh: '契丹军队南下侵扰', en: 'Khitan armies raiding from the north' },
           { zh: '国家钱粮不足', en: 'The state running short of money and grain' },
-          { zh: '农民起义此起彼伏', en: 'Peasant uprisings breaking out everywhere' },
+          { zh: '农民起义此起彼伏', en: 'Peasant uprisings breaking out all over the realm' },
         ],
         answer: 0,
         why: { zh: '五代时武将带兵篡位屡见不鲜，宋太祖自己也是这样上台的，所以先收回大将的兵权。', en: 'Under the Five Dynasties generals often took the throne by force — Taizu had done so himself — so he took away his generals’ commands first.' },
@@ -249,7 +249,7 @@ export const SONGYUAN: Episode[] = [
         options: [
           { zh: '燕云十六州', en: 'The Sixteen Prefectures of Yan and Yun' },
           { zh: '渤海国的旧地', en: 'The old lands of the Balhae kingdom' },
-          { zh: '西北的河西走廊', en: 'The Hexi Corridor in the northwest' },
+          { zh: '西北的河西走廊', en: 'The Hexi Corridor in the far northwest' },
           { zh: '都城开封', en: 'The capital Kaifeng' },
         ],
         answer: 0,
@@ -362,7 +362,7 @@ export const SONGYUAN: Episode[] = [
         q: { zh: '1044年宋夏议和的主要原因是什么？', en: 'What was the main reason Song and Xia made peace in 1044?' },
         options: [
           { zh: '双方都因长期战争而困乏', en: 'Both were worn out by long war' },
-          { zh: '辽强迫两国和好', en: 'Liao forced them to make peace' },
+          { zh: '辽出面调停，强迫两国罢兵', en: 'Liao stepped in and forced them to stop fighting' },
           { zh: '西夏已被宋朝灭亡', en: 'Song had destroyed Xia' },
           { zh: '蒙古军队逼近', en: 'Mongol armies were approaching' },
         ],
@@ -375,7 +375,7 @@ export const SONGYUAN: Episode[] = [
           { zh: '西夏深受汉文化影响', en: 'Xia was deeply influenced by Chinese culture' },
           { zh: '西夏人都说汉语', en: 'The people of Xia all spoke Chinese' },
           { zh: '西夏是宋朝的一个州', en: 'Xia was a prefecture of Song' },
-          { zh: '汉字起源于西夏文', en: 'Chinese characters came from Tangut' },
+          { zh: '汉字起源于西夏文', en: 'Chinese characters were derived from the Tangut script' },
         ],
         answer: 0,
         why: { zh: '西夏文记录的是党项语，但借鉴了汉字的结构，是民族交融的见证。', en: 'Tangut wrote the Tangut language but borrowed the structure of Chinese characters — evidence of peoples blending.' },
@@ -622,7 +622,7 @@ export const SONGYUAN: Episode[] = [
         q: { zh: '北宋与金订立“海上之盟”的目的是什么？', en: 'What was Song’s aim in the Alliance at Sea with Jin?' },
         options: [
           { zh: '夹攻辽，收复燕云', en: 'To attack Liao jointly and win back Yan and Yun' },
-          { zh: '联合抵御西夏的进攻', en: 'To stand together against attacks from Xia' },
+          { zh: '联合抵御西夏的进攻', en: 'To stand together against attacks from Western Xia' },
           { zh: '开展两国间的海上贸易', en: 'To open sea trade between the two states' },
           { zh: '向金称臣求和', en: 'To submit to Jin as a vassal and buy peace' },
         ],
@@ -779,7 +779,7 @@ export const SONGYUAN: Episode[] = [
         q: { zh: '宋金对峙时期双方在边境设立榷场，这说明了什么？', en: 'Song and Jin opened border markets during the standoff. What does that show?' },
         options: [
           { zh: '对峙中南北经济交流仍在继续', en: 'North–south trade went on despite the standoff' },
-          { zh: '南宋已经收复了中原失地', en: 'Southern Song had already won back the north' },
+          { zh: '南宋已经收复了被金占领的中原', en: 'Southern Song had already won back the north' },
           { zh: '双方断绝了一切经济往来', en: 'The two sides had cut off all trade and contact' },
           { zh: '宋金已经统一', en: 'Song and Jin had united' },
         ],
@@ -1038,7 +1038,7 @@ export const SONGYUAN: Episode[] = [
       {
         q: { zh: '下列哪一项不是宋代文化繁荣的原因？', en: 'Which was NOT a reason for Song’s cultural flowering?' },
         options: [
-          { zh: '科举录取人数扩大', en: 'More examination places' },
+          { zh: '科举录取人数扩大', en: 'More places in the examinations' },
           { zh: '印刷术普及', en: 'The spread of printing' },
           { zh: '城市经济繁荣', en: 'Thriving cities' },
           { zh: '朝廷禁止民间读书', en: 'A ban on reading by commoners' },
@@ -1325,7 +1325,7 @@ export const SONGYUAN: Episode[] = [
         options: [
           { zh: '元朝的统一促进了民族交融', en: 'Yuan unification helped peoples blend' },
           { zh: '元朝禁止各族往来', en: 'Yuan forbade peoples to mix' },
-          { zh: '回族是蒙古族改名而来', en: 'The Hui were Mongols under a new name' },
+          { zh: '回族是由蒙古族改名而来的', en: 'The Hui were Mongols under a new name' },
           { zh: '各族从此互不来往', en: 'Peoples stopped dealing with one another' },
         ],
         answer: 0,
@@ -1439,7 +1439,7 @@ export const SONGYUAN: Episode[] = [
           { zh: '大运河不必绕道洛阳，直达大都', en: 'The canal ran straight to Dadu without the Luoyang detour' },
           { zh: '第一次沟通了长江和黄河', en: 'They joined the Yangtze and Yellow rivers for the first time' },
           { zh: '为西征中亚运送军队和物资', en: 'They carried troops and supplies west to Central Asia' },
-          { zh: '把大都和北方的粮食运往江南', en: 'They shipped grain from Dadu and the north to the south' },
+          { zh: '把大都和北方的粮食大量运往江南', en: 'They shipped grain from Dadu and the north to the south' },
         ],
         answer: 0,
         why: { zh: '隋唐运河以洛阳为中心，元代截弯取直，南粮可以直接北运大都。', en: 'The Sui–Tang canal centred on Luoyang; Yuan cut the corner so southern grain went straight north to Dadu.' },
@@ -1448,7 +1448,7 @@ export const SONGYUAN: Episode[] = [
         q: { zh: '元代中外交往空前频繁，最主要的原因是什么？', en: 'What above all made foreign contact so frequent under Yuan?' },
         options: [
           { zh: '疆域辽阔，交通便利', en: 'A vast realm and easy travel' },
-          { zh: '元朝实行闭关政策', en: 'Yuan closed its borders' },
+          { zh: '元朝实行严格的闭关政策', en: 'Yuan kept its borders tightly closed' },
           { zh: '元朝废除了驿站', en: 'Yuan abolished the post stations' },
           { zh: '宋词在欧洲流行', en: 'Song lyrics were popular in Europe' },
         ],
@@ -1459,7 +1459,7 @@ export const SONGYUAN: Episode[] = [
         q: { zh: '黄道婆的主要贡献是什么？', en: 'What was Huang Daopo’s main contribution?' },
         options: [
           { zh: '推广和改进棉纺织技术', en: 'Spreading and improving cotton spinning and weaving' },
-          { zh: '测量天文，编订《授时历》', en: 'Measuring the heavens for the Shoushi calendar' },
+          { zh: '测量天文，编订《授时历》', en: 'Measuring the heavens to compile the Shoushi calendar' },
           { zh: '创作杂剧《窦娥冤》', en: 'Writing Injustice to Dou E' },
           { zh: '规划营建元朝的都城大都', en: 'Planning and laying out the Yuan capital Dadu' },
         ],
