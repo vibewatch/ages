@@ -2,6 +2,7 @@
  * Wikipedia client for the background-reading panel. One CORS request per article to the MediaWiki action API
  * (plain-text extract + lead image + short description). Text is rendered with textContent only, never as HTML.
  * If an item only names an article in the other language, the title is resolved through interlanguage links.
+ * A 429 or 5xx gets one more try (Retry-After honoured, capped at 4 s); offline and timeouts are not retried.
  */
 import type { Lang, Wiki } from '../../shared/data/types.ts';
 import { httpError, retrying } from './retry.ts';

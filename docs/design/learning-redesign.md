@@ -116,7 +116,7 @@ A second review (Nov 2026, desktop, phone and Chinese) found that the remaining 
 about what the learner is asked to look at. What changed:
 
 * **Deeper imperial chapters.** The textbook gives 2070 BCE – 1840 (≈ 800 events) six lessons and 1840 – today
-  fourteen. Chapters 2–7 now have their own short lessons (`src/shared/data/lessons/ch<n>.ts`, ids `ch<n>-<k>`, 2–4 per
+  sixteen. Chapters 2–7 now have their own short lessons (`src/shared/data/lessons/ch<n>.ts`, ids `ch<n>-<k>`, 2–4 per
   chapter, 5–9 steps, ≤ 10 min), in time order, together teaching every event to know. The textbook lessons stay in
   *Practice › By textbook*. Rules: `tests/unit/path-lessons.test.ts` (shared lesson rules in `tests/unit/lesson-rules.ts`).
 * **Learning focus** (`src/client/app/focus.ts`). Derived, never stored, from the path's open chapter, the running

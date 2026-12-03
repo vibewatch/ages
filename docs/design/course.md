@@ -29,9 +29,12 @@ It is modelled on pocket-planet's geography classroom (lesson → steps that dri
    question unlocks only after answering.
 4. **Score**: right answers, the take-aways (本课要点), what to review (the missed questions' events) and the next lesson.
 5. **单元测验**: the unit's lesson checks, plus "when" questions on its core events and questions on its map phases
-   (`periodQuestion`), shuffled.
+   (`periodQuestion`), shuffled. Generated choices (these and the 读图题 map questions) take their wrong options from
+   `alike()` in `shared/lib/mapread.ts`: about as long as the answer in both languages and of its form, with the answer's
+   rank by length drawn by seed, so length gives nothing away.
 
-Progress (best score per lesson and unit test) is kept in localStorage. `#lesson=<id>` opens a lesson directly.
+Progress (best score per lesson and unit test) is kept in localStorage. `#lesson=<id>` opens a lesson directly (the old
+`#lesson=g8a-8` opens g8a-2b, `RENAMED` in `lessons/index.ts`).
 
 ## Learning-path lessons
 
@@ -72,6 +75,7 @@ Rules (enforced by `tests/unit/course.test.ts` where they can be):
   polities that exist (`src/shared/data/polities.ts`); a `polity` must be on that year's map to be highlighted.
 - **Camera**: `at: [lon, lat, dist]`; dist ≈ 25 for a region, 40–60 for China, 80+ for Eurasia.
 - **Checks**: 3–5 per lesson, at least one written multiple-choice question (`q`), usually one `order` and one `where`.
-  Options: 3–5 distinct, plausible and drawn from the same period's vocabulary; spread the right answer's position;
+  Options: 3–5 distinct, plausible and drawn from the same period's vocabulary; spread the right answer's position; the right one must not stand out by length (`noLengthGiveaway`: strictly the
+  longest in at most 20 % of lesson checks per language, never 1.5× longer than every wrong option in both);
   `why` explains the answer in one or two sentences. `order` uses 3–5 events with different years.
 - **Take-aways**: 2–4 `keys`, the sentences a student should be able to write in an exam.

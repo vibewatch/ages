@@ -9,7 +9,7 @@ import { forgetGeometry, unpackModel, type PackedModel } from './pack.ts';
  * runs on the main thread.
  *
  * Supports dynasty-by-dynasty priority scheduling, queue cancellation when switching eras, idle next-era prefetching,
- * and bounded LRU prototype eviction.
+ * and bounded LRU prototype eviction that spares prototypes still standing in a watched scene (`watchScene`).
  */
 const MAX_PROTOS = 96;
 const protos = new Map<string, THREE.Group>();

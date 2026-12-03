@@ -57,7 +57,8 @@ Model: src/shared/data/episodes/qin-unify.ts. Rules (checked by tests/unit/episo
 - 2 background, 2–3 course, 2 impact paragraphs of ~70–140 characters; the last hands on to the next question;
 - zh and en name the same events in the same order; every named event is in `events`;
 - sources only when the exact wording is certain; checks test understanding, not only recall;
-- the right option must not give itself away by length (the test fails if it is strictly the longest in over 40 % of checks).
+- the right option must not give itself away by length (`noLengthGiveaway` in tests/unit/lesson-rules.ts: strictly the longest
+  in at most 12 % of checks per language, and never 1.5× longer than every wrong option in both languages).
 
 Files: one per textbook block in src/shared/data/episodes/ (prehistory-zhou, qin-unify + qinhan, weijin, suitang,
 songyuan, mingqing, lateqing, roc, prc), in the order of the history. Where a core event was missing it was added as

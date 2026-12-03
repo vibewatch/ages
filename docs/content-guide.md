@@ -22,6 +22,7 @@ ev({ id: 'zhenghe', y: 1405, end: 1433, k: 'diplomacy', at: 'nanjing', w: 1, m: 
 | `c` | textbook units: `g7a` 七上, `g7b` 七下, `g8a` 八上, `g8b` 八下, `hs1` 纲要上, then `.unit`; see `curriculum.ts` |
 | `m` | model kind (see `MODEL_KINDS` in `event-kit.ts`) or a recipe like `{ kind: 'flag', color: '#c0392b' }` |
 | `t`, `s`, `p`, `who` | title, one-paragraph summary, key points (考点), people as `[zh, en]` pairs |
+| `aka` | other names search should find, in either language (e.g. `['党的十八大', '18th Congress']`) |
 | `wiki` | article titles on zh / en Wikipedia (either may be empty; the reader follows interlanguage links) |
 
 People, chronicle entries and places link to the article of their own name. Where that is no article or only a disambiguation page, add the right title to `PERSON_WIKI` (`corpus.ts`) or to the headline / place tables in `wiki-titles.ts`, checked against the live wiki.
@@ -38,6 +39,7 @@ Add an entry keyed by the event id to `STORIES` in `stories.ts`. Use the helpers
 * Start with `year()`, `title()` and `fly()`, and alternate action steps with short captions (one idea each).
 * Show, don't tell: march an `army` or stage a `clash` (with `label`s), raise a `banner` where a city falls, and use `wipe()` from the victor's capital when the map changes hands.
 * Use `par: true` to run an army and a caption together.
+* Draw no line across the sea: mark a `route` or `army` leg over water `sea: true` (a journey stop takes `sea` too); the ship or traveller still sails it, and `tests/unit/no-sea-lines.test.ts` checks drawn lines against open-sea boxes.
 * Keep a story under about 40 s at 1×, and end on the outcome caption.
 
 ## Add or fix a territory snapshot

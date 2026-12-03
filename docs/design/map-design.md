@@ -122,7 +122,7 @@ Variants change one property only:
 | dashed | planned, return or uncertain routes | the body is broken into even dashes |
 | fleet | ships in V formation | weight 1, wakes behind the ships |
 
-**No line across the sea.** Nothing is drawn over water on any map — not territory borders, not works, not the legs of stories and journeys. A sea leg is flagged in the data (`sea` on a `route`/`army` step or a journey stop; a `fleet` strokes its route only on a river): the ship or traveller still sails it and the camera follows, ports and landings stay as points. `tests/unit/no-sea-lines.test.ts` checks drawn lines against open-sea boxes.
+**No line across the sea.** Nothing is drawn over water on any map — not territory borders, not works, not the legs of stories and journeys. A sea leg is flagged in the data (`sea` on a `route`/`army` step or a journey stop; a `fleet` strokes its route only on a river): the ship or traveller still sails it and the camera follows (a journey's traveller boards a vessel for it, never a land mount on the water: `seaCraft` in `stories.ts`), ports and landings stay as points. `tests/unit/no-sea-lines.test.ts` checks drawn lines against open-sea boxes.
 
 **Works are not routes.** Walls, canals and roads are infrastructure. They are drawn as static lines, not arrows, using one style per kind (`WORK`). The `build` animation draws a work with exactly the style the permanent works layer uses, so the line a story builds looks the same as the line already on the map.
 
