@@ -8,7 +8,7 @@ import { SNAPSHOTS } from '../data/territories.ts';
 import { CHAPTERS, CHRONICLE, phaseAt, type Phase } from './chronicle.ts';
 import { checkByKey } from './checkid.ts';
 import { alike, mapQuestionFromKey, type MapQuestion } from './mapread.ts';
-import { eraAt, formatYear } from './timeline.ts';
+import { eraAt, formatYear, YEAR_MAX, YEAR_MIN } from './timeline.ts';
 
 export type Question =
   | { type: 'when'; key?: string; event: string; prompt: I18n; options: number[]; answer: number }
@@ -66,7 +66,8 @@ const orderQ = (chosen: HistEvent[], r: () => number, review = false, key?: stri
     prompt: prompt(review, '按时间先后排列这些事件', 'Put these events in time order') };
 };
 
-/** Plausible wrong years: nearby, distinct, and on the same side of the BCE/CE line where possible. */
+/** Plausible wrong years: nearby, distinct, on the same side of the BCE/CE line and on the timeline (no year after
+ * YEAR_MAX: a future year is plainly wrong). */
 function distractors(y: number, r: () => number): number[] {
   const span = y <= -10000 ? Math.max(5000, Math.round(Math.abs(y) * 0.4)) : y < -1000 ? 300 : y < 0 ? 120 : y < 1800 ? 90 : 12;
   const out = new Set<number>();
@@ -80,7 +81,7 @@ function distractors(y: number, r: () => number): number[] {
     // distinct as shown, too: far back, labels round (1.7 million years ago ≈ "c. 1.7 million")
     const shown = (v: number) => `${formatYear(v, 'zh')}|${formatYear(v, 'en')}`;
     const taken = [y, ...out].map(shown);
-    if (c !== y && c !== 0 && (y < 0) === (c < 0) && !taken.some(t => t.split('|').some(x => shown(c).split('|').includes(x)))) out.add(c);
+    if (c !== y && c !== 0 && c >= YEAR_MIN && c <= YEAR_MAX && (y < 0) === (c < 0) && !taken.some(t => t.split('|').some(x => shown(c).split('|').includes(x)))) out.add(c);
   }
   return [...out];
 }

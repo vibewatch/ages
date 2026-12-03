@@ -37,7 +37,8 @@ export function decodeRing(s: string): LonLat[] {
   const next = (): number => {
     let v = 0, mul = 1, d: number;
     do {
-      d = DEC[s.charCodeAt(i++)];
+      // past the end (NaN) or not ASCII: no digit
+      d = DEC[s.charCodeAt(i++)] ?? -1;
       if (d < 0) throw new Error('bad ring encoding');
       v += (d & 31) * mul;
       mul *= 32;
