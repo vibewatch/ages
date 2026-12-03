@@ -384,7 +384,7 @@ export const WEIJIN: Episode[] = [
           { zh: '孝文帝迁都洛阳', en: 'Emperor Xiaowen moving the capital to Luoyang' },
         ],
         answer: 1,
-        why: { zh: '八王之乱后西晋无力抵抗，刘渊、刘曜等起兵，311年攻破洛阳，316年攻陷长安。其余选项都不是西晋时的事。', en: 'After the Eight Princes the Jin could not resist; Liu Yuan’s Han state took Luoyang in 311 and Chang’an in 316. The other options belong to other times.' },
+        why: { zh: '八王之乱后西晋无力抵抗，刘渊起兵建立的汉国311年攻破洛阳，316年刘曜攻陷长安。其余选项都不是西晋时的事。', en: 'After the Eight Princes the Jin could not resist; Liu Yuan’s Han state took Luoyang in 311 and Chang’an in 316. The other options belong to other times.' },
       },
       {
         q: { zh: '永嘉之乱后，大批北方人南迁，这对南方产生了什么影响？', en: 'After the Yongjia catastrophe many northerners moved south. What did this do for the south?' },
