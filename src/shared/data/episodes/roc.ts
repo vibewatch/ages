@@ -470,6 +470,7 @@ export const ROC: Episode[] = [
       { name: { zh: '周恩来', en: 'Zhou Enlai' }, role: { zh: '黄埔军校政治部主任', en: 'Head of Whampoa’s political department' }, person: 'zhouenlai' },
       { name: { zh: '叶挺', en: 'Ye Ting' }, role: { zh: '北伐中率领独立团屡建奇功，所在的第四军被誉为“铁军”', en: 'Led the Independent Regiment in the expedition; its Fourth Army was hailed as the “Iron Army”' }, person: 'yeting' },
       { name: { zh: '蒋介石', en: 'Chiang Kai-shek' }, role: { zh: '黄埔军校校长、北伐军总司令，发动四一二政变', en: 'Whampoa commandant and commander of the expedition; staged the April 12 coup' }, person: 'jiangjieshi' },
+      { name: { zh: '汪精卫', en: 'Wang Jingwei' }, role: { zh: '武汉国民政府首脑，发动七一五政变', en: 'Head of the Wuhan government, who launched the July 15 coup' }, person: 'wangjingwei' },
     ],
     terms: [
       { term: { zh: '第一次国共合作', en: 'First United Front' }, def: { zh: '1924—1927年国民党和共产党为反对帝国主义和北洋军阀而进行的合作。', en: 'The 1924–27 cooperation of the Kuomintang and the Communists against imperialism and the Beiyang warlords.' } },
@@ -604,6 +605,7 @@ export const ROC: Episode[] = [
     people: [
       { name: { zh: '毛泽东', en: 'Mao Zedong' }, role: { zh: '领导秋收起义，创建井冈山根据地，遵义会议后进入党中央领导核心', en: 'Led the Autumn Harvest Uprising and built Jinggangshan; joined the party’s leading core after Zunyi' }, person: 'maozedong' },
       { name: { zh: '朱德', en: 'Zhu De' }, role: { zh: '参与领导南昌起义，率部上井冈山与毛泽东会师', en: 'A leader of the Nanchang Uprising who joined Mao at Jinggangshan' }, person: 'zhude' },
+      { name: { zh: '陈毅', en: 'Chen Yi' }, role: { zh: '与朱德率南昌起义余部上井冈山会师', en: 'Led the Nanchang survivors with Zhu De to join Mao at Jinggangshan' }, person: 'chenyi' },
       { name: { zh: '周恩来', en: 'Zhou Enlai' }, role: { zh: '南昌起义的主要领导者', en: 'Chief leader of the Nanchang Uprising' }, person: 'zhouenlai' },
       { name: { zh: '贺龙', en: 'He Long' }, role: { zh: '参与领导南昌起义，后率红二方面军长征', en: 'A leader of the Nanchang Uprising, later of the Second Front Army on the march' }, person: 'helong' },
     ],

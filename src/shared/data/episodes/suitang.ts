@@ -587,6 +587,7 @@ export const SUITANG: Episode[] = [
       { name: { zh: '唐太宗', en: 'Emperor Taizong' }, role: { zh: '被北方各族尊为“天可汗”', en: 'Hailed by the northern peoples as “Heavenly Qaghan”' }, person: 'lishimin' },
       { name: { zh: '松赞干布', en: 'Songtsen Gampo' }, role: { zh: '吐蕃赞普，统一青藏高原', en: 'Tibetan king who united the plateau' }, person: 'songzanganbu' },
       { name: { zh: '文成公主', en: 'Princess Wencheng' }, role: { zh: '远嫁吐蕃，促进唐蕃友好', en: 'Married into Tibet, furthering Tang–Tibetan friendship' }, person: 'wencheng' },
+      { name: { zh: '金城公主', en: 'Princess Jincheng' }, role: { zh: '710年远嫁吐蕃，唐蕃关系更加密切', en: 'Married into Tibet in 710, drawing Tang and Tibet closer' }, person: 'jinchenggongzhu' },
       { name: { zh: '大祚荣', en: 'Da Zuorong' }, role: { zh: '靺鞨首领，渤海政权建立者', en: 'Mohe leader who founded Balhae' }, person: 'dazuorong' },
       { name: { zh: '皮逻阁', en: 'Piluoge' }, role: { zh: '南诏首领，统一六诏', en: 'Nanzhao ruler who united the Six Zhao' }, person: 'piluoge' },
     ],
@@ -843,6 +844,7 @@ export const SUITANG: Episode[] = [
       { name: { zh: '杜甫', en: 'Du Fu' }, role: { zh: '“诗圣”，诗作被称为“诗史”', en: '“Sage of Poetry”, whose poems are “history in verse”' }, person: 'dufu' },
       { name: { zh: '白居易', en: 'Bai Juyi' }, role: { zh: '诗人，诗歌通俗易懂、关注民生', en: 'Poet of plain language and concern for the people' }, person: 'baijuyi' },
       { name: { zh: '颜真卿', en: 'Yan Zhenqing' }, role: { zh: '书法家，创“颜体”', en: 'Calligrapher who created the Yan style' }, person: 'yanzhenqing' },
+      { name: { zh: '柳公权', en: 'Liu Gongquan' }, role: { zh: '书法家，与颜真卿并称“颜筋柳骨”', en: 'Calligrapher, paired with Yan Zhenqing as “Yan’s sinew, Liu’s bone”' }, person: 'liugongquan' },
       { name: { zh: '僧一行', en: 'Yixing' }, role: { zh: '天文学家，主持测量子午线', en: 'Astronomer-monk who led the meridian survey' }, person: 'yixing' },
     ],
     terms: [

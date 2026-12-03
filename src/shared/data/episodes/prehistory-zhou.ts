@@ -331,6 +331,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
     people: [
       { name: { zh: '黄帝', en: 'Yellow Emperor' }, role: { zh: '传说中的部落联盟首领，被尊为人文初祖', en: 'Legendary alliance leader honoured as a first ancestor' }, person: 'huangdi' },
       { name: { zh: '炎帝', en: 'Yan Emperor' }, role: { zh: '传说中与黄帝联合的部落首领', en: 'Legendary chief who allied with the Yellow Emperor' }, person: 'yandi' },
+      { name: { zh: '蚩尤', en: 'Chiyou' }, role: { zh: '传说中的九黎首领，在涿鹿被炎黄联盟打败', en: 'Legendary Jiuli chief, beaten by the Yan–Huang alliance at Zhuolu' }, person: 'chiyou' },
       { name: { zh: '尧', en: 'Yao' }, role: { zh: '传说中的部落联盟首领，禅让给舜', en: 'Legendary leader who abdicated to Shun' }, person: 'yao' },
       { name: { zh: '舜', en: 'Shun' }, role: { zh: '传说中的部落联盟首领，禅让给禹', en: 'Legendary leader who abdicated to Yu' }, person: 'shun' },
     ],
@@ -737,6 +738,7 @@ export const PREHISTORY_ZHOU: Episode[] = [
     events: ['muye', 'ep-zhougong', 'fenfeng', 'ep-guoren', 'pingwang'],
     people: [
       { name: { zh: '周武王', en: 'King Wu of Zhou' }, role: { zh: '牧野之战灭商，建立西周', en: 'Overthrew Shang at Muye and founded Western Zhou' }, person: 'zhouwuwang' },
+      { name: { zh: '商纣王', en: 'King Zhou of Shang' }, role: { zh: '商朝最后一个王，牧野战败后自焚', en: 'Last king of Shang, who burned himself after Muye' }, person: 'dixin' },
       { name: { zh: '周公', en: 'Duke of Zhou' }, role: { zh: '辅佐成王，东征平叛，制礼作乐', en: 'Regent for King Cheng; crushed the revolt, made the rites and music' }, person: 'zhougong' },
       { name: { zh: '周厉王', en: 'King Li of Zhou' }, role: { zh: '因暴政被国人驱逐', en: 'Driven out by his people for his tyranny' }, person: 'zhouliwang' },
       { name: { zh: '周平王', en: 'King Ping of Zhou' }, role: { zh: '迁都洛邑，东周开始', en: 'Moved the capital to Luoyi, beginning Eastern Zhou' }, person: 'zhoupingwang' },

@@ -64,7 +64,7 @@ export const EVENTS_MIDDLE: HistEvent[] = [
       'Building on Wu Zetian’s rule, Emperor Xuanzong ushered in the Kaiyuan golden age; Chang’an was a cosmopolitan metropolis.'],
     p: [['唐朝鼎盛', 'Tang at its height'], ['长安：国际性大都市', 'Chang’an: an international city'], ['曲辕犁、筒车', 'curved plough, water wheel']],
     wiki: ['开元盛世', 'Kaiyuan era'] }),
-  ev({ id: 'tang_poetry', y: 742, k: 'culture', at: 'xian', w: 2, m: 'scroll', c: 'g7b.1 hs1.2', who: [['李白', 'Li Bai'], ['杜甫', 'Du Fu'], ['白居易', 'Bai Juyi'], ['颜真卿', 'Yan Zhenqing'], ['吴道子', 'Wu Daozi']],
+  ev({ id: 'tang_poetry', y: 742, k: 'culture', at: 'xian', w: 2, m: 'scroll', c: 'g7b.1 hs1.2', who: [['李白', 'Li Bai'], ['杜甫', 'Du Fu'], ['白居易', 'Bai Juyi'], ['颜真卿', 'Yan Zhenqing'], ['柳公权', 'Liu Gongquan'], ['吴道子', 'Wu Daozi']],
     t: ['唐诗与唐代艺术', 'Tang poetry and art'],
     s: ['唐朝是诗歌的黄金时代：“诗仙”李白、“诗圣”杜甫、白居易各有名篇；书法家颜真卿、柳公权，“画圣”吴道子名扬后世。',
       'The Tang was poetry’s golden age (Li Bai, Du Fu, Bai Juyi); Yan Zhenqing, Liu Gongquan and Wu Daozi led calligraphy and painting.'],

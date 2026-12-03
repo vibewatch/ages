@@ -211,6 +211,7 @@ export const QINHAN_B: Episode[] = [
       { name: { zh: '汉武帝', en: 'Emperor Wu' }, role: { zh: '派张骞出使，经营西域', en: 'Sent Zhang Qian west and drew the region into Han affairs' }, person: 'hanwudi' },
       { name: { zh: '王昭君', en: 'Wang Zhaojun' }, role: { zh: '汉元帝时出塞，嫁给呼韩邪单于', en: 'Married Chanyu Huhanye under Emperor Yuan' }, person: 'wangzhaojun' },
       { name: { zh: '班超', en: 'Ban Chao' }, role: { zh: '东汉将领，经营西域三十年', en: 'Eastern Han general who held the Western Regions for thirty years' }, person: 'banchao' },
+      { name: { zh: '甘英', en: 'Gan Ying' }, role: { zh: '班超的部下，出使大秦，到达条支西海边', en: 'Ban Chao’s officer, sent towards Daqin; reached the Western Sea at Tiaozhi' }, person: 'ganying' },
     ],
     terms: [
       { term: { zh: '西域', en: 'Western Regions' }, def: { zh: '汉代对玉门关、阳关以西地区的总称，狭义上主要指今新疆一带。', en: 'The Han name for the lands west of the Yumen and Yang passes; in the narrow sense, mainly present-day Xinjiang.' } },
@@ -481,6 +482,7 @@ export const QINHAN_B: Episode[] = [
       { name: { zh: '张衡', en: 'Zhang Heng' }, role: { zh: '东汉科学家，发明地动仪', en: 'Eastern Han scientist who built the seismoscope' }, person: 'zhangheng' },
       { name: { zh: '张仲景', en: 'Zhang Zhongjing' }, role: { zh: '东汉医学家，被尊为“医圣”', en: 'Eastern Han physician, the “Sage of Medicine”' }, person: 'zhangzhongjing' },
       { name: { zh: '班固', en: 'Ban Gu' }, role: { zh: '东汉史学家，著《汉书》', en: 'Eastern Han historian, author of the History of the Han' }, person: 'bangu' },
+      { name: { zh: '许慎', en: 'Xu Shen' }, role: { zh: '东汉文字学家，编成《说文解字》', en: 'Eastern Han philologist who compiled the Shuowen Jiezi' }, person: 'xushen' },
     ],
     terms: [
       { term: { zh: '纪传体', en: 'Annals-and-biographies form' }, def: { zh: '以人物传记为中心记述历史的体裁，由《史记》开创。', en: 'A way of writing history built around the lives of people, begun by the Records of the Grand Historian.' } },

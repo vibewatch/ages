@@ -1408,6 +1408,7 @@ export const SONGYUAN: Episode[] = [
       { name: { zh: '马可·波罗', en: 'Marco Polo' }, role: { zh: '意大利旅行家，他的游记把中国介绍给欧洲', en: 'Italian traveller whose account introduced China to Europe' }, person: 'marcopolo' },
       { name: { zh: '郭守敬', en: 'Guo Shoujing' }, role: { zh: '元代科学家，编订《授时历》，主持开凿通惠河', en: 'Yuan scientist who made the Shoushi calendar and the Tonghui Canal' }, person: 'guoshoujing' },
       { name: { zh: '黄道婆', en: 'Huang Daopo' }, role: { zh: '改进棉纺织技术的松江妇女', en: 'Songjiang woman who improved cotton spinning and weaving' }, person: 'huangdaopo' },
+      { name: { zh: '王祯', en: 'Wang Zhen' }, role: { zh: '元代农学家，著《农书》，改进木活字印刷', en: 'Yuan agronomist, author of the Nong Shu, who improved wooden-type printing' }, person: 'wangzhen' },
       { name: { zh: '关汉卿', en: 'Guan Hanqing' }, role: { zh: '元代杂剧作家，作《窦娥冤》', en: 'Yuan playwright, author of Injustice to Dou E' }, person: 'guanhanqing' },
       { name: { zh: '马致远', en: 'Ma Zhiyuan' }, role: { zh: '元代曲作家，作《天净沙·秋思》', en: 'Yuan dramatist and songwriter, author of “Autumn Thoughts”' }, person: 'mazhiyuan' },
     ],

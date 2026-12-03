@@ -329,8 +329,8 @@ describe('stories', () => {
   it('mark the figures of legend and keep their spans in the textbook\'s bands', () => {
     // 七上 2024: 炎帝、黄帝 距今五六千年 (before 2000 → -4000…-3000); 尧舜禹 距今四千多年; 禹 founds 夏 c. -2070
     const legend = PEOPLE.filter(p => p.legend).map(p => p.id).sort();
-    expect(legend).toEqual(['dayu', 'houji', 'huangdi', 'shennong', 'shun', 'yandi', 'yao']);
-    for (const id of ['shennong', 'yandi', 'huangdi']) expect(PERSON.get(id)!.span, id).toEqual([-4000, -3000]);
+    expect(legend).toEqual(['chiyou', 'dayu', 'houji', 'huangdi', 'shennong', 'shun', 'yandi', 'yao']);
+    for (const id of ['shennong', 'yandi', 'huangdi', 'chiyou']) expect(PERSON.get(id)!.span, id).toEqual([-4000, -3000]);
     for (const id of ['yao', 'shun', 'houji', 'dayu']) {
       const [a, b] = PERSON.get(id)!.span;
       expect(a >= -2300 && b <= -2000, `${id} ${a}–${b}`).toBe(true);

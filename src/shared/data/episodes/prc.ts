@@ -825,7 +825,7 @@ export const PRC: Episode[] = [
     ],
     events: ['cpc18', 'belt_road', 'cpc19', 'hzmb', 'l-prc-24', 'ep-poverty', 'cpc20', 'l-prc-22', 'css', 'l-prc-25'],
     people: [
-      { name: { zh: '习近平', en: 'Xi Jinping' }, role: { zh: '提出中国梦、精准扶贫和共建“一带一路”倡议', en: 'Put forward the Chinese Dream, targeted poverty relief and the Belt and Road' } },
+      { name: { zh: '习近平', en: 'Xi Jinping' }, role: { zh: '提出中国梦、精准扶贫和共建“一带一路”倡议', en: 'Put forward the Chinese Dream, targeted poverty relief and the Belt and Road' }, person: 'xijinping' },
     ],
     terms: [
       { term: { zh: '“两个一百年”奋斗目标', en: 'The two centenary goals' }, def: { zh: '第一个百年奋斗目标是到中国共产党成立一百年时全面建成小康社会，2021年已经实现；第二个是到新中国成立一百年时全面建成社会主义现代化强国。', en: 'The first, a moderately prosperous society in all respects by the Party’s centenary, was reached in 2021; the second is a great modern socialist country by the centenary of the People’s Republic.' } },

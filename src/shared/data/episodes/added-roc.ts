@@ -34,7 +34,7 @@ export const ADDED_ROC: HistEvent[] = [
     s: ['1922年7月，中共二大在上海召开，制定了党的最高纲领和最低纲领。最低纲领是打倒军阀，推翻国际帝国主义的压迫，统一中国为真正的民主共和国，第一次提出了彻底的反帝反封建的民主革命纲领。',
       'In July 1922 the CPC’s Second Congress met in Shanghai and set a maximum and a minimum programme. The minimum programme — overthrow the warlords, end imperialist oppression, unite China as a true democratic republic — was China’s first thoroughly anti-imperialist, anti-feudal programme for democratic revolution.'],
     p: [['1922年7月上海', 'Shanghai, July 1922'], ['最高纲领与最低纲领', 'maximum and minimum programmes'], ['反帝反封建', 'anti-imperialist, anti-feudal']] }),
-  ev({ id: 'ep-july15', y: 1927, k: 'politics', at: 'wuhan', w: 2, c: 'g8a.5 hs1.7',
+  ev({ id: 'ep-july15', y: 1927, k: 'politics', at: 'wuhan', w: 2, c: 'g8a.5 hs1.7', who: [['汪精卫', 'Wang Jingwei']],
     t: ['汪精卫发动七一五反革命政变', 'Wang Jingwei’s July 15 coup'],
     s: ['1927年7月15日，以汪精卫为首的武汉国民党中央公开“分共”，大肆捕杀共产党员和革命群众。第一次国共合作全面破裂，国民大革命失败。',
       'On 15 July 1927 the KMT leadership in Wuhan under Wang Jingwei broke openly with the Communists and began hunting down Party members and revolutionaries. The first KMT–CPC alliance collapsed completely and the National Revolution failed.'],

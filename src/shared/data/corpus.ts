@@ -86,6 +86,7 @@ const PERSON_WIKI: Record<string, { zh?: string; en?: string | null }> = {
   ligang: { en: 'Li Gang (Song dynasty)' }, mengyuanlao: { en: 'Dongjing Meng Hua Lu' }, sabanzhida: { zh: '萨迦·班智达' },
   tuotuo: { en: "Toqto'a (Yuan dynasty)" }, liuji: { zh: '刘伯温', en: 'Liu Bowen' }, songli: { zh: '宋礼 (尚书)', en: null },
   lizhi: { en: 'Li Zhi (philosopher)' }, yixin: { en: 'Prince Gong' }, zhangjian: { en: 'Zhang Jian (businessman)' },
+  wangzhen: { zh: '王祯 (元朝)', en: 'Wang Zhen (inventor)' }, chenyi: { en: 'Chen Yi (marshal)' },
 };
 /** The Wikipedia article on a person: their name, unless that is ambiguous there. */
 export function personWiki(p: Person): Wiki {
