@@ -626,15 +626,15 @@ export const PRC: Episode[] = [
   {
     id: 'new-era',
     era: 'prc',
-    title: { zh: '走向社会主义现代化', en: 'Towards socialist modernisation' },
-    span: [1992, 2022],
+    title: { zh: '深化改革，跨入新世纪', en: 'Deeper reform, into a new century' },
+    span: [1992, 2012],
     question: {
       zh: '1992年以后，中国怎样把改革开放推向深入，又取得了哪些新的进展？',
       en: 'After 1992, how did China take reform and opening further, and what new progress followed?',
     },
     answer: {
-      zh: '南方谈话回答了计划与市场的争论，十四大确立社会主义市场经济体制的改革目标；加入世界贸易组织使中国更深地融入世界经济。经济快速发展，举办了北京奥运会、上海世博会，提出“一带一路”倡议，到2021年打赢脱贫攻坚战、全面建成小康社会。',
-      en: 'Deng’s southern talks settled the plan-or-market debate, and the 14th Congress set the goal of a socialist market economy; joining the WTO tied China more closely to the world economy. Rapid growth followed, with the Beijing Olympics, the Shanghai Expo and the Belt and Road Initiative, and by 2021 the campaign against poverty was won and a moderately prosperous society declared built in all respects.',
+      zh: '南方谈话回答了计划与市场的争论，十四大确立社会主义市场经济体制的改革目标；加入世界贸易组织使中国更深地融入世界经济。进入新世纪，十六大提出全面建设小康社会，经济快速发展，北京奥运会、上海世博会成功举办，国防现代化也迈上新台阶。',
+      en: 'Deng’s southern talks settled the plan-or-market debate, and the 14th Congress set the goal of a socialist market economy; joining the WTO tied China more closely to the world economy. In the new century the 16th Congress set out to build a moderately prosperous society in all respects; the economy grew fast, Beijing held the Olympics and Shanghai the Expo, and national defence took a new step forward.',
     },
     maps: [
       { year: 1992, label: { zh: '1992年 · 南方谈话', en: '1992 · the southern talks' } },
@@ -666,15 +666,15 @@ export const PRC: Episode[] = [
       {
         year: 2001,
         text: {
-          zh: '2001年，中国正式[[wto|加入世界贸易组织]]，对外开放进入新阶段，中国的产品和企业更多地走向世界。2008年[[olympics2008|北京奥运会]]、2010年[[l-prc-19|上海世博会]]成功举办，向世界展示了中国的发展。2013年，中国提出[[belt_road|“一带一路”倡议]]，推动与沿线国家合作共赢。',
-          en: 'In 2001 China formally [[wto|joined the World Trade Organization]], a new stage of opening; Chinese goods and companies went out into the world. The [[olympics2008|2008 Beijing Olympics]] and the [[l-prc-19|2010 Shanghai Expo]] showed the world how far China had come. In 2013 China proposed the [[belt_road|Belt and Road Initiative]] for cooperation with the countries along it.',
+          zh: '2001年，中国正式[[wto|加入世界贸易组织]]，对外开放进入新阶段，中国的产品和企业更多地走向世界。2008年[[olympics2008|北京奥运会]]、2010年[[l-prc-19|上海世博会]]成功举办，向世界展示了中国的发展。',
+          en: 'In 2001 China formally [[wto|joined the World Trade Organization]], a new stage of opening; Chinese goods and companies went out into the world. The [[olympics2008|2008 Beijing Olympics]] and the [[l-prc-19|2010 Shanghai Expo]] showed the world how far China had come.',
         },
       },
       {
-        year: 2021,
+        year: 2012,
         text: {
-          zh: '2012年[[cpc18|中共十八大]]后，国家把脱贫攻坚作为头等大事。2021年，我国宣告[[ep-poverty|脱贫攻坚战取得全面胜利]]，现行标准下的农村贫困人口全部脱贫，困扰中华民族几千年的绝对贫困问题得到历史性解决；同年宣告全面建成小康社会。',
-          en: 'After the [[cpc18|18th Party Congress]] in 2012 the state made ending poverty its first priority. In 2021 China declared [[ep-poverty|complete victory over poverty]]: by the current standard every rural poor person had left poverty, and the absolute poverty that had troubled the nation for thousands of years was eliminated — a historic achievement. That year a moderately prosperous society was declared built in all respects.',
+          zh: '进入新世纪，2002年中共十六大提出，在本世纪头二十年全面建设惠及十几亿人口的更高水平的小康社会。国防建设也迈上新台阶：2012年，[[l-prc-21|我国第一艘航空母舰辽宁舰交付海军]]。',
+          en: 'In the new century, the 16th Party Congress of 2002 set the aim of building, over the century’s first twenty years, a moderately prosperous society of a higher standard for more than a billion people. Defence took a new step too: in 2012 [[l-prc-21|the Liaoning, China’s first aircraft carrier, joined the navy]].',
         },
       },
     ],
@@ -687,19 +687,19 @@ export const PRC: Episode[] = [
       },
       {
         text: {
-          zh: '全面建成小康社会后，我国开启了全面建设社会主义现代化国家的新征程。2022年[[cpc20|中共二十大]]提出，以中国式现代化全面推进中华民族伟大复兴。发展中仍有新的问题和挑战，需要在继续深化改革、扩大开放中加以解决。',
-          en: 'With moderate prosperity achieved, China set out on a new journey to build a modern socialist country in all respects; in 2022 the [[cpc20|20th Party Congress]] called for advancing the rejuvenation of the Chinese nation on all fronts through Chinese modernisation. New problems and challenges remain, to be met by deepening reform and widening opening further.',
+          zh: '2010年，我国经济总量跃居世界第二位。但发展不平衡、不协调的问题也日益突出，城乡和地区差距仍然较大，农村还有大量贫困人口。2012年中共十八大召开后，怎样如期全面建成小康社会，成为摆在全国面前的新课题。',
+          en: 'In 2010 China’s economy became the second largest in the world. Yet unbalanced, uncoordinated growth was ever more visible: the gaps between town and country and between regions were still wide, and many rural people were still poor. After the 18th Party Congress of 2012, completing a moderately prosperous society on time became the task before the whole country.',
         },
       },
     ],
-    events: ['nanxun', 'l-prc-15', 'wto', 'olympics2008', 'l-prc-19', 'belt_road', 'cpc18', 'ep-poverty', 'cpc20'],
+    events: ['nanxun', 'l-prc-15', 'wto', 'olympics2008', 'l-prc-19', 'l-prc-21'],
     people: [
       { name: { zh: '邓小平', en: 'Deng Xiaoping' }, role: { zh: '1992年视察南方并发表重要谈话', en: 'Toured the south and spoke in 1992' }, person: 'dengxiaoping' },
     ],
     terms: [
       { term: { zh: '社会主义市场经济体制', en: 'Socialist market economy' }, def: { zh: '在社会主义国家宏观调控下，使市场对资源配置起基础性作用的经济体制，1992年十四大确立为改革目标。', en: 'An economy where, under state macro-control, the market plays the basic role in allocating resources; made the goal of reform by the 14th Congress in 1992.' } },
       { term: { zh: '世界贸易组织', en: 'World Trade Organization (WTO)' }, def: { zh: '协调各成员间贸易规则的国际组织，中国于2001年正式加入。', en: 'The international body that sets trade rules among its members; China joined in 2001.' } },
-      { term: { zh: '小康社会', en: 'Moderately prosperous society (xiaokang)' }, def: { zh: '人民生活比温饱更宽裕的发展阶段，2021年我国宣告全面建成小康社会。', en: 'A stage where life is more comfortable than mere sufficiency; China declared it built in all respects in 2021.' } },
+      { term: { zh: '小康社会', en: 'Moderately prosperous society (xiaokang)' }, def: { zh: '人民生活比温饱更宽裕的发展阶段。2002年十六大提出全面建设小康社会，2021年我国宣告全面建成。', en: 'A stage where life is more comfortable than mere sufficiency. The 16th Congress of 2002 set out to build it in all respects; China declared it built in 2021.' } },
     ],
     sources: [
       {
@@ -709,8 +709,8 @@ export const PRC: Episode[] = [
       },
     ],
     causes: ['reform-opening'],
-    leads: [],
-    textbook: [{ book: 'g8b', unit: 4 }, { book: 'g8b', unit: 5 }, { book: 'g8b', unit: 6 }, { book: 'g8b', unit: 7 }, { book: 'hs1', unit: 10 }],
+    leads: ['xin-shidai'],
+    textbook: [{ book: 'g8b', unit: 4 }, { book: 'g8b', unit: 5 }, { book: 'hs1', unit: 10 }],
     themes: ['change', 'exchange'],
     checks: [
       {
@@ -731,15 +731,150 @@ export const PRC: Episode[] = [
         why: { zh: '2001年中国正式加入世贸组织，标志着对外开放进入新阶段。', en: 'China joined in 2001, a new stage of opening-up.' },
       },
       {
-        q: { zh: '2021年我国宣告脱贫攻坚战取得全面胜利，其历史意义是', en: 'The significance of the 2021 victory over poverty is that' },
+        q: { zh: '2002年中共十六大提出的奋斗目标是', en: 'The goal set by the 16th Party Congress in 2002 was' },
         options: [
-          { zh: '我国已经彻底消除了一切贫困和城乡、地区差距', en: 'China had wiped out all poverty and every urban–rural and regional gap' },
-          { zh: '我国已经全面实现了社会主义现代化', en: 'China had fully achieved socialist modernisation' },
-          { zh: '困扰中华民族几千年的绝对贫困得到解决', en: 'Absolute poverty, a problem for thousands of years, was ended' },
-          { zh: '标志着改革开放的开始', en: 'It marked the start of reform' },
+          { zh: '建立社会主义市场经济体制', en: 'Setting up a socialist market economy' },
+          { zh: '全面建设小康社会', en: 'A moderately prosperous society in all respects' },
+          { zh: '以中国式现代化推进民族复兴', en: 'Rejuvenation through Chinese modernisation' },
+          { zh: '把工作重心转到经济建设上来', en: 'Shifting the focus of work to economic construction' },
+        ],
+        answer: 1,
+        why: { zh: '十六大提出在本世纪头二十年全面建设小康社会；建立社会主义市场经济体制是1992年十四大的目标，工作重心转移是1978年十一届三中全会的决策，中国式现代化是2022年二十大提出的。', en: 'The 16th Congress set out to build a moderately prosperous society in all respects over the century’s first twenty years. A market economy was the 14th Congress’s goal in 1992, the shift to economic construction was decided in 1978, and Chinese modernisation was set out by the 20th Congress in 2022.' },
+      },
+    ],
+  },
+
+  // ------------------------------------------------------------------ 新时代
+  {
+    id: 'xin-shidai',
+    era: 'prc',
+    title: { zh: '新时代的中国', en: 'China in the new era' },
+    span: [2012, 2024],
+    question: {
+      zh: '2012年以来，中国怎样如期全面建成小康社会，又怎样开启全面建设社会主义现代化国家的新征程？',
+      en: 'Since 2012, how did China complete a moderately prosperous society on time, and how did it set out on the new journey to build a modern socialist country in all respects?',
+    },
+    answer: {
+      zh: '十八大提出确保到2020年全面建成小康社会，此后精准扶贫、脱贫攻坚在全国展开；十九大宣布中国特色社会主义进入新时代。对外，中国提出共建“一带一路”，倡导构建人类命运共同体。2021年我国宣告全面建成小康社会，实现第一个百年奋斗目标；2022年二十大提出以中国式现代化全面推进中华民族伟大复兴。',
+      en: 'The 18th Congress set out to complete a moderately prosperous society by 2020, and targeted poverty relief spread across the country; the 19th Congress declared that socialism with Chinese characteristics had entered a new era. Abroad, China proposed the Belt and Road and called for a community with a shared future for mankind. In 2021 it declared the moderately prosperous society built, its first centenary goal; in 2022 the 20th Congress set out to advance national rejuvenation through Chinese modernisation.',
+    },
+    maps: [
+      { year: 2012, label: { zh: '2012年 · 中共十八大', en: '2012 · the 18th Party Congress' } },
+      { year: 2021, label: { zh: '2021年 · 全面建成小康社会', en: '2021 · moderate prosperity achieved' } },
+    ],
+    at: [110, 31, 52],
+    background: [
+      {
+        year: 2012,
+        text: {
+          zh: '改革开放三十多年后，中国已是世界第二大经济体，但发展不平衡不充分的问题仍很突出，2012年底农村还有近一亿贫困人口。2012年11月，[[cpc18|中共十八大]]召开，提出确保到2020年全面建成小康社会。',
+          en: 'More than thirty years into reform, China was the world’s second largest economy, yet its growth was still unbalanced and inadequate: at the end of 2012 nearly a hundred million rural people were poor. In November 2012 the [[cpc18|18th Party Congress]] set out to complete a moderately prosperous society in all respects by 2020.',
+        },
+      },
+      {
+        text: {
+          zh: '会后不久，习近平提出实现中华民族伟大复兴的中国梦。复兴的目标分两步，即“两个一百年”奋斗目标：到中国共产党成立一百年时全面建成小康社会，到新中国成立一百年时建成社会主义现代化强国。',
+          en: 'Soon after, Xi Jinping put forward the Chinese Dream of the great rejuvenation of the Chinese nation. Its goals come in two steps, the “two centenary goals”: a moderately prosperous society by the Party’s hundredth year, and a great modern socialist country by the People’s Republic’s hundredth.',
+        },
+      },
+    ],
+    course: [
+      {
+        year: 2013,
+        text: {
+          zh: '最艰巨的任务在农村。2013年，习近平提出精准扶贫，此后脱贫攻坚战在全国打响，干部驻村帮扶，措施落到每家每户。对外，同年中国提出[[belt_road|“一带一路”倡议]]，同沿线国家共商共建共享，倡导构建人类命运共同体。',
+          en: 'The hardest task lay in the countryside. In 2013 Xi Jinping called for targeted poverty relief; a nationwide campaign followed, with officials living in villages and help aimed at each household. Abroad, that same year China proposed the [[belt_road|Belt and Road Initiative]], planned, built and shared with partner countries, and called for a community with a shared future for mankind.',
+        },
+      },
+      {
+        year: 2017,
+        text: {
+          zh: '2017年，[[cpc19|中共十九大]]宣布中国特色社会主义进入新时代，指出社会主要矛盾已经转化为人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾。2018年[[hzmb|港珠澳大桥]]通车，香港、澳门同内地的联系更加紧密。',
+          en: 'In 2017 the [[cpc19|19th Party Congress]] declared that socialism with Chinese characteristics had entered a new era, and that the main contradiction in society was now between the people’s ever-growing needs for a better life and unbalanced, inadequate development. In 2018 the [[hzmb|Hong Kong–Zhuhai–Macao Bridge]] opened, tying Hong Kong and Macao more closely to the mainland.',
+        },
+      },
+      {
+        year: 2021,
+        text: {
+          zh: '2020年，[[l-prc-24|中国人民抗击新冠肺炎疫情]]，4月武汉解除离汉通道管控。2021年2月，我国宣告[[ep-poverty|脱贫攻坚战取得全面胜利]]，832个贫困县全部摘帽；7月1日，又宣告全面建成小康社会，实现了第一个百年奋斗目标。',
+          en: 'In 2020 [[l-prc-24|the Chinese people fought the COVID-19 epidemic]], and in April Wuhan lifted its controls on leaving the city. In February 2021 China declared [[ep-poverty|complete victory over poverty]], with all 832 poor counties lifted out; on 1 July it declared a moderately prosperous society built in all respects, the first centenary goal.',
+        },
+      },
+    ],
+    impact: [
+      {
+        year: 2022,
+        text: {
+          zh: '全面建成小康社会后，我国开启全面建设社会主义现代化国家的新征程。2022年10月，[[cpc20|中共二十大]]提出以中国式现代化全面推进中华民族伟大复兴：到2035年基本实现社会主义现代化，到本世纪中叶建成社会主义现代化强国。',
+          en: 'With moderate prosperity achieved, China set out on a new journey to build a modern socialist country in all respects. In October 2022 the [[cpc20|20th Party Congress]] called for advancing national rejuvenation through Chinese modernisation: socialist modernisation basically achieved by 2035, a great modern socialist country by the middle of the century.',
+        },
+      },
+      {
+        year: 2024,
+        text: {
+          zh: '科技进步是这段时期的一个缩影：2016年[[l-prc-22|“中国天眼”]]落成启用，2022年[[css|中国空间站]]全面建成，2024年[[l-prc-25|嫦娥六号]]带回月球背面样品。发展不平衡不充分的问题依然存在，现代化的新征程还很长。',
+          en: 'Science shows the change in small: [[l-prc-22|FAST, the “China Sky Eye”]], came into use in 2016, the [[css|Chinese space station]] was completed in 2022, and in 2024 [[l-prc-25|Chang’e-6]] brought back samples from the far side of the Moon. Growth is still unbalanced and inadequate, and the new journey to modernisation is a long one.',
+        },
+      },
+    ],
+    events: ['cpc18', 'belt_road', 'cpc19', 'hzmb', 'l-prc-24', 'ep-poverty', 'cpc20', 'l-prc-22', 'css', 'l-prc-25'],
+    people: [
+      { name: { zh: '习近平', en: 'Xi Jinping' }, role: { zh: '提出中国梦、精准扶贫和共建“一带一路”倡议', en: 'Put forward the Chinese Dream, targeted poverty relief and the Belt and Road' } },
+    ],
+    terms: [
+      { term: { zh: '“两个一百年”奋斗目标', en: 'The two centenary goals' }, def: { zh: '第一个百年奋斗目标是到中国共产党成立一百年时全面建成小康社会，2021年已经实现；第二个是到新中国成立一百年时全面建成社会主义现代化强国。', en: 'The first, a moderately prosperous society in all respects by the Party’s centenary, was reached in 2021; the second is a great modern socialist country by the centenary of the People’s Republic.' } },
+      { term: { zh: '人类命运共同体', en: 'Community with a shared future for mankind' }, def: { zh: '中共十八大以来中国倡导的理念：各国利益交融、休戚与共，应携手建设持久和平、普遍安全、共同繁荣、开放包容、清洁美丽的世界。', en: 'An idea China has promoted since the 18th Congress: countries’ fortunes are bound together, so they should build together a world of lasting peace, common security, shared prosperity, openness and inclusiveness, and a clean and beautiful environment.' } },
+      { term: { zh: '中国式现代化', en: 'Chinese modernisation' }, def: { zh: '中国共产党领导的社会主义现代化，既有各国现代化的共同特征，又有基于国情的中国特色：人口规模巨大、全体人民共同富裕、物质文明和精神文明相协调、人与自然和谐共生、走和平发展道路。', en: 'Socialist modernisation led by the Communist Party of China: it shares features with other countries’ modernisation and has its own, rooted in China’s conditions – a huge population, common prosperity for all, material and cultural-ethical advancement in balance, harmony between people and nature, and a path of peaceful development.' } },
+    ],
+    sources: [
+      {
+        quote: { zh: '实现中华民族伟大复兴，就是中华民族近代以来最伟大的梦想。', en: 'To realise the great rejuvenation of the Chinese nation is the greatest dream of the Chinese nation since modern times began.' },
+        cite: { zh: '习近平参观《复兴之路》展览时的讲话（2012年11月29日）', en: 'Xi Jinping, visiting the exhibition “The Road to Rejuvenation” (29 November 2012)' },
+        gloss: { zh: '“中国梦”把近代以来对民族复兴的追求，概括为新时代的奋斗目标。', en: 'The “Chinese Dream” sums up the nation’s long quest for rejuvenation since modern times as the goal of the new era.' },
+      },
+      {
+        quote: { zh: '中国式现代化，是中国共产党领导的社会主义现代化，既有各国现代化的共同特征，更有基于自己国情的中国特色。', en: 'Chinese modernisation is socialist modernisation led by the Communist Party of China; it has features common to the modernisation of all countries and, still more, Chinese features rooted in its own national conditions.' },
+        cite: { zh: '中共二十大报告（2022年10月）', en: 'Report to the 20th Party Congress (October 2022)' },
+        gloss: { zh: '报告说明，中国的现代化既有世界各国的共同之处，又从本国国情出发。', en: 'The report says China’s modernisation shares what all countries’ modernisation has in common but starts from China’s own conditions.' },
+      },
+    ],
+    causes: ['new-era'],
+    leads: [],
+    textbook: [{ book: 'g8b', unit: 6 }, { book: 'g8b', unit: 7 }, { book: 'hs1', unit: 10 }],
+    themes: ['society', 'exchange'],
+    checks: [
+      {
+        q: { zh: '2017年中共十九大指出，我国社会主要矛盾已经转化为', en: 'The 19th Party Congress in 2017 said the main contradiction in Chinese society had become the one between' },
+        options: [
+          { zh: '人民日益增长的物质文化需要同落后的社会生产之间的矛盾', en: 'the people’s growing material and cultural needs and backward production' },
+          { zh: '人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾', en: 'the people’s growing needs for a better life and unbalanced, inadequate development' },
+          { zh: '人民对于经济文化迅速发展的需要同经济文化不能满足人民需要的状况之间的矛盾', en: 'the people’s need for rapid economic and cultural growth and an economy and culture still unable to meet that need' },
+          { zh: '无产阶级和资产阶级之间的矛盾', en: 'the proletariat and the bourgeoisie' },
+        ],
+        answer: 1,
+        why: { zh: '“美好生活需要”和“不平衡不充分的发展”是十九大作出的新判断；“落后的社会生产”是1981年的提法，经济文化不能满足需要是1956年中共八大的判断。', en: 'A better life against unbalanced, inadequate development is the 19th Congress’s new judgement; backward production was the 1981 wording, and needs that the economy and culture could not yet meet was the Eighth Congress’s view in 1956.' },
+      },
+      {
+        q: { zh: '2021年我国宣告全面建成小康社会，这意味着', en: 'In 2021 China declared a moderately prosperous society built in all respects. This means that' },
+        options: [
+          { zh: '第二个百年奋斗目标已经实现', en: 'The second centenary goal had been reached' },
+          { zh: '已经基本实现了社会主义现代化', en: 'Socialist modernisation had basically been achieved' },
+          { zh: '第一个百年奋斗目标如期实现', en: 'The first centenary goal was reached on time' },
+          { zh: '城乡、地区差距已经完全消除', en: 'The gaps between town and country and between regions were gone' },
         ],
         answer: 2,
-        why: { zh: '脱贫攻坚解决的是绝对贫困问题；此后还要开启全面建设社会主义现代化国家的新征程。', en: 'It ended absolute poverty; the journey to full modernisation was still to begin.' },
+        why: { zh: '全面建成小康社会是第一个百年奋斗目标；基本实现现代化定在2035年，建成现代化强国是第二个百年奋斗目标，发展不平衡的问题也仍然存在。', en: 'A moderately prosperous society was the first centenary goal; basic modernisation is set for 2035, a great modern country is the second goal, and growth is still unbalanced.' },
+      },
+      {
+        q: { zh: '中国提出共建“一带一路”、倡导构建人类命运共同体，体现的主张是', en: 'In proposing the Belt and Road and a community with a shared future for mankind, China holds that' },
+        options: [
+          { zh: '恢复以中国为中心的古代朝贡体系', en: 'The old tribute system centred on China should return' },
+          { zh: '各国休戚与共，应共商共建共享', en: 'Countries share one fate and should plan, build and share together' },
+          { zh: '与一些国家结成军事同盟，共同对抗他国', en: 'It should join some states in a military alliance against others' },
+          { zh: '只同周边国家往来，不参与全球事务', en: 'It should deal only with its neighbours and stay out of world affairs' },
+        ],
+        answer: 1,
+        why: { zh: '“一带一路”秉持共商共建共享原则，人类命运共同体强调各国利益交融、合作共赢，而不是结盟对抗或回到朝贡体系。', en: 'The Belt and Road rests on joint consultation, joint building and shared benefit, and the shared-future idea stresses that countries’ interests are bound together – not alliances against others or a return to the tribute system.' },
       },
     ],
   },

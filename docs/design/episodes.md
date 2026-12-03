@@ -1,6 +1,6 @@
 # Episodes (篇章)
 
-Status: all eras — 80 episodes from 远古人类 to today (2026-11-30), following the 统编版 units. The annals (docs/design/annals.md) stay the way to browse time;
+Status: all eras — 81 episodes from 远古人类 to today (2026-11-30), following the 统编版 units. The annals (docs/design/annals.md) stay the way to browse time;
 episodes are the way to *learn* it.
 
 ## Why
@@ -14,7 +14,7 @@ answers *why*.
 
 ```
 时代 Era (≈28)               the frame: what the age was like
-  └ 篇章 Episode (80)        one stretch of time, one question — the learning unit
+  └ 篇章 Episode (81)        one stretch of time, one question — the learning unit
        └ 事件 Event (945+)   facts, hung under episodes as evidence
 threads: 人物 people · 地点 places · 专题 themes (THEMES in src/shared/data/episodes/index.ts)
 ```

@@ -187,9 +187,9 @@ describe('search', () => {
       expect(top2('张謇', 2).sort()).toEqual(['event:zhang_jian', 'person:zhangjian']);
       expect(top2('实业救国', 2)).toEqual(['lesson:g8a-2b', 'event:zhang_jian']);
       expect(top2('改革开放')).toEqual(['episode:reform-opening']);
-      expect(top2('新时代')).toEqual(['lesson:g8b-6']);
-      // a term from the summary, British or American spelling
-      for (const q of ['中国式现代化', 'Chinese modernisation', 'Chinese modernization']) expect(top2(q), q).toEqual(['event:cpc20']);
+      expect(top2('新时代', 2)).toEqual(['episode:xin-shidai', 'lesson:g8b-6']);
+      // a term from the summary, British or American spelling: the episode that defines it, then the congress that set it out
+      for (const q of ['中国式现代化', 'Chinese modernisation', 'Chinese modernization']) expect(top2(q, 2), q).toEqual(['episode:xin-shidai', 'event:cpc20']);
       for (const q of ['王安石变法', 'Wang Anshi']) expect(top2(q), q).toEqual(['event:wanganshi']);
       // a textbook unit's title finds its lessons, whether they carry it or not (八下 unit 1 has two lessons with their own titles)
       expect(top2('中华人民共和国成立和社会主义制度建立', 2).sort()).toEqual(['lesson:g8b-1', 'lesson:g8b-1b']);
