@@ -803,7 +803,7 @@ export const PRC: Episode[] = [
         year: 2021,
         text: {
           zh: '2020年，[[l-prc-24|中国人民抗击新冠肺炎疫情]]，4月武汉解除离汉通道管控。2021年2月，我国宣告[[ep-poverty|脱贫攻坚战取得全面胜利]]，832个贫困县全部摘帽；7月1日，又宣告全面建成小康社会，实现了第一个百年奋斗目标。',
-          en: 'In 2020 [[l-prc-24|the Chinese people fought the COVID-19 epidemic]], and in April Wuhan lifted its controls on leaving the city. In February 2021 China declared [[ep-poverty|complete victory over poverty]], with all 832 poor counties lifted out; on 1 July it declared a moderately prosperous society built in all respects, the first centenary goal.',
+          en: 'In 2020 [[l-prc-24|the Chinese people fought the COVID-19 epidemic]], and in April Wuhan lifted its controls on leaving the city. In February 2021 China declared [[ep-poverty|complete victory over poverty]], with all 832 poor counties taken off the poverty list; on 1 July it declared a moderately prosperous society built in all respects, the first centenary goal.',
         },
       },
     ],

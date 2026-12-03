@@ -704,7 +704,7 @@ export const EXTRA_JOURNEYS: Journey[] = [
         ['日本遣唐使藤原清河、吉备真备、大伴古麻吕归国时再次邀请。唐玄宗不许，鉴真秘密离开扬州，从黄泗浦登上遣唐使船。', 'Returning Japanese envoys Fujiwara no Kiyokawa, Kibi no Makibi and Ōtomo no Komaro invited him again; the emperor refused permission, so he slipped out of Yangzhou and boarded their ship at Huangsipu.']),
       st(753, ['天宝十二载', 'Tianbao 12'], ['阿儿奈波岛', 'Okinawa'], ['日本冲绳', 'Okinawa, Japan'], [127.7, 26.3],
         ['经冲绳北上', 'Via Okinawa'],
-        ['遣唐使船先后泊于阿儿奈波岛。十二月再度起航时，藤原清河与阿倍仲麻吕所乘的第一船触礁，后被风吹到安南；鉴真所乘的第二船向北驶去。', 'The envoys’ ships put in at Okinawa. When they sailed again in the twelfth month, the first ship, carrying Fujiwara and Abe no Nakamaro, struck a rock and was later blown to Annam; Jianzhen’s, the second, headed north.'], null, { via: [[121.3, 31.6], [122.3, 31.2]], sea: true }),
+        ['遣唐使船先后泊于阿儿奈波岛。十二月再度起航时，藤原清河与阿倍仲麻吕所乘的第一船触礁，后被风吹到安南；鉴真所乘的第二船向北驶去。', 'The envoys’ ships put in at Okinawa. When they sailed again in the twelfth month, the first ship, carrying Fujiwara no Kiyokawa and Abe no Nakamaro, struck a rock and was later blown to Annam; Jianzhen’s, the second, headed north.'], null, { via: [[121.3, 31.6], [122.3, 31.2]], sea: true }),
       st(753, ['天宝十二载', 'Tianbao 12'], ['秋妻屋浦', 'Akimeya'], ['日本鹿儿岛坊津', 'Bonotsu, Kagoshima'], [130.2, 31.3],
         ['终达日本', 'Landfall at last'],
         ['十二月，六十六岁的盲眼鉴真在萨摩国秋妻屋浦登陆。前后十二年、六次东渡，同行者先后有三十六人死去，二百余人退出。', 'In the twelfth month the blind 66-year-old landed at Akimeya in Satsuma. In twelve years and six attempts thirty-six companions had died and over two hundred given up.'], null, { sea: true }),
@@ -714,7 +714,7 @@ export const EXTRA_JOURNEYS: Journey[] = [
         { via: [[130.3, 31.82], [130.5, 32.2], [130.62, 32.5], [130.71, 32.8], [130.52, 33.32]] }),
       st(754, ['天平胜宝六年', 'Tenpyō-shōhō 6'], ['奈良', 'Nara'], ['日本奈良', 'Nara, Japan'], [135.8, 34.68],
         ['东大寺授戒 · 唐招提寺', 'Ordinations at Tōdai-ji · Tōshōdai-ji'],
-        ['二月一日鉴真抵难波，四日进入平城京（奈良）。他在东大寺设坛为圣武上皇、光明皇太后及僧俗四百余人授戒，开日本律宗。他后来主持建造唐招提寺，传播建筑、雕塑、医药与书法，763年坐化于寺中，弟子为他塑的干漆夹纻像至今供奉。', 'He reached Naniwa on the first day of the second month and the capital, Nara, three days later. At Tōdai-ji he ordained the retired Emperor Shōmu and four hundred others, founding Japanese Ritsu. He built Tōshōdai-ji, taught building, sculpture and medicine, and died there in 763; his lacquer portrait is still enshrined.'],
+        ['二月一日鉴真抵难波，四日进入平城京（奈良）。他在东大寺设坛为圣武上皇、光明皇太后及僧俗四百余人授戒，开日本律宗。他后来主持建造唐招提寺，传播建筑、雕塑、医药与书法，763年坐化于寺中，弟子为他塑的干漆夹纻像至今供奉。', 'He reached Naniwa on the first day of the second month and the capital, Nara, three days later. At Tōdai-ji he ordained the retired Emperor Shōmu, the Empress Dowager Kōmyō and more than four hundred monks and laypeople, founding Japan’s Ritsu school. He later built Tōshōdai-ji, taught building, sculpture, medicine and calligraphy, and died there in 763; the dry-lacquer statue his disciples made of him is still enshrined there.'],
         ['「山川异域，风月同天。寄诸佛子，共结来缘。」——长屋王千袈裟偈', '“Mountains and rivers in different lands, yet wind and moon under the same sky. To all children of the Buddha, let us form bonds for the future.” — verse on Prince Nagaya’s robes'],
         // from 太宰府 to its port by 博多湾, by sea through the Kanmon strait and the Seto Inland Sea to 难波津, then
         // overland by 河内 to the capital (the Inland Sea is sea, though the coarse terrain may show parts of it as land)

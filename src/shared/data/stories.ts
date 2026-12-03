@@ -1066,7 +1066,7 @@ export const STORIES: Record<string, StoryStep[]> = {
     // shallow-draught gunboats (paddle steamers among them) take the forts and steam up the Hai River to Tianjin
     { do: 'fleet', model: 'frigate', style: 'paddle', dur: 1.8, color: '#566573', count: 3, pts: [[118.05, 38.95], [117.75, 38.97]] },
     { do: 'fx', lon: 117.7, lat: 38.97, fx: 'battle', dur: 2.5, par: true },
-    banner(117.7, 38.97, '大沽炮台', 'Dagu Forts', '#566573', lbl('1858年5月 · 炮台失陷', 'May 1858 · the forts fall')),
+    banner(117.7, 38.97, '大沽炮台', 'Dagu forts', '#566573', lbl('1858年5月 · 炮台失陷', 'May 1858 · the forts fall')),
     { do: 'fleet', model: 'frigate', style: 'paddle', dur: 2.5, color: '#566573', count: 3, pts: [[117.7, 38.98], [117.45, 39.03], [117.3, 39.1], [117.2, 39.13]], river: true },
     banner(117.2, 39.13, '《天津条约》', 'Treaties of Tianjin', '#7b241c', lbl('1858年6月', 'June 1858')),
     cap('1858年，联军攻陷大沽炮台，进逼天津，清政府被迫签订《天津条约》。', '1858: the allies take the Dagu forts and close on Tianjin; the Qing is forced to sign the Treaties of Tianjin.'),
@@ -1162,7 +1162,7 @@ export const STORIES: Record<string, StoryStep[]> = {
   baguo: [
     year(1900), title('义和团运动与八国联军侵华', 'Boxer Movement & Eight-Nation Alliance', '1900—1901年 · 廊坊阻击战 · 《辛丑条约》', '1900–1901 · Invasion of Beijing & the Boxer Protocol'),
     fly(117.1, 39.4, 16, 0.88),
-    cap('1900年夏，英、美、俄、日、法、德、意、奥八国联军由大沽口登陆进犯北京，义和团与清军在廊坊、天津浴血阻击。', 'Summer 1900: the Eight-Nation Alliance lands at Taku and marches on Beijing, met by fierce resistance at Langfang and Tianjin.'),
+    cap('1900年夏，英、美、俄、日、法、德、意、奥八国联军由大沽口登陆进犯北京，义和团与清军在廊坊、天津浴血阻击。', 'Summer 1900: the Eight-Nation Alliance lands at Dagu and marches on Beijing, met by fierce resistance at Langfang and Tianjin.'),
     { do: 'army', pts: [[117.7, 38.98], [117.2, 39.13], [116.7, 39.52]], color: '#566573', dur: 3.5, count: 32, unit: 'mixed', label: lbl('八国联军', 'Eight-Nation Alliance') },
     { do: 'clash', lon: 116.7, lat: 39.52, a: RED, b: '#566573', winner: 'a', angle: 140, dur: 4.5, count: 24, labels: [lbl('义和团与清军', 'Boxers & Qing'), lbl('西摩尔联军', 'Seymour Column')] },
     banner(116.7, 39.52, '廊坊大捷', 'Battle of Langfang', RED, lbl('挫败西摩尔联军', 'Seymour expedition forced back')),

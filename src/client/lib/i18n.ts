@@ -392,7 +392,7 @@ const S = {
   qLowNote: { zh: '较低分辨率、30 帧，地形细节和部分特效从简；地图静止时每秒只画几帧。适合没有显卡加速的电脑，也更省电。', en: 'Lower resolution at 30 fps, with simpler terrain detail and fewer effects; when the map is still it draws only a few frames a second. Suits computers without graphics acceleration and saves battery.' },
   qAuto: { zh: '已根据这台设备自动选择。', en: 'Chosen automatically for this device.' },
   qReload: { zh: '切换后页面会重新载入。', en: 'Switching reloads the page.' },
-  qHighNote: { zh: '全分辨率与细节；地图静止时也会降低帧率以节省电量。', en: 'Full resolution and detail; the frame rate still drops while the map is still.' },
+  qHighNote: { zh: '全分辨率与细节；地图静止时也会降低帧率以节省电量。', en: 'Full resolution and detail; the frame rate drops while the map is idle, to save battery.' },
   details: { zh: '时期详情', en: 'Period details' },
   pPolities: { zh: '并立政权', en: 'Polities' },
   pPolUnit: { zh: '面积 · 平方千米', en: 'Area · km²' },
