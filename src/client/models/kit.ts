@@ -109,37 +109,39 @@ function hashEventStyle(s: string): number {
 }
 
 function addEventAccent(gp: THREE.Group, recipe: ModelRecipe, rawStyle: string): void {
-  if (rawStyle === 'nanxun') {
+  // a chronicle event's style is `<style>__<event id>` (a 1884 or 1895 navy row borrows the 甲午 funnels)
+  const key = rawStyle.split('__')[0];
+  if (key === 'nanxun') {
     // 1992 Southern Tour: gilded Guomao Revolving Restaurant crown & reform arch
     box(gp, '#d6a840', 0.04, 0.49, -0.04, 0.08, 0.022, 0.08);
     box(gp, '#b91c1c', 0, 0.04, 0.34, 0.16, 0.035, 0.014);
-  } else if (rawStyle === 'muye') {
+  } else if (key === 'muye') {
     // -1046 Battle of Muye: King Wu's white-feathered command standard (白旄) & bronze battle-axe
     box(gp, '#4a3222', -0.24, 0.02, 0.18, 0.01, 0.38, 0.01);
     cone(gp, '#f3efe6', -0.24, 0.38, 0.18, 0.032, 0.09, 8);
-  } else if (rawStyle === 'dujiang') {
+  } else if (key === 'dujiang') {
     // 1949 Yangtze Crossing Campaign: red PLA assault banner & sandbag breastwork at bow
     box(gp, '#4a3222', 0, 0.08, 0.06, 0.01, 0.34, 0.01);
     box(gp, '#c81e1e', 0.055, 0.36, 0.06, 0.1, 0.065, 0.006);
     box(gp, '#bfa980', 0, 0.09, 0.24, 0.14, 0.032, 0.045);
-  } else if (rawStyle === 'wto') {
+  } else if (key === 'wto') {
     // 2001 WTO accession: intermodal shipping containers on deck
     box(gp, '#1d4ed8', -0.04, 0.14, 0.02, 0.06, 0.045, 0.11);
     box(gp, '#b91c1c', 0.03, 0.14, 0.02, 0.06, 0.045, 0.11);
     box(gp, '#d97706', -0.005, 0.185, 0.02, 0.06, 0.045, 0.11);
-  } else if (rawStyle === 'qijiguang') {
+  } else if (key === 'qijiguang') {
     // 1561 Qi Jiguang anti-wokou flagship: golden Qi banner & bamboo langxian rack
     box(gp, '#d6a840', -0.06, 0.32, -0.04, 0.085, 0.06, 0.006);
     box(gp, '#8a6a3a', 0.08, 0.14, 0.08, 0.02, 0.16, 0.09);
-  } else if (rawStyle === 'zheng_chenggong') {
+  } else if (key === 'zheng_chenggong') {
     // 1662 Koxinga recovery of Taiwan: crimson Zheng standard & bronze bow cannon
     box(gp, '#991b1b', 0.06, 0.34, -0.02, 0.09, 0.07, 0.006);
     box(gp, '#7a5c32', 0, 0.13, 0.24, 0.026, 0.026, 0.09);
-  } else if (rawStyle === 'opium_war') {
-    // 1840 Opium War: coastal stone fort parapet & iron cannon
+  } else if (key === 'opium_war') {
+    // 1840 Opium War: the 虎门 coastal fort's stone parapet with a second iron gun beside the Qing cannon
     box(gp, '#78716c', -0.26, 0.03, 0.2, 0.12, 0.055, 0.08);
     box(gp, '#27272a', -0.26, 0.085, 0.22, 0.024, 0.024, 0.08);
-  } else if (rawStyle === 'jiawu') {
+  } else if (key === 'jiawu') {
     // 1894 Beiyang Fleet ironclad: twin ochre steam funnels
     box(gp, '#d97706', 0, 0.2, 0.04, 0.042, 0.14, 0.042);
     box(gp, '#d97706', 0, 0.2, -0.05, 0.042, 0.14, 0.042);

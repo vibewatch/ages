@@ -169,28 +169,52 @@ export function regionalReignsAt(y: Year): { regime: I18n; reign: Reign }[] {
 const near = (a: { lon: number; lat: number }, b: { lon: number; lat: number }, d: number) => Math.abs(a.lon - b.lon) < d && Math.abs(a.lat - b.lat) < d;
 
 /** Classifies a chronicle headline. */
-function kindOf(zh: string, year: Year): EventKind {
+export function kindOf(zh: string, year: Year): EventKind {
   if (year >= 1840 && /革命|起义|运动|共产党|红军|长征|解放|武装/.test(zh)) return 'revolution';
   if (/之战|战役|之役|大战|会战|攻|伐|破|围|灭|征|叛|起兵|兵变|兵败|陷落|屠城|击败|入侵|反击|北伐|南征|西征|东征|平定|讨/.test(zh)) return 'war';
   if (/变法|改革|新政|改制|均田|两税|一条鞭|摊丁|科举|废除|推行|颁布|颁行|律|制度|改土归流|设.{0,4}(都护|行省|郡县)/.test(zh)) return 'reform';
   if (/历法|算|天文|发明|印刷|造纸|火药|指南|地动|医|本草|农书|天工|水运仪|测量/.test(zh)) return 'science';
-  if (/和亲|出使|使团|结盟|会盟|和议|和约|朝贡|册封|条约|互市|通好|遣使|求和|入贡/.test(zh)) return 'diplomacy';
-  if (/运河|漕|盐|铁|丝路|商|贸|市舶|钱|币|茶|屯田|开垦|水利|堰|渠|港/.test(zh)) return 'economy';
+  if (/和亲|出使|使团|结盟|会盟|和议|和约|朝贡|册封|条约|互市|通好|遣使|求和|入贡|外交关系|建交|联合声明/.test(zh)) return 'diplomacy';
+  if (/运河|漕|盐|铁|丝路|商|贸|市舶|钱|币|茶|屯田|开垦|水利|堰|渠|(?<!香)港/.test(zh)) return 'economy'; // a port, not 香港
   if (/著|撰|编|诗|书法|画|佛|道教|儒|寺|石窟|经|学|书院|戏|乐|史记|典|文/.test(zh)) return 'culture';
   return 'politics';
 }
 
-function modelOf(zh: string, kind: EventKind, year: Year): ModelRecipe | undefined {
-  const k = (kind2: string): ModelRecipe => ({ kind: kind2, year });
-  if (/水师|舰|(?<!淮)海战|海军|(?<!飞)船|舟|下西洋|航海/.test(zh)) // not 淮海战役 or a 飞船 (spacecraft) return k(year >= 1840 ? 'warship' : kind === 'war' ? 'fireship' : 'junk'); // no wooden junk for a modern navy
+/**
+ * The model for a chronicle headline. Keyword rules carry year guards so no model appears before its age (no stone-arch
+ * bridge for a 1957 steel bridge, no wooden galley for an aircraft carrier, no 人民英雄纪念碑 for a Qing accession) and
+ * skip names that merely contain a keyword (淮海战役, 神舟 飞船, 陈桥/瓦桥, 关羽/关中/关东, 大秦寺).
+ */
+export function modelOf(zh: string, kind: EventKind, year: Year): ModelRecipe | undefined {
+  const k = (kind2: string, style?: string): ModelRecipe => (style ? { kind: kind2, year, style } : { kind: kind2, year });
+  // space flight first (神舟 contains 舟, 飞船 contains 船); the Long March 1 for 1970, the 2F otherwise
+  if (year >= 1960 && /神舟|嫦娥|飞船|卫星|航天|火箭|探月|空间站/.test(zh)) return k('rocket', /神舟|载人/.test(zh) ? 'shenzhou' : year < 1990 ? 'launch' : 'cz2f');
+  if (year >= 1861 && /船政局|制造局|制造总局|军械所|机器局/.test(zh)) return k('factory', 'jiangnan'); // Qing arsenals and shipyards
+  if (year >= 1950 && /汽车/.test(zh)) return k('factory', 'faw');
+  if (year >= 1950 && /油田/.test(zh)) return k('factory', 'daqing');
+  if (year >= 1876 && /铁路/.test(zh)) return k('train', year >= 1990 ? 'crh' : undefined); // steam before then
+  if (year >= 1950 && /水利枢纽|大坝|水电站/.test(zh)) return k('dam');
+  if (year >= 1950 && /奥运/.test(zh)) return k('stadium');
+  if (year >= 1979 && /世博会|博览会|经济特区|浦东/.test(zh)) return k('skyline', /深圳|经济特区/.test(zh) ? 'shenzhen' : undefined);
+  if (/水师|舰|(?<!淮)海战|海军|(?<!飞)船|(?<!神)舟|下西洋|航海|出海|市舶/.test(zh)) {
+    // every ship model is wooden (楼船 galley, fire ship, 福船 junk, river boat): an ironclad navy (1860s–1940s) borrows
+    // the 甲午 galley with steam funnels; nothing for a modern navy (辽宁舰) or a steamship company (招商局)
+    if (year >= 1840) return year < 1950 && /舰队|水师|海战|海军/.test(zh) ? k('warship', 'jiawu') : undefined;
+    if (kind === 'war') return k(/焚|火/.test(zh) ? 'fireship' : year < 1100 ? 'warship' : 'junk');
+    return k(/漕|渡江|渡河/.test(zh) ? 'boat' : 'junk');
+  }
   if (/长城|筑城|城墙/.test(zh)) return k('wall');
-  if (/桥/.test(zh)) return k('bridge');
+  if (/卢沟桥/.test(zh)) return k('bridge', 'lugou');
+  if (year < 1840 && /(?<![陈瓦])桥/.test(zh)) return k('bridge'); // the 赵州桥 stone arch; 陈桥(驿) and 瓦桥(关) are place names
   if (/运河|渠|堰/.test(zh)) return k('weir');
-  if (/寺|佛|塔|石窟/.test(zh)) return k('pagoda');
-  if (/关/.test(zh) && kind === 'war') return k('gate');
-  if (kind === 'war') return k(year >= 1840 ? 'cannon' : /骑|匈奴|突厥|蒙古|契丹|女真/.test(zh) ? 'rider' : 'army');
-  if (/称帝|即位|建立|建国|定都|迁都|登基|立国|开国/.test(zh)) return k(year >= 1840 ? 'monument' : 'palace');
-  if (kind === 'culture' || kind === 'science' || kind === 'reform') return k('scroll');
+  if (/(?<!大秦)寺|佛|塔|石窟/.test(zh)) return k('pagoda'); // 大秦寺 was a Nestorian church
+  if (kind === 'war' && /(?<![海机])关(?![中东西羽系税])|瓦桥/.test(zh)) return k('gate'); // a pass, not 关中/关东/关羽/海关
+  if (kind === 'war') {
+    if (year >= 1912) return k('cannon', 'field'); // a modern field gun, not the Qing 红衣大炮
+    return k(year >= 1840 ? 'cannon' : /骑|匈奴|突厥|蒙古|契丹|女真/.test(zh) ? 'rider' : 'army');
+  }
+  if (kind !== 'diplomacy' && /称帝|即位|建立|建国|定都|迁都|登基|立国|开国/.test(zh)) return year < 1912 ? k('palace') : undefined;
+  if (kind === 'culture' || kind === 'reform' || (kind === 'science' && year < 1900)) return k('scroll');
   if (/丝路|西域|商队/.test(zh)) return k('camel');
   if (kind === 'diplomacy') return k('flag');
   return undefined;
