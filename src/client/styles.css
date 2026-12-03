@@ -581,9 +581,9 @@ b.w { font-family: 'Linux Libertine', 'Times New Roman', serif; font-weight: 700
 /* 历史课堂 — the lesson player: kicker + title, step text, then the 随堂检测 options; sticky nav at the foot */
 .ls-head { position: relative; align-items: flex-start; }
 .ls-t { flex: 1; min-width: 0; }
-.ls-k { display: block; font-size: var(--t-2xs); font-weight: 600; color: var(--zhu-ink); }
+.ls-k { display: block; font-size: var(--t-xs); font-weight: 600; color: var(--zhu-ink); }
 .view-head .ls-t h2 { margin-top: 2px; font-size: var(--t-m); line-height: 1.35; }
-.ls-n { flex: none; margin-top: 6px; font-size: var(--t-2xs); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.ls-n { flex: none; margin-top: 6px; font-size: var(--t-xs); color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .ls-prog { position: absolute; left: 16px; right: 16px; bottom: 0; height: 2px; background: linear-gradient(90deg, var(--zhu) calc(var(--p) * 100%), var(--well-2) 0); transition: background .3s; }
 .ls-body { padding-top: 12px; }
 .ls-y { margin: 0 0 2px; font-size: var(--t-xs); font-weight: 600; color: var(--zhu-ink); font-variant-numeric: tabular-nums; }
@@ -1251,7 +1251,7 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 .pl-head > .ic { width: 18px; height: 18px; flex: none; fill: var(--ink-3); }
 .pl-n {
   flex: none; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; font-style: normal; font-size: var(--t-s); font-weight: 800;
-  color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 55%, transparent);
+  color: var(--c-tx, var(--c)); background: color-mix(in srgb, var(--c) 14%, transparent); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 55%, transparent);
 }
 .pl-n.done { color: #fff; background: var(--ok); box-shadow: none; }
 .pl-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -1346,6 +1346,10 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 :root[data-map=ink] .badge.star, :root[data-map=ink] .src-prov.schematic { color: var(--gold-ink); }
 :root[data-map=ink] .src-prov.imported { color: var(--link); }
 :root[data-map=ink] .hits .ty-person { color: #d79a72; }
+/* era colours as text (lib/contrast.ts: --c-tx on the light panels, --c-tx-d on this one, both AA) */
+:root[data-map=ink] .tl-era { color: var(--c-tx-d, var(--ink)); }
+:root[data-map=ink] .an-era-n, :root[data-map=ink] .pl-n:not(.done) { color: var(--c-tx-d, var(--c)); }
+:root[data-map=ink] .ep-k { color: var(--c-tx-d, var(--zhu-ink)); }
 
 
 
@@ -1561,6 +1565,15 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 /* a 1080p projector or large monitor: a wider column and one step up the type scale, so text reads at a distance */
 @media (min-width: 1800px) and (min-height: 1000px) {
   :root { --cw: 460px; --t-2xs: 12px; --t-xs: 13px; --t-s: 15px; --t-m: 16px; --t-l: 18px; --t-xl: 22px; --t-2xl: 30px; }
+  /* the map's names a step up too (place, river and region names; polity names by their size class) */
+  .labels { --fs-place: 15px; --fs-cap: 17px; --fs-1: 15px; --fs-2: 14px; --fs-3: 13px; }
+  .polity.s-xl { font-size: 30px; }
+  .polity.s-l { font-size: 22px; }
+  .polity.s-m { font-size: 16px; }
+  .polity.s-s { font-size: 14px; }
+  /* the card's small print (year and place line, type, badges, figures) at the readable small size */
+  .eyebrow, .type-chip, .cat-idx, .cat-idx small, .badge, .stats dt { font-size: var(--t-xs); }
+  .card h2 { font-size: 20px; }
 }
 
 .brand { display: flex; align-items: center; gap: 7px; font-size: var(--t-xs); color: var(--ink-2); white-space: nowrap; }
@@ -1591,7 +1604,7 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 .col-now { flex: none; padding: 4px 12px 8px 14px; }
 .tl-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 8px; margin: 0; padding: 0; background: none; box-shadow: none; pointer-events: auto; }
 .tl-now { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; min-width: 0; }
-.tl-era { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 0; font: 700 21px/1.15 var(--serif); letter-spacing: .06em; color: var(--c, var(--ink)); white-space: nowrap; }
+.tl-era { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 0; font: 700 21px/1.15 var(--serif); letter-spacing: .06em; color: var(--c-tx, var(--ink)); white-space: nowrap; }
 .tl-year { margin: 0; font-size: 26px; font-weight: 600; line-height: 1.1; letter-spacing: -.01em; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); pointer-events: none; }
 .tl-ruler { grid-column: 1 / -1; margin-top: 3px; font-size: var(--t-xs); color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .tl-ctl { grid-row: 1; grid-column: 2; display: flex; align-items: center; gap: 1px; margin: 0; }
@@ -1625,7 +1638,9 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 .an-thumb { position: absolute; left: 0; right: 0; background: rgba(255, 255, 255, .3); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .9); pointer-events: none; }
 .an-ruler-now { position: absolute; left: 0; right: 0; height: 2px; margin-top: -1px; background: var(--zhu); pointer-events: none; }
 .an-chaps { position: absolute; left: 22px; top: 0; bottom: 0; width: 18px; pointer-events: none; }
-.an-chaps .tl-ch { position: absolute; left: 3px; width: 14px; height: 14px; margin-top: -7px; border: 0; padding: 0; border-radius: 50%; font-size: 8.5px; font-weight: 700; line-height: 14px; text-align: center; background: var(--panel-solid); color: var(--ink-3); box-shadow: 0 0 0 1px var(--rule-2); pointer-events: auto; }
+.an-chaps .tl-ch { position: absolute; left: 0; width: 18px; height: 18px; margin-top: -9px; border: 0; padding: 0; border-radius: 50%; justify-content: center; font-size: var(--t-2xs); font-weight: 700; line-height: 18px; text-align: center; background: var(--panel-solid); color: var(--ink-2); box-shadow: 0 0 0 1px var(--rule-2); pointer-events: auto; overflow: visible; }
+/* (a slightly larger hit area than the disc; annals.ts keeps discs CHAP_DISC + 2 px apart) */
+.an-chaps .tl-ch::before { content: ''; position: absolute; inset: -2px -2px; border-radius: 50%; }
 .an-chaps .tl-ch:hover, .an-chaps .tl-ch.here { color: var(--zhu-ink); box-shadow: 0 0 0 1.5px var(--zhu); }
 .an-chaps .tl-ch.cur { color: #fff; background: var(--zhu); box-shadow: none; }
 .an-stream { position: absolute; inset: 0 0 0 40px; overflow-y: auto; overflow-anchor: none; overscroll-behavior: contain; container-type: size; outline: none; }
@@ -1638,7 +1653,7 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 .an-era { padding: 0 12px 16px 6px; }
 .an-era-h { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; padding: 16px 0 4px; }
 .an-era-h h2 { margin: 0; }
-.an-era-n { border: 0; background: none; padding: 0; font: 700 25px/1.1 var(--serif); letter-spacing: .08em; color: var(--c); cursor: pointer; }
+.an-era-n { border: 0; background: none; padding: 0; font: 700 25px/1.1 var(--serif); letter-spacing: .08em; color: var(--c-tx, var(--c)); cursor: pointer; }
 .an-era-n:hover { text-decoration: underline 2px; text-underline-offset: 5px; }
 .an-era-h span { font-size: var(--t-xs); color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .an-era-h.now .an-era-n { text-decoration: underline 2px var(--zhu); text-underline-offset: 5px; }
@@ -1725,7 +1740,7 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 .an-eps-k { margin: 0 0 4px; font-size: var(--t-2xs); font-weight: 700; letter-spacing: .08em; color: var(--ink-3); }
 .an-ep { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; width: 100%; margin: 0 0 2px; padding: 7px 8px 7px 4px; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; }
 .an-ep:hover { background: var(--zhu-fill); }
-.an-ep-n { width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; font-size: 11px; line-height: 20px; text-align: center; color: #fff; background: var(--c, var(--zhu)); }
+.an-ep-n { width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; font-size: 11px; line-height: 20px; text-align: center; color: #fff; background: var(--c-tx, var(--c, var(--zhu))); }
 .an-ep-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .an-ep-t strong { font: 700 15px/1.35 var(--serif); letter-spacing: .02em; color: var(--ink); }
 .an-ep-t small { font-size: var(--t-xs); line-height: 1.5; color: var(--ink-2); }
@@ -1734,7 +1749,7 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 .episode { display: flex; flex-direction: column; background: var(--panel-solid); }
 .ep-head { display: block; padding: 10px 14px 10px; border-bottom: 1px solid var(--rule); }
 .ep-top { display: flex; align-items: center; gap: 8px; }
-.ep-k { font-size: var(--t-xs); font-weight: 700; letter-spacing: .06em; color: color-mix(in srgb, var(--c, var(--zhu)) 80%, #000); }
+.ep-k { font-size: var(--t-xs); font-weight: 700; letter-spacing: .06em; color: var(--c-tx, var(--zhu-ink)); }
 .ep-span { flex: 1; font-size: var(--t-xs); color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .ep-head .ep-x { width: 28px; height: 28px; margin-right: -6px; }
 .view-head h2.ep-title { margin: 2px 0 0; font: 700 23px/1.25 var(--serif); letter-spacing: .04em; }

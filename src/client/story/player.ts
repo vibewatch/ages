@@ -77,9 +77,12 @@ export class StoryPlayer {
         a.setYear(st.year);
         this.hooks.onYear(st.year);
         return;
-      case 'fly':
+      case 'fly': {
         fx.dustOfAges(st.lon, st.lat, Math.min(18, Math.max(8, (st.dist ?? 24) * 0.45)), 0.5);
-        return a.flyTo({ lon: st.lon, lat: st.lat - (st.dist ?? 24) * 0.04, dist: st.dist ?? 24, tilt: st.tilt ?? 0.9 }, (st.dur ?? 2) / sp());
+        // (on a narrow free map, as on a phone, the shot pulls back to keep its width of land in view)
+        const dist = a.view.fitWidth(st.dist ?? 24);
+        return a.flyTo({ lon: st.lon, lat: st.lat - dist * 0.04, dist, tilt: st.tilt ?? 0.9 }, (st.dur ?? 2) / sp());
+      }
       case 'caption': {
         const text = tr(st.text, L);
         this.hooks.onCaption(text, nextCap(), caps);

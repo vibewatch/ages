@@ -4,6 +4,7 @@ import { EVENT, hasStory } from '../../shared/data/events.ts';
 import { tr } from '../../shared/data/i18n.ts';
 import type { Episode, EpisodeBeat, HistEvent, Year } from '../../shared/data/types.ts';
 import { formatYear } from '../../shared/lib/timeline.ts';
+import { inkVars } from '../lib/contrast.ts';
 import { lang, t, type Key } from '../lib/i18n.ts';
 import { fill, h, iconBtn, langBtn } from './dom.ts';
 import { bookShort } from './lesson.ts';
@@ -254,7 +255,7 @@ export class EpisodeView {
     const k = mine.indexOf(ep) + 1;
     fill(this.head,
       h('div', { class: 'ep-top' },
-        h('small', { class: 'ep-k', style: era ? `--c:${era.color}` : '', text: t('epKicker', { era: era ? tr(era.name, L) : '', k }) }),
+        h('small', { class: 'ep-k', style: era ? inkVars(era.color) : '', text: t('epKicker', { era: era ? tr(era.name, L) : '', k }) }),
         h('span', { class: 'ep-span', text: SPAN(ep.span) }),
         langBtn('hd-lang'),
         iconBtn('close', t('close'), () => this.stop(), 'ep-x')),

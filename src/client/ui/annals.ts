@@ -6,6 +6,7 @@ import { EVENTS } from '../../shared/data/events.ts';
 import { tr } from '../../shared/data/i18n.ts';
 import type { Episode, Era, HistEvent, Year } from '../../shared/data/types.ts';
 import { clampYear, eraAt, formatYear, rulerAt, YEAR_MAX } from '../../shared/lib/timeline.ts';
+import { inkVars, readableOn, PANEL_DARK, PANEL_LIGHT } from '../lib/contrast.ts';
 import { kindName, lang, t } from '../lib/i18n.ts';
 import { load, save } from '../lib/storage.ts';
 import { h, iconBtn, setIcon } from './dom.ts';
@@ -22,6 +23,8 @@ const PLAY_PX_S = 42, PLAY_MAX_DT = 0.1;
 /** a row brought to the "now" line sits this many px above it (so the line crosses it) */
 const LINE_NUDGE = 4;
 /** the "now" line's height (% of the stream) when `--line-n` is unset */
+/** the chapter discs' size (px; .an-chaps .tl-ch in styles.css) */
+const CHAP_DISC = 18;
 const LINE_N_DEFAULT = 30;
 const SPEEDS = [0.5, 1, 2];
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
@@ -152,7 +155,7 @@ export class Annals {
       const head = h('header', { class: 'an-era-h' },
         h('h2', {}, h('button', { type: 'button', class: 'an-era-n', text: tr(era.name, lang), onclick: () => this.onEra(era.id) })),
         h('span', { text: `${formatYear(era.start, lang)} – ${era.end >= YEAR_MAX ? '' : formatYear(era.end, lang)}` }));
-      const sec = h('section', { class: 'an-era', style: `--c:${era.color}`, 'data-era': era.id }, head,
+      const sec = h('section', { class: 'an-era', style: `--c:${era.color};${inkVars(era.color)}`, 'data-era': era.id }, head,
         era.summary ? h('p', { class: 'an-era-sum', text: tr(era.summary, lang) }) : null,
         this.episodes(era));
       this.rows.push({ year: era.start, el: head, era, top: 0 });
@@ -236,12 +239,15 @@ export class Annals {
       if (hgt * rh < name.length * (lang === 'zh' ? 13 : 7) + 8) seg.firstElementChild!.remove();
       return seg;
     }));
-    // the chapter numbers beside the ruler, at their first year (chapter 1, at the very top, is kept whole: its
-    // 14px disc is centred on the point, and the column clips it)
-    for (const b of this.chaps.children as HTMLCollectionOf<HTMLElement>) {
-      const c = CHAPTERS.find(x => x.id === b.dataset.tlChapter)!;
-      b.style.top = `clamp(7px, ${(this.topOf(c.span[0]) / H) * 100}%, calc(100% - 7px))`;
-    }
+    // the chapter numbers beside the ruler, at their first year, kept whole inside the column and never on top of one
+    // another: where chapters crowd (the first two share a sliver of the stream) a disc moves down just enough to clear
+    // the one above, and from the foot back up if that runs out of room
+    const discs = [...this.chaps.children as HTMLCollectionOf<HTMLElement>];
+    const r = CHAP_DISC / 2, gap = Math.min(CHAP_DISC + 2, (rh - CHAP_DISC) / Math.max(1, discs.length - 1));
+    const at = discs.map(b => (this.topOf(CHAPTERS.find(x => x.id === b.dataset.tlChapter)!.span[0]) / H) * rh);
+    for (let i = 0; i < at.length; i++) at[i] = Math.max(at[i], i ? at[i - 1] + gap : r);
+    for (let i = at.length - 1; i >= 0; i--) at[i] = Math.min(at[i], i < at.length - 1 ? at[i + 1] - gap : rh - r);
+    discs.forEach((b, i) => { b.style.top = `${Math.max(r, at[i]).toFixed(1)}px`; });
     // (scrollTo paints the ruler too)
     if (keep) this.scrollTo(this.year); else this.paintRuler();
   }
@@ -444,7 +450,10 @@ export class Annals {
     if (era?.id !== this.lastEraId) {
       this.lastEraId = era?.id;
       this.eraEl.textContent = era ? tr(era.name, lang) : '';
-      this.eraEl.style.setProperty('--c', era?.color ?? '#888');
+      // (the title is text: the era colour darkened, or on the dark panel lightened, to AA contrast)
+      const c = era?.color ?? '#888';
+      this.eraEl.style.setProperty('--c-tx', readableOn(c, PANEL_LIGHT));
+      this.eraEl.style.setProperty('--c-tx-d', readableOn(c, [PANEL_DARK]));
       this.eraEl.hidden = !era;
     }
     const here = chapterAt(y).id;

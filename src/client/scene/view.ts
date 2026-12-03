@@ -132,6 +132,17 @@ export class View {
     return { w: Math.max(1, this.cssW - 2 * Math.max(0, this.inset.tx)), h: Math.max(1, this.cssH - 2 * Math.max(0, this.inset.ty)) };
   }
 
+  /**
+   * A distance for a shot composed on a wide screen, pulled back where the free part of the map is narrower (a phone
+   * in portrait, or under its sheet): the same width of land stays in view, so a destination east or west of the
+   * centre is not cut off at the edge. Never closer than asked; at most ×1.8.
+   */
+  fitWidth(dist: number): number {
+    // tan of half the free area's horizontal view, against the 1440×900 desktop the stories are composed on (≈0.36)
+    const half = (this.free.w / Math.max(1, this.cssH)) * Math.tan(THREE.MathUtils.degToRad(this.camera.fov) / 2);
+    return dist * Math.min(1.8, Math.max(1, 0.36 / Math.max(0.05, half)));
+  }
+
   /** Keeps the scene centred in the screen area not covered by `left` / `right` / `bottom` px of UI panels. */
   setInset(left: number, right: number, bottom: number): void {
     const tx = (Math.max(0, right) - Math.max(0, left)) / 2;

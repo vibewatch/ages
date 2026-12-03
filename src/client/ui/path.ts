@@ -8,6 +8,7 @@ import { BOOKS } from '../../shared/data/curriculum.ts';
 import type { Book, Episode, HistEvent, Lesson, Year } from '../../shared/data/types.ts';
 import { dueToday, level, score, summarize, type Level } from '../../shared/lib/mastery.ts';
 import { formatYear } from '../../shared/lib/timeline.ts';
+import { inkVars } from '../lib/contrast.ts';
 import { lang, t } from '../lib/i18n.ts';
 import { load, save, type Progress } from '../lib/storage.ts';
 import { h, icon, iconBtn } from './dom.ts';
@@ -235,7 +236,7 @@ export class PathView {
     const fin = this.finished(c);
     const isOpen = this.openId === c.id;
     const here = this.here === c;
-    const color = ERAS.find(e => e.id === c.eras[0])?.color ?? 'var(--zhu)';
+    const color = ERAS.find(e => e.id === c.eras[0])?.color;
     const years = `${formatYear(c.span[0], L, { short: true })} – ${c.span[1] >= 2025 ? t('pathToday') : formatYear(c.span[1], L, { short: true })}`;
     const head = h('button', {
       type: 'button', class: 'pl-head', 'aria-expanded': String(isOpen), 'data-chapter': c.id,
@@ -255,7 +256,7 @@ export class PathView {
       here ? h('em', { class: 'pl-here', text: t('pathHere') }) : null,
       !fin && (m > 1 || n > 0) ? h('span', { class: 'pl-frac', text: `${n}/${m}` }) : null,
       icon(isOpen ? 'up' : 'down'));
-    const li = h('li', { class: 'pl' + (isOpen ? ' open' : '') + (here ? ' here' : ''), style: `--c:${color}` }, head);
+    const li = h('li', { class: 'pl' + (isOpen ? ' open' : '') + (here ? ' here' : ''), style: color ? `--c:${color};${inkVars(color)}` : '--c:var(--zhu)' }, head);
     if (!isOpen) return li;
     const keys = c.keys.map(id => EVENT.get(id)).filter((e): e is HistEvent => !!e);
     const story = this.opening(c);
