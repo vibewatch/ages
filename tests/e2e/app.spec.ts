@@ -92,6 +92,35 @@ test.describe('Ages atlas', () => {
     }
     await page.locator('.b-lang').tap();
     await expect(page.locator('.b-lang')).toHaveText('EN');
+
+    // a lesson's check (随堂检测) on a 390×844 phone: every option of a question is in view without scrolling, and
+    // an answer's verdict comes into view
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.evaluate(() => { location.hash = 'lesson=g7a-3&lang=zh'; });
+    const ls = page.locator('[data-testid=lesson]');
+    await expect(ls).toBeVisible();
+    while (await ls.locator('.ls-h, [data-testid=lesson-recall]').count()) await ls.locator('[data-act=next]').click();
+    await expect(ls.locator('.ls-q')).toBeVisible();
+    await page.locator('.app-col').evaluate(el => Promise.all(el.getAnimations({ subtree: true }).map(a => a.finished)));
+    let seen = 0;
+    for (let i = 0; i < 4; i++) {
+      await expect(ls.locator('.ls-q')).toBeVisible();
+      const opts = ls.locator('.ls-opts .ls-opt');
+      const n = await opts.count();
+      if (!n) break; // a question answered on the map
+      for (let k = 0; k < n; k++) await expect(opts.nth(k), `question ${i + 1}, option ${k + 1} in view`).toBeInViewport({ ratio: 1 });
+      seen++;
+      if (await ls.locator('[data-act=check]').count()) {
+        const open = ls.locator('.ls-opts .ls-opt:not([disabled])');
+        while (await open.count()) await open.first().tap();
+        await ls.locator('[data-act=check]').tap();
+      } else {
+        await opts.first().tap();
+      }
+      await expect(ls.locator('.ls-res')).toBeInViewport();
+      await ls.locator('[data-act=next]').tap();
+    }
+    expect(seen).toBeGreaterThan(0);
   });
 
   test('boots into the map and switches between English and Chinese', async ({ page }) => {
@@ -693,6 +722,14 @@ test.describe('Ages atlas', () => {
     expect(await page.evaluate(() => (window as any).__atlas.classroom.list.items.some((x: any) => x.id === 'qin_unify'))).toBe(true);
     await add.click();
     expect(await page.evaluate(() => (window as any).__atlas.classroom.list.items.some((x: any) => x.id === 'qin_unify'))).toBe(false);
+    // a lesson link followed with the classroom open: the dialog closes and the lesson is not left under it
+    await page.evaluate(() => (window as any).__atlas.classroom.toggle(true));
+    await expect(dlg).toBeVisible();
+    await page.evaluate(() => { location.hash = 'lesson=ch5-1&lang=en'; });
+    await expect(page.locator('[data-testid=lesson]')).toBeVisible();
+    await expect(dlg).toBeHidden();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('[data-testid=lesson]')).toBeHidden();
     expect(errs).toEqual([]);
 
     // the shared link opens the same playlist for someone else
@@ -767,6 +804,11 @@ test.describe('Ages atlas', () => {
     await q.fill("Xi'an");
     // the city first, ahead of the 西安事变 that starts with its name and of people named Xiang/Xian
     await expect.poll(async () => (await hits())[0]).toBe('place:西安');
+    // new-era events by their everyday names
+    await q.fill('十八大');
+    await expect.poll(async () => (await hits())[0]).toBe('event:中共十八大');
+    await q.fill('港珠澳');
+    await expect.poll(async () => (await hits())[0]).toBe('event:港珠澳大桥通车');
     expect(await csp()).toEqual([]);
     expect(errs).toEqual([]);
   });
@@ -864,6 +906,28 @@ test.describe('Ages atlas', () => {
     await page.evaluate(() => { const v = (window as any).__atlas.atlas.view; v.camera.position.x += 0.5; v.controls.target.x += 0.5; });
     await expect.poll(() => page.evaluate(x => Math.abs((window as any).__atlas.atlas.view.camera.position.x - x), cameraX)).toBeGreaterThan(0.1);
     await expect(tip).toBeHidden();
+    expect(errs).toEqual([]);
+
+    // a journey with sea legs (郑和: 刘家港 → 长乐 by sea) sails through one cleanly: the sea runs are recorded as they
+    // start and finish (fx.route is wrapped), and the story runs faster than real time
+    await page.evaluate(() => {
+      const w = window as any, fx = w.__atlas.atlas.fx, route = fx.route.bind(fx);
+      w.__sea = { kinds: [], done: 0 };
+      fx.route = (o: { sea?: boolean; model?: { kind: string; mount?: string } }, layer?: unknown) => {
+        const p = route(o, layer);
+        if (o.sea) { w.__sea.kinds.push(`${o.model?.kind}:${o.model?.mount ?? ''}`); p.then(() => w.__sea.done++); }
+        return p;
+      };
+    });
+    await page.evaluate(() => { location.hash = 'j=zhenghe&lang=zh'; });
+    await expect.poll(() => page.evaluate(() => (window as any).__atlas.player.state)).toBe('playing');
+    await page.evaluate(() => { (window as any).__atlas.player.speed = 3; });
+    await expect.poll(() => page.evaluate(() => (window as any).__sea.done), { timeout: 120_000 }).toBeGreaterThan(0);
+    // (on the water in a vessel, never on a land mount: 郑和's figure keeps his boat)
+    expect(await page.evaluate(() => (window as any).__sea.kinds[0])).toBe('traveller:boat');
+    expect(await page.evaluate(() => (window as any).__atlas.player.state)).toBe('playing');
+    await page.locator('.caption [aria-label=停止]').click();
+    await expect.poll(() => page.evaluate(() => (window as any).__atlas.player.state)).toBe('idle');
     expect(errs).toEqual([]);
   });
 
