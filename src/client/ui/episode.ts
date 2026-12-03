@@ -21,6 +21,9 @@ interface EpisodeHooks {
   change: (id: string | null) => void;
   /** the event being read changed (the numbered pins follow) */
   moved: () => void;
+  /** 加入演示: puts the episode in the classroom playlist (or takes it out); whether it is in it now */
+  present?: (ep: Episode) => boolean;
+  inShow?: (ep: Episode) => boolean;
 }
 
 const SPAN = (s: [Year, Year]) => s[0] === s[1] ? formatYear(s[0], lang) : `${formatYear(s[0], lang)} – ${formatYear(s[1], lang)}`;
@@ -248,6 +251,19 @@ export class EpisodeView {
     }
   }
 
+  /** 加入演示, as on an event card: the episode in the teacher's classroom playlist (or out of it). */
+  private showBtn(ep: Episode): HTMLElement | null {
+    if (!this.hooks.present) return null;
+    const on = !!this.hooks.inShow?.(ep);
+    const b = iconBtn('present', t(on ? 'pAdded' : 'pAdd'), () => {
+      const now = this.hooks.present!(ep);
+      b.classList.toggle('on', now);
+      b.title = t(now ? 'pAdded' : 'pAdd');
+      b.setAttribute('aria-label', b.title);
+    }, 'ep-show' + (on ? ' on' : ''));
+    return b;
+  }
+
   private render(): void {
     const ep = this.ep!, L = lang;
     const era = ERAS.find(x => x.id === ep.era);
@@ -257,6 +273,7 @@ export class EpisodeView {
       h('div', { class: 'ep-top' },
         h('small', { class: 'ep-k', style: era ? inkVars(era.color) : '', text: t('epKicker', { era: era ? tr(era.name, L) : '', k }) }),
         h('span', { class: 'ep-span', text: SPAN(ep.span) }),
+        this.showBtn(ep),
         langBtn('hd-lang'),
         iconBtn('close', t('close'), () => this.stop(), 'ep-x')),
       h('h2', { class: 'ep-title', tabindex: -1, text: tr(ep.title, L) }),

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { CHAPTERS } from '../../src/shared/data/chapters.ts';
 import { JOURNEYS } from '../../src/shared/data/corpus.ts';
-import { chapterPlaylist, cleanTitle, decodePlaylist, encodePlaylist, isPlaylist, MAX_ITEMS, move, PlaylistSlots, type Playlist } from '../../src/shared/lib/playlist.ts';
+import { EPISODES } from '../../src/shared/data/episodes/index.ts';
+import { chapterPlaylist, cleanItems, cleanTitle, decodePlaylist, encodePlaylist, isPlaylist, MAX_ITEMS, move, PlaylistSlots, type Playlist } from '../../src/shared/lib/playlist.ts';
 
 describe('classroom playlist', () => {
   const j = JOURNEYS[0].id;
@@ -24,6 +25,32 @@ describe('classroom playlist', () => {
     expect(decodePlaylist(`e.gone_event~e.qin_unify~j.gone_journey~j.${j}~e.zhangqian~e.also-gone`))
       .toEqual([{ k: 'e', id: 'qin_unify' }, { k: 'j', id: j }, { k: 'e', id: 'zhangqian' }]);
     expect(encodePlaylist([{ k: 'e', id: 'gone_event' }, { k: 'e', id: 'zhangqian' }])).toBe('e.zhangqian');
+  });
+
+  it('carries episodes (p.<id>) beside events and journeys; old links keep working', () => {
+    const ep = EPISODES[0].id;
+    const items = [{ k: 'p' as const, id: ep }, { k: 'e' as const, id: 'qin_unify' }, { k: 'p' as const, id: 'qin-unify' }];
+    const s = encodePlaylist(items);
+    expect(s).toBe(`p.${ep}~e.qin_unify~p.qin-unify`);
+    expect(decodePlaylist(s)).toEqual(items);
+    // unknown episodes, an event id given as an episode, repeats and malformed ids are dropped
+    expect(decodePlaylist(`p.no-such-episode~p.qin_unify~p.qin-unify~p.qin-unify~p.<b>~p.~e.qin_unify`))
+      .toEqual([{ k: 'p', id: 'qin-unify' }, { k: 'e', id: 'qin_unify' }]);
+    // an episode and an event of the same name are different items
+    expect(cleanItems([{ k: 'p', id: 'qin-unify' }, { k: 'e', id: 'qin-unify' }])).toEqual([{ k: 'p', id: 'qin-unify' }]);
+    expect(isPlaylist({ title: '', items: [{ k: 'p', id: ep }] })).toBe(true);
+    expect(isPlaylist({ title: '', items: [{ k: 'q', id: ep }] })).toBe(false);
+    // a link of events only (as before episodes) reads as it did
+    expect(decodePlaylist('e.qin_unify~e.zhangqian')).toEqual([{ k: 'e', id: 'qin_unify' }, { k: 'e', id: 'zhangqian' }]);
+  });
+
+  it('caps a list of episodes like any other', () => {
+    expect(EPISODES.length).toBeGreaterThan(MAX_ITEMS);
+    const all = EPISODES.map(e => `p.${e.id}`).join('~');
+    const got = decodePlaylist(all);
+    expect(got).toHaveLength(MAX_ITEMS);
+    expect(got.map(x => x.id)).toEqual(EPISODES.slice(0, MAX_ITEMS).map(e => e.id));
+    expect(encodePlaylist(EPISODES.map(e => ({ k: 'p' as const, id: e.id }))).split('~')).toHaveLength(MAX_ITEMS);
   });
 
   it('makes a chapter into a playlist of its events to know', () => {
@@ -106,5 +133,15 @@ describe('a playlist opened from a link beside the teacher\'s own', () => {
     const k = new PlaylistSlots({ title: '', items: [{ k: 'j', id: 'qin_unify' }] });
     k.openShared(mine);
     expect(k.keepLoses()).toBe(1);
+  });
+
+  it('counts what a chapter replacing the teacher\'s own list would take out of it, so the dialog can ask first', () => {
+    const ch = chapterPlaylist(CHAPTERS[0], 'Ch 1');
+    expect(new PlaylistSlots({ title: '', items: [] }).replaceLoses(ch)).toBe(0);
+    // the same chapter again: nothing is lost
+    expect(new PlaylistSlots(ch).replaceLoses(ch)).toBe(0);
+    // an episode added to it would be lost
+    const more = new PlaylistSlots({ ...ch, items: [...ch.items, { k: 'p', id: 'qin-unify' }] });
+    expect(more.replaceLoses(ch)).toBe(1);
   });
 });

@@ -2,17 +2,20 @@ import type { Chapter } from '../../shared/data/chapters.ts';
 import { EVENT, hasStory } from '../../shared/data/events.ts';
 import { tr } from '../../shared/data/i18n.ts';
 import { JOURNEYS, type Journey } from '../../shared/data/corpus.ts';
-import type { HistEvent } from '../../shared/data/types.ts';
-import { chapterPlaylist, cleanItems, cleanTitle, encodePlaylist, isPlaylist, MAX_ITEMS, move, PlaylistSlots, type PlayItem, type Playlist } from '../../shared/lib/playlist.ts';
+import { EPISODE } from '../../shared/data/episodes/index.ts';
+import type { Episode, HistEvent, Year } from '../../shared/data/types.ts';
+import { chapterPlaylist, cleanItems, cleanTitle, encodePlaylist, isPlaylist, MAX_ITEMS, move, PlaylistSlots, type PlayItem, type PlayKind, type Playlist } from '../../shared/lib/playlist.ts';
 import { formatYear } from '../../shared/lib/timeline.ts';
 import { lang, t } from '../lib/i18n.ts';
 import { load, save } from '../lib/storage.ts';
 import { ModalFocus, fill, h, icon, iconBtn } from './dom.ts';
 
 const journey = (id: string): Journey | undefined => JOURNEYS.find(j => j.id === id);
-const itemTitle = (x: PlayItem): string => (x.k === 'e' ? tr(EVENT.get(x.id)?.title, lang) : tr(journey(x.id)?.title, lang));
+const span = (s: [Year, Year]): string => s[0] === s[1] ? formatYear(s[0], lang) : `${formatYear(s[0], lang)} – ${formatYear(s[1], lang)}`;
+const itemTitle = (x: PlayItem): string => tr(x.k === 'e' ? EVENT.get(x.id)?.title : x.k === 'p' ? EPISODE.get(x.id)?.title : journey(x.id)?.title, lang);
 const itemSub = (x: PlayItem): string => {
   if (x.k === 'e') { const e = EVENT.get(x.id); return e ? formatYear(e.year, lang) + (hasStory(e) ? ' · ▶' : '') : ''; }
+  if (x.k === 'p') { const ep = EPISODE.get(x.id); return ep ? `${t('pEpisode')} · ${span(ep.span)}` : ''; }
   const j = journey(x.id);
   return j ? `${t('pJourney')} · ${tr(j.span, lang)}` : '';
 };
@@ -54,6 +57,8 @@ export class ClassroomView {
   private msg = '';
   /** "Save as my list" was pressed and would drop items of the teacher's own list: the dialog asks before replacing it */
   private asking = false;
+  /** a chapter made into a playlist that would drop items of the teacher's own list: the dialog asks before replacing it */
+  private chapter: Playlist | null = null;
   /** the list just cleared, until it is put back or the dialog closes */
   private cleared: Playlist | null = null;
   /** presents a list, from item `at` */
@@ -71,7 +76,7 @@ export class ClassroomView {
   toggle(on = this.el.hidden): void {
     if (on === this.open) return;
     this.el.hidden = !on;
-    if (on) { this.msg = ''; this.asking = false; this.cleared = null; this.render(); this.focus.opened(); } else this.focus.closed();
+    if (on) { this.msg = ''; this.asking = false; this.chapter = null; this.cleared = null; this.render(); this.focus.opened(); } else this.focus.closed();
   }
 
   /** the playlist on show: the teacher's own, or one opened from a link */
@@ -79,36 +84,57 @@ export class ClassroomView {
   private get shared(): boolean { return !!this.slots.shared; }
   private edit(p: Playlist): void { const keep = this.slots.edit(p); if (keep) save('playlist', keep); }
   // (an edit of the list on show takes back a pending "Save as my list?" question: it was about the list before the edit)
-  private set(items: PlayItem[], title = this.list.title): void { this.asking = false; this.cleared = null; this.edit({ title: cleanTitle(title), items: cleanItems(items) }); this.render(); }
+  private set(items: PlayItem[], title = this.list.title): void { this.asking = false; this.chapter = null; this.cleared = null; this.edit({ title: cleanTitle(title), items: cleanItems(items) }); this.render(); }
 
-  // (a card's 课堂 button and a journey add to the teacher's own list, even while a list opened from a link is held for
-  // the dialog: that one is only changed in the dialog, where it is on show)
+  // (a card's 课堂 button, a journey's and an episode's add to the teacher's own list, even while a list opened from a
+  // link is held for the dialog: that one is only changed in the dialog, where it is on show)
+  private hasItem(k: PlayKind, id: string): boolean { return this.slots.own.items.some(x => x.k === k && x.id === id); }
+  private setOwn(items: PlayItem[]): void { this.chapter = null; save('playlist', this.slots.editOwn({ title: this.slots.own.title, items: cleanItems(items) })); this.render(); }
+  /** Adds an item to the teacher's own list (or takes it out again); false when the list is full. */
+  private toggleItem(k: PlayKind, id: string): boolean {
+    const items = this.slots.own.items;
+    if (this.hasItem(k, id)) { this.setOwn(items.filter(x => !(x.k === k && x.id === id))); return true; }
+    if (items.length >= MAX_ITEMS) return false;
+    this.setOwn([...items, { k, id }]);
+    return true;
+  }
   /** Whether an event is in the teacher's own list. */
-  has(e: HistEvent): boolean { return this.slots.own.items.some(x => x.k === 'e' && x.id === e.id); }
-  private setOwn(items: PlayItem[]): void { save('playlist', this.slots.editOwn({ title: this.slots.own.title, items: cleanItems(items) })); this.render(); }
+  has(e: HistEvent): boolean { return this.hasItem('e', e.id); }
   /** Adds an event to the teacher's own list (or takes it out again); false when the list is full. */
-  toggleEvent(e: HistEvent): boolean {
-    const items = this.slots.own.items;
-    if (this.has(e)) { this.setOwn(items.filter(x => !(x.k === 'e' && x.id === e.id))); return true; }
-    if (items.length >= MAX_ITEMS) return false;
-    this.setOwn([...items, { k: 'e', id: e.id }]);
-    return true;
-  }
+  toggleEvent(e: HistEvent): boolean { return this.toggleItem('e', e.id); }
   /** Whether a journey is in the teacher's own list. */
-  hasJourney(j: Journey): boolean { return this.slots.own.items.some(x => x.k === 'j' && x.id === j.id); }
+  hasJourney(j: Journey): boolean { return this.hasItem('j', j.id); }
   /** Adds a journey to the teacher's own list (or takes it out again); false when the list is full. */
-  toggleJourney(j: Journey): boolean {
-    const items = this.slots.own.items;
-    if (this.hasJourney(j)) { this.setOwn(items.filter(x => !(x.k === 'j' && x.id === j.id))); return true; }
-    if (items.length >= MAX_ITEMS) return false;
-    this.setOwn([...items, { k: 'j', id: j.id }]);
-    return true;
-  }
-  /** Replaces the playlist with a chapter's events to know. */
+  toggleJourney(j: Journey): boolean { return this.toggleItem('j', j.id); }
+  /** Whether an episode is in the teacher's own list. */
+  hasEpisode(ep: Episode): boolean { return this.hasItem('p', ep.id); }
+  /** Adds an episode to the teacher's own list (or takes it out again); false when the list is full. */
+  toggleEpisode(ep: Episode): boolean { return this.toggleItem('p', ep.id); }
+  /**
+   * Replaces the teacher's own list with a chapter's events to know — after asking, when that would take items out of
+   * it (like "Save as my list"). Opens the dialog.
+   */
   fromChapter(c: Chapter): void {
     const p = chapterPlaylist(c, t('pChapterTitle', { n: c.n, t: tr(c.title, lang) }));
+    this.toggle(true);
+    if (this.slots.replaceLoses(p) > 0) {
+      this.chapter = p;
+      this.render();
+      this.box.querySelector<HTMLElement>('[data-act=present-chapter-yes]')?.focus({ preventScroll: true });
+      return;
+    }
+    this.replace(p);
+  }
+  private replace(p: Playlist): void {
+    this.chapter = null;
     save('playlist', this.slots.replaceOwn(p));
     this.render();
+  }
+  /** The chapter question answered: replace the list, or keep it as it was. */
+  private answerChapter(yes: boolean): void {
+    const p = this.chapter;
+    if (yes && p) this.replace(p); else { this.chapter = null; this.render(); }
+    this.box.querySelector<HTMLElement>(yes ? '[data-testid=classroom-title]' : '[data-act=present]:not(:disabled)')?.focus({ preventScroll: true });
   }
   /** A playlist opened from a link: shown and presented as it is; saved over the teacher's own only if they keep it. */
   loadShared(p: Playlist): void {
@@ -148,7 +174,13 @@ export class ClassroomView {
       h('header', { class: 'rp-head' },
         h('div', {}, h('h2', { text: t('pTitle') }), h('small', { text: t('pSub') })),
         iconBtn('close', t('close'), () => this.toggle(false))),
-      this.shared ? h('div', { class: 'cr-shared', 'data-testid': 'classroom-shared' },
+      // a chapter would replace the teacher's own list and drop some of its items: asked first
+      this.chapter ? h('div', { class: 'cr-shared', 'data-testid': 'classroom-chapter' },
+        h('p', { text: t('pChapterAsk', { n: this.slots.replaceLoses(this.chapter), t: this.chapter.title }) }),
+        h('div', { class: 'cr-shared-acts' },
+          h('button', { type: 'button', class: 'btn primary', 'data-act': 'present-chapter-yes', text: t('pReplace'), onclick: () => this.answerChapter(true) }),
+          h('button', { type: 'button', class: 'btn ghost', 'data-act': 'present-chapter-no', text: t('pKeepNo'), onclick: () => this.answerChapter(false) })))
+      : this.shared ? h('div', { class: 'cr-shared', 'data-testid': 'classroom-shared' },
         // keeping would drop items the teacher had added to their own list: the notice turns into a question first
         h('p', { text: this.asking ? t('pKeepAsk', { n: this.slots.keepLoses() }) : t('pShared') }),
         this.asking
@@ -216,6 +248,8 @@ interface PresenterHooks {
   event: (e: HistEvent) => void;
   play: (e: HistEvent) => void;
   journey: (j: Journey) => void;
+  /** shows an episode's map: its year (`year`, else its first map state) and its frame */
+  episode: (ep: Episode, year?: Year) => void;
   exit: () => void;
 }
 
@@ -227,6 +261,8 @@ export class Presenter {
   readonly el: HTMLElement;
   private list: Playlist = { title: '', items: [] };
   private i = 0;
+  /** the episode on show: which of its map states (before / after…) */
+  private mapAt = 0;
   on = false;
   /** the screen blacked out (B or ., a clicker's blank-screen key), over everything; any key or a click brings it back */
   readonly shade: HTMLElement;
@@ -269,7 +305,10 @@ export class Presenter {
     // (remembered, so a presentation left by mistake — or the page reloaded — goes on from here)
     save('presentAt', { key: encodePlaylist(this.list.items), i: this.i } satisfies PresentAt);
     const x = this.item!;
-    if (x.k === 'e') { const e = EVENT.get(x.id); if (e) this.hooks.event(e); } else { const j = journey(x.id); if (j) this.hooks.journey(j); }
+    if (x.k === 'e') { const e = EVENT.get(x.id); if (e) this.hooks.event(e); }
+    else if (x.k === 'p') { const ep = EPISODE.get(x.id); if (ep) this.hooks.episode(ep); }
+    else { const j = journey(x.id); if (j) this.hooks.journey(j); }
+    this.mapAt = 0;
     this.render();
   }
 
@@ -286,13 +325,20 @@ export class Presenter {
     const L = lang, x = this.item!, n = this.list.items.length;
     const e = x.k === 'e' ? EVENT.get(x.id) : undefined;
     const j = x.k === 'j' ? journey(x.id) : undefined;
+    const ep = x.k === 'p' ? EPISODE.get(x.id) : undefined;
+    // an episode: its question under the title, and its map states (before / after…) to switch between
+    const maps = ep && ep.maps.length > 1 ? h('div', { class: 'pr-maps', role: 'group', 'aria-label': t('epMap') }, ...ep.maps.map((m, k) => h('button', {
+      type: 'button', class: 'btn' + (k === this.mapAt ? ' on' : ''), 'aria-pressed': String(k === this.mapAt), text: tr(m.label, L),
+      onclick: () => { this.mapAt = k; this.hooks.episode(ep, m.year); this.render(); },
+    }))) : null;
     fill(this.el,
       h('div', { class: 'pr-top' },
         h('span', { class: 'pr-list', text: this.list.title || t('pTitle') }),
         h('span', { class: 'pr-n', 'data-testid': 'presenter-n', text: `${this.i + 1} / ${n}` })),
-      h('p', { class: 'pr-y', text: e ? formatYear(e.year, L) : j ? tr(j.span, L) : '' }),
-      h('h2', { class: 'pr-t', text: e ? tr(e.title, L) : j ? tr(j.title, L) : '' }),
-      e ? h('p', { class: 'pr-sum', text: tr(e.summary, L) }) : null,
+      h('p', { class: 'pr-y', text: e ? formatYear(e.year, L) : j ? tr(j.span, L) : ep ? `${t('pEpisode')} · ${span(ep.span)}` : '' }),
+      h('h2', { class: 'pr-t', text: e ? tr(e.title, L) : j ? tr(j.title, L) : ep ? tr(ep.title, L) : '' }),
+      e ? h('p', { class: 'pr-sum', text: tr(e.summary, L) }) : ep ? h('p', { class: 'pr-sum pr-q', text: tr(ep.question, L) }) : null,
+      maps,
       h('div', { class: 'pr-ctl' },
         iconBtn('prev', t('prev'), () => this.step(-1), 'pr-prev'),
         e && hasStory(e) ? h('button', { type: 'button', class: 'btn primary pr-play', 'data-act': 'present-play', onclick: () => this.play() }, icon('play'), h('span', { text: t('pPlay') })) : null,

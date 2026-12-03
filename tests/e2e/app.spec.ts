@@ -747,6 +747,28 @@ test.describe('Ages atlas', () => {
     expect(await page.evaluate(() => (window as any).__atlas.classroom.list.items.some((x: any) => x.id === 'qin_unify'))).toBe(true);
     await add.click();
     expect(await page.evaluate(() => (window as any).__atlas.classroom.list.items.some((x: any) => x.id === 'qin_unify'))).toBe(false);
+    // an episode adds itself too, and presents its question over its map
+    await page.evaluate(() => { location.hash = 'ep=qin-unify&lang=en'; });
+    const epAdd = page.locator('[data-testid=episode] .ep-show');
+    await expect(epAdd).toBeVisible();
+    await epAdd.click();
+    await expect(epAdd).toHaveClass(/on/);
+    const withEp = await page.evaluate(() => (window as any).__atlas.classroom.list.items.map((x: any) => `${x.k}.${x.id}`));
+    expect(withEp.at(-1)).toBe('p.qin-unify');
+    // the chapter made into a playlist again would drop the episode: the dialog asks, and Cancel keeps the list
+    await page.locator('.b-path').click();
+    if (!(await path.locator('[data-act=chapter-present]').isVisible())) await path.locator('.pl-head').nth(4).click();
+    await path.locator('[data-act=chapter-present]').click();
+    await expect(dlg.locator('[data-testid=classroom-chapter]')).toContainText('1 of your items');
+    await dlg.locator('[data-act=present-chapter-no]').click();
+    await expect(dlg.locator('[data-testid=classroom-chapter]')).toBeHidden();
+    await expect(dlg.locator('[data-testid=classroom-list] li')).toHaveCount(withEp.length);
+    await dlg.locator('[data-act=present]').click();
+    await page.keyboard.press('End');
+    await expect(pr.locator('.pr-t')).toHaveText('Qin conquers the six states');
+    await expect(pr.locator('.pr-q')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(pr).toBeHidden();
     // a lesson link followed with the classroom open: the dialog closes and the lesson is not left under it
     await page.evaluate(() => (window as any).__atlas.classroom.toggle(true));
     await expect(dlg).toBeVisible();
@@ -765,7 +787,7 @@ test.describe('Ages atlas', () => {
     const dlg2 = other.locator('[data-testid=classroom]');
     await expect(dlg2).toBeVisible();
     await expect(dlg2.locator('[data-testid=classroom-title]')).toHaveValue('Test');
-    await expect(dlg2.locator('[data-testid=classroom-list] li')).toHaveCount(keys.length);
+    await expect(dlg2.locator('[data-testid=classroom-list] li')).toHaveCount(withEp.length);
     await other.close();
   });
 

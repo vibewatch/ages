@@ -1,25 +1,28 @@
 import type { Chapter } from '../data/chapters.ts';
 import { EVENT } from '../data/events.ts';
 import { JOURNEYS } from '../data/corpus.ts';
+import { EPISODE } from '../data/episodes/index.ts';
 
 /**
- * 课堂演示 — a teacher's playlist: an ordered list of events (each shown on the map, with its 3D story when it has one)
- * and journeys, with a title. It is saved on the device and shared as a short, bounded link:
- * `#show=e.qin_unify~e.zhangqian~j.xuanzang&st=<title>`.
+ * 课堂演示 — a teacher's playlist: an ordered list of events (each shown on the map, with its 3D story when it has one),
+ * journeys and episodes (篇章: their question over their map), with a title. It is saved on the device and shared as a
+ * short, bounded link: `#show=e.qin_unify~e.zhangqian~j.xuanzang~p.qin-unify&st=<title>`.
  */
-export interface PlayItem { k: 'e' | 'j'; id: string }
+export type PlayKind = 'e' | 'j' | 'p';
+export interface PlayItem { k: PlayKind; id: string }
 export interface Playlist { title: string; items: PlayItem[] }
 
 export const MAX_ITEMS = 40;
 const MAX_TITLE = 60;
 const ID = /^[\w-]{1,64}$/;
 
-const itemExists = (x: PlayItem): boolean => (x.k === 'e' ? EVENT.has(x.id) : JOURNEYS.some(j => j.id === x.id));
+const isKind = (k: unknown): k is PlayKind => k === 'e' || k === 'j' || k === 'p';
+const itemExists = (x: PlayItem): boolean => (x.k === 'e' ? EVENT.has(x.id) : x.k === 'p' ? EPISODE.has(x.id) : JOURNEYS.some(j => j.id === x.id));
 
 /** Keeps known, distinct items, at most MAX_ITEMS. */
 export function cleanItems(items: PlayItem[]): PlayItem[] {
   const seen = new Set<string>();
-  return items.filter(x => (x.k === 'e' || x.k === 'j') && ID.test(x.id) && itemExists(x) && !seen.has(x.k + x.id) && !!seen.add(x.k + x.id)).slice(0, MAX_ITEMS);
+  return items.filter(x => isKind(x.k) && ID.test(x.id) && itemExists(x) && !seen.has(x.k + x.id) && !!seen.add(x.k + x.id)).slice(0, MAX_ITEMS);
 }
 
 export const cleanTitle = (s: string): string => s.replace(/[\u0000-\u001f]/g, '').trim().slice(0, MAX_TITLE);
@@ -43,7 +46,10 @@ export function chapterPlaylist(c: Chapter, title: string): Playlist {
 
 export const isPlaylist = (v: unknown): v is Playlist =>
   !!v && typeof v === 'object' && !Array.isArray(v) && typeof (v as Playlist).title === 'string' && Array.isArray((v as Playlist).items)
-  && (v as Playlist).items.every(x => !!x && typeof x === 'object' && (x.k === 'e' || x.k === 'j') && typeof x.id === 'string');
+  && (v as Playlist).items.every(x => !!x && typeof x === 'object' && isKind(x.k) && typeof x.id === 'string');
+
+/** How many items of `own` a list replacing it would take out (those not also in `next`). */
+export const loses = (own: Playlist, next: Playlist): number => own.items.filter(x => !next.items.some(y => y.k === x.k && y.id === x.id)).length;
 
 export function move<T>(a: T[], i: number, dir: -1 | 1): T[] {
   const j = i + dir;
@@ -82,11 +88,9 @@ export class PlaylistSlots {
    * How many items of the teacher's own list keeping the shared one would lose (those not also in it): when this is
    * more than none, the dialog asks before keeping, rather than silently dropping what the teacher had added.
    */
-  keepLoses(): number {
-    const sh = this.shared;
-    if (!sh) return 0;
-    return this.own.items.filter(x => !sh.items.some(y => y.k === x.k && y.id === x.id)).length;
-  }
+  keepLoses(): number { return this.shared ? loses(this.own, this.shared) : 0; }
+  /** How many items of the teacher's own list replacing it with `p` (a chapter) would lose: the dialog asks first. */
+  replaceLoses(p: Playlist): number { return loses(this.own, p); }
   /** Keeps the shared list as the teacher's own; returns it to save. */
   keep(): Playlist | null {
     if (!this.shared) return null;

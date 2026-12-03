@@ -1550,6 +1550,8 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 .pr-t { margin: 0; font-size: clamp(26px, 2.8vw, 44px); line-height: 1.2; }
 .pr-sum { margin: 0; font-size: clamp(16px, 1.45vw, 23px); line-height: 1.6; color: var(--ink-2); }
 .story-on .pr-sum { display: none; }
+.pr-maps { display: flex; flex-wrap: wrap; gap: 6px; }
+.pr-maps .btn.on { color: var(--zhu-ink); background: var(--zhu-fill); }
 .pr-ctl { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
 .pr-ctl .ib { width: 40px; height: 40px; }
 .pr-ctl .pr-play { display: inline-flex; align-items: center; gap: 6px; }
@@ -1775,6 +1777,8 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
 .ep-k { font-size: var(--t-xs); font-weight: 700; letter-spacing: .06em; color: var(--c-tx, var(--zhu-ink)); }
 .ep-span { flex: 1; font-size: var(--t-xs); color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .ep-head .ep-x { width: 28px; height: 28px; margin-right: -6px; }
+.ep-head .ep-show { width: 28px; height: 28px; }
+.ep-head .ep-show.on { color: var(--zhu-ink); }
 .view-head h2.ep-title { margin: 2px 0 0; font: 700 23px/1.25 var(--serif); letter-spacing: .04em; }
 .ep-q { margin: 12px 0 0; padding: 8px 10px; font: 600 14px/1.6 var(--serif); color: var(--ink); background: var(--zhu-fill); border-left: 3px solid var(--zhu); }
 .ep-q span { display: block; margin-bottom: 1px; font: 700 var(--t-2xs)/1.4 var(--font-ui); letter-spacing: .08em; color: var(--zhu-ink); }
@@ -1858,7 +1862,7 @@ i.seen { color: var(--k-economy); font-style: normal; margin-left: auto; }
   .ep-maps { margin-top: 6px; }
   .ep-body { padding: 2px 12px 16px; }
   /* tap targets a finger can hit: the close, the event rows and their play buttons, the people */
-  .ep-head .ep-x { width: 36px; height: 36px; }
+  .ep-head .ep-x, .ep-head .ep-show { width: 36px; height: 36px; }
   .ep-ev { min-height: 40px; align-items: center; }
   .ep-evs .ep-play { width: 40px; height: 40px; }
   .ep-ppl li { padding: 0; }

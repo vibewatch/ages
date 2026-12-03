@@ -178,6 +178,8 @@ export class App {
         this.refocus();
       },
       moved: () => this.refocus(),
+      present: ep => { this.classroom.toggleEpisode(ep); return this.classroom.hasEpisode(ep); },
+      inShow: ep => this.classroom.hasEpisode(ep),
     });
     this.timeline.onEpisode = ep => this.openEpisode(ep);
     this.path = new PathView(this.progress, {
@@ -191,7 +193,7 @@ export class App {
       review: due => this.startReview(due),
       report: () => this.report.toggle(true),
       maps: c => this.startChapterMaps(c),
-      classroom: c => { if (c) this.classroom.fromChapter(c); this.classroom.toggle(true); },
+      classroom: c => { if (c) this.classroom.fromChapter(c); else this.classroom.toggle(true); },
       myMap: on => { this.refocus(); if (on) { this.closeCard(); void this.atlas.home(); } },
       course: b => { if (b) this.learn.openBook(b); else this.learn.toggle(true); },
       episode: ep => this.openEpisode(ep),
@@ -212,6 +214,7 @@ export class App {
       event: e => this.presentEvent(e),
       play: e => void this.playStory(e),
       journey: j => { this.stopStory(); void this.playJourney(j); },
+      episode: (ep, y) => this.presentEpisode(ep, y),
       exit: () => this.endPresent(),
     });
     this.classroom.onPresent = (p, at) => this.present(p, at);
@@ -302,6 +305,14 @@ export class App {
     this.atlas.setYear(e.year);
     this.atlas.select(e, true);
     this.progress.see(e.id);
+  }
+
+  /** An episode presented: the map at its year (its first map state unless one is picked) and, on arrival, its frame. */
+  private presentEpisode(ep: Episode, year?: Year): void {
+    const y = year ?? ep.maps[0]?.year ?? ep.span[0];
+    if (year == null) { this.stopStory(); this.frameEpisode(ep.at ?? null, ep.events.map(id => EVENT.get(id)).filter((e): e is HistEvent => !!e)); }
+    this.timeline.set(y, true, false);
+    this.atlas.setYear(y);
   }
 
   /** A link or a click on the map opens something: the presentation (which hides the column) ends first. */
