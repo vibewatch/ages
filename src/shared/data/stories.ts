@@ -1054,13 +1054,36 @@ export const STORIES: Record<string, StoryStep[]> = {
   ],
 
   yuanmingyuan: [
-    year(1860), title('火烧圆明园', 'Burning of the Old Summer Palace', '1860年10月', 'October 1860'), fly(117, 39.5, 16),
-    { do: 'army', pts: [[117.7, 38.98], [117.3, 39.3], [116.8, 39.75], [116.35, 39.98]], color: '#566573', dur: 4, count: 30, unit: 'mixed', label: lbl('英法联军', 'Anglo-French force'), follow: true },
+    year(1856), title('第二次鸦片战争', 'The Second Opium War', '1856—1860年 · 火烧圆明园', '1856–1860 · the Old Summer Palace burned'), fly(116.5, 26.5, 34, 0.85),
+    cap('1856年，英国和法国发动第二次鸦片战争；1857年底，英法联军攻占广州。', '1856: Britain and France launch the Second Opium War; at the end of 1857 their joint force takes Guangzhou.', 3.2, true),
+    { do: 'fx', lon: 113.26, lat: 23.13, fx: 'battle', dur: 2.5 },
+    year(1858),
+    // north along the coast to the mouth of the Hai River: a sea passage, so no line is drawn
+    cap('英法联军舰队沿海北上，驶抵天津大沽口外。', 'The Anglo-French fleet sails north along the coast to the mouth of the Hai River at Dagu, below Tianjin.', 3.2, true),
+    { do: 'fleet', model: 'frigate', dur: 7, color: '#566573', count: 5, follow: true, label: lbl('英法联军舰队', 'Anglo-French fleet'),
+      pts: [[113.75, 22.0], [114.8, 22.1], [117.5, 23.0], [120.2, 25.5], [121.4, 27.6], [122.8, 29.6], [123.0, 31.5], [122.8, 34.5], [123.0, 37.6], [121.5, 38.15], [119.8, 38.6], [118.1, 38.95]] },
+    fly(117.6, 39.05, 9, 0.9, 1.6),
+    // shallow-draught gunboats (paddle steamers among them) take the forts and steam up the Hai River to Tianjin
+    { do: 'fleet', model: 'frigate', style: 'paddle', dur: 1.8, color: '#566573', count: 3, pts: [[118.05, 38.95], [117.75, 38.97]] },
+    { do: 'fx', lon: 117.7, lat: 38.97, fx: 'battle', dur: 2.5, par: true },
+    banner(117.7, 38.97, '大沽炮台', 'Dagu Forts', '#566573', lbl('1858年5月 · 炮台失陷', 'May 1858 · the forts fall')),
+    { do: 'fleet', model: 'frigate', style: 'paddle', dur: 2.5, color: '#566573', count: 3, pts: [[117.7, 38.98], [117.45, 39.03], [117.3, 39.1], [117.2, 39.13]], river: true },
+    banner(117.2, 39.13, '《天津条约》', 'Treaties of Tianjin', '#7b241c', lbl('1858年6月', 'June 1858')),
+    cap('1858年，联军攻陷大沽炮台，进逼天津，清政府被迫签订《天津条约》。', '1858: the allies take the Dagu forts and close on Tianjin; the Qing is forced to sign the Treaties of Tianjin.'),
+    year(1859),
+    { do: 'fx', lon: 117.7, lat: 38.97, fx: 'battle', dur: 2.5, par: true },
+    banner(117.7, 38.97, '大沽口', 'Dagu', '#7b241c', lbl('1859年6月 · 守军击退来犯舰队', 'June 1859 · the defenders drive off the fleet')),
+    year(1860), fly(116.95, 39.55, 11),
+    cap('1860年，英法联军再次北上，在北塘登陆，攻陷大沽、天津，进逼北京，咸丰帝逃往热河。', '1860: the allies come north again, land at Beitang, take Dagu and Tianjin and close on Beijing; the Xianfeng Emperor flees to Rehe.', 3.2, true),
+    { do: 'fleet', model: 'frigate', dur: 2, color: '#566573', count: 4, pts: [[118.45, 38.98], [117.85, 39.1]] },
+    { do: 'army', pts: [[117.72, 39.1], [117.45, 39.12], [117.2, 39.13], [116.95, 39.5], [116.72, 39.88], [116.35, 39.98]], color: '#566573', dur: 4, count: 30, unit: 'mixed', label: lbl('英法联军', 'Anglo-French force'), follow: true },
     { do: 'spawn', lon: 116.3, lat: 40.01, model: { kind: 'palace', hero: 'sites-b/st_yuanmingyuan' }, label: lbl('圆明园', 'Yuanmingyuan') },
     { do: 'fx', lon: 116.3, lat: 40.01, fx: 'fire', dur: 6, par: true },
     banner(116.3, 40.01, '万园之园', 'Garden of gardens', '#7b241c', lbl('毁于一炬', 'reduced to ashes')),
     orbit(40, 4, true),
     cap('1860年10月，英法联军洗劫并焚毁圆明园。', 'October 1860: Anglo-French troops loot and burn the Old Summer Palace.', 4),
+    banner(116.4, 39.9, '《北京条约》', 'Conventions of Peking', '#7b241c', lbl('1860年10月', 'October 1860')),
+    cap('清政府被迫签订《北京条约》，割九龙司地方一区给英国；沙俄趁火打劫，割占中国大片领土。', 'The Qing is forced to sign the Conventions of Peking, ceding part of Kowloon to Britain; Russia exploits the crisis to seize vast Chinese territory.', 4),
   ],
 
   russia_land: [

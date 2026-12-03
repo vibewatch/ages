@@ -351,7 +351,11 @@ describe('stories', () => {
         expect(st.style ?? 'sail', `${id} ${y}`).not.toBe('ironclad');
       }
     }
-    expect(seen).toBeGreaterThanOrEqual(2);
+    expect(seen).toBeGreaterThanOrEqual(5);
+    // the Second Opium War: the allies sail north to Dagu (at sea, undrawn), and gunboats steam up the Hai River
+    const ymy = STORIES.yuanmingyuan;
+    expect(ymy.some(s => s.do === 'fleet' && s.model === 'frigate' && !s.river && s.pts.at(-1)![1] > 38.5)).toBe(true);
+    expect(ymy.some(s => s.do === 'fleet' && s.style === 'paddle' && s.river)).toBe(true);
   });
 
     it('open with a title, and unscripted wars stage a battle', () => {
