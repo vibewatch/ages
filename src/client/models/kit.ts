@@ -142,9 +142,13 @@ function addEventAccent(gp: THREE.Group, recipe: ModelRecipe, rawStyle: string):
     box(gp, '#78716c', -0.26, 0.03, 0.2, 0.12, 0.055, 0.08);
     box(gp, '#27272a', -0.26, 0.085, 0.22, 0.024, 0.024, 0.08);
   } else if (key === 'jiawu') {
-    // 1894 Beiyang Fleet ironclad: twin ochre steam funnels
-    box(gp, '#d97706', 0, 0.2, 0.04, 0.042, 0.14, 0.042);
-    box(gp, '#d97706', 0, 0.2, -0.05, 0.042, 0.14, 0.042);
+    // 1894 Beiyang Fleet ironclad: twin ochre steam funnels with black tops, standing on the galley's top deck fore and
+    // aft of its hall (the 楼船's castle tops out at y ≈ 0.29) and riding on its bobbing hull
+    const hull = gp.children.find(o => o.name === 'bob') ?? gp;
+    for (const z of [0.075, -0.115]) {
+      box(hull, '#c98a2e', 0, 0.28, z, 0.036, 0.12, 0.036);
+      box(hull, '#1f1d1b', 0, 0.4, z, 0.04, 0.022, 0.04);
+    }
   }
   const h = hashEventStyle(`${rawStyle}:${recipe.year ?? 0}:${recipe.kind}`);
   const ang = ((h & 0x3ff) / 1024) * Math.PI * 2;

@@ -46,7 +46,7 @@ export class Caption {
 
   show(on: boolean): void {
     this.el.hidden = !on;
-    if (!on) { this.text.textContent = ''; this.live.textContent = ''; this.log.replaceChildren(); this.outlineEl.textContent = ''; }
+    if (!on) { clearTimeout(this.reread); this.text.textContent = ''; this.live.textContent = ''; this.log.replaceChildren(); this.outlineEl.textContent = ''; }
   }
 
   /** The story's map in words (see storyOutline). */
@@ -54,7 +54,8 @@ export class Caption {
 
   say(text: string, i: number, n: number, spoken = text): void {
     this.text.textContent = text;
-    // one message per caption (replacing the last, never stacking); the region's text changes only here
+    // one message per caption (replacing the last, never stacking); a re-read still pending (←) gives way to it
+    clearTimeout(this.reread);
     this.live.textContent = spoken;
     this.log.append(h('li', { text }));
     this.back = 0;
@@ -66,6 +67,7 @@ export class Caption {
 
   /** How far back ← has gone through the captions (0: the current one); a new caption starts again from it. */
   private back = 0;
+  private reread = 0;
   /**
    * Arrow keys on the story controls: → goes on to the next caption (as Skip); ← reads the caption before the one last
    * read out (again and again, back to the first) to a screen reader, without moving the story.
@@ -80,7 +82,8 @@ export class Caption {
       const text = items[items.length - 1 - this.back].textContent ?? '';
       // (cleared first, so a sentence asked for twice is read again)
       this.live.textContent = '';
-      setTimeout(() => { this.live.textContent = text; }, 60);
+      clearTimeout(this.reread);
+      this.reread = window.setTimeout(() => { this.live.textContent = text; }, 60);
       return true;
     }
     return false;
