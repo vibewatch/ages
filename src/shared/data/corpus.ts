@@ -269,25 +269,65 @@ export const GONE = new Set([
 ]);
 
 /**
+ * Points filed in square cells, so a lookup within `d` of a point reads only the cells around it (importedPlaces ran
+ * ~2,200 settlements against every group and place found so far: a quarter of a second at startup on a slow phone).
+ * Answers are those of a scan of the whole list in the order the points were added.
+ */
+export function pointGrid<T extends { lon: number; lat: number }>(cell: number, items: T[] = []) {
+  type Entry = { p: T; i: number };
+  const cells = new Map<number, Entry[]>();
+  let n = 0;
+  // (one number per cell: column and row offset into a range far wider than the globe at any cell size used here)
+  const key = (x: number, y: number) => (x + 1e6) * 4e6 + (y + 1e6);
+  const add = (p: T) => {
+    const k = key(Math.floor(p.lon / cell), Math.floor(p.lat / cell)), l = cells.get(k), e = { p, i: n++ };
+    if (l) l.push(e); else cells.set(k, [e]);
+  };
+  /** visits every point that might lie within `d` (a cell's margin on each side, so rounding at a cell edge loses none) */
+  const around = (lon: number, lat: number, d: number, visit: (e: Entry) => void) => {
+    const x0 = Math.floor((lon - d) / cell) - 1, x1 = Math.floor((lon + d) / cell) + 1;
+    const y0 = Math.floor((lat - d) / cell) - 1, y1 = Math.floor((lat + d) / cell) + 1;
+    for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) {
+      const l = cells.get(key(x, y));
+      if (l) for (const e of l) visit(e);
+    }
+  };
+  for (const p of items) add(p);
+  return {
+    add,
+    /** the first point added that lies within `d` on both axes (as list.find(x => near(x, at, d))) */
+    first(at: { lon: number; lat: number }, d: number): T | undefined {
+      let best: Entry | undefined;
+      around(at.lon, at.lat, d, e => { if ((!best || e.i < best.i) && near(e.p, at, d)) best = e; });
+      return best?.p;
+    },
+    /** the nearest point closer than `d` (the first added of equally near ones) */
+    nearest(lon: number, lat: number, d: number): T | undefined {
+      let best: Entry | undefined, bd = d * d;
+      around(lon, lat, d, e => {
+        const dd = (e.p.lon - lon) ** 2 + (e.p.lat - lat) ** 2;
+        if (dd < bd || (dd === bd && best && e.i < best.i)) { bd = dd; best = e; }
+      });
+      return best?.p;
+    },
+  };
+}
+
+/**
  * Settlements grouped by location, each with its names by period (from the dynasty records), capital years and notes;
  * strategic passes; city lore. A settlement near a curated place enriches it instead of adding a duplicate label.
  */
 export function importedPlaces(curated: Place[]): Place[] {
   const out: Place[] = [];
   const all = [...curated];
-  const nearest = (lon: number, lat: number, d: number, list: Place[]) => {
-    let best: Place | undefined, bd = d * d;
-    for (const p of list) {
-      const dd = (p.lon - lon) ** 2 + (p.lat - lat) ** 2;
-      if (dd < bd) { bd = dd; best = p; }
-    }
-    return best;
-  };
+  const curatedGrid = pointGrid(0.3, curated);
   // settlements → places
   const groups: { lon: number; lat: number; items: Raw['settlements'] }[] = [];
+  const groupGrid = pointGrid<(typeof groups)[number]>(0.12);
   for (const s of J.settlements) {
-    const g = groups.find(x => near(x, s, 0.12));
-    if (g) g.items.push(s); else groups.push({ lon: s.lon, lat: s.lat, items: [s] });
+    const g = groupGrid.first(s, 0.12);
+    if (g) g.items.push(s);
+    else { const ng = { lon: s.lon, lat: s.lat, items: [s] }; groups.push(ng); groupGrid.add(ng); }
   }
   let n = 0;
   for (const g of groups) {
@@ -301,7 +341,7 @@ export function importedPlaces(curated: Place[]): Place[] {
     const capital = g.items.filter(s => s.capital).map(s => [s.from, s.to] as [Year, Year]);
     const notes = g.items.filter(s => s.note).map(s => ({ from: s.from, to: s.to, text: s.note! }));
     const first = g.items[0];
-    const c = nearest(g.lon, g.lat, 0.3, curated);
+    const c = curatedGrid.nearest(g.lon, g.lat, 0.3);
     // the same place under a name the curated one gives (乌垒 for 轮台), or a town at the curated city's own site; a
     // neighbouring town (镇江 by 扬州, 邺 by 安阳, 基隆 by 台北) keeps its own label rather than lending its names
     const known = (zh: string) => !!c && (zh === c.name.zh || zh.startsWith(c.name.zh + '（') || !!c.names?.some(x => x.name.zh === zh || x.name.zh.startsWith(zh + '（')));
@@ -334,29 +374,33 @@ export function importedPlaces(curated: Place[]): Place[] {
     all.push(p);
   }
   // passes
+  const passGrid = pointGrid(0.15, curated.filter(x => x.kind === 'pass'));
   for (const ps of J.passes) {
     const p: Place = {
       id: `pass-${ps.id}`, scope: 'china', lon: ps.lon, lat: ps.lat, kind: 'pass', name: ps.name, tier: 3, modern: ps.modern,
       names: ps.from !== undefined ? [{ from: ps.from, to: ps.to ?? 2100, name: ps.name }] : undefined, periodOnly: ps.from !== undefined || undefined, gone: GONE.has(ps.name.zh) || undefined,
       lore: { tag: ps.range, desc: ps.desc },
     };
-    const c = nearest(ps.lon, ps.lat, 0.15, curated.filter(x => x.kind === 'pass'));
+    const c = passGrid.nearest(ps.lon, ps.lat, 0.15);
     if (c) { c.lore ??= p.lore; continue; }
     out.push(p);
     all.push(p);
   }
-  // city lore
+  // city lore (a lore city added here is matched by the ones after it)
+  const cityGrid = pointGrid(0.35, all.filter(p => p.kind === 'city'));
   for (const cl of J.cities) {
-    const c = nearest(cl.lon, cl.lat, 0.35, all.filter(p => p.kind === 'city'));
+    const c = cityGrid.nearest(cl.lon, cl.lat, 0.35);
     const lore = { tag: cl.tag, desc: cl.desc };
     if (c) { c.lore ??= lore; c.modern ??= cl.modern; continue; }
     const p: Place = { id: `city-${out.length}`, scope: 'china', lon: cl.lon, lat: cl.lat, kind: 'city', name: cl.modern, tier: 3, lore, modern: cl.modern };
     out.push(p);
     all.push(p);
+    cityGrid.add(p);
   }
   // gazetteer aliases (古称) for search, when the gazetteer entry names the same place
+  const allGrid = pointGrid(0.3, all);
   for (const g of J.gazetteer) {
-    const c = nearest(g.lon, g.lat, 0.3, all);
+    const c = allGrid.nearest(g.lon, g.lat, 0.3);
     if (!c) continue;
     const known = new Set([c.name.zh, c.modern?.zh, ...(c.names ?? []).map(x => x.name.zh), ...(c.periods ?? []).map(x => x.name.zh)]);
     if ([g.name.zh, ...g.aliases].some(a => known.has(a))) c.aliases = [...new Set([...(c.aliases ?? []), g.name.zh, ...g.aliases])];

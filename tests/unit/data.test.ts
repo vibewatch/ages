@@ -4,7 +4,7 @@ import { ERAS, RULERS } from '../../src/shared/data/eras.ts';
 import { MODEL_KINDS } from '../../src/shared/data/event-kit.ts';
 import { EVENTS, hasStory, storyOf } from '../../src/shared/data/events.ts';
 import { PLACE, PLACES, isCapital, mapName, placeExists, placeName, riverName } from '../../src/shared/data/places.ts';
-import { JOURNEYS, PEOPLE, PERSON, RIVER_LABELS, WORKS, DYNASTIES, GONE, eraIdOfDyn, personNamed, reignAt } from '../../src/shared/data/corpus.ts';
+import { JOURNEYS, PEOPLE, PERSON, RIVER_LABELS, WORKS, DYNASTIES, GONE, eraIdOfDyn, personNamed, pointGrid, reignAt } from '../../src/shared/data/corpus.ts';
 import { FIGURES } from '../../src/shared/data/figures.ts';
 import { OWN_CONTENT } from '../../src/shared/data/content/index.ts';
 import { EXTRA_PEOPLE } from '../../src/shared/data/journeys.ts';
@@ -490,5 +490,41 @@ describe('chronicle content', () => {
         expect(onLand(it.lon, it.lat, 0.2), `${era.id} ${it.life?.id ?? it.event} footprint near water`).toBe(true);
       }
     }
+  });
+});
+
+describe('pointGrid (importedPlaces at startup)', () => {
+  // a seeded set of points over the stage, with repeats and points exactly a radius apart (ties and cell edges)
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  type P = { lon: number; lat: number };
+  const pts: P[] = Array.from({ length: 3000 }, (_, i) => i % 50 === 0 ? { lon: 110, lat: 30 + (i % 3) * 0.12 } : { lon: 60 + rnd() * 90, lat: rnd() * 60 });
+  const near = (a: P, b: P, d: number) => Math.abs(a.lon - b.lon) < d && Math.abs(a.lat - b.lat) < d;
+  const scanNearest = (list: P[], lon: number, lat: number, d: number) => {
+    let best: P | undefined, bd = d * d;
+    for (const p of list) { const dd = (p.lon - lon) ** 2 + (p.lat - lat) ** 2; if (dd < bd) { bd = dd; best = p; } }
+    return best;
+  };
+
+  it('answers as a scan of the list in the order the points were added', () => {
+    const grid = pointGrid<P>(0.12);
+    const added: P[] = [];
+    for (const p of pts) {
+      // (the grid grows while it is asked, as the settlement groups do)
+      expect(grid.first(p, 0.12)).toBe(added.find(x => near(x, p, 0.12)));
+      for (const d of [0.12, 0.3, 1]) expect(grid.nearest(p.lon + 0.05, p.lat - 0.05, d)).toBe(scanNearest(added, p.lon + 0.05, p.lat - 0.05, d));
+      grid.add(p);
+      added.push(p);
+    }
+  });
+
+  it('reads only the points around a lookup, not the whole list', () => {
+    let reads = 0;
+    const counted = pts.map(p => ({ get lon() { reads++; return p.lon; }, lat: p.lat }));
+    const grid = pointGrid(0.3, counted);
+    reads = 0;
+    for (const p of pts) grid.nearest(p.lon, p.lat, 0.3);
+    // a scan reads every point for every lookup (3,000 × 3,000 = 9 million); the cells around a point hold a handful
+    expect(reads).toBeLessThan(pts.length * 60);
   });
 });
