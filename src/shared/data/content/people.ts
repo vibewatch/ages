@@ -282,7 +282,7 @@ export const PEOPLE: Content['people'] = [
     ['俗姓陈，洛州缑氏人。贞观初年为求佛经原典私自西行，历经艰险到达天竺，在那烂陀寺求学多年，645年带回佛经六百五十余部。此后主持译经，并口述、由弟子辩机笔录成《大唐西域记》。',
       'Born Chen Yi in Goushi near Luoyang, he set out west without permission early in the Zhenguan years to find the original Buddhist texts, studied for years at Nalanda in India and in 645 brought home over six hundred and fifty scriptures. He spent the rest of his life translating them, and dictated the Record of the Western Regions.']),
   p('wuzetian', ['武则天', 'Wu Zetian'], ['中国唯一的女皇帝', 'China’s only reigning empress'], 'tang', [624, 705],
-    ['武曌', '武后', '则天皇帝'], ['武则天', '武周', '武曌'],
+    ['武曌', '武后', '则天皇帝', 'Empress Wu'], ['武则天', '武周', '武曌'],
     ['唐高宗皇后，高宗晚年即参与朝政。690年改国号为周，自称皇帝。她发展科举，首创殿试和武举，打击关陇旧贵族，任用狄仁杰等人才，但也任用酷吏。705年被迫退位，国号复唐。',
       'Empress of Gaozong who shared his power in his later years, she declared a Zhou dynasty in 690 and ruled as emperor. She widened the examinations, adding a palace test and a military degree, broke the old northwestern aristocracy and promoted able men like Di Renjie, but also used secret police. Forced out in 705, she saw the Tang restored.']),
   p('direnjie', ['狄仁杰', 'Di Renjie'], ['武周名相', 'Chancellor under Wu Zetian'], 'tang', [630, 700],
@@ -437,7 +437,7 @@ export const PEOPLE: Content['people'] = [
       'From Yancheng, a classmate of Wen Tianxiang in the examinations. After Lin’an fell he and Zhang Shijie carried the boy emperors along the coast of Fujian and Guangdong. When the fleet was lost at Yashan in 1279 he leapt into the sea with the boy emperor on his back, and the Song was over.']),
   // ------------------------------------------------------------------ 明
   p('zhuyuanzhang', ['朱元璋', 'Zhu Yuanzhang'], ['明太祖 · 明朝开国', 'The Hongwu Emperor, founder of Ming'], 'ming', [1328, 1398],
-    ['明太祖', '洪武帝', '朱重八'], ['朱元璋', '明太祖', '洪武'],
+    ['明太祖', '洪武帝', '朱重八', 'Hongwu Emperor'], ['朱元璋', '明太祖', '洪武'],
     ['濠州钟离人，出身贫苦，做过和尚，后加入红巾军。他先后击败陈友谅、张士诚，1368年在应天称帝建立明朝，同年北伐攻下大都。他废除丞相制度，严惩贪官，加强君主专制。',
       'A poor boy from Zhongli in Haozhou who became a monk and then a Red Turban soldier. He beat his rivals Chen Youliang and Zhang Shicheng, declared the Ming at Yingtian (Nanjing) in 1368 and took Dadu that same year. He abolished the office of chancellor, punished corruption savagely and gathered power into the throne.']),
   p('xuda', ['徐达', 'Xu Da'], ['明朝开国第一功臣', 'Foremost general of the Ming founding'], 'ming', [1332, 1385],

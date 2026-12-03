@@ -144,7 +144,17 @@ describe('search', () => {
     it('puts a person card first for their name, alias or English name', () => {
       for (const q of ['秦始皇', '嬴政', 'Qin Shi Huang', 'qinshihuang']) expect(top(q), q).toEqual(['person:qinshihuang']);
       for (const q of ['孙中山', '孫中山', 'Sun Yat-sen', 'sun yatsen']) expect(top(q), q).toEqual(['person:sunzhongshan']);
-      for (const q of ['孔子', 'Confucius']) expect(top(q, 2), q).toContain('person:kongzi');
+      // …above an event whose title starts with the name (商鞅 → 商鞅变法 second), whichever language or alias
+      for (const q of ['孔子', 'Confucius']) expect(top(q, 2), q).toEqual(['person:kongzi', 'event:confucius']);
+      for (const q of ['商鞅', 'Shang Yang']) expect(top(q, 2), q).toEqual(['person:shangyang', 'event:shangyang']);
+      for (const q of ['张骞', 'Zhang Qian']) expect(top(q), q).toEqual(['person:zhangqian']);
+      for (const q of ['岳飞', '成吉思汗', '郑和', '武则天', '玄奘', '鲁迅', '邓小平']) expect(top(q)[0], q).toMatch(/^person:/);
+      for (const q of ['Empress Wu', '王守仁', '明成祖']) expect(top(q)[0], q).toMatch(/^person:/);
+      // a prefix of a person's English name: their card, above the events that merely name them
+      expect(top('Kangxi')).toEqual(['person:kangxi']);
+      expect(top('Mao')).toEqual(['person:maozedong']);
+      // two people of one English name: the one a textbook event names (鲁迅 before 陆逊)
+      expect(top('Lu Xun', 2)).toEqual(['person:lu_xun', 'person:luxun']);
     });
 
     it('finds events, places, terms and years', () => {
@@ -173,6 +183,17 @@ describe('search', () => {
       expect(top('《史记》')).toEqual(['event:shiji']);
       expect(top('天工开物')).toEqual(['event:ming_science']);
       expect(top('辛亥革命')).toEqual(['episode:xinhai']);
+      // common names of textbook events that their titles don't carry (aliases)
+      expect(top('长城')).toEqual(['event:qin_wall']);
+      expect(top('甲午战争', 2)).toEqual(['event:jiawu', 'episode:sino-japanese']);
+      for (const q of ['印刷术', 'printing']) expect(top(q), q).toEqual(['event:bisheng']);
+      expect(top('新中国成立')).toEqual(['event:founding']);
+      const en: [string, string][] = [['Xinhai Revolution', 'wuchang'], ['Taiping Rebellion', 'taiping'], ['Boxer Rebellion', 'ep-yihetuan'],
+        ['Treaty of Nanjing', 'opium_war'], ['Korean War', 'kangmei'], ['Hong Kong handover', 'hk_return'], ['founding of the PRC', 'founding'],
+        ['great wall', 'qin_wall'], ['Confucianism', 'confucius'], ['first sino-japanese war', 'jiawu']];
+      for (const [q, id] of en) expect(top(q), q).toEqual([`event:${id}`]);
+      // a place found by an old name inside its own (上京 in 辽上京), not only by one it doesn't contain
+      expect(search('上京', all, 8).some(h => h.type === 'place' && h.id === 'shangjing')).toBe(true);
       for (const q of ['1840', '前221', '221 BC', '221BC', '公元前221年']) expect(search(q, all, 8)[0].type, q).toBe('year');
       expect(top('前221', 2)).toEqual(['year:-221', 'event:qin_unify']);
       expect(top('1840', 2)).toEqual(['year:1840', 'event:opium_war']);
@@ -197,7 +218,8 @@ describe('search', () => {
       expect(top2('新时代', 2)).toEqual(['episode:xin-shidai', 'lesson:g8b-6']);
       // a term from the summary, British or American spelling: the episode that defines it, then the congress that set it out
       for (const q of ['中国式现代化', 'Chinese modernisation', 'Chinese modernization']) expect(top2(q, 2), q).toEqual(['episode:xin-shidai', 'event:cpc20']);
-      for (const q of ['王安石变法', 'Wang Anshi']) expect(top2(q), q).toEqual(['event:wanganshi']);
+      expect(top2('王安石变法')).toEqual(['event:wanganshi']);
+      expect(top2('Wang Anshi', 2)).toEqual(['person:wanganshi', 'event:wanganshi']);
       // a textbook unit's title finds its lessons, whether they carry it or not (八下 unit 1 has two lessons with their own titles)
       expect(top2('中华人民共和国成立和社会主义制度建立', 2).sort()).toEqual(['lesson:g8b-1', 'lesson:g8b-1b']);
       expect(top2('早期现代化的初步探索和民族危机加剧', 2)).toEqual(['lesson:g8a-2', 'lesson:g8a-2b']);

@@ -96,6 +96,17 @@ const eraFamily = (name: string) => {
   return n === norm(name) ? '' : n;
 };
 
+const NAMED = new WeakMap<HistEvent[], Set<string>>();
+/** The (normalised) Chinese names of the people the curated events name. */
+const curatedNames = (events: HistEvent[]) => {
+  let set = NAMED.get(events);
+  if (!set) {
+    set = new Set(events.filter(e => e.source !== 'chronicle').flatMap(e => (e.people ?? []).map(p => norm(p.zh))));
+    NAMED.set(events, set);
+  }
+  return set;
+};
+
 /** Bilingual search across years, events, eras, places, people, journeys, everyday life items and lessons. */
 export function search(
   query: string,
@@ -133,8 +144,8 @@ export function search(
     // the title, or another name a learner may type (党的十八大, 天宫空间站, HZMB); curated textbook events rank above
     // imported chronicle entries
     let s = best(q, e.title.zh, e.title.en, ...(e.aliases ?? [])) * (e.source === 'chronicle' ? 2 : 3);
-    // a person named in the event: their own card (an exact name match) ranks above it
-    s = Math.max(s, near(q, ...(e.people ?? []).flatMap(p => [p.zh, p.en])) * 2);
+    // a person named in the event: their own card ranks above it (Kangxi → the Kangxi Emperor's card)
+    s = Math.max(s, near(q, ...(e.people ?? []).flatMap(p => [p.zh, p.en])) * 1.8);
     if (!s) s = best(q, e.summary.zh, e.summary.en) > 0 ? 1 : 0;
     if (yr !== null) {
       if (e.year === yr) s = Math.max(s, e.source === 'chronicle' ? 8 : 12);
@@ -152,9 +163,9 @@ export function search(
   }
   for (const p of src.places) {
     let s = best(q, p.name.zh, p.name.en, p.modern?.zh, p.modern?.en) * 2;
-    // matched only by a historical name / alias: show which one
+    // matched better by a historical name / alias (上京 inside 辽上京, 合肥 inside 安徽合肥): show which one
     let via: I18n | undefined;
-    if (!s) {
+    if (s < 8) {
       const olds = [...(p.names ?? []), ...(p.periods ?? [])].map(n => n.name).concat((p.aliases ?? []).map(a => ({ zh: a, en: a })));
       for (const n of olds) {
         const v = best(q, n.zh, n.en) * 1.6;
@@ -173,7 +184,11 @@ export function search(
     if (s) hits.push({ type: 'place', id: p.id, label: p.name, sub: via, score: s + (3 - p.tier) * 0.2 });
   }
   for (const p of src.people ?? []) {
-    const s = best(q, p.name.zh, p.name.en, ...p.aliases) * 2;
+    // their exact name or alias: the card, above an event whose title starts with it (商鞅 before 商鞅变法), though
+    // under an event, era or episode of exactly that name; of two people with one name (Lu Xun: 陆逊, 鲁迅), the one
+    // a textbook event names first
+    const b = best(q, p.name.zh, p.name.en, ...p.aliases);
+    const s = b === 4 ? 10 + (curatedNames(src.events).has(norm(p.name.zh)) ? 0.05 : 0) : b * 2;
     if (s) hits.push({ type: 'person', id: p.id, label: p.name, sub: p.title, score: s + 0.4 });
   }
   for (const j of src.journeys ?? []) {

@@ -146,6 +146,7 @@ export const EVENTS_MIDDLE: HistEvent[] = [
     wiki: ['四大发明', 'Four Great Inventions'] }),
   ev({ id: 'bisheng', y: 1045, k: 'science', at: 'hangzhou', w: 1, m: { kind: 'printing', style: 'movable' }, c: 'g7b.2 hs1.3', who: [['毕昇', 'Bi Sheng'], ['沈括', 'Shen Kuo']],
     t: ['毕昇发明活字印刷', 'Bi Sheng invents movable type'],
+    aka: ['活字印刷', '活字印刷术', '印刷术', 'movable type', 'printing'],
     s: ['北宋毕昇发明泥活字印刷术，被沈括记载在《梦溪笔谈》中。宋代指南针用于航海，火药武器广泛用于战争。',
       'Bi Sheng invented clay movable type, recorded by Shen Kuo in Dream Pool Essays. The compass guided ships and gunpowder weapons spread.'],
     p: [['活字印刷术', 'movable type'], ['《梦溪笔谈》', 'Dream Pool Essays'], ['指南针用于航海', 'compass for navigation']],

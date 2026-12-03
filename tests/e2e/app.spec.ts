@@ -69,7 +69,7 @@ test.describe('Ages atlas', () => {
 
     await page.locator('.tl-play').click();
     await page.locator('.search .q').fill('Zheng He');
-    await page.locator('.hits li').filter({ hasText: 'Zheng He' }).first().click();
+    await page.locator('.hits li').filter({ hasText: 'Voyages of Zheng He' }).first().click();
     await expect.poll(() => page.evaluate(() => {
       const app = (window as any).__atlas;
       return { year: app.timeline.year, mapYear: app.atlas.year, playing: app.timeline.playing };
@@ -200,7 +200,7 @@ test.describe('Ages atlas', () => {
     await page.keyboard.press('/');
     await expect(page.locator('.search .q')).toBeFocused();
     await page.keyboard.type('Zheng He');
-    const hit = page.locator('.hits li', { hasText: 'Zheng He' }).first();
+    const hit = page.locator('.hits li', { hasText: 'Voyages of Zheng He' }).first();
     await expect(hit).toBeVisible();
     await hit.click();
     const card = page.locator('.card');

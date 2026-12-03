@@ -17,6 +17,7 @@ export const ADDED_LATEQING: HistEvent[] = [
     wiki: ['京师同文馆', 'Tongwen Guan'] }),
   ev({ id: 'ep-yihetuan', y: 1899, k: 'revolution', at: [116.43, 37.17], w: 2, m: 'flag', c: 'g8a.2 hs1.5',
     t: ['义和团运动兴起', 'Rise of the Boxer movement'],
+    aka: ['义和团运动', 'Boxer Rebellion', 'Boxer Uprising'],
     s: ['甲午战争后，外国教会势力深入内地，民教冲突不断。山东、直隶一带的民间组织义和拳发展为义和团，1899年前后提出“扶清灭洋”的口号，1900年大批进入京津地区。',
       'After 1895 foreign missions spread deep inland and clashes with converts multiplied. In Shandong and Zhili the Yihequan societies grew into the Boxers (Yihetuan), who around 1899 raised the slogan “Support the Qing, destroy the foreign” and in 1900 poured into Beijing and Tianjin.'],
     p: [['山东、直隶', 'Shandong and Zhili'], ['“扶清灭洋”', '“Support the Qing, destroy the foreign”'], ['1900年进入京津', 'into Beijing and Tianjin, 1900']],
