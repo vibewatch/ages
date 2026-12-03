@@ -704,14 +704,22 @@ export const EXTRA_JOURNEYS: Journey[] = [
         ['日本遣唐使藤原清河、吉备真备、大伴古麻吕归国时再次邀请。唐玄宗不许，鉴真秘密离开扬州，从黄泗浦登上遣唐使船。', 'Returning Japanese envoys Fujiwara no Kiyokawa, Kibi no Makibi and Ōtomo no Komaro invited him again; the emperor refused permission, so he slipped out of Yangzhou and boarded their ship at Huangsipu.']),
       st(753, ['天宝十二载', 'Tianbao 12'], ['阿儿奈波岛', 'Okinawa'], ['日本冲绳', 'Okinawa, Japan'], [127.7, 26.3],
         ['经冲绳北上', 'Via Okinawa'],
-        ['船队遇风，同行的藤原清河与阿倍仲麻吕所乘之船漂到安南。鉴真所乘的第二船抵达阿儿奈波岛，再北上。', 'Storms scattered the fleet – the ship of Fujiwara and Abe no Nakamaro was blown to Annam – while Jianzhen’s reached Okinawa and turned north.'], null, { via: [[121.3, 31.6], [122.3, 31.2]], sea: true }),
+        ['遣唐使船先后泊于阿儿奈波岛。十二月再度起航时，藤原清河与阿倍仲麻吕所乘的第一船触礁，后被风吹到安南；鉴真所乘的第二船向北驶去。', 'The envoys’ ships put in at Okinawa. When they sailed again in the twelfth month, the first ship, carrying Fujiwara and Abe no Nakamaro, struck a rock and was later blown to Annam; Jianzhen’s, the second, headed north.'], null, { via: [[121.3, 31.6], [122.3, 31.2]], sea: true }),
       st(753, ['天宝十二载', 'Tianbao 12'], ['秋妻屋浦', 'Akimeya'], ['日本鹿儿岛坊津', 'Bonotsu, Kagoshima'], [130.2, 31.3],
         ['终达日本', 'Landfall at last'],
         ['十二月，六十六岁的盲眼鉴真在萨摩国秋妻屋浦登陆。前后十二年、六次东渡，同行者先后有三十六人死去，二百余人退出。', 'In the twelfth month the blind 66-year-old landed at Akimeya in Satsuma. In twelve years and six attempts thirty-six companions had died and over two hundred given up.'], null, { sea: true }),
+      st(753, ['天平胜宝五年', 'Tenpyō-shōhō 5'], ['太宰府', 'Dazaifu'], ['日本福冈县太宰府市', 'Dazaifu, Fukuoka, Japan'], [130.52, 33.51],
+        ['入太宰府', 'Received at Dazaifu'],
+        ['登陆六天后，鉴真一行被迎入太宰府。这里是朝廷管辖九州、接待外国使节的官署，鉴真在此休整，等待前往京城。', 'Six days after the landing Jianzhen’s party was brought to Dazaifu, the government seat for Kyushu where foreign envoys were received, and rested there before going on to the capital.'], null,
+        { via: [[130.3, 31.82], [130.5, 32.2], [130.62, 32.5], [130.71, 32.8], [130.52, 33.32]] }),
       st(754, ['天平胜宝六年', 'Tenpyō-shōhō 6'], ['奈良', 'Nara'], ['日本奈良', 'Nara, Japan'], [135.8, 34.68],
         ['东大寺授戒 · 唐招提寺', 'Ordinations at Tōdai-ji · Tōshōdai-ji'],
-        ['鉴真抵达奈良，在东大寺设坛为圣武上皇、光明皇太后及僧俗四百余人授戒，开日本律宗。他后来主持建造唐招提寺，传播建筑、雕塑、医药与书法，763年坐化于寺中，弟子为他塑的干漆夹纻像至今供奉。', 'At Tōdai-ji in Nara he ordained the retired Emperor Shōmu and four hundred others, founding Japanese Ritsu. He built Tōshōdai-ji, taught building, sculpture and medicine, and died there in 763; his lacquer portrait is still enshrined.'],
-        ['「山川异域，风月同天。寄诸佛子，共结来缘。」——长屋王千袈裟偈', '“Mountains and rivers in different lands, yet wind and moon under the same sky. To all children of the Buddha, let us form bonds for the future.” — verse on Prince Nagaya’s robes'], { via: [[130.52, 33.51], [130.88, 33.88], [130.94, 33.96], [131.47, 34.18], [132.46, 34.4], [133.92, 34.66], [134.69, 34.82], [135.19, 34.69], [135.5, 34.68]] }),
+        ['二月一日鉴真抵难波，四日进入平城京（奈良）。他在东大寺设坛为圣武上皇、光明皇太后及僧俗四百余人授戒，开日本律宗。他后来主持建造唐招提寺，传播建筑、雕塑、医药与书法，763年坐化于寺中，弟子为他塑的干漆夹纻像至今供奉。', 'He reached Naniwa on the first day of the second month and the capital, Nara, three days later. At Tōdai-ji he ordained the retired Emperor Shōmu and four hundred others, founding Japanese Ritsu. He built Tōshōdai-ji, taught building, sculpture and medicine, and died there in 763; his lacquer portrait is still enshrined.'],
+        ['「山川异域，风月同天。寄诸佛子，共结来缘。」——长屋王千袈裟偈', '“Mountains and rivers in different lands, yet wind and moon under the same sky. To all children of the Buddha, let us form bonds for the future.” — verse on Prince Nagaya’s robes'],
+        // from 太宰府 to its port by 博多湾, by sea through the Kanmon strait and the Seto Inland Sea to 难波津, then
+        // overland by 河内 to the capital (the Inland Sea is sea, though the coarse terrain may show parts of it as land)
+        { via: [[130.4, 33.6], [130.25, 33.7], [130.4, 33.88], [130.7, 34.02], [130.95, 33.96], [131.3, 33.85], [131.9, 33.82], [132.5, 33.95], [132.9, 34.15], [133.4, 34.3], [133.85, 34.38], [134.4, 34.6], [134.8, 34.6], [135.02, 34.62], [135.2, 34.6], [135.48, 34.67], [135.63, 34.6]],
+          sea: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] }),
     ]),
 
   // ------------------------------------------------------------------ 五代十国
@@ -835,7 +843,7 @@ export const EXTRA_JOURNEYS: Journey[] = [
         ['正气歌 · 柴市就义', 'The Song of Righteousness'],
         ['文天祥被囚大都兵马司土牢三年，忽必烈亲自劝降许以宰相，他只求一死。他在狱中写下《正气歌》，于柴市从容就义，年四十七岁，衣带中留有绝笔。', 'Held three years in a Dadu dungeon, he refused Kublai Khan’s offer of a chancellorship and asked only to die. He wrote the “Song of Righteousness” in prison and was executed at the Chaishi market at 47, a last testament in his belt.'],
         ['「孔曰成仁，孟曰取义，惟其义尽，所以仁至。」——文天祥《衣带赞》', '“Confucius spoke of fulfilling humaneness, Mencius of choosing righteousness; only when righteousness is exhausted is humaneness attained.” — Wen Tianxiang’s belt testament'],
-        { via: [[113.26, 23.13], [114.3, 30.6], [117.2, 34.3]], sea: [0] }),
+        { via: [[113.26, 23.13], [114.36, 25.4], [115.89, 28.68], [118.78, 32.05], [117.2, 34.3]], sea: [0] }),
     ]),
 
   // ------------------------------------------------------------------ 辽
@@ -1229,9 +1237,10 @@ export const EXTRA_JOURNEYS: Journey[] = [
         ['「亲爱精诚。」——黄埔军校校训', '“Fraternity, love, sincerity.” — Whampoa motto']),
       st(1925, ['民国十四年', 'ROC 14'], ['北京', 'Beijing'], ['北京', 'Beijing'], [116.4, 39.9],
         ['北上 · 革命尚未成功', 'The revolution is not yet complete'],
-        ['他扶病北上共商国是，3月12日在北京逝世，年五十九岁。1929年灵柩奉安于南京紫金山中山陵。', 'He came north to negotiate national unity while ill, and died in Beijing on 12 March, aged 59. In 1929 he was laid to rest in the Sun Yat-sen Mausoleum on Purple Mountain, Nanjing.'],
+        ['他经上海、日本神户扶病北上共商国是，3月12日在北京逝世，年五十九岁。1929年灵柩奉安于南京紫金山中山陵。', 'By way of Shanghai and Kobe he came north, already ill, to negotiate national unity, and died in Beijing on 12 March, aged 59. In 1929 he was laid to rest in the Sun Yat-sen Mausoleum on Purple Mountain, Nanjing.'],
         ['「现在革命尚未成功，凡我同志，务须依照余所著……继续努力，以求贯彻。」——孙中山《总理遗嘱》', '“The revolution is not yet complete. All my comrades must strive on …” — Sun Yat-sen’s Will'],
-        { via: [[113.6, 22.6], [114.4, 22.0], [117.5, 23.0], [120.0, 25.4], [122.8, 28.8], [122.9, 30.5], [122.0, 31.25], [121.47, 31.23], [122.0, 31.25], [129.6, 32.6], [126.5, 32.9], [124.0, 35.5], [122.5, 37.8], [121.0, 38.3], [119.0, 38.8], [117.75, 38.98], [117.2, 39.13]], sea: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] }),
+        // by Shanghai, Nagasaki and Kobe (through the Kanmon strait and the Seto Inland Sea, and back) to Tianjin
+        { via: [[113.6, 22.6], [114.4, 22.0], [117.5, 23.0], [120.0, 25.4], [122.8, 28.8], [122.9, 30.5], [122.0, 31.25], [121.47, 31.23], [122.0, 31.25], [129.6, 32.6], [129.35, 33.3], [129.9, 33.65], [130.4, 33.88], [130.7, 34.02], [130.95, 33.96], [131.3, 33.85], [131.9, 33.82], [132.5, 33.95], [132.9, 34.15], [133.4, 34.3], [133.85, 34.38], [134.4, 34.6], [134.8, 34.6], [135.02, 34.62], [135.19, 34.66], [135.02, 34.62], [134.8, 34.6], [134.4, 34.6], [133.85, 34.38], [133.4, 34.3], [132.9, 34.15], [132.5, 33.95], [131.9, 33.82], [131.3, 33.85], [130.95, 33.96], [130.7, 34.02], [128.5, 33.9], [125.8, 33.4], [124.0, 35.5], [122.5, 37.8], [121.0, 38.3], [119.0, 38.8], [117.75, 38.98], [117.2, 39.13]], sea: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42] }),
     ], 'sunzhongshan'),
   jr('changzheng', 'roc', '#b03a2e', ['红军长征', 'The Long March'], ['中央红军长征 · 二万五千里', 'The Long March of the Central Red Army'],
     ['1934年10月 — 1936年10月', 'Oct 1934 – Oct 1936'], [

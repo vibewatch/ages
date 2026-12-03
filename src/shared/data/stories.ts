@@ -676,13 +676,17 @@ export const STORIES: Record<string, StoryStep[]> = {
     title('鉴真东渡', 'Jianzhen Sails to Japan', '753年 · 六次东渡 · 唐招提寺', '753 · The sixth attempt reaches Japan'), year(753), fly(125, 32, 34, 0.85),
     cap('扬州大明寺高僧鉴真应日本留学僧邀请，历经十余年五次东渡失败、双目失明仍矢志不渝。', 'Invited by Japanese monks, Master Jianzhen of Yangzhou perseveres through five failed crossings and blindness.'),
     // down the Yangtze the route is drawn; the crossing to Japan goes by sea, so the junk sails on without a line. From
-    // the landing at 秋妻屋浦 the way runs overland by 太宰府 and the San'yōdō to 难波 and Nara.
+    // the landing at 秋妻屋浦 the way runs overland to 太宰府, by sea from 博多湾 through the Seto Inland Sea to 难波津
+    // (no line), and overland by 河内 to Nara.
     { do: 'route', model: { kind: 'junk' }, dur: 1.4, color: '#2e86c1', keep: true, trail: true, label: lbl('第六次东渡航线', '6th Crossing'),
       pts: [[119.42, 32.39], [120.6, 31.9], [121.3, 31.6]] },
     { do: 'route', model: { kind: 'junk' }, dur: 3.4, color: '#2e86c1', keep: true, trail: true, sea: true,
       pts: [[121.3, 31.6], [122.3, 31.2], [124.5, 30.6], [128.0, 30.0], [130.2, 31.35]] },
-    { do: 'route', dur: 2.2, color: '#2e86c1', keep: true, trail: true,
-      pts: [[130.2, 31.35], [130.52, 33.51], [130.88, 33.88], [130.94, 33.96], [131.47, 34.18], [132.46, 34.4], [133.92, 34.66], [134.69, 34.82], [135.19, 34.69], [135.5, 34.68], [135.8, 34.68]] },
+    { do: 'route', dur: 1, color: '#2e86c1', keep: true, trail: true,
+      pts: [[130.2, 31.35], [130.3, 31.82], [130.5, 32.2], [130.62, 32.5], [130.71, 32.8], [130.52, 33.32], [130.52, 33.51], [130.4, 33.6]] },
+    { do: 'route', model: { kind: 'junk' }, dur: 1.8, color: '#2e86c1', keep: true, trail: true, sea: true,
+      pts: [[130.4, 33.6], [130.25, 33.7], [130.4, 33.88], [130.7, 34.02], [130.95, 33.96], [131.3, 33.85], [131.9, 33.82], [132.5, 33.95], [132.9, 34.15], [133.4, 34.3], [133.85, 34.38], [134.4, 34.6], [134.8, 34.6], [135.02, 34.62], [135.2, 34.6], [135.48, 34.67]] },
+    { do: 'route', dur: 0.6, color: '#2e86c1', keep: true, trail: true, pts: [[135.48, 34.67], [135.63, 34.6], [135.8, 34.68]] },
     { do: 'spawn', lon: 135.8, lat: 34.68, model: { kind: 'temple', hero: 'sites-a/st_toshodaiji' }, label: lbl('唐招提寺', 'Tōshōdai-ji') },
     { do: 'fx', lon: 135.8, lat: 34.68, fx: 'glow', color: '#f1c40f', dur: 3 },
     banner(135.8, 34.68, '唐招提寺', 'Tōshōdai-ji in Nara', '#2e86c1', lbl('传授律宗 · 医药 · 建筑与雕塑', 'Buddhism, medicine & Tang architecture')),

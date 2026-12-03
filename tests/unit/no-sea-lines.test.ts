@@ -81,7 +81,8 @@ describe('no line is drawn across the sea', () => {
     expect(drawnLine({ do: 'fleet', pts: [[121, 31], [122, 30]], dur: 1 })).toBeNull();
     expect(drawnLine({ do: 'fleet', pts: [[114, 30.4], [113.9, 29.9]], dur: 1, river: true })).not.toBeNull();
     expect(drawnLine({ do: 'route', pts: [[121, 31], [122, 30]], dur: 1, sea: true })).toBeNull();
-    // the junk still sails to the landing in Kyushu: the sea leg is a step with its model, only undrawn; Nara is reached overland
+    // the junk still sails to the landing in Kyushu and through the Inland Sea: sea legs are steps with their model, only
+    // undrawn; Nara is reached overland from 难波津
     const jz = STORIES.jianzhen.filter(s => s.do === 'route');
     expect(jz.some(s => s.do === 'route' && s.sea && s.model?.kind === 'junk' && s.pts.at(-1)![0] === 130.2)).toBe(true);
     expect(jz.some(s => s.do === 'route' && !s.sea && s.pts.at(-1)![0] === 135.8)).toBe(true);
@@ -92,9 +93,12 @@ describe('no line is drawn across the sea', () => {
     expect(stop('faxian', '师子国').every(r => r.sea)).toBe(true);
     expect(stop('faxian', '牢山').map(r => r.sea)).toEqual([false, true]);
     for (const zh of ['振州', '阿儿奈波岛', '秋妻屋浦']) expect(stop('jianzhen', zh).every(r => r.sea), zh).toBe(true);
-    // down the Yangtze to the sea, and overland from the landing to Nara
+    // down the Yangtze to the sea; overland from the landing to 太宰府, then (per the 东征传: 太宰府 → 难波 → 平城京) by
+    // sea through the Seto Inland Sea and overland from 难波津 to Nara. The Inland Sea is sea, not land, though the coarse
+    // terrain land mask (scenery.ts) may fill parts of it in: no box here covers it either way.
     expect(stop('jianzhen', '明州').map(r => r.sea)).toEqual([false, true]);
-    expect(stop('jianzhen', '奈良').map(r => r.sea)).toEqual([false]);
+    expect(stop('jianzhen', '太宰府').map(r => r.sea)).toEqual([false]);
+    expect(stop('jianzhen', '奈良').map(r => r.sea)).toEqual([false, true, false]);
     expect(stop('jianzhen', '端州').map(r => r.sea)).toEqual([false, true, false]);
     for (const zh of ['苏门答剌', '忽鲁模思']) expect(stop('marcopolo', zh).every(r => r.sea), zh).toBe(true);
     for (const zh of ['长乐太平港', '占城', '满剌加', '锡兰山', '古里', '忽鲁谟斯']) expect(stop('zhenghe', zh).every(r => r.sea), zh).toBe(true);
@@ -104,6 +108,8 @@ describe('no line is drawn across the sea', () => {
     expect(stop('sushi', '儋州').map(r => r.sea)).toEqual([false, true, false]);
     expect(stop('wentianxiang', '温州').map(r => r.sea)).toEqual([false, true]);
     expect(stop('sunzhongshan', '东京').every(r => r.sea)).toBe(true);
+    // 1924: by sea from Canton through Shanghai and Kobe to Tianjin, then to Beijing
+    expect(stop('sunzhongshan', '北京').map(r => r.sea)).toEqual([true, false]);
     expect(stop('dengxiaoping_south', '珠海').map(r => r.sea)).toEqual([false, true]);
     // a sea run is still travelled: the journey story keeps a step for it, with the traveller (in a boat)
     const fx = journeyStory(JOURNEYS.find(j => j.id === 'faxian')!);
