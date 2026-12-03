@@ -9,7 +9,7 @@ import { PLACES } from '../../src/shared/data/places.ts';
 import { distKm, gradeWhere, locatePoints, makeLocateQuiz, makeMistakeQuiz, makeQuiz, periodQuestion, rankOf, titleGivesYear } from '../../src/shared/lib/quiz.ts';
 import { recallQuestion, unitTest } from '../../src/shared/lib/course.ts';
 import { UNITS, unitOf } from '../../src/shared/data/curriculum.ts';
-import { CHRONICLE, CORE_CHRONICLE, chapterAt, currentEntry, phaseAt, previousSnap, stepStop } from '../../src/shared/lib/chronicle.ts';
+import { CHRONICLE, CORE_CHRONICLE, chapterAt, currentEntry, phaseAt, previousSnap } from '../../src/shared/lib/chronicle.ts';
 import { SNAPSHOTS } from '../../src/shared/data/territories.ts';
 import { snapPolities } from '../../src/shared/data/areas.ts';
 import { makeMapQuiz, mapQuestionFromKey } from '../../src/shared/lib/mapread.ts';
@@ -22,7 +22,7 @@ import { PLACE } from '../../src/shared/data/places.ts';
 import { TRAIL, TRAILS, trailsForEvent, trailsForPlace } from '../../src/shared/data/trails.ts';
 import { WORLD_MILESTONES, eventWorldLink, worldForRange } from '../../src/shared/data/world-sync.ts';
 import { norm, parseYearQuery, search } from '../../src/shared/lib/search.ts';
-import { addYears, ANCHORS, clampYear, eraAt, formatYear, personYears, rulerAt, tToYear, ticks, yearToT } from '../../src/shared/lib/timeline.ts';
+import { addYears, ANCHORS, clampYear, eraAt, formatYear, personYears, rulerAt, ticks, yearToT } from '../../src/shared/lib/timeline.ts';
 
 describe('timeline', () => {
   it('maps years monotonically onto [0,1] and back', () => {
@@ -32,8 +32,7 @@ describe('timeline', () => {
       expect(t).toBeGreaterThanOrEqual(last);
       last = t;
     }
-    for (const [y, t] of ANCHORS) { expect(yearToT(y)).toBeCloseTo(t); expect(tToYear(t)).toBe(y); }
-    for (const y of [-1046, -221, 220, 960, 1644, 1911, 1978]) expect(Math.abs(tToYear(yearToT(y)) - y)).toBeLessThanOrEqual(1);
+    for (const [y, t] of ANCHORS) expect(yearToT(y)).toBeCloseTo(t);
   });
   it('clamps external years to the timeline and avoids year zero', () => {
     expect(clampYear(-2_000_000)).toBe(-1_700_000);
@@ -380,13 +379,6 @@ describe('chronicle & phases', () => {
     const prev = previousSnap(ph.snap)!;
     expect(prev.year).toBeLessThan(ph.snap.year);
   });
-
-  it('steps between event and phase years', () => {
-    const next = stepStop(1405, 1);
-    expect(next).toBeGreaterThan(1405);
-    expect(stepStop(next, -1)).toBe(1405);
-    expect(stepStop(-221, -1)).toBeLessThan(-221);
-  });
 });
 
 describe('ancient place quiz', () => {
@@ -502,6 +494,8 @@ describe('historical sources & uncertainty notes', () => {
     expect(yuanmouSrc.uncertainty?.zh).toContain('古地磁');
     const pekingSrc = eventSources(EVENTS.find(e => e.id === 'peking_man')!);
     expect(pekingSrc.uncertainty?.zh).toContain('²⁶Al/¹⁰Be');
+    // the founding of the PRC has its own listed sources (the entry was keyed 'kaiguo', an id no event has)
+    expect(eventSources(EVENTS.find(e => e.id === 'founding')!).classics[0].zh).toContain('共同纲领');
 
     for (const s of SNAPSHOTS) {
       const src = snapshotSources(s);

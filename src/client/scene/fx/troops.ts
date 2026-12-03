@@ -6,9 +6,6 @@ import type { Geo } from '../geo.ts';
 import { INK, ink } from '../ink.ts';
 import { troopMaterial, unitGeometry, type UnitType } from '../troops.ts';
 
-/** Instanced troops of one deployment (see troopFormation). */
-export type TroopFormation = ReturnType<typeof troopFormation>;
-
 /**
  * Instanced troops of a deployment: one InstancedMesh per unit type (kit of the period of `year`), sharing a
  * team-tinted material. `xs`/`zs` are the file and rank spacings in GAP units (cavalry need more room); `place`

@@ -407,6 +407,8 @@ const CHRONICLE: Record<string, Pair> = {
   '嫦娥六号带回月球背面样品，人类首次实现月球背面采样返回': ['嫦娥六号', 'Chang\'e 6'],
 };
 export const chronicleWiki = (headline: string): Wiki | undefined => wiki(CHRONICLE[headline]);
+/** The headlines listed (for the test that each is still a chronicle entry on the map). */
+export const CHRONICLE_WIKI_KEYS: readonly string[] = Object.keys(CHRONICLE);
 
 /** The article a map place links to, by its name (curated) or its modern location (imported settlements). */
 const PLACE: Record<string, Pair> = {

@@ -24,19 +24,6 @@ export function yearToT(y: Year): number {
   return 1;
 }
 
-export function tToYear(t: number): Year {
-  if (t <= 0) return YEAR_MIN;
-  if (t >= 1) return YEAR_MAX;
-  for (let i = 1; i < ANCHORS.length; i++) {
-    const [y1, t1] = ANCHORS[i];
-    if (t <= t1) {
-      const [y0, t0] = ANCHORS[i - 1];
-      return Math.round(y0 + ((t - t0) / (t1 - t0)) * (y1 - y0));
-    }
-  }
-  return YEAR_MAX;
-}
-
 /** There is no year 0: snap it to 1 CE so dates read naturally. */
 export const normYear = (y: Year): Year => {
   const rounded = Math.round(y);

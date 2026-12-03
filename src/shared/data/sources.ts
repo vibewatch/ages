@@ -48,7 +48,7 @@ const PILOT_EVENT_CLASSICS: Record<string, I18n[]> = {
     { zh: '《旧唐书·安禄山传》 · 《资治通鉴·唐纪》', en: 'Old Book of Tang: Biography of An Lushan · Zizhi Tongjian' },
     { zh: '姚汝能《安禄山事迹》', en: 'Yao Runeng, Deeds of An Lushan' },
   ],
-  kaiguo: [
+  founding: [
     { zh: '《中国人民政治协商会议共同纲领》（1949年9月）', en: 'Common Program of the CPPCC (September 1949)' },
     { zh: '《建国以来重要文献选编》（中央文献出版社）', en: 'Selected Important Documents since the Founding of the PRC' },
   ],

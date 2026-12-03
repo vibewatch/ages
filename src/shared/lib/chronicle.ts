@@ -92,13 +92,3 @@ export function previousSnap(s: Snapshot | null, list: Snapshot[] = SNAPSHOTS): 
   const i = list.indexOf(s);
   return i > 0 ? list[i - 1] : null;
 }
-
-/** Years worth stopping at with ‹ › : chronicle entries and the start of every territorial phase. */
-const STOPS: Year[] = [...new Set([...CHRONICLE.filter(e => e.year >= -2070).map(e => e.year), ...SNAPSHOTS.map(s => s.year)])].sort((a, b) => a - b);
-
-/** The next stop after `y` (dir 1) or before it (dir -1); stays put at the ends. */
-export function stepStop(y: Year, dir: 1 | -1, stops: Year[] = STOPS): Year {
-  if (dir > 0) return stops.find(s => s > y) ?? y;
-  for (let i = stops.length - 1; i >= 0; i--) if (stops[i] < y) return stops[i];
-  return y;
-}

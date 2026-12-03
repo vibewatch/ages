@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { answered, dueToday, gapDays, isMasteryMap, level, score, seen, summarize, type MasteryRec } from '../../src/shared/lib/mastery.ts';
+import { answered, dueToday, gapDays, isMasteryRec, level, score, seen, summarize, type MasteryRec } from '../../src/shared/lib/mastery.ts';
 
 const D = 86_400_000;
 const T0 = new Date(2026, 10, 2, 10).getTime();
@@ -55,9 +55,10 @@ describe('mastery', () => {
   });
 
   it('validates stored records', () => {
-    expect(isMasteryMap({ a: { r: 1, l: 5, d: '2026-11-02' }, b: { r: 0, s: 1 } })).toBe(true);
-    expect(isMasteryMap({ a: { r: -1 } })).toBe(false);
-    expect(isMasteryMap({ a: { r: 1, l: 'x' } })).toBe(false);
-    expect(isMasteryMap([])).toBe(false);
+    expect(isMasteryRec({ r: 1, l: 5, d: '2026-11-02' })).toBe(true);
+    expect(isMasteryRec({ r: 0, s: 1 })).toBe(true);
+    expect(isMasteryRec({ r: -1 })).toBe(false);
+    expect(isMasteryRec({ r: 1, l: 'x' })).toBe(false);
+    expect(isMasteryRec([])).toBe(false);
   });
 });

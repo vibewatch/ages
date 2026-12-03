@@ -92,6 +92,3 @@ export function isMasteryRec(v: unknown): v is MasteryRec {
     && (['s', 'l', 'm'] as const).every(k => x[k] === undefined || (typeof x[k] === 'number' && Number.isFinite(x[k])))
     && (x.d === undefined || typeof x.d === 'string');
 }
-
-export const isMasteryMap = (v: unknown): v is Record<string, MasteryRec> =>
-  !!v && typeof v === 'object' && !Array.isArray(v) && Object.values(v).every(isMasteryRec);

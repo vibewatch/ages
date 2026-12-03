@@ -1228,21 +1228,6 @@ function buildGazetteer(root: THREE.Group, r: Record<string, unknown> | undefine
   }
 }
 
-const GAZETTEER_BUILDERS: Record<string, Builder> = {};
-for (let i = 0; i <= 175; i++) {
-  const salt = i + 1;
-  GAZETTEER_BUILDERS[`pl_j${i}`] = (root, r) => buildGazetteer(root, r, salt);
-}
-const SETTLEMENT_KEYS = [
-  'pl_settlement_112_2_30_35', 'pl_settlement_116_78_32_58', 'pl_settlement_116_96_33_65',
-  'pl_settlement_120_75_30_75', 'pl_settlement_117_12_36_19', 'pl_settlement_111_17_34_78',
-  'pl_settlement_119_38_43_97', 'pl_settlement_126_97_45_54', 'pl_settlement_121_55_29_87',
-];
-SETTLEMENT_KEYS.forEach((k, idx) => {
-  const salt = 180 + idx * 3;
-  GAZETTEER_BUILDERS[k] = (root, r) => buildGazetteer(root, r, salt);
-});
-
 /** Any settlement-made place: the same builder, varied by a hash of the place's style (its id, site and names). */
 const pl_gazetteer: Builder = (root, r) => {
   const st = String((r as { style?: string } | undefined)?.style ?? '');
@@ -1251,7 +1236,7 @@ const pl_gazetteer: Builder = (root, r) => {
 };
 
 export const PLACES_ATLAS: Record<string, Builder> = {
-  ...GAZETTEER_BUILDERS, pl_gazetteer,
+  pl_gazetteer,
   pl_taiyuan, pl_chengde, pl_yueyang, pl_xiangyang, pl_xuzhou, pl_fengjie, pl_hechuan, pl_jian,
   pl_ningan, pl_sakya, pl_shannan, pl_karakorum, pl_zhengding, pl_wuwei, pl_tianshui, pl_kuqa,
   pl_hotan, pl_xinzheng, pl_shouxian, pl_baoji, pl_jingzhou, pl_qingdao, pl_xiamen, pl_ningbo,

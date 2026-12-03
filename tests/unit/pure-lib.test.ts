@@ -17,7 +17,7 @@ import { compareYearOf, snapEnd } from '../../src/shared/lib/chronicle.ts';
 import { years } from '../../src/shared/lib/course.ts';
 import { rng } from '../../src/shared/lib/quiz.ts';
 import { parseYearQuery } from '../../src/shared/lib/search.ts';
-import { addYears, clampYear, formatYear, normYear, tToYear, YEAR_MAX, YEAR_MIN } from '../../src/shared/lib/timeline.ts';
+import { addYears, clampYear, formatYear, normYear, YEAR_MAX, YEAR_MIN } from '../../src/shared/lib/timeline.ts';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -61,17 +61,17 @@ describe('years without a year 0', () => {
     }
   });
 
-  it('normYear and clampYear never give 0; tToYear output is a valid year after clampYear', () => {
+  it('normYear and clampYear never give 0', () => {
     expect(normYear(-0.49)).toBe(1);
     expect(normYear(-0.5)).toBe(1); // Math.round(-0.5) is -0
     expect(normYear(-0.51)).toBe(-1);
     expect(clampYear(-Infinity)).toBe(YEAR_MIN);
     expect(clampYear(Infinity)).toBe(YEAR_MAX);
-    for (let t = 0; t <= 1; t += 0.0005) {
-      const y = clampYear(tToYear(t));
-      expect(y).not.toBe(0);
-      expect(y).toBeGreaterThanOrEqual(YEAR_MIN);
-      expect(y).toBeLessThanOrEqual(YEAR_MAX);
+    for (const y of [-0.4, 0, 0.4, YEAR_MIN - 1, YEAR_MAX + 1]) {
+      const c = clampYear(y);
+      expect(c).not.toBe(0);
+      expect(c).toBeGreaterThanOrEqual(YEAR_MIN);
+      expect(c).toBeLessThanOrEqual(YEAR_MAX);
     }
   });
 
