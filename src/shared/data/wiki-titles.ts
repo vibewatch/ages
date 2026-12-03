@@ -397,9 +397,14 @@ const CHRONICLE: Record<string, Pair> = {
   '西藏自治区成立': ['西藏自治区', 'Tibet Autonomous Region'],
   '美国总统尼克松访华，中美发表《上海公报》': ['1972年尼克松访华', '1972 visit by Richard Nixon to China'],
   '长江三峡水利枢纽工程正式开工': ['长江三峡水利枢纽工程', 'Three Gorges Dam'],
-  '中国正式加入世界贸易组织': ['中国与世界贸易组织', 'China and the World Trade Organization'],
   '青藏铁路全线通车': ['青藏铁路', 'Qinghai–Tibet railway'],
+  '四川汶川发生8.0级特大地震，全国人民众志成城抗震救灾': ['汶川大地震', '2008 Sichuan earthquake'],
   '上海世界博览会举办': ['中国2010年上海世界博览会', 'Expo 2010'],
+  '中国第一艘航空母舰辽宁舰交付海军': ['辽宁号航空母舰', 'Chinese aircraft carrier Liaoning'],
+  '“中国天眼”在贵州平塘落成启用，是世界最大的单口径射电天文望远镜': ['500米口径球面射电望远镜', 'Five-hundred-meter Aperture Spherical Telescope'],
+  '新中国成立70周年，北京天安门广场举行庆祝大会': ['庆祝中华人民共和国成立70周年大会', '70th anniversary of the People\'s Republic of China'],
+  '中国人民抗击新冠肺炎疫情，4月武汉解除离汉离鄂通道管控': ['2019冠状病毒病中国大陆疫情', 'COVID-19 pandemic in mainland China'],
+  '嫦娥六号带回月球背面样品，人类首次实现月球背面采样返回': ['嫦娥六号', 'Chang\'e 6'],
 };
 export const chronicleWiki = (headline: string): Wiki | undefined => wiki(CHRONICLE[headline]);
 

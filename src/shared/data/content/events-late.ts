@@ -349,7 +349,6 @@ const PRC_M = ms('prc', [
   [1978, '中共十一届三中全会召开，作出改革开放的历史性决策', 'The Third Plenary Session of the 11th Central Committee makes the historic decision for reform and opening up', '北京 · 北京', 'Beijing', 116.39, 39.92],
   [1997, '香港回归祖国，中国政府恢复对香港行使主权', 'Hong Kong returns to the motherland as China resumes the exercise of sovereignty', '香港 · 香港', 'Hong Kong', 114.17, 22.28, true],
   [1999, '澳门回归祖国，中国政府恢复对澳门行使主权', 'Macao returns to the motherland as China resumes the exercise of sovereignty', '澳门 · 澳门', 'Macao', 113.54, 22.19, true],
-  [2001, '中国正式加入世界贸易组织', 'China formally joins the World Trade Organization', '北京 · 北京', 'Beijing', 116.4, 39.9],
 ]);
 
 const PRC_L = ls('prc', [
@@ -372,6 +371,12 @@ const PRC_L = ls('prc', [
   [17, 2006, '青藏铁路全线通车', 'The Qinghai–Tibet Railway opens along its full length', '拉萨 · 西藏拉萨', 'Lhasa, Tibet', 91.1, 29.64],
   [18, 2008, '北京成功举办第二十九届奥运会', 'Beijing hosts the 29th Olympic Games', '北京 · 北京', 'Beijing', 116.39, 39.99],
   [19, 2010, '上海世界博览会举办', 'The World Expo is held in Shanghai', '上海 · 上海', 'Shanghai', 121.49, 31.19],
+  [20, 2008, '四川汶川发生8.0级特大地震，全国人民众志成城抗震救灾', 'An 8.0-magnitude earthquake strikes Wenchuan, Sichuan — the whole country unites in the relief effort', '映秀 · 四川汶川', 'Yingxiu · Wenchuan, Sichuan', 103.48, 31.06],
+  [21, 2012, '中国第一艘航空母舰辽宁舰交付海军', 'The Liaoning, China’s first aircraft carrier, joins the navy', '大连 · 辽宁大连', 'Dalian, Liaoning', 121.64, 38.92],
+  [22, 2016, '“中国天眼”在贵州平塘落成启用，是世界最大的单口径射电天文望远镜', 'FAST, the “China Sky Eye” at Pingtang in Guizhou, comes into use — the world’s largest single-dish radio telescope', '平塘 · 贵州黔南', 'Pingtang · Qiannan, Guizhou', 106.86, 25.65],
+  [23, 2019, '新中国成立70周年，北京天安门广场举行庆祝大会', 'The 70th anniversary of the People’s Republic of China — a celebration is held in Tiananmen Square, Beijing', '北京 · 北京', 'Beijing', 116.39, 39.9],
+  [24, 2020, '中国人民抗击新冠肺炎疫情，4月武汉解除离汉离鄂通道管控', 'The Chinese people fight the COVID-19 epidemic; in April Wuhan lifts its controls on travel out of the city', '武汉 · 湖北武汉', 'Wuhan, Hubei', 114.3, 30.59],
+  [25, 2024, '嫦娥六号带回月球背面样品，人类首次实现月球背面采样返回', 'Chang’e-6 brings back samples from the far side of the Moon — the first ever returned from there', '四子王旗 · 内蒙古乌兰察布', 'Siziwang Banner · Ulanqab, Inner Mongolia', 111.7, 41.6],
 ]);
 
 export const MILESTONES_LATE: Content['milestones'] = [...YUAN_M, ...MING_M, ...QING_M, ...ROC_M, ...PRC_M];
