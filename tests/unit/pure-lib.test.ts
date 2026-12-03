@@ -8,6 +8,11 @@ import { dict, kindName, setLang, t, type Key } from '../../src/client/lib/i18n.
 import { importedEvents, personNamed, shortTitle } from '../../src/shared/data/corpus.ts';
 import { EVENTS } from '../../src/shared/data/events.ts';
 import type { HistEvent, Snapshot } from '../../src/shared/data/types.ts';
+import { SNAPSHOTS } from '../../src/shared/data/territories.ts';
+import { mapQuestionFromKey } from '../../src/shared/lib/mapread.ts';
+
+/** a review key that still names a live map question, so a save holding it is not stale */
+const LIVE_MAP_KEY = SNAPSHOTS.map(s => `map:period:${s.id}`).find(k => mapQuestionFromKey(k))!;
 import { compareYearOf, snapEnd } from '../../src/shared/lib/chronicle.ts';
 import { years } from '../../src/shared/lib/course.ts';
 import { rng } from '../../src/shared/lib/quiz.ts';
@@ -190,7 +195,7 @@ describe('storage with corrupt or foreign data', () => {
       'ages:mistakes': 'garbage',
       'ages:quizBest': '"12"',
       'ages:lessons': '{"ok":[2,3],"neg":[-1,3],"zero":[0,0],"over":[4,3],"short":[1],"str":"x"}',
-      'ages:spaced': '{"map:ok":{"box":1,"due":null},"map:bad":{"box":-1,"due":null},"map:frac":{"box":0.5,"due":1},"map:nan":{"box":0,"due":"x"}}',
+      'ages:spaced': JSON.stringify({ [LIVE_MAP_KEY]: { box: 1, due: null }, bad: { box: -1, due: null }, frac: { box: 0.5, due: 1 }, nan: { box: 0, due: 'x' } }),
       'ages:lastLesson': '{"id":"","phase":"steps","step":0}',
       'ages:days': '[1,2]',
       'ages:mastery': '"x"',
@@ -201,7 +206,7 @@ describe('storage with corrupt or foreign data', () => {
     expect(p.mistakes.size).toBe(0);
     expect(p.best).toBe(0);
     expect(p.scores).toEqual({ ok: [2, 3] });
-    expect(p.spaced).toEqual({ 'map:ok': { box: 1, due: null } });
+    expect(p.spaced).toEqual({ [LIVE_MAP_KEY]: { box: 1, due: null } });
     expect(p.lastLesson).toBeNull();
     expect(p.days).toEqual({});
     expect(p.mastery).toEqual({});
