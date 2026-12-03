@@ -57,7 +57,7 @@ node -e "const s=require('fs').readFileSync('index.html','utf8').match(/<script>
 ## URL flags
 | Flag | Effect |
 |---|---|
-| `?lowfx=1` | low-cost rendering (DPR 1, no antialiasing) for this visit, whatever the saved quality setting; useful under software GL |
+| `?lowfx=1` | low-cost rendering (DPR 1, no antialiasing) for this visit, whatever the saved quality setting. Without a saved setting, low cost is already the default on devices with two cores or fewer and under a software renderer (SwiftShader, llvmpipe, Microsoft Basic Render Driver) |
 | `?map=atlas\|paper\|ink\|plain` | map style for this visit (otherwise the saved choice, else atlas) |
 | `#e=<event id>` | open an event, e.g. `#e=zhenghe`, `#e=qin_unify` |
 | `#y=<year>` | jump to a year (negative = BCE), e.g. `#y=-221`, `#y=1405` |

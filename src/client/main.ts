@@ -7,12 +7,25 @@ import { initTips } from './ui/tip.ts';
 
 /** Boot: picks the rendering cost, starts the app (src/client/app/) and reports what keeps it from starting. */
 const params = new URLSearchParams(location.search);
-// ?lowfx forces low cost; otherwise the saved Settings choice, else low only on very weak devices
-const lowfx = params.has('lowfx') || (load<'low' | 'high' | null>('quality', null, v => v === 'low' || v === 'high') ?? ((navigator.hardwareConcurrency ?? 4) <= 2 ? 'low' : 'high')) === 'low';
 
-function webgl(): boolean {
-  try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; }
+/** The name of the device's WebGL 2 renderer ('' when the browser hides it), or null without WebGL 2. */
+function webgl(): string | null {
+  try {
+    const gl = document.createElement('canvas').getContext('webgl2');
+    if (!gl) return null;
+    const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+    const name = String(gl.getParameter(dbg ? dbg.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? '');
+    // (the probe's context is given back at once: browsers allow only a few)
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return name;
+  } catch { return null; }
 }
+const gpu = webgl();
+// ?lowfx forces low cost; otherwise the saved Settings choice, else low only on very weak devices: two cores or fewer,
+// or no graphics hardware at all (a software renderer — what Chrome falls back to when the GPU is blocklisted — spends
+// tens of seconds compiling the full-quality shaders and draws a few frames a second)
+const lowfx = params.has('lowfx') || (load<'low' | 'high' | null>('quality', null, v => v === 'low' || v === 'high')
+  ?? ((navigator.hardwareConcurrency ?? 4) <= 2 || /swiftshader|llvmpipe|softpipe|software|basic render/i.test(gpu ?? '') ? 'low' : 'high')) === 'low';
 
 /** Replaces the boot screen with a message (and a reload button when retrying can help). */
 function fatal(msg: string, retry: boolean): void {
@@ -112,7 +125,7 @@ const root = document.getElementById('app')!;
 const linkLang = readLink().lang;
 setLang(linkLang ?? lang, !linkLang);
 initTips();
-if (!webgl()) {
+if (gpu === null) {
   fatal(t('webgl'), false);
 } else {
   try {
